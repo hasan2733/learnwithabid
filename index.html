@@ -54,14 +54,22 @@
     ::selection{background:var(--accent);color:#fff}
 
     /* Header / Nav */
-    .header{padding:28px 0;position:sticky;top:0;z-index:50}
+    .header{position:sticky;top:0;z-index:50;padding:14px 0;background:rgba(247,244,236,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+    @media (prefers-color-scheme: dark){
+      .header{background:rgba(16,20,26,.85);border-bottom-color:var(--line)}
+    }
     .nav{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center}
-    .brand{font-family:var(--serif);font-weight:800;font-size:clamp(24px,4vw,34px);color:var(--ink);letter-spacing:.01em}
+    .brand{font-family:var(--serif);font-weight:800;font-size:clamp(24px,4vw,34px);color:var(--ink);letter-spacing:.01em;display:flex;align-items:center;gap:12px}
+    .brand .logo{width:42px;height:42px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:var(--accent);color:#fff;font-family:var(--sans);font-weight:800;font-size:22px;box-shadow:var(--shadow)}
     .brand .en{font-family:var(--sans);font-weight:600;font-size:.62em;color:var(--accent);display:block;margin-top:4px}
     .nav-links{display:flex;gap:28px}
     .nav-links a{font-size:15px;font-weight:600;color:var(--ink-soft);padding:8px 12px;border-radius:6px}
     .nav-links a:hover{background:var(--accent-soft);color:var(--accent-ink)}
     .nav-links a.active{background:var(--accent);color:#fff}
+    @media (max-width:900px){
+      .brand{font-size:22px}
+      .brand .logo{width:34px;height:34px;font-size:18px}
+    }
 
     /* Hero */
     .hero{padding:110px 0 80px;max-width:1280px;margin:0 auto}
@@ -160,7 +168,7 @@
 
   <header class="header">
     <div class="nav">
-      <a href="index.html" class="brand">LearnWithAbid<span class="en">learnwithabid.tech</span></a>
+      <a href="index.html" class="brand"><span class="logo">A</span><span class="brand-text">LearnWithAbid<span class="en">learnwithabid.tech</span></span></a>
       <nav class="nav-links">
         <a href="#home" class="active">Home</a>
         <a href="blogs/Federated%20Learning%20Book.html">Blog</a>
