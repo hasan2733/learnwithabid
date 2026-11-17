@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ফেডারেটেড লার্নিং — হাসপাতালের জন্য উন্নত নির্দেশিকা</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f7f4ec; --paper:#fffdf7; --ink:#1c2430; --ink-soft:#3d4756; --muted:#6b7686;
+        --accent:#0e6b62; --accent-soft:#e3efe9; --accent-ink:#0a4f47;
+        --amber:#b97a1c; --amber-soft:#f7ecd4;
+        --red:#a83a32; --red-soft:#f6e3e0;
+        --line:#ddd5c3; --line-soft:#e9e3d3;
+        --code-bg:#f0ead9; --chart-grid:#d8d0ba;
+        --shadow:0 1px 3px rgba(28,36,48,.08),0 8px 24px rgba(28,36,48,.06);
+        --serif:"Noto Serif Bengali",serif; --sans:"Hind Siliguri",sans-serif; --mono:"IBM Plex Mono",monospace;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#10141a; --paper:#171d26; --ink:#e8e4d8; --ink-soft:#c3c9d4; --muted:#8f99a8;
+          --accent:#3fbfae; --accent-soft:#17332f; --accent-ink:#7fe0d2;
+          --amber:#e0a83f; --amber-soft:#3a2f16;
+          --red:#e0786e; --red-soft:#3a211e;
+          --line:#2c3542; --line-soft:#232b36;
+          --code-bg:#1e2632; --chart-grid:#33405247;
+          --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+      a{color:var(--accent-ink)}
+      ::selection{background:var(--accent);color:#fff}
+
+      /* progress bar */
+      #progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:60}
+
+      /* layout */
+      .layout{display:flex;max-width:1280px;margin:0 auto;align-items:flex-start}
+      aside.toc{position:sticky;top:0;height:100vh;overflow-y:auto;width:290px;flex:0 0 290px;padding:28px 22px 40px;border-right:1px solid var(--line);background:var(--bg)}
+      aside.toc .toc-title{font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.02em;color:var(--muted);margin:0 0 14px}
+      aside.toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}
+      aside.toc li{margin:2px 0}
+      aside.toc a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink-soft);font-size:14.5px;line-height:1.5;padding:7px 10px;border-radius:6px}
+      aside.toc a .n{font-family:var(--mono);font-size:12px;color:var(--accent);flex:0 0 22px}
+      aside.toc a:hover{background:var(--accent-soft);color:var(--ink)}
+      aside.toc a.active{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+      aside.toc .toc-note{margin-top:22px;font-size:13px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line-soft);padding-top:14px}
+      main{flex:1;min-width:0;padding:0 clamp(16px,4vw,56px) 80px}
+
+      /* mobile toc */
+      .mobile-toc{display:none}
+      @media (max-width:900px){
+        aside.toc{display:none}
+        .mobile-toc{display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px;margin:14px 0 0;padding:0 14px}
+        .mobile-toc summary{cursor:pointer;font-family:var(--serif);font-weight:700;padding:12px 0;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+        .mobile-toc summary::-webkit-details-marker{display:none}
+        .mobile-toc nav{max-height:60vh;overflow-y:auto;padding-bottom:14px}
+        .mobile-toc a{display:block;padding:9px 4px;text-decoration:none;color:var(--ink-soft);border-bottom:1px solid var(--line-soft);font-size:15px;min-height:36px}
+      }
+
+      /* cover */
+      .cover{padding:72px 0 56px;border-bottom:3px double var(--line);text-align:left}
+      .cover .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin:0 0 18px}
+      .cover h1{font-family:var(--serif);font-size:clamp(38px,6vw,62px);line-height:1.25;margin:0 0 10px;font-weight:800}
+      .cover h1 .en{display:block;font-size:.52em;color:var(--accent-ink);font-weight:600;margin-top:8px}
+      .cover .sub{font-size:clamp(17px,2.4vw,21px);color:var(--ink-soft);max-width:640px;margin:14px 0 0;line-height:1.8}
+      .cover .meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;font-size:14.5px;color:var(--muted)}
+      .cover .meta b{color:var(--ink-soft);font-weight:600}
+      .cover-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:36px}
+      .cover-stats .stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow)}
+      .cover-stats .stat .big{font-family:var(--mono);font-size:24px;font-weight:500;color:var(--accent-ink);display:block;line-height:1.3}
+      .cover-stats .stat .lbl{font-size:13.5px;color:var(--muted);line-height:1.6;display:block;margin-top:4px}
+
+      /* chapters */
+      section.chapter{padding:56px 0 8px;border-bottom:1px solid var(--line-soft)}
+      section.chapter:last-of-type{border-bottom:none}
+      .ch-head{margin-bottom:8px}
+      .ch-num{font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+      h2{font-family:var(--serif);font-size:clamp(27px,4vw,36px);line-height:1.35;margin:6px 0 6px;font-weight:700}
+      h2 .en{color:var(--muted);font-weight:500}
+      h3{font-family:var(--serif);font-size:21px;line-height:1.5;margin:34px 0 8px;font-weight:700}
+      h4{font-size:17.5px;margin:24px 0 6px;font-weight:600}
+      p{margin:10px 0;color:var(--ink)}
+      .lede{font-size:18.5px;color:var(--ink-soft);line-height:1.9}
+      ul,ol{margin:8px 0 14px;padding-left:24px}
+      li{margin:5px 0}
+      .en-term{font-weight:600}
+      code,.mono{font-family:var(--mono);font-size:.88em;background:var(--code-bg);padding:1px 6px;border-radius:4px}
+      .math{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.04em}
+      .math b{font-style:normal}
+
+      .formula{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:16px 20px;margin:16px 0;overflow-x:auto}
+      .formula .f-main{font-family:Georgia,serif;font-size:19px;text-align:center;padding:4px 0}
+      .formula .f-note{font-size:14px;color:var(--muted);text-align:center;margin-top:6px;line-height:1.7}
+
+      .box{border-radius:10px;padding:18px 22px;margin:20px 0}
+      .box .box-title{font-weight:700;font-size:15px;letter-spacing:.01em;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+      .box p:first-of-type{margin-top:0}.box p:last-child{margin-bottom:0}
+      .box.example{background:var(--accent-soft);border:1px solid var(--accent)}
+      .box.example .box-title{color:var(--accent-ink)}
+      .box.warn{background:var(--amber-soft);border:1px solid var(--amber)}
+      .box.warn .box-title{color:var(--amber)}
+      .box.danger{background:var(--red-soft);border:1px solid var(--red)}
+      .box.danger .box-title{color:var(--red)}
+      .box.plain{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+
+      figure{margin:26px 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--shadow)}
+      figure svg{width:100%;height:auto;display:block}
+      figcaption{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.7;border-top:1px solid var(--line-soft);padding-top:10px}
+      figcaption b{color:var(--ink-soft)}
+      .fig-title{font-family:var(--serif);font-weight:700;font-size:16.5px;margin:0 0 14px;color:var(--ink)}
+
+      table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px;line-height:1.65}
+      th{font-family:var(--serif);text-align:left;padding:10px 12px;border-bottom:2px solid var(--accent);color:var(--ink)}
+      td{padding:9px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+      tr:last-child td{border-bottom:none}
+      .table-wrap{overflow-x:auto}
+      p,li{overflow-wrap:break-word}
+      .sim label{padding-bottom:4px}
+      .sim input[type=range]{display:block}
+      /* phone: wide tables become stacked cards instead of sideways scroll */
+      @media (max-width:640px){
+        .table-wrap{overflow-x:visible}
+        table{display:block;margin:14px 0}
+        table tr{display:block;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;padding:8px 6px;background:var(--paper)}
+        table tr:first-child{background:var(--accent-soft)}
+        table th,table td{display:block;border-bottom:none;padding:4px 10px}
+      }
+
+      .paper-ref{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0;box-shadow:var(--shadow)}
+      .paper-ref .pr-title{font-weight:600;font-size:16px}
+      .paper-ref .pr-cite{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+      .paper-ref p{font-size:15.5px;margin:4px 0;color:var(--ink-soft)}
+
+      /* simulator */
+      .sim{background:var(--paper);border:1.5px solid var(--accent);border-radius:12px;padding:22px;margin:26px 0;box-shadow:var(--shadow)}
+      .sim h4{margin-top:0;font-family:var(--serif);font-size:19px}
+      .sim .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px 26px;margin:16px 0}
+      .sim label{font-size:14.5px;font-weight:600;color:var(--ink-soft);display:block}
+      .sim label .val{font-family:var(--mono);color:var(--accent-ink);font-weight:500}
+      .sim input[type=range]{width:100%;accent-color:var(--accent);min-height:32px}
+      .sim select{width:100%;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;min-height:40px}
+      .sim .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
+      .sim .res{background:var(--accent-soft);border-radius:8px;padding:12px 16px}
+      .sim .res .rv{font-family:var(--mono);font-size:21px;color:var(--accent-ink);display:block;line-height:1.35}
+      .sim .res .rl{font-size:13px;color:var(--muted);line-height:1.55;display:block}
+      .sim canvas{width:100%;height:auto;display:block;margin-top:14px;background:var(--bg);border:1px solid var(--line-soft);border-radius:8px}
+      .sim .sim-note{font-size:13.5px;color:var(--muted);margin-top:10px}
+
+      .kbd-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+      .tag{font-size:13px;font-family:var(--mono);background:var(--code-bg);border:1px solid var(--line);border-radius:20px;padding:4px 12px;color:var(--ink-soft)}
+
+      .refs{font-size:14.5px;line-height:1.75}
+      .refs li{margin:9px 0;color:var(--ink-soft)}
+      .refs a{word-break:break-all}
+      footer{padding:40px 0 10px;color:var(--muted);font-size:14px;line-height:1.8}
+      .two-col{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+      @media (max-width:760px){.two-col{grid-template-columns:1fr}}
+      .svg-label{font-family:var(--sans);fill:var(--ink)}
+      .svg-small{font-family:var(--sans);fill:var(--muted)}
+      .svg-mono{font-family:var(--mono);fill:var(--ink-soft)}
+    </style>
+  </head>
+  <body>
+    <div id="progress"></div>
+    <div class="layout">
+      <aside class="toc" aria-label="সূচিপত্র">
+        <p class="toc-title">সূচিপত্র · Contents</p>
+        <ol id="tocList">
+          <li><a href="#ch1"><span class="n">০১</span>ভূমিকা: ফেডারেটেড লার্নিং কী</a></li>
+          <li><a href="#ch2"><span class="n">০২</span>অপ্টিমাইজেশন: FedAvg থেকে FedOpt</a></li>
+          <li><a href="#ch3"><span class="n">০৩</span>নিরাপত্তা ও প্রাইভেসি</a></li>
+          <li><a href="#ch4"><span class="n">০৪</span>ব্লকচেইন দিয়ে ফেডারেটেড লার্নিং</a></li>
+          <li><a href="#ch5"><span class="n">০৫</span>ক্রিপ্টোগ্রাফি: HE, MPC ও ZKP</a></li>
+          <li><a href="#ch6"><span class="n">০৬</span>পোস্ট-কোয়ান্টাম ক্রিপ্টোগ্রাফি (PQC)</a></li>
+          <li><a href="#ch7"><span class="n">০৭</span>ভারী মডেলকে হালকা করা</a></li>
+          <li><a href="#ch8"><span class="n">০৮</span>মাল্টি-সাইট রিসোর্স অপ্টিমাইজেশন</a></li>
+          <li><a href="#ch9"><span class="n">০৯</span>হেটেরোজেনাস (non-IID) ডেটা</a></li>
+          <li><a href="#ch10"><span class="n">১০</span>কম-রিসোর্স হাসপাতালে FL</a></li>
+          <li><a href="#ch11"><span class="n">১১</span>নতুন দিগন্ত: ২০২৪–২০২৬</a></li>
+          <li><a href="#ch12"><span class="n">১২</span>মূল্যায়ন, মেট্রিক্স ও নিয়মকানুন</a></li>
+          <li><a href="#refs"><span class="n">✦</span>তথ্যসূত্র (References)</a></li>
+        </ol>
+        <p class="toc-note">পড়ার ধরন: প্রতিটি অধ্যায়ে আছে মূল ধারণা, গাণিতিক সূত্র, বাস্তব পেপারের ফলাফল, সংখ্যার উদাহরণ আর ভিজ্যুয়ালাইজেশন। যেখানে সংখ্যাটি কোনো নির্দিষ্ট পেপারের, সেখানে <b>(পেপার)</b> লেখা আছে; যেখানে সাধারণ অনুশীলনের নিয়ম, সেখানে <b>(সাধারণ অনুশীলন)</b> লেখা আছে।</p>
+      </aside>
+
+      <main>
+        <details class="mobile-toc">
+          <summary>সূচিপত্র <span aria-hidden="true">▾</span></summary>
+          <nav>
+            <a href="#ch1">০১ · ভূমিকা: ফেডারেটেড লার্নিং কী</a>
+            <a href="#ch2">০২ · অপ্টিমাইজেশন: FedAvg থেকে FedOpt</a>
+            <a href="#ch3">০৩ · নিরাপত্তা ও প্রাইভেসি</a>
+            <a href="#ch4">০৪ · ব্লকচেইন দিয়ে ফেডারেটেড লার্নিং</a>
+            <a href="#ch5">০৫ · ক্রিপ্টোগ্রাফি: HE, MPC ও ZKP</a>
+            <a href="#ch6">০৬ · পোস্ট-কোয়ান্টাম ক্রিপ্টোগ্রাফি (PQC)</a>
+            <a href="#ch7">০৭ · ভারী মডেলকে হালকা করা</a>
+            <a href="#ch8">০৮ · মাল্টি-সাইট রিসোর্স অপ্টিমাইজেশন</a>
+            <a href="#ch9">০৯ · হেটেরোজেনাস (non-IID) ডেটা</a>
+            <a href="#ch10">১০ · কম-রিসোর্স হাসপাতালে FL</a>
+            <a href="#ch11">১১ · নতুন দিগন্ত: ২০২৪–২০২৬</a>
+            <a href="#ch12">১২ · মূল্যায়ন, মেট্রিক্স ও নিয়মকানুন</a>
+            <a href="#refs">তথ্যসূত্র (References)</a>
+          </nav>
+        </details>
+
+        <!-- ================= COVER ================= -->
+        <header class="cover">
+          <p class="kicker">A Practical Book · Healthcare Edition</p>
+          <h1>ফেডারেটেড লার্নিং<span class="en">Federated Learning, Optimized &amp; Secured</span></h1>
+          <p class="sub">হাসপাতালের ডেটা হাসপাতালেই রেখে, একাধিক প্রতিষ্ঠান মিলে একটি শক্তিশালী মডেল বানানো — কীভাবে সেটিকে আরও দ্রুত, আরও নিরাপদ, আরও হালকা এবং কম-রিসোর্স পরিবেশেও চালানো যায়, তার পূর্ণাঙ্গ নির্দেশিকা।</p>
+          <div class="meta">
+            <span><b>বিষয়:</b> Federated Learning · Optimization · Security · Blockchain · Cryptography · PQC</span>
+            <span><b>পাঠক:</b> গবেষক, প্রকৌশলী, স্বাস্থ্য-তথ্য পেশাজীবী</span>
+            <span><b>সংস্করণ:</b> নভেম্বর ২০২৬</span>
+          </div>
+          <div class="cover-stats">
+            <div class="stat"><span class="big">10–100×</span><span class="lbl">FedAvg দিয়ে যোগাযোগ-রাউন্ড কমে (McMahan et al. 2017, পেপার)</span></div>
+            <div class="stat"><span class="big">20</span><span class="lbl">প্রতিষ্ঠান মিলে EXAM স্টাডি, AUC &gt; 0.92 (Nature Medicine 2021, পেপার)</span></div>
+            <div class="stat"><span class="big">49×</span><span class="lbl">VGG-16 কমপ্রেশন, accuracy না কমিয়েই (Deep Compression, পেপার)</span></div>
+            <div class="stat"><span class="big">2035</span><span class="lbl">এর পর RSA/ECC সম্পূর্ণ নিষিদ্ধ করার প্রস্তাব (NIST IR 8547 খসড়া)</span></div>
+          </div>
+        </header>
+
+        <!-- ================= CH 1 ================= -->
+        <section class="chapter" id="ch1">
+          <div class="ch-head">
+            <span class="ch-num">অধ্যায় ০১ · Chapter 1</span>
+            <h2>ভূমিকা: ফেডারেটেড লার্নিং কী <span class="en">— Introduction</span></h2>
+          </div>
+          <p class="lede">প্রচলিত machine learning-এ সব ডেটা এক জায়গায় জমা করে মডেল শেখানো হয়। হাসপাতালের ক্ষেত্রে এটি প্রায় অসম্ভব: রোগীর তথ্য আইনত ও নৈতিকভাবে হাসপাতালের বাইরে পাঠানো যায় না, আর ডেটার পরিমাণও বিশাল। Federated Learning (FL) এই সমস্যার উল্টো সমাধান দেয় — <b>ডেটা যেখানে আছে, মডেল সেখানে যায়; শুধু মডেলের আপডেট (gradient/weights) সার্ভারে আসে, কাঁচা ডেটা কখনোই বের হয় না।</b></p>
+
+          <h3>১.১ মূল চক্র: এক রাউন্ডে কী ঘটে</h3>
+          <p>প্রতিটি <span class="en-term">communication round</span>-এ চারটি ধাপ ঘটে:</p>
+          <ol>
+            <li><b>Broadcast:</b> কেন্দ্রীয় সার্ভার বর্তমান global model <span class="math">w<sub>t</sub></span> অংশগ্রহণকারী হাসপাতালগুলোতে পাঠায়।</li>
+            <li><b>Local training:</b> প্রতিটি হাসপাতাল নিজের ডেটায় <span class="math">E</span> epoch SGD চালিয়ে স্থানীয় মডেল <span class="math">w<sub>k</sub><sup>t+1</sup></span> বানায়।</li>
+            <li><b>Upload:</b> হাসপাতালগুলো শুধু আপডেট পাঠায় — রোগীর কোনো রেকর্ড নয়।</li>
+            <li><b>Aggregation:</b> সার্ভার আপডেটগুলোর ওজনযুক্ত গড় নিয়ে নতুন global model <span class="math">w<sub>t+1</sub></span> তৈরি করে।</li>
+          </ol>
+
+          <figure>
+            <p class="fig-title">চিত্র ১.১ — Cross-silo FL: হাসপাতালভিত্তিক ফেডারেশনের কাঠামো</p>
+            <svg viewBox="0 0 720 330" role="img" aria-label="তিনটি হাসপাতাল একটি কেন্দ্রীয় সার্ভারের সাথে মডেল আপডেট বিনিময় করছে">
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+                <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--amber)"/></marker>
+              </defs>
+              <rect x="270" y="18" width="180" height="62" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+              <text x="360" y="44" text-anchor="middle" font-size="15" font-weight="700" class="svg-label">Aggregation Server</text>
+              <text x="360" y="65" text-anchor="middle" font-size="12" class="svg-small">w(t+1) = Σ (n_k/n) · w_k</text>
+              <g font-size="13.5">
+                <rect x="30" y="215" width="180" height="86" rx="10" fill="var(--paper)" stroke="var(--line)"/>
+                <text x="120" y="240" text-anchor="middle" font-weight="700" class="svg-label">Hospital A · Dhaka</text>
+                <text x="120" y="262" text-anchor="middle" class="svg-small">n = 12,000 scans</text>
+                <text x="120" y="282" text-anchor="middle" class="svg-small">ডেটা ভেতরেই থাকে</text>
+                <rect x="270" y="215" width="180" height="86" rx="10" fill="var(--paper)" stroke="var(--line)"/>
+                <text x="360" y="240" text-anchor="middle" font-weight="700" class="svg-label">Hospital B · Chattogram</text>
+                <text x="360" y="262" text-anchor="middle" class="svg-small">n = 6,500 scans</text>
+                <text x="360" y="282" text-anchor="middle" class="svg-small">ডেটা ভেতরেই থাকে</text>
+                <rect x="510" y="215" width="180" height="86" rx="10" fill="var(--paper)" stroke="var(--line)"/>
+                <text x="600" y="240" text-anchor="middle" font-weight="700" class="svg-label">Hospital C · Rajshahi</text>
+                <text x="600" y="262" text-anchor="middle" class="svg-small">n = 3,200 scans</text>
+                <text x="600" y="282" text-anchor="middle" class="svg-small">ডেটা ভেতরেই থাকে</text>
+              </g>
+              <line x1="150" y1="212" x2="300" y2="84" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr)"/>
+              <line x1="360" y1="212" x2="360" y2="84" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr)"/>
+              <line x1="570" y1="212" x2="420" y2="84" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr)"/>
+              <line x1="316" y1="84" x2="176" y2="208" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr2)"/>
+              <line x1="404" y1="84" x2="544" y2="208" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr2)"/>
+              <text x="196" y="140" font-size="12.5" class="svg-mono">↑ update w_k</text>
+              <text x="470" y="140" font-size="12.5" class="svg-mono">↓ global w(t)</text>
+              <text x="360" y="322" text-anchor="middle" font-size="12.5" class="svg-small">শুধু মডেল-আপডেট যাতায়াত করে — রোগীর কাঁচা ডেটা কখনো হাসপাতাল ছাড়ে না</text>
+            </svg>
+            <figcaption><b>চিত্র ১.১।</b> হাসপাতালের FL হলো <b>cross-silo FL</b>: অংশগ্রহণকারী ২–১০০টি নির্ভরযোগ্য প্রতিষ্ঠান, প্রত্যেকে প্রায় প্রতি রাউন্ডেই অংশ নেয়। এটি কোটি কোটি ফোনের cross-device FL থেকে আলাদা — এখানে ক্লায়েন্ট কম, কিন্তু প্রত্যেকের ডেটা বড় ও মূল্যবান।</figcaption>
+          </figure>
+
+          <h3>১.২ কেন্দ্রীয় উদ্দেশ্য (Global Objective)</h3>
+          <div class="formula">
+            <div class="f-main">min<sub>w</sub> F(w) = Σ<sub>k</sub> (n<sub>k</sub>/n) · F<sub>k</sub>(w)</div>
+            <div class="f-note">F<sub>k</sub> = হাসপাতাল k-এর local loss · n<sub>k</sub> = তার নমুনা সংখ্যা · n = Σ n<sub>k</sub> — সব অপ্টিমাইজেশন পদ্ধতির (অধ্যায় ২) ভিত্তি এই সমীকরণ।</div>
+          </div>
+
+          <h3>১.৩ প্রমাণ: এটি সত্যিই কাজ করে — EXAM স্টাডি</h3>
+          <div class="paper-ref">
+            <p class="pr-title">Federated learning for predicting clinical outcomes in patients with COVID-19 (EXAM)</p>
+            <p class="pr-cite">Dayan et al., Nature Medicine, 2021 · DOI: 10.1038/s41591-021-01506-3</p>
+            <p>২০টি প্রতিষ্ঠান, ১৬,১৪৮ জন উপসর্গযুক্ত COVID-19 রোগীর chest X-ray + vitals + lab ডেটা নিয়ে FL মডেল বানানো হয় — কোনো হাসপাতালের ডেটা বাইরে না পাঠিয়েই। ফলাফল: ২৪/৭২ ঘণ্টায় অক্সিজেন-প্রয়োজনের পূর্বাভাসে <b>গড় AUC &gt; 0.92</b>; একক-হাসপাতালের local model-এর তুলনায় <b>গড় AUC +16%</b> এবং <b>generalisability +38%</b>। <span class="mono">(পেপার)</span></p>
+          </div>
+          <div class="paper-ref">
+            <p class="pr-title">The future of digital health with federated learning</p>
+            <p class="pr-cite">Rieke et al., npj Digital Medicine, 2020 · DOI: 10.1038/s41746-020-00323-1 · arXiv:2003.08119</p>
+            <p>ডিজিটাল হেলথে FL-এর সম্ভাবনা ও খোলা প্রশ্নগুলোর মানক (standard) রেফারেন্স — ডেটা-শাসন, heterogeneity এবং মূল্যায়নের চ্যালেঞ্জগুলো এখানেই প্রথম সুসংগঠিতভাবে তোলা হয়।</p>
+          </div>
+
+          <div class="box warn">
+            <p class="box-title">⚠ সবচেয়ে বড় ভুল ধারণা</p>
+            <p><b>"FL মানেই প্রাইভেসি নিশ্চিত" — এটি ভুল।</b> Gradient থেকে মূল ছবি প্রায় হুবহু পুনরুদ্ধার করা যায় (Deep Leakage from Gradients, অধ্যায় ৩)। FL শুধু ডেটা-স্থানান্তর বন্ধ করে; আসল সুরক্ষার জন্য লাগে Differential Privacy + Secure Aggregation + ক্রিপ্টোগ্রাফি — যা এই বইয়ের অধ্যায় ৩–৬-এর বিষয়।</p>
+          </div>
+
+          <h3>১.৪ এই বইয়ের মানচিত্র</h3>
+          <div class="kbd-row">
+            <span class="tag">Ch 2 · Optimization</span><span class="tag">Ch 3 · Security &amp; Privacy</span><span class="tag">Ch 4 · Blockchain</span><span class="tag">Ch 5 · Cryptography</span><span class="tag">Ch 6 · PQC</span><span class="tag">Ch 7 · Lightweight Models</span><span class="tag">Ch 8 · Resource Optimization</span><span class="tag">Ch 9 · Non-IID Data</span><span class="tag">Ch 10 · Low-Resource Hospitals</span><span class="tag">Ch 11 · 2024–2026 Frontiers</span><span class="tag">Ch 12 · Metrics &amp; Regulation</span>
+          </div>
+        </section>
+
+        <!-- ================= CH 2 ================= -->
+        <section class="chapter" id="ch2">
+          <div class="ch-head">
+            <span class="ch-num">অধ্যায় ০২ · Chapter 2</span>
+            <h2>অপ্টিমাইজেশন: FedAvg থেকে FedOpt <span class="en">— Optimization</span></h2>
+          </div>
+          <p class="lede">FL অপ্টিমাইজেশনের মূল টানাপোড়েন দুটি: (১) প্রতিটি রাউন্ডে নেটওয়ার্কে মডেল পাঠানো ব্যয়বহুল, তাই রাউন্ড কমাতে হবে; (২) প্রতিটি হাসপাতালের ডেটা আলাদা (non-IID), তাই বেশি local training করলে মডেলগুলো পরস্পর থেকে দূরে সরে যায় — একে বলে <span class="en-term">client drift</span>। এই অধ্যায়ের প্রতিটি অ্যালগরিদম এই দুই সমস্যার কোনো না কোনো সমাধান।</p>
+
+          <h3>২.১ FedAvg — ভিত্তি</h3>
+          <div class="formula">
+            <div class="f-main">w<sub>t+1</sub> = Σ<sub>k</sub> (n<sub>k</sub>/n) · w<sub>k</sub><sup>t+1</sup></div>
+            <div class="f-note">প্রতি রাউন্ডে ক্লায়েন্টদের একটি অংশ (fraction C) বেছে নেওয়া হয়; প্রত্যেকে E epoch, batch B, learning rate η দিয়ে SGD চালায়; সার্ভার নমুনা-সংখ্যা অনুযায়ী ওজনযুক্ত গড় নেয়। E = 1, B = ∞ হলে এটি FedSGD।</div>
+          </div>
+          <div class="paper-ref">
+            <p class="pr-title">Communication-Efficient Learning of Deep Networks from Decentralized Data</p>
+            <p class="pr-cite">McMahan, Moore, Ramage, Hampson &amp; Agüera y Arcas · AISTATS 2017 · arXiv:1602.05629</p>
+            <p>Synchronised SGD-এর তুলনায় communication round <b>10–100× কমিয়েছে</b>; LSTM language model-এ দুই order of magnitude পর্যন্ত। MNIST CNN (IID) ক্ষেত্রে FedSGD-এর 626 রাউন্ডের জায়গায় FedAvg (E=20, B=10) মাত্র <b>18 রাউন্ডে</b> একই accuracy — 34.8× কম (পেপারের টেবিলের সারসংক্ষেপ)। <span class="mono">(পেপার)</span></p>
+          </div>
+
+          <div class="box example">
+            <p class="box-title">✎ সংখ্যার উদাহরণ: ওজনযুক্ত গড় হাতে-কলমে</p>
+            <p>তিনটি হাসপাতালের নমুনা: A = 12,000, B = 6,500, C = 3,200 (মোট n = 21,700)। কোনো একটি weight-এর মান ধরা যাক A-তে 0.80, B-তে 0.60, C-তে 0.90। তাহলে:</p>
+            <p class="math" style="text-align:center;font-size:18px">w = (12000×0.80 + 6500×0.60 + 3200×0.90) / 21700 = 16380 / 21700 ≈ <b>0.755</b></p>
+            <p>লক্ষ করুন: সাধারণ গড় হতো (0.80+0.60+0.90)/3 = 0.767। FedAvg বড় হাসপাতালকে বেশি ওজন দেয় — এই সিদ্ধান্তটাই quantity skew-এর ক্ষেত্রে বিতর্কের কারণ (অধ্যায় ৯)।</p>
+          </div>
+
+          <h3>২.২ FedProx — drift ঠেকাতে proximal term</h3>
+          <div class="formula">
+            <div class="f-main">h<sub>k</sub>(w; w<sup>t</sup>) = F<sub>k</sub>(w) + (μ/2) · ‖w − w<sup>t</sup>‖²</div>
+            <div class="f-note">μ = 0 হলে FedAvg-ই ফিরে আসে। μ বড় হলে local model global model-এর কাছাকাছি "বাঁধা" থাকে, drift কমে। পেপারে অনুসন্ধান-পরিসর μ ∈ {0.001, 0.01, 0.1, 0.5, 1}। অতিরিক্ত সুবিধা: ধীরগতির হাসপাতাল কম step করেও অংশ নিতে পারে (variable local work)।</div>
+          </div>
+          <div class="paper-ref">
+            <p class="pr-title">Federated Optimization in Heterogeneous Networks (FedProx)</p>
+            <p class="pr-cite">Li, Sahu, Zaheer, Sanjabi, Talwalkar &amp; Smith · MLSys 2020 · arXiv:1812.06127</p>
+            <p>অত্যন্ত heterogeneous সেটিংয়ে FedAvg-এর তুলনায় <b>গড়ে +22% absolute test accuracy</b>; 0%, 50% ও 90% straggler থাকলেও μ &gt; 0 অস্থিতিশীল/divergent রানকে স্থিতিশীল করেছে। <span class="mono">(পেপার)</span> একটি মেডিকেল প্রতিলিপি (OCT retinal images, 84,484 ছবি): non-IID (2 shards/client) ক্ষেত্রে FedAvg 87.22 ± 5.97% বনাম FedProx (μ=0.2) <b>90.57 ± 3.09%</b> (arXiv:2402.10035)।</p>
+          </div>
+
+          <figure>
+            <p class="fig-title">চিত্র ২.১ — Client drift: কেন FedProx দরকার</p>
+            <svg viewBox="0 0 720 300" role="img" aria-label="দুটি হাসপাতালের local optimum আলাদা দিকে; FedAvg গড় ভুল জায়গায় পড়ে, FedProx drift সীমিত রাখে">
+              <ellipse cx="200" cy="150" rx="150" ry="105" fill="none" stroke="var(--chart-grid)" stroke-width="1.5"/>
+              <ellipse cx="200" cy="150" rx="95" ry="62" fill="none" stroke="var(--chart-grid)" stroke-width="1.5"/>
+              <ellipse cx="200" cy="150" rx="42" ry="26" fill="none" stroke="var(--chart-grid)" stroke-width="1.5"/>
+              <circle cx="360" cy="150" r="7" fill="var(--accent)"/>
+              <text x="360" y="132" text-anchor="middle" font-size="13" font-weight="700" class="svg-label">w(t) — global model</text>
+              <circle cx="130" cy="90" r="6" fill="var(--red)"/>
+              <text x="130" y="70" text-anchor="middle" font-size="12.5" class="svg-label">Hospital A-র optimum</text>
+              <circle cx="110" cy="225" r="6" fill="var(--amber)"/>
+              <text x="110" y="252" text-anchor="middle" font-size="12.5" class="svg-label">Hospital B-র optimum</text>
+              <line x1="360" y1="150" x2="140" y2="95" stroke="var(--red)" stroke-width="1.8" stroke-dasharray="5 4"/>
+              <line x1="360" y1="150" x2="122" y2="218" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="5 4"/>
+              <circle cx="360" cy="150" r="26" fill="none" stroke="var(--accent)" stroke-width="2"/>
+              <text x="470" y="120" font-size="13" class="svg-label">FedProx-এর μ-term এই বলয়ের</text>
+              <text x="470" y="140" font-size="13" class="svg-label">ভেতরে local update আটকে রাখে</text>
+              <text x="470" y="172" font-size="13" class="svg-small">μ বড় → বলয় ছোট → drift কম,</text>
+              <text x="470" y="192" font-size="13" class="svg-small">কিন্তু শেখাও ধীর হতে পারে</text>
+              <text x="470" y="228" font-size="13" class="svg-small">μ = 0 → FedAvg (মুক্ত drift)</text>
+            </svg>
+            <figcaption><b>চিত্র ২.১।</b> Non-IID ডেটায় প্রতিটি হাসপাতাল নিজের optimum-এর দিকে টানে। Local epoch বেশি হলে আপডেটগুলো এত দূরে চলে যায় যে তাদের গড় কোনো হাসপাতালের জন্যই ভালো হয় না। Proximal term এই টানকে নিয়ন্ত্রিত করে।</figcaption>
+          </figure>
+
+          <h3>২.৩ SCAFFOLD — control variate দিয়ে variance reduction</h3>
+          <p>SCAFFOLD-এ প্রতিটি ক্লায়েন্ট একটি <span class="en-term">control variate</span> <span class="math">c<sub>k</sub></span> আর সার্ভার <span class="math">c</span> রাখে। Local step-এ gradient-কে <span class="math">(c − c<sub>k</sub>)</span> দিয়ে সংশোধন করা হয় — ফলে প্রতিটি ক্লায়েন্টের আপডেট "নিজের দিকে" না গিয়ে global দিকেই ঝুঁকে। তত্ত্বগতভাবে এটি FedAvg-এর চেয়ে শক্ত ratio প্রমাণ করে এবং heterogeneity দ্বারা প্রভাবিত হয় না। মূল্য: প্রতি ক্লায়েন্টে একটি অতিরিক্ত vector রাখতে ও পাঠাতে হয়।</p>
+          <div class="paper-ref">
+            <p class="pr-title">SCAFFOLD: Stochastic Controlled Averaging for Federated Learning</p>
+            <p class="pr-cite">Karimireddy, Kale, Mohri, Reddi, Stich &amp; Suresh · ICML 2020 · PMLR 119:5132–5143 · arXiv:1910.06378</p>
+            <p>Client drift-এর আনুষ্ঠানিক বিশ্লেষণ ও উল্লেখযোগ্যভাবে কম রাউন্ডের প্রমাণ। <span class="mono">(পেপার)</span></p>
+          </div>
+          <div class="box warn">
+            <p class="box-title">⚠ তত্ত্ব বনাম বাস্তব — সতর্কতা</p>
+            <p>২০২৫–২৬ সালের একটি বিশ্লেষণ অনুযায়ী, deep network-এ SCAFFOLD বাস্তবে প্রায়ই FedAvg-কে ছাড়িয়ে যায় না ("edge of stability" / progressive sharpening-এর কারণে)। বইয়ের পাঠকের জন্য শিক্ষা: <b>কোনো পদ্ধতির তাত্ত্বিক গ্যারান্টি মানেই বাস্তব জয় নয় — নিজের ডেটায় যাচাই করা বাধ্যতামূলক।</b></p>
+          </div>
+
+          <h3>২.৪ FedNova — objective inconsistency ঠিক করা</h3>
+          <p>হাসপাতালগুলো সমান step করে না: বড় হাসপাতাল <span class="math">τ<sub>k</sub></span> = 200 step, ছোটটি 40 step। সরল গড় নিলে যেই objective optimize হয়, সেটি আসল objective নয় — Wang et al. একে বলেন <span class="en-term">objective inconsistency</span>। FedNova প্রতিটি আপডেটকে তার step-সংখ্যা দিয়ে ভাগ করে normalize করে (<span class="math">d<sub>k</sub> = Δ<sub>k</sub>/τ<sub>k</sub></span>), তারপর effective step <span class="math">τ<sub>eff</sub> = Σ p<sub>k</sub>τ<sub>k</sub></span> দিয়ে rescale করে।</p>
+          <div class="paper-ref">
+            <p class="pr-title">Tackling the Objective Inconsistency Problem in Heterogeneous Federated Optimization (FedNova)</p>
+            <p class="pr-cite">Wang, Liu, Liang, Joshi &amp; Poor · NeurIPS 2020</p>
+            <p>Non-IID CIFAR-10-এ শুধু τ<sub>eff</sub> সংশোধনেই FedProx-এর উপর ~5% উন্নতি এবং FedNova-Prox, FedProx-এর চেয়ে ~10% বেশি accurate বলে সেকেন্ডারি সারসংক্ষেপে বলা হয়েছে — এই 10% সংখ্যাটি মূল PDF থেকে পুনঃযাচাই করা হয়নি, তাই সতর্কতার সঙ্গে ব্যবহার করুন।</p>
+          </div>
+
+          <h3>২.৫ FedOpt — সার্ভার-পক্ষে adaptive optimizer</h3>
+          <p>ধারণাটি সরল কিন্তু শক্তিশালী: client optimizer (সাধারণত SGD) আর server optimizer আলাদা করুন। ক্লায়েন্টদের গড় আপডেট <span class="math">Δ<sub>t</sub></span>-কে একটি "pseudo-gradient" ধরে সার্ভারে Adam/Yogi/Adagrad চালান — per-coordinate adaptive learning rate ও momentum (<span class="math">m<sub>t</sub>, v<sub>t</sub></span>) সহ। FedAvg আসলে FedOpt-এর বিশেষ রূপ, যেখানে server optimizer হলো SGD এবং <span class="math">η<sub>s</sub> = 1</span>।</p>
+          <div class="paper-ref">
+            <p class="pr-title">Adaptive Federated Optimization (FedAdagrad / FedAdam / FedYogi)</p>
+            <p class="pr-cite">Reddi, Charles, Zaheer, Garrett, Rush, Konečný, Kumar &amp; McMahan · ICLR 2021 · arXiv:2003.00295</p>
+            <p>ছয়টি benchmark task-এর সবকটিতেই adaptive পদ্ধতি FedAvg-কে ছাড়িয়েছে, চারটিতে নাটকীয়ভাবে — বিশেষ করে sparse-gradient text task-এ। যেমন Stack Overflow logistic regression-এ Recall@5: FedAdagrad <b>67.1</b> বনাম FedAvgM 36.9 বনাম FedAvg 30.0 (সেকেন্ডারি টেবিল)। <span class="mono">(পেপার)</span></p>
+          </div>
+
+          <h3>২.৬ Client selection — কাকে ডাকবেন?</h3>
+          <p>সব হাসপাতালকে প্রতি রাউন্ডে ডাকা যায় না (ব্যস্ততা, নেটওয়ার্ক, রক্ষণাবেক্ষণ)। তিনটি কৌশল:</p>
+          <ul>
+            <li><b>Random selection</b> (FedAvg-এর default, C = 0.1): সরল, নিরপেক্ষ, কিন্তু ধীর হাসপাতাল রাউন্ড আটকে রাখে।</li>
+            <li><b>Oort</b> (Lai et al., OSDI 2021): statistical utility (কার ডেটা সবচেয়ে কাজের) + system utility (কে দ্রুত) মিলিয়ে বাছাই — time-to-accuracy ভালো হয়। সতর্কতা: ধীর হাসপাতালের ডেটা বারবার বাদ পড়লে fairness নষ্ট হয় — হাসপাতালের প্রেক্ষাপটে এটি গুরুতর।</li>
+            <li><b>Over-selection:</b> প্রয়োজনের 130% ক্লায়েন্ট ডেকে প্রথম 100%-কেই গ্রহণ করা (অধ্যায় ৮)।</li>
+          </ul>
+
+          <h3>২.৭ Rounds বনাম Accuracy — ও সিমুলেটর</h3>
+          <p>সাধারণ অনুশীলনে দেখা যায়: accuracy প্রথম 20–50 রাউন্ডে দ্রুত বাড়ে, তারপর প্রায় সমতল (plateau) হয়ে যায়। Plateau-এর পর রাউন্ড দ্বিগুণ করলে সাধারণত &lt;1 percentage point লাভের বিনিময়ে bandwidth দ্বিগুণ খরচ হয়। ব্যবহারিক নিয়ম: একটি লক্ষ্য ঠিক করুন (যেমন AUROC 0.90) এবং validation AUROC টানা 10 রাউন্ডে ≥ 0.002 উন্নতি না হলে থামুন। <span class="mono">(সাধারণ অনুশীলন)</span></p>
+
+          <div class="sim" id="simComm">
+            <h4>সিমুলেটর ১ — Communication Cost Calculator</h4>
+            <p style="margin:0;font-size:15px;color:var(--ink-soft)">নিজের হাসপাতাল-নেটওয়ার্কের সংখ্যা বসিয়ে দেখুন মোট কত ডেটা যাতায়াত করবে, আর compression (অধ্যায় ৮) কতটা বাঁচাবে। সূত্র: মোট ট্র্যাফিক = model size × 2 (up+down) × hospitals × rounds × compression factor।</p>
+            <div class="controls">
+              <label>Model size <span class="val" id="vModel">10 MB</span><input type="range" id="inModel" min="1" max="400" value="10" /></label>
+              <label>হাসপাতাল সংখ্যা <span class="val" id="vHosp">10</span><input type="range" id="inHosp" min="2" max="100" value="10" /></label>
+              <label>Rounds <span class="val" id="vRounds">100</span><input type="range" id="inRounds" min="10" max="500" value="100" /></label>
+              <label>প্রতি রাউন্ডে অংশগ্রহণ <span class="val" id="vPart">100%</span><input type="range" id="inPart" min="10" max="100" step="5" value="100" /></label>
+              <label>Compression পদ্ধতি
+                <select id="inComp">
+                  <option value="1">কিছুই নয় (FP32 full update) — 1×</option>
+                  <option value="0.5">FP16 — 2× ছোট</option>
+                  <option value="0.25">INT8 quantization — 4× ছোট</option>
+                  <option value="0.0025" selected>Top-1% sparsification + INT8 — ~100× ছোট*</option>
+                  <option value="0.0037">Deep Gradient Compression (ResNet-50 মাপা) — ~277× ছোট</option>
+                </select>
+              </label>
+            </div>
+            <div class="results">
+              <div class="res"><span class="rv" id="rTotal">—</span><span class="rl">মোট নেটওয়ার্ক ট্র্যাফিক (সব হাসপাতাল মিলিয়ে)</span></div>
+              <div class="res"><span class="rv" id="rPer">—</span><span class="rl">প্রতি হাসপাতালের মোট আপলোড+ডাউনলোড</span></div>
+              <div class="res"><span class="rv" id="rRound">—</span><span class="rl">প্রতি রাউন্ডে এক হাসপাতালের upload</span></div>
+              <div class="res"><span class="rv" id="rTime">—</span><span class="rl">1 Mbps লাইনে এক upload-এর সময়</span></div>
+            </div>
+            <p class="sim-note">* Top-k-এর ক্ষেত্রে বাস্তবে index overhead যোগ হয় (কোন coordinate পাঠানো হলো তার তালিকা) — বাস্তব সাশ্রয় কিছুটা কমে; SmartIdx (AAAI 2022) দেখিয়েছে index overhead মোট ট্র্যাফিকের 89–94% পর্যন্ত হতে পারে। ডিফল্ট সেটিংয়ে ফলাফল মিলিয়ে দেখুন বইয়ের উদাহরণের সঙ্গে: compression ছাড়া 10 MB × 10 হাসপাতাল × 100 রাউন্ড = 20 GB।</p>
+          </div>
+
+          <div class="table-wrap">
+          <table>
+            <tr><th>পদ্ধতি</th><th>মূল ধারণা</th><th>কখন ব্যবহার করবেন</th><th>মূল্য/সীমাবদ্ধতা</th></tr>
+            <tr><td><b>FedAvg</b></td><td>ওজনযুক্ত গড়</td><td>সবসময়ই baseline হিসেবে শুরু</td><td>Non-IID-তে drift</td></tr>
+            <tr><td><b>FedProx</b></td><td>Proximal term μ</td><td>Straggler ও মাঝারি heterogeneity</td><td>μ tune করতে হয়</td></tr>
+            <tr><td><b>SCAFFOLD</b></td><td>Control variate</td><td>তীব্র label skew</td><td>অতিরিক্ত state ও যোগাযোগ; বাস্তব জয় অনিশ্চিত</td></tr>
+            <tr><td><b>FedNova</b></td><td>Step-normalized গড়</td><td>হাসপাতালভেদে local step অসমান হলে</td><td>বাস্তবায়নে যত্ন লাগে</td></tr>
+            <tr><td><b>FedAdam/Yogi</b></td><td>Server-side adaptive optimizer</td><td>Sparse gradient, দ্রুত convergence চাইলে</td><td>Server hyperparameter বাড়ে</td></tr>
+          </table>
+          </div>
+        </section>
+
+        <!-- ================= CH 3 ================= -->
+        <section class="chapter" id="ch3">
+          <div class="ch-head">
+            <span class="ch-num">অধ্যায় ০৩ · Chapter 3</span>
+            <h2>নিরাপত্তা ও প্রাইভেসি <span class="en">— Security &amp; Privacy</span></h2>
+          </div>
+          <p class="lede">FL-এ আক্রমণ দুই দিক থেকে আসে: বাইরের আক্রমণকারী যিনি gradient থেকে রোগীর তথ্য বের করতে চান, আর ভেতরের অসাধু অংশগ্রহণকারী যিনি মডেলটাকেই বিষাক্ত (poison) করতে চান। এই অধ্যায়ে প্রথমে আক্রমণগুলো, তারপর প্রতিরক্ষার স্তরগুলো — Differential Privacy, Secure Aggregation এবং Byzantine-robust aggregation।</p>
+
+          <h3>৩.১ আক্রমণ ১: Gradient leakage — ছবি ফিরে পাওয়া</h3>
+          <div class="paper-ref">
+            <p class="pr-title">Deep Leakage from Gradients (DLG)</p>
+            <p class="pr-cite">Zhu, Liu &amp; Han · NeurIPS 2019 · arXiv:1906.08935</p>
+            <p>আক্রমণকারী একটি হাসপাতালের gradient ∇W হাতে পেলে একটি dummy ছবি/লেবেল নিয়ে ‖∇W′ − ∇W‖² minimize করে — batch size 1 হলে মূল ছবি প্রায় pixel-perfect ফিরে আসে (PSNR &gt; 30 dB, সেকেন্ডারি সারসংক্ষেপ)। Geiping et al. ("Inverting Gradients", arXiv:2003.14053, 2020) এটি ResNet/ImageNet ও বড় batch-এও প্রসারিত করেছেন। <span class="mono">(পেপার)</span> — সিদ্ধান্ত: <b>শুধু FL ≠ প্রাইভেসি।</b></p>
+          </div>
+
+          <h3>৩.২ আক্রমণ ২ ও ৩: Membership inference ও Model inversion</h3>
+          <div class="paper-ref">
+            <p class="pr-title">Membership Inference Attacks Against Machine Learning Models</p>
+            <p class="pr-cite">Shokri, Stronati, Song &amp; Shmatikov · IEEE S&amp;P 2017</p>
+            <p>Shadow model দিয়ে আক্রমণকারী বের করতে পারে নির্দিষ্ট একজন রোগী training set-এ ছিলেন কিনা (বিভিন্ন target-এ 70–95% precision, সেকেন্ডারি কোর্স-নোট অনুযায়ী)। হাসপাতালে "এই রোগী diabetes training set-এ ছিলেন" জানাটাই একটি রোগ-নির্ণয় ফাঁস করা।</p>
+          </div>
+          <div class="paper-ref">
+            <p class="pr-title">Model Inversion Attacks That Exploit Confidence Information</p>
+            <p class="pr-cite">Fredrikson, Jha &amp; Ristenpart · ACM CCS 2015 (ও USENIX Security 2014, warfarin study)</p>
+            <p>শুধু black-box confidence score ব্যবহার করে face-recognition model থেকে চেনা যায় এমন মুখ এবং warfarin-dosing model থেকে রোগীদের genotype অনুমান করা সম্ভব হয়েছে। <span class="mono">(পেপার)</span></p>
+          </div>
+
+          <h3>৩.৩ আক্রমণ ৪: Poisoning ও Backdoor</h3>
+          <p><b>Data poisoning:</b> স্থানীয় লেবেল উল্টে দেওয়া (যেমন malignant scan-কে benign চিহ্নিত করা)। <b>Model poisoning:</b> সার্ভারে বড় আকারের বিকৃত update পাঠানো। <b>Backdoor:</b> মডেল সব ক্ষেত্রে স্বাভাবিক আচরণ করে, কিন্তু একটি নির্দিষ্ট trigger (যেমন ছবির কোণে ছোট্ট প্যাটার্ন) দেখলেই ভুল উত্তর দেয়। প্রতিরক্ষা এক স্তরে হয় না — robust aggregation (৩.৬) + per-update norm clipping + held-out validation + audit log একসঙ্গে লাগে।</p>
+
+          <h3>৩.৪ প্রতিরক্ষা ১: Differential Privacy (DP)</h3>
+          <div class="formula">
+            <div class="f-main">Pr[M(D) ∈ S] ≤ e<sup>ε</sup> · Pr[M(D′) ∈ S] + δ</div>
+            <div class="f-note">(ε, δ)-DP: D ও D′ একটি মাত্র রোগীতে আলাদা। ε যত ছোট, প্রাইভেসি তত শক্তিশালী। ε = 1 → আক্রমণকারীর লাভ সর্বোচ্চ e¹ ≈ 2.72×; ε = 10 → e¹⁰ ≈ 22,026× — বাস্তবে দুর্বল। δ সাধারণত &lt; 1/N (যেমন 10⁻⁵)।</div>
+          </div>
+          <p><b>DP-SGD</b> (Abadi et al., CCS 2016) দুই ধাপে কাজ করে: (১) প্রতিটি নমুনার gradient-কে norm C-তে clip করা; (২) যোগফলে Gaussian noise <span class="math">N(0, σ²C²)</span> যোগ করা। মোট privacy খরচ হিসাব করা হয় moments accountant (বর্তমানে Rényi DP) দিয়ে — naive composition-এর চেয়ে অনেক টাইট: একটি সেটিংয়ে strong composition যেখানে ε = 9.34 দিয়েছিল, moments accountant সেখানে ε = 1.26 প্রত্যয়িত করেছে।</p>
+
+          <figure>
+            <p class="fig-title">চিত্র ৩.১ — ε বনাম accuracy: DP-র মূল্য (Abadi et al. 2016, MNIST, δ = 10⁻⁵)</p>
+            <svg viewBox="0 0 720 300" role="img" aria-label="epsilon 0.5 এ 90 শতাংশ, 2 এ 95, 8 এ 97, non-private 98.3 শতাংশ accuracy-র bar chart">
+              <line x1="70" y1="250" x2="690" y2="250" stroke="var(--line)" stroke-width="1.5"/>
+              <line x1="70" y1="60" x2="70" y2="250" stroke="var(--line)" stroke-width="1.5"/>
+              <g font-size="12" class="svg-small">
+                <text x="60" y="254" text-anchor="end">85%</text><text x="60" y="207" text-anchor="end">90%</text><text x="60" y="159" text-anchor="end">95%</text><text x="60" y="112" text-anchor="end">100%</text>
+              </g>
+              <line x1="70" y1="203" x2="690" y2="203" stroke="var(--chart-grid)" stroke-dasharray="3 4"/>
+              <line x1="70" y1="156" x2="690" y2="156" stroke="var(--chart-grid)" stroke-dasharray="3 4"/>
+              <line x1="70" y1="108" x2="690" y2="108" stroke="var(--chart-grid)" stroke-dasharray="3 4"/>
+              <g>
+                <rect x="120" y="203" width="90" height="47" fill="var(--accent)"/>
+                <text x="165" y="192" text-anchor="middle" font-size="14" font-weight="700" class="svg-label">90%</text>
+                <text x="165" y="272" text-anchor="middle" font-size="13" class="svg-label">ε = 0.5</text>
+                <rect x="270" y="156" width="90" height="94" fill="var(--accent)"/>
+                <text x="315" y="145" text-anchor="middle" font-size="14" font-weight="700" class="svg-label">95%</text>
+                <text x="315" y="272" text-anchor="middle" font-size="13" class="svg-label">ε = 2</text>
+                <rect x="420" y="137" width="90" height="113" fill="var(--accent)"/>
+                <text x="465" y="126" text-anchor="middle" font-size="14" font-weight="700" class="svg-label">97%</text>
+                <text x="465" y="272" text-anchor="middle" font-size="13" class="svg-label">ε = 8</text>
+                <rect x="570" y="124" width="90" height="126" fill="var(--amber)"/>
+                <text x="615" y="113" text-anchor="middle" font-size="14" font-weight="700" class="svg-label">98.3%</text>
+                <text x="615" y="272" text-anchor="middle" font-size="13" class="svg-label">No DP</text>
+              </g>
+              <text x="380" y="30" text-anchor="middle" font-size="13" class="svg-small">ε ছোট → noise বেশি → প্রাইভেসি শক্তিশালী, accuracy কম · CIFAR-10-এ ε = 8 দিয়ে 73%</text>
+            </svg>
+            <figcaption><b>চিত্র ৩.১।</b> Abadi et al.-এর পরিমাপ <span class="mono">(পেপার)</span>। বাস্তব হাসপাতাল-FL-এ সাধারণত ε ∈ [2, 8] ব্যবহার হয় (মাঝারি প্রাইভেসি, সেকেন্ডারি সাহিত্যে 2–5 percentage point accuracy খরচ); ε &lt; 1 শুধু খুব সংবেদনশীল ও বড় ডেটাসেটে বাস্তবসম্মত। <span class="mono">(সাধারণ অনুশীলন)</span></figcaption>
+          </figure>
+
+          <div class="sim" id="simDP">
+            <h4>সিমুলেটর ২ — DP Noise Explorer</h4>
+            <p style="margin:0;font-size:15px;color:var(--ink-soft)">Clipping norm C ও noise multiplier σ বদলে দেখুন প্রতিটি step-এ কতটা noise যোগ হচ্ছে, এবং ε অনুযায়ী আক্রমণকারীর সর্বোচ্চ সুবিধা (e<sup>ε</sup>) কত।</p>
+            <div class="controls">
+              <label>Noise multiplier σ <span class="val" id="vSigma">1.0</span><input type="range" id="inSigma" min="0.2" max="3" step="0.1" value="1" /></label>
+              <label>Clipping norm C <span class="val" id="vClip">1.0</span><input type="range" id="inClip" min="0.1" max="5" step="0.1" value="1" /></label>
+              <label>Privacy budget ε <span class="val" id="vEps">2</span><input type="range" id="inEps" min="0.1" max="10" step="0.1" value="2" /></label>
+              <label>Batch size <span class="val" id="vBatch">256</span><input type="range" id="inBatch" min="16" max="1024" step="16" value="256" /></label>
+            </div>
+            <div class="results">
+              <div class="res"><span class="rv" id="rNoise">—</span><span class="rl">প্রতি step-এ gradient-sum-এ যোগ হওয়া noise-এর std (σ·C)</span></div>
+              <div class="res"><span class="rv" id="rNoiseAvg">—</span><span class="rl">গড় gradient-এ কার্যকর noise (σ·C / batch)</span></div>
+              <div class="res"><span class="rv" id="rAdv">—</span><span class="rl">আক্রমণকারীর সর্বোচ্চ সুবিধা e^ε (ε অনুযায়ী)</span></div>
+              <div class="res"><span class="rv" id="rVerdict">—</span><span class="rl">এই ε-এর প্রাইভেসি-মূল্যায়ন</span></div>
+            </div>
+            <p class="sim-note">শিক্ষা: noise সরাসরি σ·C অনুপাতে বাড়ে, কিন্তু batch বড় হলে গড়ে তার প্রভাব কমে — এ কারণেই DP বড় batch ও অনেক রাউন্ডের গড়ে সবচেয়ে ভালো কাজ করে। প্রকৃত ε হিসাবের জন্য Rényi DP accountant ব্যবহার করুন; এখানকার e^ε শুধু সংজ্ঞার সরল রূপ।</p>
+          </div>
+
+          <h3>৩.৫ প্রতিরক্ষা ২: Secure Aggregation (SecAgg)</h3>
+          <div class="formula">
+            <div class="f-main">y<sub>u</sub> = x<sub>u</sub> + Σ<sub>v&gt;u</sub> PRG(s<sub>uv</sub>) − Σ<sub>v&lt;u</sub> PRG(s<sub>uv</sub>) (mod 2<sup>k</sup>)</div>
+            <div class="f-note">প্রতিটি জোড়া ক্লায়েন্ট Diffie–Hellman দিয়ে একটি গোপন seed s<sub>uv</sub> ভাগ করে; একজনের mask যোগ হয়, অন্যজনের বিয়োগ — যোগফলে সব mask বাতিল হয়ে যায়। সার্ভার শুধু Σx<sub>u</sub> দেখে, কারো আলাদা update দেখে না। Dropout সামলাতে Shamir secret sharing (threshold t) দিয়ে seed ভাগ করা থাকে।</div>
+          </div>
+          <div class="paper-ref">
+            <p class="pr-title">Practical Secure Aggregation for Privacy-Preserving Machine Learning</p>
+            <p class="pr-cite">Bonawitz et al. · ACM CCS 2017 (Google Gboard-তে ব্যবহৃত)</p>
+            <p>মূল প্রোটোকলের খরচ মোট O(n²); <b>SecAgg+</b> (Bell et al., CCS 2020) sparse graph ব্যবহার করে প্রতি ক্লায়েন্টে O(log n) প্রতিবেশীতে নামিয়ে এনেছে। <span class="mono">(পেপার)</span> সীমাবদ্ধতা দুটি: (১) যোগফল নিজেই তথ্য ফাঁস করতে পারে — তাই DP-র সঙ্গে মিলিয়ে ব্যবহার করুন; (২) সার্ভার masked update পরীক্ষা করতে পারে না, তাই poisoning ঠেকাতে SecAgg একা যথেষ্ট নয়।</p>
+          </div>
+
+          <figure>
+            <p class="fig-title">চিত্র ৩.২ — SecAgg: mask বাতিল হয়ে শুধু যোগফল থাকে</p>
+            <svg viewBox="0 0 720 250" role="img" aria-label="তিনজন ক্লায়েন্টের masked update যোগ হয়ে mask বাতিল হয়">
+              <g font-size="13.5">
+                <rect x="20" y="30" width="200" height="52" rx="8" fill="var(--paper)" stroke="var(--line)"/>
+                <text x="120" y="52" text-anchor="middle" font-weight="700" class="svg-label">Client A</text>
+                <text x="120" y="72" text-anchor="middle" font-size="11.5" class="svg-mono">y_A = x_A + m_AB + m_AC</text>
+                <rect x="20" y="100" width="200" height="52" rx="8" fill="var(--paper)" stroke="var(--line)"/>
+                <text x="120" y="122" text-anchor="middle" font-weight="700" class="svg-label">Client B</text>
+                <text x="120" y="142" text-anchor="middle" font-size="11.5" class="svg-mono">y_B = x_B − m_AB + m_BC</text>
+                <rect x="20" y="170" width="200" height="52" rx="8" fill="var(--paper)" stroke="var(--line)"/>
+                <text x="120" y="192" text-anchor="middle" font-weight="700" class="svg-label">Client C</text>
+                <text x="120" y="212" text-anchor="middle" font-size="11.5" class="svg-mono">y_C = x_C − m_AC − m_BC</text>
+              </g>
+              <line x1="222" y1="56" x2="330" y2="110" stroke="var(--accent)" stroke-width="1.8"/>
+              <line x1="222" y1="126" x2="330" y2="126" stroke="var(--accent)" stroke-width="1.8"/>
+              <line x1="222" y1="196" x2="330" y2="142" stroke="var(--accent)" stroke-width="1.8"/>
+              <rect x="332" y="92" width="150" height="68" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+              <text x="407" y="120" text-anchor="middle" font-size="14" font-weight="700" class="svg-label">Server যোগ করে</text>
+              <text x="407" y="142" text-anchor="middle" font-size="12" class="svg-small">mask গুলো বাতিল ±</text>
+              <line x1="484" y1="126" x2="540" y2="126" stroke="var(--accent)" stroke-width="1.8"/>
+              <rect x="542" y="92" width="160" height="68" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+              <text x="622" y="118" text-anchor="middle" font-size="14" font-weight="700" class="svg-label">শুধু Σ x_u</text>
+              <text x="622" y="140" text-anchor="middle" font-size="12" class="svg-small">কার update কত — অজানা</text>
+              <text x="360" y="238" text-anchor="middle" font-size="12.5" class="svg-small">+m_AB আর −m_AB পরস্পরকে কেটে দেয় — এটাই pairwise masking-এর কৌশল</text>
+            </svg>
+            <figcaption><b>চিত্র ৩.২।</b> সার্ভার honest-but-curious হলেও ব্যক্তিগত update দেখতে পায় না। তবে যোগফল থেকে তথ্য ফাঁস রোধে DP, আর বিষাক্ত update চেনার জন্য আলাদা ব্যবস্থা লাগে।</figcaption>
+          </figure>
+
+          <h3>৩.৬ প্রতিরক্ষা ৩: Byzantine-robust aggregation</h3>
+          <p>ধরা যাক nটি হাসপাতালের মধ্যে fটি আপস (compromised) হয়েছে এবং তারা যা খুশি পাঠাতে পারে। সাধারণ গড় একটি মাত্র বিষাক্ত update-এই ধ্বংস হয়ে যায়। শক্তিশালী বিকল্পগুলো:</p>
+          <ul>
+            <li><b>Krum</b> (Blanchard et al., NeurIPS 2017): প্রতিটি update-এর score = তার n−f−2টি নিকটতম প্রতিবেশীর দূরত্বের বর্গের যোগফল; সর্বনিম্ন score-এর update-টিই বেছে নেওয়া হয়। শর্ত: f &lt; (n−2)/2। <b>Multi-Krum</b> সেরা mটির গড় নেয়।</li>
+            <li><b>Coordinate-wise Median / Trimmed Mean</b> (Yin et al., ICML 2018): প্রতি coordinate-এ আলাদাভাবে median নেওয়া, অথবা উপরের-নিচের kটি মান ফেলে বাকিগুলোর গড়।</li>
+            <li><b>Bulyan</b> (El Mhamdi et al., ICML 2018): Krum বারবার চালিয়ে একটি উপসেট বেছে তার উপর Trimmed Mean — দুটি পদ্ধতির সম্মিলিত শক্তি।</li>
+          </ul>
+          <div class="box example">
+            <p class="box-title">✎ সংখ্যার উদাহরণ: একটি coordinate-এ আক্রমণ</p>
+            <p>৭টি হাসপাতালের একটি weight-coordinate-এর মান: 0.42, 0.45, 0.39, 0.44, 0.41, 0.43, এবং আপসকৃত একটির পাঠানো <b>50.0</b>।</p>
+            <ul>
+              <li><b>Mean:</b> (0.42+0.45+0.39+0.44+0.41+0.43+50)/7 ≈ <b>7.51</b> — মডেল ধ্বংস।</li>
+              <li><b>Median:</b> সাজালে মাঝের মান = <b>0.43</b> — অক্ষত।</li>
+              <li><b>Trimmed Mean</b> (উপরে-নিচে ১টি করে বাদ): (0.41+0.42+0.43+0.44+0.45)/5 = <b>0.43</b> — অক্ষত।</li>
+            </ul>
+            <p>এই সরল হিসাবই robust aggregation-এর প্রাণ: গড়ের বদলে এমন পরিসংখ্যান ব্যবহার করুন যা অল্প কয়েকটি চরম মানে ভাঙে না।</p>
+          </div>
+          <div class="box danger">
+            <p class="box-title">✕ সতর্কতা: robust aggregation-ই শেষ কথা নয়</p>
+            <p>Fang et al. (2020) এবং Baruch et al. ("A Little Is Enough", 2019) দেখিয়েছেন, সাবধানে বানানো ছোট্ট perturbation Krum, Bulyan এমনকি Trimmed Mean-কেও পাশ কাটাতে পারে। তাই প্রতিরক্ষা হবে <b>স্তরে স্তরে</b>: client authentication + norm clipping + robust aggregation + audit log (অধ্যায় ৪)।</p>
+          </div>
+        </section>
+
+        <!-- ================= CH 4 ================= -->
+        <section class="chapter" id="ch4">
+          <div class="ch-head">
+            <span class="ch-num">অধ্যায় ০৪ · Chapter 4</span>
+            <h2>ব্লকচেইন দিয়ে ফেডারেটেড লার্নিং <span class="en">— Blockchain FL (BCFL)</span></h2>
+          </div>
+          <p class="lede">Vanilla FL-এর দুর্বলতম জায়গা হলো কেন্দ্রীয় সার্ভার: একটিই point of failure, আর সবাইকে সেটিকে বিশ্বাস করতেই হয়। Blockchain FL (BCFL)-এ ledger সেই ভূমিকা নেয় — কোনো একটি পক্ষ ইতিহাস বদলাতে পারে না, আর প্রতিটি অবদানের অপরিবর্তনীয় (immutable) রেকর্ড থেকে যায়।</p>
+
+          <h3>৪.১ কীভাবে কাজ করে: ধাপে ধাপে</h3>
+          <ol>
+            <li><b>Commit:</b> প্রতিটি হাসপাতাল তার local update-এর <b>hash/commitment</b> (অথবা permissioned chain হলে update নিজেই) একটি transaction হিসেবে chain-এ পাঠায়।</li>
+            <li><b>Verify:</b> Miner/validator-রা যাচাই করে — signature ঠিক আছে কিনা, format ঠিক কিনা, কখনো কখনো একটি validation set-এ accuracy যাচাইও হয়।</li>
+            <li><b>Aggregate:</b> Block finalize হলে <b>smart contract</b> নির্ধারিত নিয়মে (যেমন FedAvg) aggregation নিজে চালায় — মানুষের হস্তক্ষেপ ছাড়া, সবার জন্য একই কোড।</li>
+            <li><b>Record:</b> নতুন global model-এর hash chain-এ লেখা হয় — ফলে একটি পূর্ণ <b>audit trail</b> তৈরি হয়: কে, কখন, কোন রাউন্ডে কী অবদান রেখেছিল এবং তখন মডেলটি কী ছিল।</li>
+          </ol>
+          <p><b>Consensus</b> (PoW পুরনো নকশায়; permissioned হাসপাতাল-chain-এ PoS / PBFT / Raft) block-এর ক্রম ঠিক করে এবং কোনো একটি হাসপাতালকে ইতিহাস পুনর্লিখন করতে দেয় না।</p>
+
+          <figure>
+            <p class="fig-title">চিত্র ৪.১ — BCFL-এর এক রাউন্ড: সার্ভারের বদলে smart contract</p>
+            <svg viewBox="0 0 720 290" role="img" aria-label="হাসপাতালগুলো ব্লকচেইনে আপডেট জমা দেয়, smart contract aggregation করে">
+              <defs><marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+              <g font-size="13">
+                <rect x="16" y="24" width="140" height="46" rx="8" fill="var(--paper)" stroke="var(--line)"/>
+                <text x="86" y="52" text-anchor="middle" font-weight="700" class="svg-label">Hospital A</text>
+                <rect x="16" y="86" width="140" height="46" rx="8" fill="var(--paper)" stroke="var(--line)"/>
+                <text x="86" y="114" text-anchor="middle" font-weight="700" class="svg-label">Hospital B</text>
+                <rect x="16" y="148" width="140" height="46" rx="8" fill="var(--paper)" stroke="var(--line)"/>
+                <text x="86" y="176" text-anchor="middle" font-weight="700" class="svg-label">Hospital C</text>
+              </g>
+              <line x1="158" y1="47" x2="238" y2="92" stroke="var(--accent)" stroke-width="1.7" marker-end="url(#arr4)"/>
+              <line x1="158" y1="109" x2="238" y2="109" stroke="var(--accent)" stroke-width="1.7" marker-end="url(#arr4)"/>
+              <line x1="158" y1="171" x2="238" y2="126" stroke="var(--accent)" stroke-width="1.7" marker-end="url(#arr4)"/>
+              <text x="196" y="66" font-size="11.5" class="svg-mono">hash(update)+sign</text>
+              <rect x="240" y="70" width="220" height="78" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+              <text x="350" y="96" text-anchor="middle" font-size="14.5" font-weight="700" class="svg-label">Permissioned Blockchain</text>
+              <text x="350" y="118" text-anchor="middle" font-size="12.5" class="svg-small">Smart contract: যাচাই → FedAvg → hash লেখা</text>
+              <text x="350" y="136" text-anchor="middle" font-size="12.5" class="svg-small">Consensus: PBFT / Raft</text>
+              <line x1="462" y1="109" x2="540" y2="109" stroke="var(--accent)" stroke-width="1.7" marker-end="url(#arr4)"/>
+              <rect x="542" y="76" width="162" height="66" rx="10" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+              <text x="623" y="102" text-anchor="middle" font-size="14" font-weight="700" class="svg-label">Global model w(t+1)</text>
+              <text x="623" y="124" text-anchor="middle" font-size="12" class="svg-small">সবাই একই ledger দেখে</text>
+              <g font-size="12">
+                <rect x="240" y="196" width="70" height="52" rx="6" fill="var(--paper)" stroke="var(--line)"/>
+                <text x="275" y="218" text-anchor="middle" class="svg-mono">Block t−1</text>
+                <text x="275" y="236" text-anchor="middle" class="svg-small">hash …</text>
+                <rect x="330" y="196" width="70" height="52" rx="6" fill="var(--paper)" stroke="var(--accent)"/>
+                <text x="365" y="218" text-anchor="middle" class="svg-mono">Block t</text>
+                <text x="365" y="236" text-anchor="middle" class="svg-small">round t</text>
+                <rect x="420" y="196" width="70" height="52" rx="6" fill="var(--paper)" stroke="var(--line)"/>
+                <text x="455" y="218" text-anchor="middle" class="svg-mono">Block t+1</text>
+                <text x="455" y="236" text-anchor="middle" class="svg-small">round t+1</text>
+                <line x1="310" y1="222" x2="328" y2="222" stroke="var(--muted)" stroke-width="1.5"/>
+                <line x1="400" y1="222" x2="418" y2="222" stroke="var(--muted)" stroke-width="1.5"/>
+              </g>
+              <text x="365" y="272" text-anchor="middle" font-size="12.5" class="svg-small">Audit trail: প্রতিটি block আগের block-এর hash ধারণ করে — ইতিহাস বদলানো যায় না</text>
+            </svg>
+            <figcaption><b>চিত্র ৪.১।</b> Survey (Wang et al., arXiv:2110.02182) BCFL-কে দুই ভাগে ভাগ করে: <b>fully-coupled</b> (blockchain-ই aggregation করে) বনাম <b>flexibly-coupled</b> (blockchain শুধু log/verify করে, aggregation off-chain)। হাসপাতালের জন্য flexibly-coupled সাধারণত বেশি বাস্তবসম্মত।</figcaption>
+          </figure>
+
+          <h3>৪.২ মূল নকশাগুলো</h3>
+          <div class="paper-ref">
+            <p class="pr-title">Blockchained On-Device Federated Learning (BlockFL)</p>
+            <p class="pr-cite">Kim, Park, Bennis &amp; Kim · IEEE Communications Letters, June 2019 · DOI: 10.1109/LCOMM.2019.2921755</p>
+            <p>Canonical নকশা: কেন্দ্রীয় coordinator ছাড়াই on-chain update বিনিময় ও cross-verification; miner-রা এলোমেলোভাবে client-দের সঙ্গে যুক্ত হয়ে পরস্পরকে যাচাই করে। <b>Training sample-সংখ্যার অনুপাতে reward</b> দিয়ে অংশগ্রহণে উৎসাহ দেওয়া হয়। পেপারটি end-to-end latency model (communication + computation + PoW consensus delay) বের করে optimal block-generation rate চিহ্নিত করেছে। <span class="mono">(পেপার)</span></p>
+          </div>
+          <div class="paper-ref">
+            <p class="pr-title">BlockFlow (2019) · ও incentive নকশা</p>
+            <p class="pr-cite">Mugunthan, Rahman &amp; Kagal (BCFL survey-গুলোতে উদ্ধৃত) · Kang et al. 2019, contract-theory incentives</p>
+            <p>BlockFlow যোগ করে differential privacy, model contribution-এর auditing mechanism এবং honest behaviour-এর জন্য smart contract। Incentive দিকটি প্রায়ই Stackelberg/contract game হিসেবে নকশা করা হয় — বড় ও ভালো মানের ডেটার জন্য বেশি পারিশ্রমিক। (FLchain-ধাঁচের নকশাগুলো সাহিত্যে বহুল আলোচিত, তবে এই বই কোনো নির্দিষ্ট FLchain পেপারের venue/year দাবি করছে না।)</p>
+          </div>
+
+          <h3>৪.৩ মূল্য: latency ও scalability</h3>
+          <ul>
+            <li><b>Latency:</b> BlockFL-এর নিজের বিশ্লেষণ অনুযায়ী মোট সময় = local training + upload + <b>block generation/consensus + propagation</b>। Blockchain প্রতি রাউন্ডে একটি consensus delay যোগ করে — permissioned chain-এ সেকেন্ড থেকে মিনিট, public PoW chain-এ প্রতি block ~10 মিনিট, যা FL রাউন্ডের জন্য অব্যবহারযোগ্য।</li>
+            <li><b>Storage:</b> 10 MB মডেল × 100 রাউন্ড = 1 GB on-chain — অবাস্তব। সাধারণ অনুশীলন: chain-এ শুধু model hash + off-chain (IPFS) pointer; পূর্ণ মডেল off-chain।</li>
+            <li><b>Scalability:</b> Throughput block size/interval দিয়ে সীমাবদ্ধ। Permissioned chain 100 tx/s হলে এক রাউন্ডে ~100টি হাসপাতালের update চলবে — cross-silo-র জন্য যথেষ্ট, কোটি ফোনের জন্য নয়।</li>
+          </ul>
+          <div class="box example">
+            <p class="box-title">✎ সংখ্যার উদাহরণ: consensus কতটা সময় যোগ করে</p>
+            <p>10টি হাসপাতাল, 100 রাউন্ড, প্রতি রাউন্ডে 1টি block। Permissioned chain-এ block time 5 s হলে শুধু consensus-ই যোগ করে 100 × 5 s ≈ <b>8 মিনিট</b>। Public PoW chain-এ (10 min/block) তা হতো ~<b>17 ঘণ্টা</b> — এই একটি হিসাবই বলে দেয় হাসপাতাল-FL-এ কেন permissioned chain বেছে নিতে হয়।</p>
+          </div>
+          <div class="box danger">
+            <p class="box-title">✕ কখনোই করবেন না</p>
+            <p><b>Public chain-এ কাঁচা gradient রাখবেন না।</b> Gradient চিরকাল সবার জন্য দৃশ্যমান থাকবে, আর অধ্যায় ৩-এর inversion আক্রমণকারী তা থেকে রোগীর ছবি পুনরুদ্ধার করতে পারবে। সঠিক সংমিশ্রণ: permissioned chain + DP + SecAgg, chain-এ শুধু hash।</p>
+          </div>
+        </section>
+
+        <!-- ================= CH 5 ================= -->
+        <section class="chapter" id="ch5">
+          <div class="ch-head">
+            <span class="ch-num">অধ্যায় ০৫ · Chapter 5</span>
+            <h2>ক্রিপ্টোগ্রাফি: HE, MPC ও ZKP <span class="en">— Cryptography in FL</span></h2>
+          </div>
+          <p class="lede">অধ্যায় ৩-এর SecAgg ছিল ক্রিপ্টোগ্রাফির একটি প্রয়োগ। এই অধ্যায়ে পুরো টুলবাক্সটি: কোন কাজে কোন primitive, Homomorphic Encryption দিয়ে encrypted অবস্থায়ই যোগ করা, MPC দিয়ে যৌথ হিসাব, আর ZKP দিয়ে "প্রমাণ করা, প্রকাশ না করে"।</p>
+
+          <h3>৫.১ ভিত্তি: symmetric ও asymmetric</h3>
+          <div class="two-col">
+            <div>
+              <h4>Symmetric (AES-256, ChaCha20)</h4>
+              <p>একটিই গোপন key; গতি ~GB/s। FL-এ ব্যবহার: মডেল ফাইল at-rest encryption ও TLS channel। Grover-এর algorithm এর কার্যকর শক্তি অর্ধেক করে (AES-256 → ~128-bit) — তবু নিরাপদ (অধ্যায় ৬)।</p>
+            </div>
+            <div>
+              <h4>Asymmetric (RSA-2048, ECDH/ECDSA, Ed25519)</h4>
+              <p>Public/private key জোড়া। FL-এ ব্যবহার: key exchange, update-এ signature ("এই update সত্যিই Hospital A-র") ও certificate। দুঃসংবাদ: <b>Shor-এর algorithm এগুলো সব ভেঙে দেয়</b> — তাই অধ্যায় ৬।</p>
+            </div>
+          </div>
+          <div class="box plain">
+            <p class="box-title">🔑 Key management — প্রায়শই অবহেলিত, সবচেয়ে জরুরি</p>
+            <p>প্রতি রাউন্ডে Diffie–Hellman / ML-KEM দিয়ে নতুন session key; private key রাখুন HSM বা OS keystore-এ, কোডে কখনোই নয়; কোনো হাসপাতালের key আপস হলে তা বাতিল (revoke) করার পথ থাকতে হবে — certificate revocation list blockchain/registry-তে রাখা যায়। একটি লিখিত key lifecycle রাখুন: <b>generation → distribution → rotation → revocation → destruction</b>। <span class="mono">(সাধারণ অনুশীলন)</span></p>
+          </div>
+
+          <h3>৫.২ Homomorphic Encryption (HE) — encrypted অবস্থায় যোগ</h3>
+          <div class="formula">
+            <div class="f-main">Dec( Enc(a) ⊕ Enc(b) ) = a + b</div>
+            <div class="f-note">সার্ভার ciphertext যোগ করে, কিন্তু a বা b কোনোটাই দেখতে পায় না — শুধু যার কাছে key আছে সে যোগফল decrypt করতে পারে। Aggregator-কেও বিশ্বাস করা যায় না, এমন পরিস্থিতিতে HE-ই সমাধান।</div>
+          </div>
+          <ul>
+            <li><b>CKKS</b> (Cheon, Kim, Kim &amp; Song, Asiacrypt 2017): approximate HE — বাস্তব সংখ্যার (real number) জন্য; gradient-এর ক্ষেত্রে আদর্শ, কারণ ছোট error সহনীয়।</li>
+            <li><b>BFV</b> (Brakerski / Fan &amp; Vercauteren): exact HE — পূর্ণসংখ্যার জন্য, কোনো error নেই, তবে একই precision-এ বড় modulus লাগে।</li>
+            <li><b>Threshold / multiparty HE:</b> secret key সব ক্লায়েন্টের মধ্যে ভাগ করা থাকে, ফলে কোনো একক সার্ভার decrypt করতে পারে না। একটি 2026 preprint-এর (arXiv:2602.22037) বিশ্লেষণে উচ্চ precision-এ (&gt;64 bit) CKKS আশ্চর্যজনকভাবে BFV-এর সঙ্গে প্রতিযোগিতামূলক পাওয়া গেছে। CKKS/BFV decryption noise কাজে লাগিয়ে key-recovery আক্রমণ ঠেকাতে "smudging" (flooding) noise যোগ করা হয়। <span class="mono">(preprint)</span></li>
+            <li><b>FedBit</b> (preprint, Sept 2025, সেকেন্ডারি সারসংক্ষেপ): BFV-FL-এ bit-interleaved packing + FPGA co-design-এ ~100× দ্রুত encryption ও 60.7% কম communication দাবি করা হয়েছে — <b>preprint দাবি, প্রতিষ্ঠিত সত্য নয়।</b></li>
+          </ul>
+          <div class="box example">
+            <p class="box-title">✎ সংখ্যার উদাহরণ: HE-র আকার-মূল্য</p>
+            <p>বাস্তবে CKKS ciphertext সাধারণত plaintext-এর <b>~10–100×</b> বড় হয় (scheme/parameter-নির্ভর অনুমান)। অর্থাৎ 10 MB FP32 update HE দিয়ে পাঠালে দাঁড়ায় ~100 MB–1 GB। এ কারণেই HE-FL পেপারগুলো আগে update quantize/pack করে, এবং HE সাধারণত <b>শুধু aggregation ধাপে</b> প্রয়োগ করা হয় — প্রতিটি local training step-এ নয়।</p>
+          </div>
+
+          <h3>৫.৩ Secure Multi-Party Computation (SMPC)</h3>
+          <p>Shamir secret sharing (SecAgg-এর ভিত্তি), garbled circuits ও SPDZ-ধাঁচের protocol দিয়ে হাসপাতালগুলো যৌথভাবে একটি ফাংশন হিসাব করতে পারে, কেউ কারো input না দেখেই। খরচ বেশি (প্রতি operation-এ একাধিক communication round), তাই SMPC বাস্তবসম্মত <b>aggregation-এর (যোগফলের) জন্য</b> — পুরো network SMPC-তে train করার জন্য নয়।</p>
+          <div class="table-wrap">
+          <table>
+            <tr><th>পদ্ধতি</th><th>সার্ভার যা দেখে</th><th>গতি</th><th>কখন বেছে নেবেন</th></tr>
+            <tr><td><b>SecAgg</b> (Ch 3)</td><td>শুধু যোগফল</td><td>দ্রুত</td><td>Aggregator semi-trusted হলে (+ DP)</td></tr>
+            <tr><td><b>HE (CKKS/BFV)</b></td><td>শুধু ciphertext; যোগফল key-holder দেখে</td><td>ধীর, ciphertext 10–100× বড়</td><td>Aggregator সম্পূর্ণ untrusted হলে</td></tr>
+            <tr><td><b>SMPC</b></td><td>কিছুই না (শুধু চূড়ান্ত ফল)</td><td>সবচেয়ে ধীর</td><td>কয়েকটি পক্ষের যৌথ হিসাব, ছোট ফাংশন</td></tr>
+          </table>
+          </div>
+
+          <h3>৫.৪ Zero-Knowledge Proofs (ZKP) — উদীয়মান দিক</h3>
+          <p>ZKP দিয়ে একটি হাসপাতাল প্রমাণ করতে পারে: "আমি nটি local sample-এ সঠিকভাবে train করেছি এবং আমার update-এর norm ≤ C" — ডেটা বা update কোনোটাই প্রকাশ না করে। এটি poisoning প্রতিরক্ষা ও audit-এর জন্য অত্যন্ত আকর্ষণীয়। তবে সতর্কতা: <b>এই গবেষণায় FL+ZKP-এর যাচাইকৃত benchmark-সহ কোনো নির্দিষ্ট পেপার পাওয়া যায়নি</b> — তাই ZKP-কে "deployed সমাধান" নয়, "emerging direction" হিসেবেই উপস্থাপন করা হলো; কোনো উদ্ভাবিত performance সংখ্যা এখানে দেওয়া হয়নি।</p>
+        </section>
+
+        <!-- ================= CH 6 ================= -->
+        <section class="chapter" id="ch6">
+          <div class="ch-head">
+            <span class="ch-num">অধ্যায় ০৬ · Chapter 6</span>
+            <h2>পোস্ট-কোয়ান্টাম ক্রিপ্টোগ্রাফি <span class="en">— Post-Quantum Cryptography (PQC)</span></h2>
+          </div>
+          <p class="lede">আজকের RSA/ECC একটি যথেষ্ট বড় fault-tolerant quantum computer-এর কাছে ভেঙে যাবে। স্বাস্থ্য-ডেটা দশকের পর দশক সংবেদনশীল থাকে — তাই "পরে দেখা যাবে" এখানে চলে না। এই অধ্যায়ে কেন ভাঙবে, NIST-এর নতুন standard কী, আর FL-এ migration কীভাবে করবেন।</p>
+
+          <h3>৬.১ কেন RSA/ECC ভেঙে যাবে: Shor বনাম Grover</h3>
+          <ul>
+            <li><b>Shor's algorithm</b> (Peter Shor, 1994): integer factorization ও discrete logarithm <b>polynomial time</b>-এ সমাধান করে। RSA-র নিরাপত্তাই factoring, ECC-র নিরাপত্তাই elliptic-curve discrete log — দুটোই শেষ। Key দ্বিগুণ করলেও (RSA-2048 → 4096) শুধু polynomial factor বাড়ে, নিরাপত্তা ফেরে না।</li>
+            <li><b>Grover's algorithm</b> (Lov Grover, 1996): unstructured search-এ শুধু quadratic (√) speedup — symmetric key-র কার্যকর শক্তি অর্ধেক হয় (AES-128 → ~64-bit; AES-256 → ~128-bit, এখনো নিরাপদ)। প্রতিকার সহজ: বড় symmetric key।</li>
+            <li><b>"Harvest now, decrypt later":</b> আক্রমণকারী আজ হাসপাতালের encrypted মডেল-ট্র্যাফিক রেকর্ড করে রাখতে পারে এবং quantum computer এলেই decrypt করবে — দীর্ঘজীবী স্বাস্থ্য-ডেটার migration তাই <i>আগেই</i> করতে হয়।</li>
+          </ul>
+
+          <h3>৬.২ NIST-এর তিনটি standard (13 August 2024-এ চূড়ান্ত)</h3>
+          <div class="table-wrap">
+          <table>
+            <tr><th>Standard</th><th>Algorithm (আগের নাম)</th><th>ভিত্তি (Hardness)</th><th>কাজ</th><th>যার বদলি</th></tr>
+            <tr><td><b>FIPS 203</b></td><td>ML-KEM (CRYSTALS-Kyber)</td><td>Module-LWE (lattice)</td><td>Key encapsulation — shared secret স্থাপন</td><td>RSA-KEM, DH, ECDH</td></tr>
+            <tr><td><b>FIPS 204</b></td><td>ML-DSA (CRYSTALS-Dilithium)</td><td>Module-LWE/SIS (lattice)</td><td>Digital signature</td><td>RSA, ECDSA, EdDSA</td></tr>
+            <tr><td><b>FIPS 205</b></td><td>SLH-DSA (SPHINCS+)</td><td>শুধু hash function</td><td>Digital signature (রক্ষণশীল বিকল্প)</td><td>RSA, ECDSA, EdDSA</td></tr>
+          </table>
+          </div>
+          <p><b>আকার (যাচাইকৃত, সেকেন্ডারি ব্যাখ্যা থেকে):</b> ML-DSA-44-এর public key 1,312 bytes, signature 2,420 bytes। SLH-DSA-র signature 7,856–49,856 bytes — অনেক বড়; এটাই hash-only নিরাপত্তার মূল্য। (ML-KEM-এর নির্দিষ্ট key/ciphertext আকার এই গবেষণায় কোনো সূত্র থেকে যাচাই করা যায়নি — প্রয়োজন হলে সরাসরি FIPS 203 দেখুন।) পরবর্তী ধাপ: FIPS 206 (FN-DSA, Falcon-ভিত্তিক) Sept 2026 পর্যন্ত খসড়ায় ছিল; HQC (code-based KEM) March 2025-এ অতিরিক্ত বিকল্প হিসেবে নির্বাচিত হয়েছে।</p>
+
+          <figure>
+            <p class="fig-title">চিত্র ৬.১ — PQC migration-এর সময়রেখা (NIST)</p>
+            <svg viewBox="0 0 720 170" role="img" aria-label="2016 প্রতিযোগিতা শুরু, 2024 standards, 2030 deprecate, 2035 disallow টাইমলাইন">
+              <line x1="40" y1="80" x2="690" y2="80" stroke="var(--accent)" stroke-width="3"/>
+              <g font-size="12.5">
+                <circle cx="80" cy="80" r="8" fill="var(--accent)"/>
+                <text x="80" y="55" text-anchor="middle" font-weight="700" class="svg-label">2016</text>
+                <text x="80" y="112" text-anchor="middle" class="svg-small">NIST PQC</text>
+                <text x="80" y="128" text-anchor="middle" class="svg-small">প্রতিযোগিতা শুরু</text>
+                <circle cx="270" cy="80" r="8" fill="var(--accent)"/>
+                <text x="270" y="55" text-anchor="middle" font-weight="700" class="svg-label">13 Aug 2024</text>
+                <text x="270" y="112" text-anchor="middle" class="svg-small">FIPS 203/204/205</text>
+                <text x="270" y="128" text-anchor="middle" class="svg-small">চূড়ান্ত প্রকাশ</text>
+                <circle cx="460" cy="80" r="8" fill="var(--amber)"/>
+                <text x="460" y="55" text-anchor="middle" font-weight="700" class="svg-label">2030-এর পর</text>
+                <text x="460" y="112" text-anchor="middle" class="svg-small">112-bit RSA/ECC</text>
+                <text x="460" y="128" text-anchor="middle" class="svg-small">deprecated (IR 8547 খসড়া)</text>
+                <circle cx="630" cy="80" r="8" fill="var(--red)"/>
+                <text x="630" y="55" text-anchor="middle" font-weight="700" class="svg-label">2035-এর পর</text>
+                <text x="630" y="112" text-anchor="middle" class="svg-small">সব RSA/ECC</text>
+                <text x="630" y="128" text-anchor="middle" class="svg-small">disallowed (প্রস্তাবিত)</text>
+              </g>
+            </svg>
+            <figcaption><b>চিত্র ৬.১।</b> NIST IR 8547 (initial public draft, Nov 2024)-এর প্রস্তাবিত সময়সূচি। হাতে সময় আছে মনে হলেও, hospital IT-র আপগ্রেড-চক্র ধীর — migration পরিকল্পনা এখনই শুরু করা উচিত।</figcaption>
+          </figure>
+
+          <h3>৬.৩ Hybrid migration — বাস্তব পথ</h3>
+          <p>বর্তমানে মানক অনুশীলন হলো <b>hybrid</b>: classical X25519-এর সঙ্গে ML-KEM-768 একসঙ্গে চালানো (যেমন TLS 1.3 / OpenSSL 3.5-এ) — যেকোনো <i>একটি</i> algorithm টিকে থাকলেই connection নিরাপদ। FL-এ ক্রমটি হবে: (১) আগে control channel — key exchange ও update-এর signature; (২) তারপর data plane; (৩) পুরনো hospital system-এর সঙ্গে সামঞ্জস্যের জন্য transition সময়কালে classical চালু রাখা। <span class="mono">(সাধারণ অনুশীলন, বর্তমানে মানক)</span></p>
+
+          <h3>৬.৪ FL ক্লায়েন্টে PQC-র খরচ</h3>
+          <p>Lattice operation CPU-তে দ্রুত (Kyber/Dilithium millisecond-এ চলে) — খরচটা পড়ে <b>bandwidth ও storage</b>-এ, compute-এ নয়, কারণ key/signature byte-এর বদলে kilobyte। একটি preprint ("Post-Quantum Federated Learning", arXiv:2603.07726) hybrid Kyber (key exchange) + Dilithium (authentication) দিয়ে gradient exchange-এ 97.6% threat-detection accuracy ও 18.7% latency overhead দাবি করেছে, Raspberry Pi cluster-এ হালকা variant-এ 34% কম memory / 28% কম latency-ও দাবি করা হয়েছে — <b>এটি preprint, peer-reviewed নয়; প্রাথমিক প্রমাণ হিসেবেই নিন।</b></p>
+          <div class="box example">
+            <p class="box-title">✎ সংখ্যার উদাহরণ: signature overhead হিসাব করুন</p>
+            <p>100 রাউন্ড × 10 হাসপাতাল, প্রতিটি update ML-DSA-44 দিয়ে sign করা হলে মোট signature = 100 × 10 × 2,420 B ≈ <b>2.4 MB</b> — মডেল-ট্র্যাফিকের তুলনায় নগণ্য (10 MB মডেলে একটি signature মাত্র 0.02%)। কিন্তু SLH-DSA (49,856 B) হলে তা ~<b>50 MB</b> — 20× বেশি। আর TinyML ডিভাইস প্রতি মিনিটে 100 KB update পাঠালে 8–50 KB signature আর নগণ্য থাকে না — algorithm পছন্দ প্রেক্ষাপট-নির্ভর।</p>
+          </div>
+        </section>
+
+        <!-- ================= CH 7 ================= -->
+        <section class="chapter" id="ch7">
+          <div class="ch-head">
+            <span class="ch-num">অধ্যায় ০৭ · Chapter 7</span>
+            <h2>ভারী মডেলকে হালকা করা <span class="en">— Lightweight Models &amp; Compression</span></h2>
+          </div>
+          <p class="lede">FL-এ মডেলের আকার তিনবার শাস্তি দেয়: প্রতি রাউন্ডে download, প্রতি রাউন্ডে upload, আর দুর্বল হার্ডওয়্যারে training-এর সময়। তাই মডেল ছোট করা FL-এ বিলাসিতা নয়, প্রয়োজন। চারটি প্রধান অস্ত্র: pruning, quantization, knowledge distillation এবং জন্ম থেকেই হালকা architecture।</p>
+
+          <h3>৭.১ Pruning — অপ্রয়োজনীয় ওজন ছাঁটা</h3>
+          <p>ছোট magnitude-এর weight মুছে ফেলা (<b>unstructured pruning</b>) অথবা পুরো filter/channel বাদ দেওয়া (<b>structured pruning</b> — এটিতেই আসল গতি বাড়ে, কারণ dense hardware-এ sparse matrix দ্রুত চলে না)। চক্রটি: prune → retrain/fine-tune → আবার prune।</p>
+
+          <h3>৭.২ Quantization — সংখ্যার precision কমানো</h3>
+          <div class="formula">
+            <div class="f-main">q = round(w / s) + z</div>
+            <div class="f-note">s = scale, z = zero-point। FP32 → FP16 করলে আকার 2× ছোট; → INT8 করলে 4× ছোট। Quantization-aware training (QAT) দিয়ে INT8-তে ImageNet accuracy-ক্ষতি সাধারণত ~1%; post-training quantization-এ ক্ষতি বেশি হতে পারে। <span style="font-style:normal">(সাধারণ অনুশীলন)</span></div>
+          </div>
+
+          <h3>৭.৩ Knowledge Distillation — বড় শিক্ষকের কাছ থেকে ছোট ছাত্র</h3>
+          <p>Hinton et al. (2015)-এর ধারণা: বড় teacher model-এর <b>soft probability</b> (temperature T দিয়ে নরম করা) দিয়ে ছোট student-কে শেখান। Student শুধু সঠিক উত্তর নয়, teacher-এর "dark knowledge"-ও পায় — কোন class গুলো পরস্পরের কাছাকাছি (যেমন দুটি কাছাকাছি ধরনের pneumonia)। ফলে একই আকারের সরাসরি-শেখানো মডেলের চেয়ে distilled student ভালো করে।</p>
+
+          <div class="paper-ref">
+            <p class="pr-title">Deep Compression: Pruning + Trained Quantization + Huffman Coding</p>
+            <p class="pr-cite">Han, Mao &amp; Dally · ICLR 2016 · arXiv:1510.00149</p>
+            <p>তিন ধাপ: pruning-এ 9–13× কম connection; quantization-এ weight sharing দিয়ে 32-bit → 5-bit; তারপর Huffman coding। ফলাফল <b>ImageNet accuracy একটুও না কমিয়ে</b>: AlexNet 240 MB → <b>6.9 MB (35×)</b>, VGG-16 552 MB → <b>11.3 MB (49×)</b>। <span class="mono">(পেপার)</span></p>
+          </div>
+
+          <figure>
+            <p class="fig-title">চিত্র ৭.১ — Deep Compression: আকারের পতন (log scale-এ অনুভূতির জন্য সরল বার)</p>
+            <svg viewBox="0 0 720 260" role="img" aria-label="AlexNet 240 থেকে 6.9 MB, VGG-16 552 থেকে 11.3 MB">
+              <g font-size="13">
+                <text x="10" y="52" class="svg-label" font-weight="700">AlexNet</text>
+                <rect x="110" y="34" width="480" height="24" fill="var(--amber)"/>
+                <text x="598" y="52" class="svg-mono">240 MB</text>
+                <rect x="110" y="66" width="14" height="24" fill="var(--accent)"/>
+                <text x="132" y="84" class="svg-mono">6.9 MB → 35× ছোট</text>
+                <text x="10" y="152" class="svg-label" font-weight="700">VGG-16</text>
+                <rect x="110" y="134" width="552" height="24" fill="var(--amber)" transform="scale(0.98,1)"/>
+                <text x="660" y="152" class="svg-mono">552 MB</text>
+                <rect x="110" y="166" width="12" height="24" fill="var(--accent)"/>
+                <text x="130" y="184" class="svg-mono">11.3 MB → 49× ছোট</text>
+                <text x="110" y="228" class="svg-small">Accuracy-ক্ষতি: 0 (পেপারের দাবি, ImageNet) — pruning + quantization + Huffman মিলিয়ে</text>
+              </g>
+            </svg>
+            <figcaption><b>চিত্র ৭.১।</b> FL-এর ভাষায় এর মানে: VGG-ধাঁচের মডেলের প্রতি রাউন্ডের upload 552 MB-এর বদলে ~11 MB — ধীরগতির হাসপাতাল-লিংকেও সম্ভব হয়ে ওঠে।</figcaption>
+          </figure>
+
+          <h3>৭.৪ জন্ম থেকেই হালকা: MobileNet, EfficientNet, TinyML</h3>
+          <ul>
+            <li><b>MobileNet</b> (Howard et al., arXiv:1704.04861, 2017): depthwise separable convolution — সাধারণ convolution-কে দুই ভাগে ভেঙে FLOPs বহুগুণ কমায়। MobileNetV1 (1.0, 224): ~4.2M parameter, ~70.4% ImageNet top-1 (সেকেন্ডারি)।</li>
+            <li><b>EfficientNet</b> (Tan &amp; Le, ICML 2019): depth/width/resolution-এর compound scaling। EfficientNet-B0: 77.1% top-1 মাত্র 390M FLOPs-এ (সেকেন্ডারি)।</li>
+            <li><b>TinyML:</b> microcontroller-এর জন্য মডেল — &lt;1 mW শক্তি, 32–512 kB SRAM, &lt;1 MB flash। TinyML survey (arXiv:2506.18927, 2025) অনুযায়ী MCUNet STM32 MCU-তে মাত্র <b>0.51 MB</b>-তে ImageNet 70.7% পেয়েছে।</li>
+          </ul>
+          <div class="box example">
+            <p class="box-title">✎ সংখ্যার উদাহরণ: একটি X-ray classifier-এর যাত্রা</p>
+            <p>ResNet-50 ভিত্তিক chest X-ray classifier: ~25.6M parameter, ওজন ~98 MB (FP32)। ধাপে ধাপে:</p>
+            <ul>
+              <li>INT8 quantization → ~25 MB (<b>4×</b>)</li>
+              <li>+ 50% structured pruning → ~12 MB</li>
+              <li>+ MobileNetV2-তে distillation → ~3.4 MB (INT8) — মূলের চেয়ে <b>~30× ছোট</b></li>
+            </ul>
+            <p>Medical imaging-এ এই পথে সাধারণত 1–3 percentage point accuracy কমে (সাধারণ সাহিত্যের পরিসর; প্রকৃত ক্ষতি dataset-নির্ভর — <b>নিজে মেপে দেখুন, কোনো সার্বজনীন সংখ্যা বিশ্বাস করবেন না</b>)। Compression ratio-গুলো উদ্ধৃত পেপারগুলোর; ক্ষতির পরিসরটি সাধারণ অনুশীলনের।</p>
+          </div>
+
+          <h3>৭.৫ Split Learning — মডেলটাই ভাগ করে ফেলা</h3>
+          <p>হাসপাতাল মডেলের শুধু প্রথম কয়েকটি layer চালায় এবং একটি <b>cut layer</b>-এর activation ("smashed data") সার্ভারে পাঠায়; বাকি ভারী অংশ সার্ভার চালায়। হাসপাতালের compute-চাহিদা নাটকীয়ভাবে কমে যায় — অধ্যায় ১০-এ এর পূর্ণ ব্যবহার দেখব।</p>
+          <div class="paper-ref">
+            <p class="pr-title">Split Learning for Health</p>
+            <p class="pr-cite">Vepakomma, Gupta, Swedish &amp; Raskar · NeurIPS 2018 workshop / arXiv:1812.00564; Gupta &amp; Raskar, J. Network &amp; Computer Applications 116:1–8, 2018</p>
+            <p>স্বাস্থ্যখাতের জন্যই নকশা করা: ভিন্ন modality বা vertical partition ধারণকারী হাসপাতালদের জন্য, এমনকি shared label না থাকলেও। <b>সতর্কতা:</b> cut-layer activation থেকেও input অনুমান করা যায় — encryption বা DP/noise যোগ করুন (NoPeek, Vepakomma et al. 2020)।</p>
+          </div>
+        </section>
+
+        <!-- ================= CH 8 ================= -->
+        <section class="chapter" id="ch8">
+          <div class="ch-head">
+            <span class="ch-num">অধ্যায় ০৮ · Chapter 8</span>
+            <h2>মাল্টি-সাইট রিসোর্স অপ্টিমাইজেশন <span class="en">— Multi-Site Resource Optimization</span></h2>
+          </div>
+          <p class="lede">দশটি হাসপাতাল, দশ রকম কম্পিউটার, দশ রকম ইন্টারনেট। এই অধ্যায়ের প্রশ্ন: যোগাযোগ কমানো (compression), সময় মেলানো (scheduling), ধীরদের জন্য অপেক্ষা না করা (asynchronous) এবং স্তরভিত্তিক aggregation (hierarchical) — এই চার কৌশলে পুরো সিস্টেমটিকে কীভাবে সবার জন্য চালানো যায়।</p>
+
+          <h3>৮.১ Gradient compression: Top-k sparsification</h3>
+          <div class="formula">
+            <div class="f-main">g<sup>sparse</sup><sub>i</sub> = g<sub>i</sub> যদি |g<sub>i</sub>| top-k-তে থাকে; নইলে 0</div>
+            <div class="f-note">শুধু সবচেয়ে বড় kটি coordinate পাঠানো হয় (যেমন top 1%)। <b>Error feedback বাধ্যতামূলক:</b> না-পাঠানো অংশ residual e<sub>t+1</sub> = (g<sub>t</sub> + e<sub>t</sub>) − v<sub>t</sub> হিসেবে স্থানীয়ভাবে জমিয়ে পরের রাউন্ডে যোগ করতে হয় — নইলে ছোট gradient চিরতরে হারিয়ে training diverge করে।</div>
+          </div>
+          <div class="paper-ref">
+            <p class="pr-title">Deep Gradient Compression (DGC)</p>
+            <p class="pr-cite">Lin, Han, Mao, Wang &amp; Dally · ICLR 2018 · arXiv:1712.01887</p>
+            <p>Momentum correction + local gradient accumulation + warm-up training মিলিয়ে <b>accuracy না কমিয়ে 270–600× gradient compression</b>: ResNet-50 gradient 97 MB → <b>0.35 MB</b>, DeepSpeech 488 MB → 0.74 MB। <span class="mono">(পেপার)</span> ভিত্তি: Aji &amp; Heafield (arXiv:1704.05021, 2017)-এর gradient dropping।</p>
+          </div>
+          <div class="box warn">
+            <p class="box-title">⚠ Index overhead — লুকানো খরচ</p>
+            <p>Top-k পাঠালে "কোন কোন coordinate পাঠালাম" সেই তালিকাও (index) পাঠাতে হয়। SmartIdx (AAAI 2022) দেখিয়েছে quantization-এর পর এই index overhead মোট ট্র্যাফিকের <b>89–94%</b> পর্যন্ত হতে পারে। অর্থাৎ "100× compression" দাবি শুনলে জিজ্ঞেস করুন: indexসহ হিসাব তো?</p>
+          </div>
+          <p><b>QSGD</b> (Alistarh et al., NeurIPS 2017) stochastic quantization দিয়ে প্রতি coordinate-এ কয়েক bit-এ নামিয়ে আনে। (দ্রষ্টব্য: "FedZip" নামে একটি compression scheme সাহিত্যে উল্লেখ পাওয়া যায়, তবে এই গবেষণায় তার মূল পেপার বা যাচাইকৃত সংখ্যা পাওয়া যায়নি — তাই এখানে কোনো FedZip ফলাফল উদ্ধৃত করা হলো না।)</p>
+
+          <figure>
+            <p class="fig-title">চিত্র ৮.১ — Compression-এর প্রভাব: এক রাউন্ডের upload (ResNet-50 gradient, 97 MB ভিত্তি)</p>
+            <svg viewBox="0 0 720 240" role="img" aria-label="compression পদ্ধতি অনুযায়ী upload আকারের তুলনা">
+              <g font-size="13">
+                <text x="10" y="40" class="svg-label">Full FP32</text>
+                <rect x="150" y="24" width="470" height="22" fill="var(--amber)"/>
+                <text x="628" y="40" class="svg-mono">97 MB</text>
+                <text x="10" y="80" class="svg-label">INT8 (4×)</text>
+                <rect x="150" y="64" width="118" height="22" fill="var(--amber)" opacity=".75"/>
+                <text x="276" y="80" class="svg-mono">~24 MB</text>
+                <text x="10" y="120" class="svg-label">Top-1% + INT8*</text>
+                <rect x="150" y="104" width="10" height="22" fill="var(--accent)"/>
+                <text x="168" y="120" class="svg-mono">~0.5–1 MB (indexসহ বাস্তবসম্মত)</text>
+                <text x="10" y="160" class="svg-label">DGC (পেপার)</text>
+                <rect x="150" y="144" width="4" height="22" fill="var(--accent)"/>
+                <text x="162" y="160" class="svg-mono">0.35 MB (270×+)</text>
+                <text x="150" y="200" class="svg-small">* Top-k-এর তাত্ত্বিক আকার ~0.24 MB; index overhead ধরে বাস্তব পরিসর দেখানো হয়েছে</text>
+                <text x="150" y="222" class="svg-small">মূল্য: একই accuracy-তে পৌঁছাতে সাধারণত কয়েকটি অতিরিক্ত রাউন্ড লাগে</text>
+              </g>
+            </svg>
+            <figcaption><b>চিত্র ৮.১।</b> অধ্যায় ২-এর সিমুলেটরে এই সংখ্যাগুলো বসিয়ে নিজের নেটওয়ার্কের মোট ট্র্যাফিক হিসাব করুন। উদাহরণ: 10 হাসপাতাল × 100 রাউন্ডে sync FedAvg-এর 20 GB ট্র্যাফিক Top-1%+INT8 দিয়ে নেমে আসে ~100–200 MB-তে — প্রায় <b>100× কম</b>।</figcaption>
+          </figure>
+
+          <h3>৮.২ Scheduling ও straggler mitigation</h3>
+          <ul>
+            <li><b>Tier-based grouping (TiFL):</b> একই গতির হাসপাতালদের এক tier-এ রেখে tier অনুযায়ী রাউন্ড চালানো।</li>
+            <li><b>Deadline-based rounds:</b> Nটির মধ্যে প্রথম Mটি এলে রাউন্ড বন্ধ — বাকিদের update পরের রাউন্ডে।</li>
+            <li><b>FedProx-এর variable work:</b> ধীর হাসপাতাল কম step করেও বৈধভাবে অংশ নেয় (অধ্যায় ২)।</li>
+            <li><b>Over-selection:</b> প্রয়োজনের 130% ডেকে প্রথম 100% নেওয়া।</li>
+          </ul>
+
+          <h3>৮.৩ Asynchronous FL — কারো জন্য অপেক্ষা নয়</h3>
+          <div class="formula">
+            <div class="f-main">w<sub>t+1</sub> = (1 − α<sub>t</sub>) · w<sub>t</sub> + α<sub>t</sub> · w<sub>new</sub></div>
+            <div class="f-note">FedAsync (Xie, Koyejo &amp; Gupta, arXiv:1903.03934, 2019): update এলেই সার্ভার সঙ্গে সঙ্গে মেশায়। α<sub>t</sub> staleness τ বাড়লে কমে (যেমন α ∝ 1/(1+τ)) — পুরনো update-এর ওজন কম। দ্রুত হাসপাতাল কখনো ধীরটির জন্য আটকায় না; মূল্য হলো stale update-এর noise।</div>
+          </div>
+          <p><b>FedBuff</b> (Nguyen et al., 2022) মাঝামাঝি পথ: Kটি async update buffer-এ জমিয়ে তারপর একবারে প্রয়োগ — এতে SecAgg-এর সঙ্গে সামঞ্জস্য ফিরে আসে (খাঁটি async + SecAgg মেলে না, কারণ SecAgg-এর প্রতি রাউন্ডে নির্দিষ্ট অংশগ্রহণকারী-সেট লাগে)।</p>
+
+          <h3>৮.৪ Hierarchical FL — স্তরে স্তরে aggregation</h3>
+          <figure>
+            <p class="fig-title">চিত্র ৮.২ — Hierarchical FL: হাসপাতাল → বিভাগ → জাতীয় সার্ভার</p>
+            <svg viewBox="0 0 720 260" role="img" aria-label="দুটি বিভাগীয় aggregator হয়ে জাতীয় সার্ভারে যাওয়া hierarchical কাঠামো">
+              <defs><marker id="arr8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+              <rect x="285" y="14" width="150" height="44" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+              <text x="360" y="41" text-anchor="middle" font-size="14" font-weight="700" class="svg-label">National Server</text>
+              <rect x="90" y="104" width="170" height="44" rx="9" fill="var(--paper)" stroke="var(--accent)"/>
+              <text x="175" y="131" text-anchor="middle" font-size="13.5" font-weight="700" class="svg-label">Edge: Dhaka Division</text>
+              <rect x="460" y="104" width="170" height="44" rx="9" fill="var(--paper)" stroke="var(--accent)"/>
+              <text x="545" y="131" text-anchor="middle" font-size="13.5" font-weight="700" class="svg-label">Edge: Khulna Division</text>
+              <line x1="240" y1="100" x2="320" y2="62" stroke="var(--accent)" stroke-width="1.7" marker-end="url(#arr8)"/>
+              <line x1="480" y1="100" x2="400" y2="62" stroke="var(--accent)" stroke-width="1.7" marker-end="url(#arr8)"/>
+              <g font-size="12">
+                <rect x="30" y="196" width="84" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="72" y="219" text-anchor="middle" class="svg-label">Hospital 1</text>
+                <rect x="128" y="196" width="84" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="170" y="219" text-anchor="middle" class="svg-label">Hospital 2</text>
+                <rect x="226" y="196" width="84" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="268" y="219" text-anchor="middle" class="svg-label">Hospital 3</text>
+                <rect x="420" y="196" width="84" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="462" y="219" text-anchor="middle" class="svg-label">Hospital 4</text>
+                <rect x="518" y="196" width="84" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="560" y="219" text-anchor="middle" class="svg-label">Hospital 5</text>
+                <rect x="616" y="196" width="84" height="36" rx="7" fill="var(--paper)" stroke="var(--line)"/><text x="658" y="219" text-anchor="middle" class="svg-label">Hospital 6</text>
+              </g>
+              <line x1="100" y1="194" x2="140" y2="152" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arr8)"/>
+              <line x1="268" y1="194" x2="215" y2="152" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arr8)"/>
+              <line x1="480" y1="194" x2="520" y2="152" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arr8)"/>
+              <line x1="640" y1="194" x2="580" y2="152" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arr8)"/>
+              <text x="360" y="252" text-anchor="middle" font-size="12.5" class="svg-small">জাতীয় সার্ভার প্রতি বিভাগ থেকে মাত্র ১টি update পায় — WAN ট্র্যাফিক ও বোঝা দুটোই কমে</text>
+            </svg>
+            <figcaption><b>চিত্র ৮.২।</b> প্রতিটি স্তর আগে স্থানীয়ভাবে গড় নেয়। Async-HFL (2023) ও Wang (arXiv:2206.00054) দুই স্তরেই asynchronous চালিয়ে state-of-the-art async FL-এর তুলনায় 1.08–1.31× দ্রুত wall-clock convergence ও 21.6% পর্যন্ত কম communication পেয়েছে (সেকেন্ডারি সারসংক্ষেপ)।</figcaption>
+          </figure>
+        </section>
+
+        <!-- ================= CH 9 ================= -->
+        <section class="chapter" id="ch9">
+          <div class="ch-head">
+            <span class="ch-num">অধ্যায় ০৯ · Chapter 9</span>
+            <h2>হেটেরোজেনাস (non-IID) ডেটায় robust মডেল <span class="en">— Heterogeneity</span></h2>
+          </div>
+          <p class="lede">বাস্তব হাসপাতালের ডেটা কখনোই IID নয়। এই heterogeneity-কে ভয় না পেয়ে প্রথমে <b>শ্রেণিবদ্ধ</b> করুন, তারপর প্রতিটি ধরনের জন্য সঠিক অস্ত্র বেছে নিন — কখনো global মডেলটাকেই শক্ত করা, কখনো প্রতিটি হাসপাতালের জন্য personalized মডেল।</p>
+
+          <h3>৯.১ চার ধরনের skew</h3>
+          <div class="table-wrap">
+          <table>
+            <tr><th>ধরন</th><th>কী আলাদা</th><th>হাসপাতালের উদাহরণ</th></tr>
+            <tr><td><b>Label skew</b></td><td>P(y) আলাদা</td><td>এক হাসপাতালে যক্ষ্মা বেশি, আরেকটায় নিউমোনিয়া। Benchmark-এ Dirichlet α দিয়ে মাপা হয়: α → ∞ মানে IID, <b>α = 0.1 মানে তীব্র non-IID</b> (প্রচলিত benchmark অনুশীলন)।</td></tr>
+            <tr><td><b>Feature skew</b></td><td>P(x|y) আলাদা</td><td>একই রোগ, কিন্তু MRI 1.5T বনাম 3T, ভিন্ন নির্মাতার X-ray মেশিন।</td></tr>
+            <tr><td><b>Quantity skew</b></td><td>n<sub>k</sub> আলাদা</td><td>Tertiary হাসপাতালে 50,000 scan, জেলা হাসপাতালে 500 — 100× পার্থক্য; FedAvg-এর n<sub>k</sub>/n ওজনে বড়টি আধিপত্য করে।</td></tr>
+            <tr><td><b>Concept drift</b></td><td>সময়/স্থানভেদে সম্পর্ক বদলায়</td><td>রোগের prevalence ও চিকিৎসা-protocol সময়ের সঙ্গে বদলায়।</td></tr>
+          </table>
+          </div>
+
+          <figure>
+            <p class="fig-title">চিত্র ৯.১ — Dirichlet α: label বণ্টন কতটা অসম (৩টি class, ধারণাগত চিত্র)</p>
+            <svg viewBox="0 0 720 250" role="img" aria-label="alpha বড় হলে বণ্টন সমান, ছোট হলে এক class-এ কেন্দ্রীভূত">
+              <g font-size="12.5">
+                <text x="20" y="30" font-weight="700" class="svg-label">α = 10 (≈ IID)</text>
+                <rect x="20" y="40" width="180" height="18" fill="var(--accent)"/><text x="208" y="55" class="svg-mono">~34%</text>
+                <rect x="20" y="64" width="175" height="18" fill="var(--accent)" opacity=".7"/><text x="203" y="79" class="svg-mono">~33%</text>
+                <rect x="20" y="88" width="172" height="18" fill="var(--accent)" opacity=".45"/><text x="200" y="103" class="svg-mono">~33%</text>
+                <text x="290" y="30" font-weight="700" class="svg-label">α = 0.5</text>
+                <rect x="290" y="40" width="240" height="18" fill="var(--amber)"/><text x="538" y="55" class="svg-mono">~55%</text>
+                <rect x="290" y="64" width="130" height="18" fill="var(--amber)" opacity=".7"/><text x="428" y="79" class="svg-mono">~30%</text>
+                <rect x="290" y="88" width="65" height="18" fill="var(--amber)" opacity=".45"/><text x="363" y="103" class="svg-mono">~15%</text>
+                <text x="20" y="150" font-weight="700" class="svg-label">α = 0.1 (তীব্র non-IID)</text>
+                <rect x="20" y="160" width="330" height="18" fill="var(--red)"/><text x="358" y="175" class="svg-mono">~85%</text>
+                <rect x="20" y="184" width="40" height="18" fill="var(--red)" opacity=".7"/><text x="68" y="199" class="svg-mono">~10%</text>
+                <rect x="20" y="208" width="20" height="18" fill="var(--red)" opacity=".45"/><text x="48" y="223" class="svg-mono">~5%</text>
+                <text x="470" y="175" class="svg-small">একটি হাসপাতালে প্রায় একটিই</text>
+                <text x="470" y="195" class="svg-small">রোগের class — FedAvg এখানে</text>
+                <text x="470" y="215" class="svg-small">সবচেয়ে বেশি কষ্ট পায়</text>
+              </g>
+            </svg>
+            <figcaption><b>চিত্র ৯.১।</b> নিজের হাসপাতাল-নেটওয়ার্কের label বণ্টন মেপে α-এর সঙ্গে তুলনা করুন — কোন পদ্ধতি লাগবে তার প্রথম ইঙ্গিত এখানেই।</figcaption>
+          </figure>
+
+          <h3>৯.২ প্রথম সারির প্রতিরক্ষা (global মডেলের জন্য)</h3>
+          <p>অধ্যায় ২-এর FedProx, SCAFFOLD, FedNova — সবই আসলে heterogeneity-মোকাবিলার হাতিয়ার। এছাড়া <b>robust aggregation</b> (অধ্যায় ৩) শুধু আক্রমণ নয়, চরম বণ্টনের হাসপাতালের অনিয়ন্ত্রিত প্রভাবও কমায়। আর মূল্যায়নে অবশ্যই <b>worst-hospital</b> মেট্রিক দেখুন (অধ্যায় ১২)।</p>
+
+          <h3>৯.৩ Personalized FL — একটি মডেল সবার জন্য নয়</h3>
+          <div class="paper-ref">
+            <p class="pr-title">pFedMe — Personalized FL with Moreau Envelopes</p>
+            <p class="pr-cite">Dinh, Tran &amp; Nguyen · NeurIPS 2020 · arXiv:2006.08848</p>
+            <p>প্রতিটি ক্লায়েন্ট নিজের personalized model θ<sub>i</sub> রাখে, যা global w-এর কাছাকাছি থাকে:</p>
+            <div class="formula" style="margin:10px 0 4px"><div class="f-main">min<sub>θ<sub>i</sub></sub> F<sub>i</sub>(θ<sub>i</sub>) + (λ/2)·‖θ<sub>i</sub> − w‖²</div></div>
+            <p>Global model এখানে একটি meta-model — দ্রুত local adaptation-এর ভিত্তি। Non-IID benchmark-এ FedAvg-এর উপর শক্তিশালী লাভের কথা বলা হয়েছে (সেকেন্ডারি সারসংক্ষেপ)।</p>
+          </div>
+          <div class="paper-ref">
+            <p class="pr-title">Ditto — Fair and Robust FL Through Personalization</p>
+            <p class="pr-cite">Li, Hu, Beirami &amp; Smith · ICML 2021 · arXiv:2011.02856</p>
+            <p>Global model (FedAvg) ও personal model যুগপৎ শেখে: min F<sub>i</sub>(w<sub>i</sub>) + (λ/2)·‖w<sub>i</sub> − w<sub>global</sub>‖²। Personalization শুধু accuracy নয়, <b>fairness (worst-hospital performance)</b> ও poisoning-robustness-ও বাড়ায় — personal model global-এর কাছে তখনই থাকে যখন তা উপকারী (সেকেন্ডারি সারসংক্ষেপ)।</p>
+          </div>
+          <div class="paper-ref">
+            <p class="pr-title">FedPer — Personalization Layers</p>
+            <p class="pr-cite">Arivazhagan, Aggarwal, Singh &amp; Choudhary · arXiv:1912.00818, 2019</p>
+            <p>সবচেয়ে সরল ও সস্তা কৌশল: নিচের layer গুলো (feature extractor) global, উপরের classification layer প্রতিটি হাসপাতালের নিজের। হাসপাতালের জন্য প্রায়ই এটাই personalization-এর সেরা প্রথম ধাপ।</p>
+          </div>
+          <div class="paper-ref">
+            <p class="pr-title">Clustered FL</p>
+            <p class="pr-cite">Sattler, Müller &amp; Samek, arXiv:1910.01991, 2019 · Ghosh et al. (IFCA), NeurIPS 2020</p>
+            <p>একই ধরনের ডেটাওয়ালা হাসপাতালদের cluster করে প্রতি cluster-এ একটি মডেল — যেমন Siemens scanner-ওয়ালা হাসপাতালদের একটি, GE-ওয়ালাদের আরেকটি। সাদৃশ্য মাপা হয় gradient/loss similarity বা KL divergence দিয়ে।</p>
+          </div>
+
+          <div class="box example">
+            <p class="box-title">✎ সংখ্যার উদাহরণ: personalization কতটা ফেরায়</p>
+            <p>5টি হাসপাতাল, প্রতিটিতে 10টি disease class-এর মাত্র 2টি করে (2-shards সেটিং)। OCT স্টাডির (অধ্যায় ২) অনুরূপ প্যাটার্নে: IID-তে ~98.9% থেকে FedAvg নেমে আসে ~87%-এ; FedProx ফেরায় ~3.4 point (90.6%)। Personalization (FedPer/Ditto) স্থানীয়ভাবে আরও কয়েক point ফেরাতে পারে বলে সাধারণ প্রত্যাশা — <b>তবে সতর্কতা:</b> personalized accuracy মাপা হয় প্রতি হাসপাতালে আলাদাভাবে; personalization চালু থাকলে global model-এর accuracy আর সঠিক মাপক নয়।</p>
+          </div>
+
+          <h3>৯.৪ Domain generalization — অদেখা হাসপাতালে যাচাই</h3>
+          <p>প্রশিক্ষণে হাসপাতালগুলোকে পালা করে বাইরে রেখে (leave-one-hospital-out) যাচাই করুন এবং গড় নয়, <b>সবচেয়ে খারাপ হাসপাতালের</b> AUROC রিপোর্ট করুন। ঢাকার বড় হাসপাতালে 0.95 আর জেলা হাসপাতালে 0.70 পাওয়া মডেল deploy-যোগ্য নয় — যতই গড় ভালো হোক। <span class="mono">(সাধারণ অনুশীলন)</span></p>
+        </section>
+
+        <!-- ================= CH 10 ================= -->
+        <section class="chapter" id="ch10">
+          <div class="ch-head">
+            <span class="ch-num">অধ্যায় ১০ · Chapter 10</span>
+            <h2>কম-রিসোর্স হাসপাতালে FL <span class="en">— যেখানে ভালো কম্পিউটার নেই</span></h2>
+          </div>
+          <p class="lede">জেলা পর্যায়ের অনেক হাসপাতালে GPU তো দূরের কথা, নির্ভরযোগ্য বিদ্যুৎ আর দ্রুত ইন্টারনেটও নেই। ভালো খবর: সঠিক নকশা হলে FL সেখানেও চলে — কারণ ভারী কাজটা ভাগ হয়ে যায় অনেক হাসপাতাল আর অনেক রাউন্ডের মধ্যে। এই অধ্যায়টি পুরোপুরি ব্যবহারিক।</p>
+
+          <h3>১০.১ যা সত্যিই কাজ করে</h3>
+          <ul>
+            <li><b>CPU-only training ছোট মডেলে সম্ভব।</b> MobileNet-ধাঁচের মডেল Raspberry Pi-র CPU-তে শেখে ধীরে (শত শত ছবির epoch-এ মিনিট, সেকেন্ড নয়) — তাই রেসিপি হলো: <b>কম local epoch (E = 1–2), ছোট batch, আর বাকি কাজ ফেডারেশনের উপর</b> (অনেক হাসপাতাল × অনেক রাউন্ড)।</li>
+            <li><b>Split learning সবচেয়ে উপযুক্ত</b> (অধ্যায় ৭.৫): হাসপাতাল শুধু প্রথম কয়েকটি layer চালায়, ভারী অংশ সার্ভারে। পাঠাতে হয় প্রতি নমুনার activation — মডেল নয়।</li>
+            <li><b>Offline / asynchronous update:</b> ইন্টারনেট অনিয়মিত হলে হাসপাতাল স্থানীয়ভাবে train করে update জমিয়ে রাখে; সংযোগ ফিরলেই upload (FedAsync/FedBuff, অধ্যায় ৮)। রাউন্ড সংজ্ঞায়িত হয় সময়-জানালা দিয়ে — যেমন প্রতি রাতে sync — সবার জন্য অপেক্ষা করে নয়।</li>
+          </ul>
+
+          <div class="paper-ref">
+            <p class="pr-title">Raspberry Pi 4-এ Flower FL-এর পরিমাপ</p>
+            <p class="pr-cite">Jithish et al. · JATIT 2025 (Flower + TensorFlow, Raspberry Pi 4)</p>
+            <p>সবচেয়ে ভারী FL মডেলটি Pi 4-এ (4 GB RAM, Cortex-A72 quad-core) ব্যবহার করেছে ~31% memory, 88% CPU এবং <b>5.19 W</b> বিদ্যুৎ। এটি ওই পেপারের পরিমাপ — সর্বজনীন ধ্রুবক নয়, তবে ক্রম-মাত্রা (order of magnitude) বোঝার জন্য যথেষ্ট। <span class="mono">(পেপার)</span></p>
+          </div>
+
+          <h3>১০.২ Framework বাছাই</h3>
+          <div class="table-wrap">
+          <table>
+            <tr><th>Framework</th><th>বৈশিষ্ট্য</th><th>কার জন্য</th></tr>
+            <tr><td><b>Flower (flwr)</b></td><td>Framework-agnostic (PyTorch/TF/JAX/scikit-learn), gRPC; Android/iOS/Raspberry Pi-তে চলে; v1.10 থেকে SuperLink/SuperNode কাঠামো</td><td><b>হাসপাতাল-pilot-এর সেরা প্রথম পছন্দ</b></td></tr>
+            <tr><td><b>FedML</b></td><td>MLOps-কেন্দ্রিক, edge/IoT জোর, managed cloud বিকল্প</td><td>Production pipeline চাইলে</td></tr>
+            <tr><td><b>TensorFlow Federated</b></td><td>Google-এর research framework; FedAvg/FedSGD built-in</td><td>Algorithm গবেষণা; শুধু TensorFlow, শেখার বক্ররেখা খাড়া</td></tr>
+            <tr><td><b>NVIDIA FLARE / PySyft / FATE</b></td><td>Production/healthcare-মুখী কিন্তু ভারী ও GPU-কেন্দ্রিক</td><td>সম্পূর্ণতার জন্য উল্লেখ; প্রথম low-resource pilot-এর জন্য নয়</td></tr>
+          </table>
+          </div>
+
+          <h3>১০.৩ খরচের হিসাব — নিজে করে দেখুন</h3>
+          <div class="box warn">
+            <p class="box-title">⚠ দাম সম্পর্কে সতর্কতা</p>
+            <p>এই বইয়ের গবেষণায় বাংলাদেশে Raspberry Pi-র বর্তমান খুচরা দাম যাচাই করা যায়নি — তাই এখানে কোনো টাকার দাম দাবি করা হচ্ছে না। নিচে <b>হিসাবের ছাঁচ (template)</b> দেওয়া হলো; স্থানীয় দাম বসিয়ে নিজে হিসাব করুন।</p>
+          </div>
+          <ul>
+            <li><b>বিদ্যুৎ:</b> Pi 4 ~5 W হারে 24 ঘণ্টা চললে মাসে 5 × 24 × 30 / 1000 = <b>3.6 kWh</b>। স্থানীয় ট্যারিফে এটি মাসে কয়েক দশ টাকা মাত্র — GPU server-এর তুলনায় নগণ্য।</li>
+            <li><b>হার্ডওয়্যার (অনুমান, 2026 — স্থানীয়ভাবে যাচাই করুন):</b> একটি Pi 4/5 সেট (board + power supply + microSD + case) মোটামুটি BDT 8,000–15,000-এর ক্রমের। তবে বেশিরভাগ হাসপাতালেই বিদ্যমান desktop PC-টিকেই FL client হিসেবে ব্যবহার করা যায় — তখন অতিরিক্ত হার্ডওয়্যার খরচ ≈ BDT 0। 10-হাসপাতালের pilot-এ নতুন কেনা লাগলেও মোট ~BDT 1–1.5 লাখের ক্রম।</li>
+            <li><b>Bandwidth:</b> অধ্যায় ৮-এর compressed হিসাবে প্রতি হাসপাতালের 100 রাউন্ডে মোট ~100–200 MB। 10 Mbps লাইনে 100 KB update উঠতে 1 সেকেন্ডেরও কম লাগে; 1 Mbps-এও ~1 সেকেন্ড। <b>বোতল-ঘাড় গতিতে নয়, নির্ভরযোগ্যতায় (reliability)।</b></li>
+          </ul>
+          <div class="box example">
+            <p class="box-title">✎ সংখ্যার উদাহরণ: একটি জেলা হাসপাতালের এক রাত</p>
+            <p>500টি chest X-ray, MobileNetV2, E = 1, batch 16 → প্রতি রাউন্ডে ~31 step। Pi 4 CPU-তে step-প্রতি ~2 s ধরলে (দৃষ্টান্তমূলক, হার্ডওয়্যার-নির্ভর) প্রতি রাউন্ডে ~1 মিনিট training — রাতে একবার। 100 রাতে হাসপাতালটি মোট ~100 মিনিট compute দিয়েই 100 রাউন্ডে অবদান রাখে। <b>শিক্ষা: FL-এ "ভালো কম্পিউটার" লাগে না; লাগে ধারাবাহিকতা।</b> (সময়টি দৃষ্টান্তমূলক — আসল ডিভাইসে মেপে নিন।)</p>
+          </div>
+
+          <figure>
+            <p class="fig-title">চিত্র ১০.১ — কম-রিসোর্স হাসপাতালের রেসিপি: কোন কৌশল কোন ঘাটতি পূরণ করে</p>
+            <svg viewBox="0 0 720 230" role="img" aria-label="ঘাটতি ও সমাধানের মিল: GPU নেই split learning, ইন্টারনেট ধীর compression ও async, বিদ্যুৎ কম ছোট মডেল">
+              <g font-size="13.5">
+                <rect x="20" y="24" width="200" height="48" rx="8" fill="var(--red-soft)" stroke="var(--red)"/>
+                <text x="120" y="53" text-anchor="middle" font-weight="700" class="svg-label">GPU নেই / CPU দুর্বল</text>
+                <rect x="20" y="92" width="200" height="48" rx="8" fill="var(--red-soft)" stroke="var(--red)"/>
+                <text x="120" y="121" text-anchor="middle" font-weight="700" class="svg-label">ইন্টারনেট ধীর / অনিয়মিত</text>
+                <rect x="20" y="160" width="200" height="48" rx="8" fill="var(--red-soft)" stroke="var(--red)"/>
+                <text x="120" y="189" text-anchor="middle" font-weight="700" class="svg-label">বিদ্যুৎ সীমিত</text>
+                <line x1="222" y1="48" x2="290" y2="48" stroke="var(--accent)" stroke-width="1.8"/>
+                <line x1="222" y1="116" x2="290" y2="116" stroke="var(--accent)" stroke-width="1.8"/>
+                <line x1="222" y1="184" x2="290" y2="184" stroke="var(--accent)" stroke-width="1.8"/>
+                <rect x="292" y="24" width="408" height="48" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+                <text x="496" y="45" text-anchor="middle" font-weight="700" class="svg-label">Split learning + MobileNet + E = 1–2</text>
+                <text x="496" y="64" text-anchor="middle" font-size="12" class="svg-small">ভারী অংশ সার্ভারে; স্থানীয়ভাবে শুধু হালকা layer</text>
+                <rect x="292" y="92" width="408" height="48" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+                <text x="496" y="113" text-anchor="middle" font-weight="700" class="svg-label">Top-k compression + FedAsync/FedBuff</text>
+                <text x="496" y="132" text-anchor="middle" font-size="12" class="svg-small">update ছোট; সংযোগ এলে পাঠানো যায়, রাতের sync</text>
+                <rect x="292" y="160" width="408" height="48" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+                <text x="496" y="181" text-anchor="middle" font-weight="700" class="svg-label">TinyML/INT8 মডেল (~5 W, Pi-শ্রেণির ডিভাইস)</text>
+                <text x="496" y="200" text-anchor="middle" font-size="12" class="svg-small">মাসে ~3.6 kWh — বিদ্যুৎ-বিল প্রায় অদৃশ্য</text>
+              </g>
+            </svg>
+            <figcaption><b>চিত্র ১০.১।</b> তিনটি ঘাটতির তিনটি আলাদা সমাধান — কোনো একটিমাত্র কৌশল সব সমস্যার উত্তর নয়।</figcaption>
+          </figure>
+        </section>
+
+        <!-- ================= CH 11 ================= -->
+        <section class="chapter" id="ch11">
+          <div class="ch-head">
+            <span class="ch-num">অধ্যায় ১১ · Chapter 11</span>
+            <h2>নতুন দিগন্ত: ২০২৪–২০২৬ <span class="en">— Emerging Directions</span></h2>
+          </div>
+          <p class="lede">FL এখন আর শুধু ছোট classifier-এর খেলা নয়। Foundation model-এর যুগে প্রশ্ন বদলেছে: বিলিয়ন-parameter মডেল কীভাবে federated পদ্ধতিতে fine-tune করা যায়, আর আইনের দাবিতে মডেলকে শেখা জিনিস "ভুলিয়ে" দেওয়া যায় কীভাবে?</p>
+
+          <h3>১১.১ Federated foundation models ও LoRA</h3>
+          <div class="formula">
+            <div class="f-main">W = W<sub>0</sub> + B·A, &nbsp; যেখানে rank r ≪ min(d, k)</div>
+            <div class="f-note">LoRA (Hu et al., ICLR 2022, arXiv:2106.09685): মূল weight W₀ freeze করে শুধু ছোট দুটি matrix A, B শেখা হয়। GPT-3 175B-তে trainable parameter <b>10,000× কম</b>, GPU memory ~3× কম, checkpoint 350 GB → 35 MB (r = 4) — এবং inference-এ বাড়তি latency নেই, কারণ adapter মূল weight-এ merge হয়ে যায়। <span style="font-style:normal">(পেপার)</span></div>
+          </div>
+          <p><b>FedLoRA</b>-তে শুধু ছোট A, B matrix গুলোই যাতায়াত করে — এটাই federated LLM fine-tuning-কে সাশ্রয়ী করে (Yang et al., "Federated Low-Rank Adaptation for Foundation Models: A Survey", IJCAI 2025)।</p>
+          <div class="box danger">
+            <p class="box-title">✕ Aggregation ফাঁদ — পণ্যের গড় ≠ গড়ের পণ্য</p>
+            <p>ক্লায়েন্টদের A ও B আলাদাভাবে গড় করলে তা ΔW = BA-গুলোর গড়ের সমান হয় না: avg(A)·avg(B) ≠ avg(BA)। তাই naive FedAvg + LoRA accuracy হারায়; FLoRA/FLoRA-NA-ধাঁচের পদ্ধতি এই ভুল সংশোধন করে। HierFedLoRA (Liu et al., 2025, arXiv:2412.20004) hierarchical near-IID grouping + adaptive aggregation frequency দিয়ে baseline-এর উপর +1.6–4.2% accuracy ও ≥2.1× দ্রুত fine-tuning দাবি করেছে (সেকেন্ডারি সারসংক্ষেপ)।</p>
+          </div>
+          <p><b>QLoRA</b> (Dettmers et al., NeurIPS 2023, arXiv:2305.14314): 4-bit NF4-quantized base + LoRA — একটি মাত্র 48 GB GPU-তে 65B মডেল fine-tune করা যায়। যেই হাসপাতালের <i>একটিমাত্র</i> GPU আছে, তার জন্য প্রাসঙ্গিক।</p>
+
+          <h3>১১.২ Federated Unlearning — "ভুলে যাওয়ার অধিকার" প্রযুক্তিতে</h3>
+          <p>GDPR-এর right to erasure: একটি হাসপাতাল ফেডারেশন ছাড়লে বা একজন রোগী সম্মতি প্রত্যাহার করলে মডেলকে সেই ডেটা "ভুলতে" হবে। Scratch থেকে retrain করাই gold standard, কিন্তু ব্যয়বহুল।</p>
+          <div class="paper-ref">
+            <p class="pr-title">Federated Unlearning: A Survey on Methods, Design Guidelines, and Evaluation Metrics</p>
+            <p class="pr-cite">Romandini et al. · IEEE Trans. Neural Networks &amp; Learning Systems, 2025 · DOI: 10.1109/TNNLS.2024.3478334 · arXiv:2401.05146</p>
+            <p>পদ্ধতির taxonomy (retraining-based, gradient-ascent/negative-gradient, parameter-scrubbing) এবং মূল্যায়ন: ভুলে যাওয়া কতটা সম্পূর্ণ (ভুলে-যাওয়া ডেটায় membership-inference AUC ~0.5-এ, অর্থাৎ random-এ নামা উচিত), বাকি accuracy কতটা টিকে থাকে, এবং যাচাই (verification)।</p>
+          </div>
+          <div class="paper-ref">
+            <p class="pr-title">SoK: Challenges and Opportunities in Federated Unlearning</p>
+            <p class="pr-cite">Jeong, Ma &amp; Houmansadr · arXiv:2403.02437, 2024</p>
+            <p>খোলা সমস্যা: একটি হাসপাতাল কীভাবে <i>প্রমাণ</i> করবে যে সে ভুলেছে? এক হাসপাতালের unlearning অন্যদের ক্ষতি করতে পারে (fairness); non-IID ডেটায় জটিলতা আরও বেশি। নির্দিষ্ট পদ্ধতির উদাহরণ: SIFU (Fraboni et al., AISTATS 2024), FATS (Tao et al., VLDB 2024)।</p>
+          </div>
+
+          <h3>১১.৩ Vertical FL — একই রোগী, আলাদা তথ্য</h3>
+          <p>এতক্ষণ ছিল <b>horizontal</b> FL (একই feature, আলাদা রোগী)। <b>Vertical FL</b>-এ একই রোগীদের সম্পর্কে আলাদা আলাদা feature থাকে আলাদা প্রতিষ্ঠানে — Hospital A-র কাছে lab result, Hospital B-র কাছে imaging। প্রথম ধাপ হলো entity alignment (private set intersection দিয়ে গোপনীয়তা রক্ষা করে মিল খোঁজা); training-এর স্বাভাবিক পদ্ধতি split learning (অধ্যায় ৭.৫)। রেফারেন্স: Liu et al., "Vertical Federated Learning: Concepts, Advances, and Challenges", IEEE Trans. Knowledge &amp; Data Engineering, 2024, 36(7)।</p>
+
+          <h3>১১.৪ Federated Self-Supervised Learning</h3>
+          <p>চিকিৎসা-ডেটায় label দুর্লভ, কাঁচা ডেটা প্রচুর। Federated পদ্ধতিতে unlabelled ডেটায় self-supervised pre-training (যেমন X-ray-তে masked image modelling) করে তারপর অল্প label দিয়ে fine-tune — এই দিকটি দ্রুত বাড়ছে। (এই গবেষণায় এর কোনো একক benchmark সংখ্যা যাচাই করা হয়নি, তাই এখানে শুধু দিকনির্দেশ হিসেবে উল্লেখ করা হলো।)</p>
+
+          <h3>১১.৫ Trustworthy ও Explainable FL</h3>
+          <p>Deploy-যোগ্য federated মডেলের শর্ত: প্রতি হাসপাতালে আলাদা calibration (অধ্যায় ১২), uncertainty প্রকাশের ক্ষমতা, blockchain audit trail (অধ্যায় ৪) এবং স্থানীয়ভাবে হিসাব করা ব্যাখ্যা (SHAP/attention)। যেই মডেল বলতে পারে না "এই scanner-ধরনের ছবিতে আমি অনিশ্চিত", সেটি ক্লিনিকে বসানো উচিত নয়।</p>
+        </section>
+
+        <!-- ================= CH 12 ================= -->
+        <section class="chapter" id="ch12">
+          <div class="ch-head">
+            <span class="ch-num">অধ্যায় ১২ · Chapter 12</span>
+            <h2>মূল্যায়ন, মেট্রিক্স ও নিয়মকানুন <span class="en">— Evaluation &amp; Regulation</span></h2>
+          </div>
+          <p class="lede">শেষ অধ্যায়ে দুটি প্রশ্ন: মডেলটি ভালো কিনা কীভাবে বুঝবেন — শুধু accuracy দিয়ে নয়; আর আইনের চোখে এই পুরো ব্যবস্থাটি কোথায় দাঁড়িয়ে।</p>
+
+          <h3>১২.১ মেট্রিক্স: কোনটি কখন</h3>
+          <div class="table-wrap">
+          <table>
+            <tr><th>মেট্রিক</th><th>সংজ্ঞা / অর্থ</th><th>কখন অপরিহার্য</th></tr>
+            <tr><td><b>AUROC</b></td><td>এলোমেলোভাবে বাছাই করা একটি positive case একটি negative-এর চেয়ে বেশি score পাওয়ার সম্ভাবনা। 0.5 = random, 1.0 = নিখুঁত।</td><td>সবসময় — তবে pooled নয়, <b>প্রতি হাসপাতালে আলাদা</b> করে রিপোর্ট করুন।</td></tr>
+            <tr><td><b>AUPRC</b></td><td>Precision–Recall curve-এর নিচের ক্ষেত্রফল।</td><td>Positive বিরল হলে (যেমন 2% cancer prevalence) — AUROC ভালো দেখালেও precision ভয়াবহ হতে পারে।</td></tr>
+            <tr><td><b>ECE</b></td><td>Expected Calibration Error: Σ<sub>m</sub> (|B<sub>m</sub>|/n)·|acc(B<sub>m</sub>) − conf(B<sub>m</sub>)| — "90% আত্মবিশ্বাস" মানে সত্যিই 90% সময় ঠিক কিনা।</td><td>চিকিৎসায় অত্যন্ত জরুরি: AUROC 0.95 অথচ ECE 0.20 ওয়ালা মডেল বিপজ্জনকভাবে overconfident।</td></tr>
+            <tr><td><b>Brier score</b></td><td>পূর্বাভাস-probability ও প্রকৃত ফলাফল (0/1)-এর mean squared error। 0 = নিখুঁত, কম = ভালো।</td><td>Calibration + discrimination একসঙ্গে মাপতে।</td></tr>
+          </table>
+          </div>
+          <div class="box example">
+            <p class="box-title">✎ সংখ্যার উদাহরণ: ECE হাতে-কলমে</p>
+            <p>একটি মডেল 100 জন রোগীর জন্য pneumonia-র probability দিল 0.9, কিন্তু সত্যিকারে মাত্র 70 জনের pneumonia আছে। ওই confidence-bin-এ calibration error = |0.70 − 0.90| = <b>0.20</b>। ওই bin-এ সব রোগীর অর্ধেক থাকলে ECE-তে তার অবদান 0.10। অর্থাৎ মডেলটি overconfident — ক্লিনিকে ব্যবহারের আগে Platt scaling / temperature scaling দিয়ে recalibrate করা আবশ্যক।</p>
+          </div>
+          <p><b>নিয়ম হিসেবে মনে রাখুন:</b> প্রতি মেট্রিক রিপোর্ট করুন (ক) pooled, (খ) প্রতি হাসপাতালে, (গ) worst-hospital, (ঘ) subgroup অনুযায়ী (sex, age, baseline severity) — এবং calibration ছাড়া কোনো probability-ভিত্তিক সিদ্ধান্ত নয়।</p>
+
+          <h3>১২.২ নিয়মকানুন: GDPR, HIPAA ও বাংলাদেশ</h3>
+          <ul>
+            <li><b>GDPR (EU, 2018):</b> স্বাস্থ্য-ডেটা "special category" — explicit consent বা Article 9-এর অন্য ভিত্তি লাগে; data minimisation, purpose limitation, right to erasure প্রযোজ্য। FL সাহায্য করে (ডেটা স্থানীয় থাকে), কিন্তু <b>স্বয়ংক্রিয়ভাবে GDPR-compliant করে না</b> — model update থেকে কাউকে শনাক্ত করা গেলে সেটিও personal data।</li>
+            <li><b>HIPAA (US):</b> Protected Health Information নিয়ে কাজে Business Associate Agreement এবং de-identification / expert-determination বিশ্লেষণ লাগে।</li>
+          </ul>
+          <div class="box warn">
+            <p class="box-title">⚠ বাংলাদেশের আইন — প্রকাশের আগে আইনজীবীর যাচাই আবশ্যক</p>
+            <p>এই বইয়ের গবেষণাকালে (নভেম্বর ২০২৬) বাংলাদেশের ডেটা-সুরক্ষা আইনের অবস্থা <b>রূপান্তরকালীন ও পরস্পরবিরোধী সূত্রে</b> পাওয়া গেছে: ICT Act 2006 + Cyber Security Act 2023 কাঠামোতে কোনো পূর্ণাঙ্গ data-protection আইন ছিল না (Chambers, 2026 guide); জুলাই 2025-এ একটি খসড়া Personal Data Protection Ordinance মন্ত্রিসভায় উপস্থাপিত হয় (GDPR-ধাঁচের consent, erasure-এর অধিকার, "data mirroring" — অন্তত একটি কপি বাংলাদেশে রাখা — এবং বিদেশি কোম্পানির জন্য global turnover-এর 5% পর্যন্ত জরিমানার কথা সেকেন্ডারি প্রতিবেদনে এসেছে); আবার একটি সেকেন্ডারি আইনি guide দাবি করেছে Personal Data Protection Act, 2026 (Act No. 63 of 2026) 10 April 2026-এ পাস হয়েছে। <b>এই সূত্রগুলো পরস্পরবিরোধী এবং কোনোটিই মূল gazette থেকে যাচাই করা যায়নি।</b> বইটি ছাপানোর আগে বর্তমান gazette দেখে বাংলাদেশি আইনজীবীর পর্যালোচনা নিন। এছাড়া early 2026 পর্যন্ত বাংলাদেশে আলাদা AI/health-AI আইন ছিল না (সেকেন্ডারি AI-policy tracker)।</p>
+          </div>
+
+          <h3>১২.৩ শেষ কথা: একটি বাস্তবসম্মত রেসিপি</h3>
+          <div class="box plain">
+            <p class="box-title">✓ ১০-হাসপাতালের pilot-এর জন্য প্রস্তাবিত স্তূপ (stack)</p>
+            <ul style="margin-bottom:0">
+              <li><b>Algorithm:</b> FedAvg baseline → FedProx (μ = 0.1 থেকে শুরু) → দরকারে FedAdam server optimizer</li>
+              <li><b>Model:</b> MobileNetV2 / EfficientNet-Lite, INT8 quantization; জেলা হাসপাতালে split learning</li>
+              <li><b>Privacy:</b> SecAgg + DP (ε ≈ 2–8, Rényi accountant দিয়ে হিসাব) + norm clipping</li>
+              <li><b>Security:</b> ML-DSA signature প্রতিটি update-এ (hybrid migration পরিকল্পনাসহ), robust aggregation (Trimmed Mean), permissioned blockchain-এ শুধু hash দিয়ে audit trail</li>
+              <li><b>System:</b> Flower framework, Top-k compression, রাতের async sync (FedBuff), hierarchical aggregation বিভাগ অনুযায়ী</li>
+              <li><b>Evaluation:</b> leave-one-hospital-out, প্রতি হাসপাতালে AUROC/AUPRC/ECE/Brier, worst-hospital রিপোর্ট বাধ্যতামূলক</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================= REFERENCES ================= -->
+        <section class="chapter" id="refs">
+          <div class="ch-head">
+            <span class="ch-num">পরিশিষ্ট · Appendix</span>
+            <h2>তথ্যসূত্র <span class="en">— References</span></h2>
+          </div>
+          <p>নিচের প্রতিটি সূত্র এই বইয়ের গবেষণায় (নভেম্বর ২০২৬) web index/search থেকে পড়া হয়েছে। যেসব সংখ্যা preprint বা সেকেন্ডারি সারসংক্ষেপ থেকে এসেছে, মূল অধ্যায়ে তা চিহ্নিত করা আছে — প্রকাশের আগে মূল PDF থেকে পুনঃযাচাই করুন।</p>
+          <ol class="refs">
+            <li>McMahan, B., Moore, E., Ramage, D., Hampson, S., &amp; Agüera y Arcas, B. (2017). Communication-Efficient Learning of Deep Networks from Decentralized Data. <i>AISTATS</i>. <a href="https://arxiv.org/abs/1602.05629">arXiv:1602.05629</a></li>
+            <li>Li, T., Sahu, A. K., Zaheer, M., Sanjabi, M., Talwalkar, A., &amp; Smith, V. (2020). Federated Optimization in Heterogeneous Networks (FedProx). <i>MLSys</i>. <a href="https://arxiv.org/abs/1812.06127">arXiv:1812.06127</a></li>
+            <li>Karimireddy, S. P., Kale, S., Mohri, M., Reddi, S., Stich, S., &amp; Suresh, A. T. (2020). SCAFFOLD: Stochastic Controlled Averaging for Federated Learning. <i>ICML</i>, PMLR 119:5132–5143. <a href="https://proceedings.mlr.press/v119/karimireddy20a.html">proceedings.mlr.press</a></li>
+            <li>Wang, J., Liu, Q., Liang, H., Joshi, G., &amp; Poor, H. V. (2020). Tackling the Objective Inconsistency Problem in Heterogeneous Federated Optimization (FedNova). <i>NeurIPS</i>.</li>
+            <li>Reddi, S., Charles, Z., Zaheer, M., Garrett, Z., Rush, K., Konečný, J., Kumar, S., &amp; McMahan, H. B. (2021). Adaptive Federated Optimization. <i>ICLR</i>. <a href="https://arxiv.org/abs/2003.00295">arXiv:2003.00295</a></li>
+            <li>Lai, F., et al. (2021). Oort: Efficient Federated Learning via Guided Participant Selection. <i>OSDI</i>, pp. 19–35.</li>
+            <li>Abadi, M., Chu, A., Goodfellow, I., McMahan, H. B., Mironov, I., Talwar, K., &amp; Zhang, L. (2016). Deep Learning with Differential Privacy. <i>ACM CCS</i>. DOI: 10.1145/2976749.2978318. <a href="https://arxiv.org/abs/1607.00133">arXiv:1607.00133</a></li>
+            <li>Bonawitz, K., et al. (2017). Practical Secure Aggregation for Privacy-Preserving Machine Learning. <i>ACM CCS</i>.</li>
+            <li>Bell, J. H., et al. (2020). Secure Single-Server Aggregation with (Poly)Logarithmic Overhead (SecAgg+). <i>ACM CCS</i>.</li>
+            <li>Zhu, L., Liu, Z., &amp; Han, S. (2019). Deep Leakage from Gradients. <i>NeurIPS</i>. <a href="https://arxiv.org/abs/1906.08935">arXiv:1906.08935</a></li>
+            <li>Geiping, J., Bauermeister, H., Dröge, H., &amp; Moeller, M. (2020). Inverting Gradients — How Easy Is It to Break Privacy in Federated Learning? <a href="https://arxiv.org/abs/2003.14053">arXiv:2003.14053</a></li>
+            <li>Shokri, R., Stronati, M., Song, C., &amp; Shmatikov, V. (2017). Membership Inference Attacks Against Machine Learning Models. <i>IEEE S&amp;P</i>.</li>
+            <li>Fredrikson, M., Jha, S., &amp; Ristenpart, T. (2015). Model Inversion Attacks That Exploit Confidence Information. <i>ACM CCS</i>.</li>
+            <li>Blanchard, P., El Mhamdi, E. M., Guerraoui, R., &amp; Stainer, J. (2017). Machine Learning with Adversaries: Byzantine Tolerant Gradient Descent (Krum). <i>NeurIPS</i>.</li>
+            <li>Yin, D., Chen, Y., Ramchandran, K., &amp; Bartlett, P. (2018). Byzantine-Robust Distributed Learning: Towards Optimal Statistical Rates. <i>ICML</i>.</li>
+            <li>El Mhamdi, E. M., Guerraoui, R., &amp; Rouault, S. (2018). The Hidden Vulnerability of Distributed Learning in Byzantium (Bulyan). <i>ICML</i>.</li>
+            <li>Kim, H., Park, J., Bennis, M., &amp; Kim, S.-L. (2019). Blockchained On-Device Federated Learning (BlockFL). <i>IEEE Communications Letters</i>. DOI: 10.1109/LCOMM.2019.2921755.</li>
+            <li>Wang, X., Hu, J., et al. (2021). A Systematic Survey of Blockchained Federated Learning. <a href="https://arxiv.org/abs/2110.02182">arXiv:2110.02182</a></li>
+            <li>Cheon, J. H., Kim, A., Kim, M., &amp; Song, Y. (2017). Homomorphic Encryption for Arithmetic of Approximate Numbers (CKKS). <i>Asiacrypt</i>.</li>
+            <li>NIST (2024). FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA) — finalised 13 August 2024; NIST IR 8547 (initial public draft, Nov 2024), transition timelines. ব্যাখ্যা: <a href="https://jacar.es/en/fips-203-204-205-explained-ml-kem-ml-dsa-slh-dsa/">jacar.es — FIPS 203/204/205 explained</a></li>
+            <li>Han, S., Mao, H., &amp; Dally, W. J. (2016). Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding. <i>ICLR</i>. <a href="https://arxiv.org/abs/1510.00149">arXiv:1510.00149</a></li>
+            <li>Howard, A. G., et al. (2017). MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications. <a href="https://arxiv.org/abs/1704.04861">arXiv:1704.04861</a></li>
+            <li>Tan, M., &amp; Le, Q. V. (2019). EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks. <i>ICML</i>.</li>
+            <li>From Tiny Machine Learning to Tiny Deep Learning: A Survey (2025). <a href="https://arxiv.org/abs/2506.18927">arXiv:2506.18927</a></li>
+            <li>Vepakomma, P., Gupta, O., Swedish, T., &amp; Raskar, R. (2018). Split Learning for Health. <a href="https://arxiv.org/abs/1812.00564">arXiv:1812.00564</a></li>
+            <li>Lin, Y., Han, S., Mao, H., Wang, Y., &amp; Dally, W. J. (2018). Deep Gradient Compression. <i>ICLR</i>. <a href="https://arxiv.org/abs/1712.01887">arXiv:1712.01887</a></li>
+            <li>Aji, A. F., &amp; Heafield, K. (2017). Sparse Communication for Distributed Gradient Descent. <a href="https://arxiv.org/abs/1704.05021">arXiv:1704.05021</a></li>
+            <li>Alistarh, D., Grubic, D., Li, J., Tomioka, R., &amp; Vojnovic, M. (2017). QSGD: Communication-Efficient SGD via Gradient Quantization and Encoding. <i>NeurIPS</i>.</li>
+            <li>Xie, C., Koyejo, S., &amp; Gupta, I. (2019). Asynchronous Federated Optimization (FedAsync). <a href="https://arxiv.org/abs/1903.03934">arXiv:1903.03934</a></li>
+            <li>Wang, H. (2022). Asynchronous Hierarchical Federated Learning. <a href="https://arxiv.org/abs/2206.00054">arXiv:2206.00054</a></li>
+            <li>Dinh, C. T., Tran, N. H., &amp; Nguyen, T. D. (2020). Personalized Federated Learning with Moreau Envelopes (pFedMe). <i>NeurIPS</i>. <a href="https://arxiv.org/abs/2006.08848">arXiv:2006.08848</a></li>
+            <li>Li, T., Hu, S., Beirami, A., &amp; Smith, V. (2021). Ditto: Fair and Robust Federated Learning Through Personalization. <i>ICML</i>. <a href="https://arxiv.org/abs/2011.02856">arXiv:2011.02856</a></li>
+            <li>Arivazhagan, M. G., Aggarwal, V., Singh, A. K., &amp; Choudhary, S. (2019). Federated Learning with Personalization Layers (FedPer). <a href="https://arxiv.org/abs/1912.00818">arXiv:1912.00818</a></li>
+            <li>Sattler, F., Müller, K.-R., &amp; Samek, W. (2019). Clustered Federated Learning. <a href="https://arxiv.org/abs/1910.01991">arXiv:1910.01991</a>; Ghosh, A., et al. (2020). IFCA. <i>NeurIPS</i>.</li>
+            <li>Hu, E. J., et al. (2022). LoRA: Low-Rank Adaptation of Large Language Models. <i>ICLR</i>. <a href="https://arxiv.org/abs/2106.09685">arXiv:2106.09685</a></li>
+            <li>Yang, et al. (2025). Federated Low-Rank Adaptation for Foundation Models: A Survey. <i>IJCAI</i>.</li>
+            <li>Dettmers, T., Pagnoni, A., Holtzman, A., &amp; Zettlemoyer, L. (2023). QLoRA: Efficient Finetuning of Quantized LLMs. <i>NeurIPS</i>. <a href="https://arxiv.org/abs/2305.14314">arXiv:2305.14314</a></li>
+            <li>Romandini, N., et al. (2025). Federated Unlearning: A Survey on Methods, Design Guidelines, and Evaluation Metrics. <i>IEEE TNNLS</i>. DOI: 10.1109/TNNLS.2024.3478334. <a href="https://arxiv.org/abs/2401.05146">arXiv:2401.05146</a></li>
+            <li>Jeong, H., Ma, J., &amp; Houmansadr, A. (2024). SoK: Challenges and Opportunities in Federated Unlearning. <a href="https://arxiv.org/abs/2403.02437">arXiv:2403.02437</a></li>
+            <li>Liu, Y., et al. (2024). Vertical Federated Learning: Concepts, Advances, and Challenges. <i>IEEE TKDE</i>, 36(7).</li>
+            <li>Dayan, I., et al. (2021). Federated learning for predicting clinical outcomes in patients with COVID-19 (EXAM). <i>Nature Medicine</i>. DOI: 10.1038/s41591-021-01506-3.</li>
+            <li>Rieke, N., et al. (2020). The future of digital health with federated learning. <i>npj Digital Medicine</i>. DOI: 10.1038/s41746-020-00323-1. <a href="https://arxiv.org/abs/2003.08119">arXiv:2003.08119</a></li>
+          </ol>
+          <div class="box warn">
+            <p class="box-title">⚠ যাচাই-বহির্ভূত / খোলা প্রশ্ন (Open Questions)</p>
+            <ul style="margin-bottom:0">
+              <li><b>FedZip:</b> মূল পেপার/সংখ্যা এই গবেষণায় পাওয়া যায়নি — primary paper না পেয়ে কোনো ফলাফল উদ্ধৃত করা হয়নি।</li>
+              <li><b>ML-KEM-এর নির্দিষ্ট key/ciphertext আকার:</b> এখানে যাচাই হয়নি — সরাসরি FIPS 203 দেখুন।</li>
+              <li><b>FL + ZKP:</b> যাচাইকৃত benchmark-সহ পেপার পাওয়া যায়নি — emerging দিক হিসেবে উপস্থাপিত।</li>
+              <li><b>বাংলাদেশের ডেটা-সুরক্ষা আইন (2025–2026):</b> সূত্র পরস্পরবিরোধী, gazette যাচাই হয়নি — ছাপার আগে আইনজীবীর পর্যালোচনা আবশ্যক।</li>
+              <li><b>Preprint দাবি:</b> FedBit (~100×), PQC-FL (97.6% / 18.7%), HierFedLoRA (+1.6–4.2%) — peer-reviewed নয়; মূল PDF থেকে যাচাই করে তবেই headline সংখ্যা হিসেবে ব্যবহার করুন।</li>
+              <li><b>SCAFFOLD:</b> তত্ত্বে FedAvg-এর চেয়ে ভালো; সাম্প্রতিক বিশ্লেষণে deep net-এ বাস্তবে প্রায়ই নয় — দুই পক্ষই অধ্যায় ২-তে দেওয়া আছে।</li>
+            </ul>
+          </div>
+          <footer>
+            <p>এই বইটি একটি শিক্ষামূলক নির্দেশিকা। সব সংখ্যা তাদের সূত্রসহ দেওয়া হয়েছে; যেখানে সূত্র দুর্বল (preprint/সেকেন্ডারি), সেখানে তা স্পষ্টভাবে চিহ্নিত। ক্লিনিকাল deployment-এর আগে নিজের ডেটায় যাচাই, নৈতিক অনুমোদন (ethics approval) এবং আইনি পর্যালোচনা আবশ্যক।</p>
+            <p>ফেডারেটেড লার্নিং — হাসপাতালের জন্য উন্নত নির্দেশিকা · নভেম্বর ২০২৬</p>
+          </footer>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      // ---------- reading progress + TOC highlight ----------
+      (function(){
+        var bar = document.getElementById('progress');
+        var links = Array.prototype.slice.call(document.querySelectorAll('#tocList a'));
+        var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+        function onScroll(){
+          var h = document.documentElement;
+          var max = h.scrollHeight - h.clientHeight;
+          bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+          var y = h.scrollTop + 140, current = null;
+          sections.forEach(function(s){ if (s.offsetTop <= y) current = s; });
+          links.forEach(function(a){ a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id); });
+        }
+        document.addEventListener('scroll', onScroll, {passive:true});
+        onScroll();
+      })();
+
+      function fmtBytes(mb){
+        if (mb >= 1024*1024) return (mb/(1024*1024)).toFixed(2) + ' TB';
+        if (mb >= 1024) return (mb/1024).toFixed(2) + ' GB';
+        if (mb >= 1) return mb.toFixed(1) + ' MB';
+        if (mb >= 1/1024) return (mb*1024).toFixed(0) + ' KB';
+        return (mb*1024*1024).toFixed(0) + ' B';
+      }
+
+      // ---------- Simulator 1: communication cost ----------
+      (function(){
+        var ids = ['inModel','inHosp','inRounds','inPart','inComp'];
+        function upd(){
+          var model = +document.getElementById('inModel').value;
+          var hosp = +document.getElementById('inHosp').value;
+          var rounds = +document.getElementById('inRounds').value;
+          var part = +document.getElementById('inPart').value / 100;
+          var comp = parseFloat(document.getElementById('inComp').value);
+          document.getElementById('vModel').textContent = model + ' MB';
+          document.getElementById('vHosp').textContent = hosp;
+          document.getElementById('vRounds').textContent = rounds;
+          document.getElementById('vPart').textContent = Math.round(part*100) + '%';
+          var active = hosp * part;
+          var perRoundUp = model * comp;
+          var total = model * comp * 2 * active * rounds;
+          var perHosp = total / hosp;
+          document.getElementById('rTotal').textContent = fmtBytes(total);
+          document.getElementById('rPer').textContent = fmtBytes(perHosp);
+          document.getElementById('rRound').textContent = fmtBytes(perRoundUp);
+          var bits = perRoundUp * 8; // Mb at 1 Mbps line => seconds = Mb / 1
+          document.getElementById('rTime').textContent = bits >= 60 ? (bits/60).toFixed(1) + ' min' : bits.toFixed(1) + ' s';
+        }
+        ids.forEach(function(id){ document.getElementById(id).addEventListener('input', upd); });
+        upd();
+      })();
+
+      // ---------- Simulator 2: DP noise ----------
+      (function(){
+        var ids = ['inSigma','inClip','inEps','inBatch'];
+        function upd(){
+          var sigma = +document.getElementById('inSigma').value;
+          var C = +document.getElementById('inClip').value;
+          var eps = +document.getElementById('inEps').value;
+          var batch = +document.getElementById('inBatch').value;
+          document.getElementById('vSigma').textContent = sigma.toFixed(1);
+          document.getElementById('vClip').textContent = C.toFixed(1);
+          document.getElementById('vEps').textContent = eps.toFixed(1);
+          document.getElementById('vBatch').textContent = batch;
+          var noise = sigma * C;
+          document.getElementById('rNoise').textContent = noise.toFixed(2);
+          document.getElementById('rNoiseAvg').textContent = (noise / batch).toFixed(4);
+          var adv = Math.exp(eps);
+          document.getElementById('rAdv').textContent = adv >= 1000 ? adv.toExponential(1) + '×' : adv.toFixed(2) + '×';
+          var v = eps <= 1 ? 'শক্তিশালী প্রাইভেসি' : (eps <= 4 ? 'মাঝারি–শক্তিশালী (হাসপাতালের প্রচলিত পরিসর)' : (eps <= 8 ? 'মাঝারি (উপরের সীমা)' : 'দুর্বল — বাস্তবে সুরক্ষা কম'));
+          document.getElementById('rVerdict').textContent = v;
+        }
+        ids.forEach(function(id){ document.getElementById(id).addEventListener('input', upd); });
+        upd();
+      })();
+    </script>
+  </body>
+</html>
