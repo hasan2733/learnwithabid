@@ -1423,5 +1423,86 @@
         upd();
       })();
     </script>
+        upd();
+      })();
+    </script>
+
+    <script>
+      // Sidebar minimize / open
+      (function(){
+        var toc = document.querySelector('aside.toc');
+        if (!toc) return;
+        var btn = document.createElement('button');
+        btn.id = 'tocCollapseBtn';
+        btn.className = 'toc-collapse';
+        btn.type = 'button';
+        btn.setAttribute('aria-label', 'Minimize table of contents');
+        btn.innerHTML = '<span class="label">–</span><span class="ico">☰</span>';
+        toc.insertBefore(btn, toc.firstChild);
+        var floating = document.createElement('button');
+        floating.id = 'tocFloatBtn';
+        floating.className = 'toc-float';
+        floating.type = 'button';
+        floating.setAttribute('aria-label', 'Open table of contents');
+        floating.innerHTML = '☰';
+        document.body.appendChild(floating);
+        var collapsed = false;
+        function apply(){
+          toc.classList.toggle('collapsed', collapsed);
+          floating.style.display = collapsed ? 'flex' : 'none';
+        }
+        btn.addEventListener('click', function(e){
+          e.preventDefault();
+          collapsed = !collapsed;
+          apply();
+        });
+        floating.addEventListener('click', function(e){
+          e.preventDefault();
+          collapsed = false;
+          apply();
+        });
+        apply();
+      })();
+
+      // Translate widget (Bangla -> English)
+      (function(){
+        var btn = document.getElementById('translateToggle');
+        var panel = document.getElementById('translatePanel');
+        var input = document.getElementById('tpInput');
+        var go = document.getElementById('tpGo');
+        var copy = document.getElementById('tpCopy');
+        var out = document.getElementById('tpOutput');
+        var err = document.getElementById('tpErr');
+        if (!btn) return;
+        btn.addEventListener('click', function(e){
+          e.stopPropagation();
+          panel.classList.toggle('open');
+          btn.setAttribute('aria-expanded', panel.classList.contains('open'));
+          if (panel.classList.contains('open')) input.focus();
+        });
+        document.addEventListener('click', function(e){
+          if (!panel.contains(e.target) && e.target !== btn) panel.classList.remove('open');
+        });
+        document.addEventListener('keydown', function(e){ if (e.key === 'Escape') panel.classList.remove('open'); });
+        go.addEventListener('click', function(){
+          var q = input.value.trim();
+          err.textContent = '';
+          if (!q){ out.innerHTML = '<span class="placeholder">English translation will appear here…</span>'; return; }
+          out.innerHTML = '<span class="placeholder">Translating…</span>';
+          fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=bn&tl=en&dt=t&q=' + encodeURIComponent(q))
+            .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(function(data){
+              var text = Array.isArray(data) && Array.isArray(data[0]) ? data[0].map(function(s){ return s[0]; }).join('') : String(data);
+              out.textContent = text || '(no translation)';
+            })
+            .catch(function(){ out.innerHTML = '<span class="placeholder">Translation failed.</span>'; err.textContent = 'Could not reach the translate service.'; });
+        });
+        copy.addEventListener('click', function(){
+          var t = out.textContent.trim();
+          if (!t || out.querySelector('.placeholder')) return;
+          if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ copy.textContent = 'Copied!'; setTimeout(function(){ copy.textContent = 'Copy'; }, 1500); }); }
+        });
+      })();
+    </script>
   </body>
 </html>
