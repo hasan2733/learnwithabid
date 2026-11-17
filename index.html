@@ -171,10 +171,25 @@
       <a href="index.html" class="brand"><span class="logo">A</span><span class="brand-text">LearnWithAbid<span class="en">learnwithabid.tech</span></span></a>
       <nav class="nav-links">
         <a href="#home" class="active">Home</a>
-        <a href="blogs/Federated%20Learning%20Book.html">Blog</a>
+        <a href="blogs.html">Blog</a>
         <a href="#about">About</a>
         <a href="https://abidhasan27.me" target="_blank" rel="noopener">Portfolio</a>
       </nav>
+      <div class="translate-widget">
+        <button class="translate-btn" id="translateToggle" type="button" aria-expanded="false" aria-controls="translatePanel">
+          Translate
+        </button>
+        <div class="translate-panel" id="translatePanel" role="dialog" aria-label="Bangla to English translator">
+          <h4>বাংলা → English</h4>
+          <textarea id="tpInput" placeholder="বাংলা লিখুন বা পেস্ট করুন…" aria-label="Bangla text"></textarea>
+          <div class="tp-actions">
+            <button class="btn btn-primary" id="tpGo" type="button">Translate</button>
+            <button class="btn btn-outline" id="tpCopy" type="button">Copy</button>
+          </div>
+          <div class="tp-output" id="tpOutput"><span class="placeholder">English translation will appear here…</span></div>
+          <div class="tp-err" id="tpErr"></div>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -311,3 +326,5 @@
 
 </body>
 </html>
+
+

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:," />
+  <title>All Blogs — LearnWithAbid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#f7f4ec;
+      --paper:#fffdf7;
+      --ink:#1c2430;
+      --ink-soft:#3d4756;
+      --muted:#6b7686;
+      --accent:#0e6b62;
+      --accent-soft:#e3efe9;
+      --accent-ink:#0a4f47;
+      --amber:#b97a1c;
+      --amber-soft:#f7ecd4;
+      --line:#ddd5c3;
+      --line-soft:#e9e3d3;
+      --code-bg:#f0ead9;
+      --shadow:0 1px 3px rgba(28,36,48,.08),0 8px 24px rgba(28,36,48,.06);
+      --serif:"Noto Serif Bengali",serif;
+      --sans:"Hind Siliguri",sans-serif;
+      --mono:"IBM Plex Mono",monospace;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#10141a; --paper:#171d26; --ink:#e8e4d8; --ink-soft:#c3c9d4; --muted:#8f99a8;
+        --accent:#3fbfae; --accent-soft:#17332f; --accent-ink:#7fe0d2;
+        --amber:#e0a83f; --amber-soft:#3a2f16;
+        --line:#2c3542; --line-soft:#232b36; --code-bg:#1e2632;
+        --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+      }
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+    a{color:var(--accent-ink);text-decoration:none}
+    ::selection{background:var(--accent);color:#fff}
+    .header{position:sticky;top:0;z-index:50;padding:14px 0;background:rgba(247,244,236,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+    @media (prefers-color-scheme: dark){.header{background:rgba(16,20,26,.85);border-bottom-color:var(--line)}}
+    .nav{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .brand{font-family:var(--serif);font-weight:800;font-size:clamp(24px,4vw,34px);color:var(--ink);letter-spacing:.01em;display:flex;align-items:center;gap:12px}
+    .brand .logo{width:42px;height:42px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:var(--accent);color:#fff;font-family:var(--sans);font-weight:800;font-size:22px;box-shadow:var(--shadow)}
+    .brand .en{font-family:var(--sans);font-weight:600;font-size:.62em;color:var(--accent);display:block;margin-top:4px}
+    .nav-links{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+    .nav-links a{font-size:15px;font-weight:600;color:var(--ink-soft);padding:8px 12px;border-radius:6px}
+    .nav-links a:hover{background:var(--accent-soft);color:var(--accent-ink)}
+    .nav-links a.active{background:var(--accent);color:#fff}
+    @media (max-width:900px){.brand{font-size:22px}.brand .logo{width:34px;height:34px;font-size:18px}.nav-links{gap:12px}}
+    .hero{padding:90px 0 60px;max-width:1280px;margin:0 auto}
+    .hero-inner{display:grid;grid-template-columns:1fr;gap:30px;align-items:center}
+    .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+    h1{font-family:var(--serif);font-size:clamp(34px,5vw,56px);line-height:1.25;margin:0;font-weight:800}
+    .hero p.lede{font-size:19px;color:var(--ink-soft);max-width:640px;margin:18px 0 0;line-height:1.85}
+    .hero-stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+    .stat-pill{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:14px;color:var(--ink-soft);box-shadow:var(--shadow)}
+    .stat-pill b{font-family:var(--mono);color:var(--accent-ink);font-size:17px;margin-right:6px}
+    .section{padding:30px 0}
+    .section-title{font-family:var(--serif);font-size:clamp(24px,3.4vw,32px);margin:0 0 24px;font-weight:800}
+    .blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+    .post-card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s}
+    .post-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(28,36,48,.12);border-color:var(--accent)}
+    .post-card .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .tag{font-family:var(--mono);font-size:12px;background:var(--accent-soft);color:var(--accent-ink);border:1px solid var(--line-soft);border-radius:20px;padding:3px 10px}
+    .post-card h3{font-family:var(--serif);font-size:21px;line-height:1.45;margin:0 0 10px;color:var(--ink)}
+    .post-card p{font-size:15px;color:var(--ink-soft);margin:0 0 14px;line-height:1.75}
+    .post-card .meta{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted);font-family:var(--mono)}
+    .post-card .meta .read{color:var(--accent-ink);font-weight:700;font-family:var(--sans);font-size:14.5px}
+    .post-card:hover .meta .read{text-decoration:underline}
+    .about{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:56px;box-shadow:var(--shadow)}
+    .about-inner{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center}
+    .about-title{font-family:var(--serif);font-size:clamp(28px,4vw,38px);line-height:1.3;margin:0 0 14px;font-weight:800;color:var(--ink)}
+    .about-desc{color:var(--ink-soft);font-size:16.5px;line-height:1.85;margin:0 0 26px}
+    .about-links{display:flex;gap:12px;flex-wrap:wrap}
+    .about-links .btn{font-size:15px;padding:12px 20px}
+    .about-facts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+    .about-facts li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink-soft);line-height:1.65}
+    .about-facts .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;margin-top:8px}
+    .about-facts strong{color:var(--ink);font-weight:700}
+    .footer{background:var(--accent);color:#e6f4f1;padding:56px 0 40px}
+    .footer-inner{max-width:1280px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px}
+    .footer h4{font-family:var(--serif);font-size:18px;margin:0 0 14px;color:#fff}
+    .footer p{font-size:14.5px;line-height:1.8;color:#cfe7e2;margin:0}
+    .footer ul{list-style:none;margin:0;padding:0}
+    .footer li{margin:8px 0}
+    .footer a{color:#d8efe9;font-size:15px}
+    .footer a:hover{color:#fff;text-decoration:underline}
+    .footer-bottom{max-width:1280px;margin:36px auto 0;padding:20px 20px 0;border-top:1px solid rgba(255,255,255,.25);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13.5px;color:#bcdcd6}
+    @media (max-width:900px){.hero-inner{grid-template-columns:1fr}.about-inner{grid-template-columns:1fr;gap:28px}.about,.footer-inner{padding:34px 24px}.footer-inner{grid-template-columns:1fr}.footer-bottom{flex-direction:column;align-items:flex-start}}
+    .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:10px 20px;border-radius:8px;border:1px solid transparent;cursor:pointer;transition:all .15s}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-primary:hover{background:var(--accent-ink)}
+    .btn-outline{background:var(--paper);border-color:var(--line);color:var(--ink)}
+    .btn-outline:hover{border-color:var(--accent);color:var(--accent-ink)}
+    .translate-widget{position:relative;display:inline-flex;align-items:center;gap:8px}
+    .translate-btn{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;transition:all .15s;min-height:38px}
+    .translate-btn:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+    .translate-btn svg{width:16px;height:16px}
+    .translate-panel{position:absolute;top:calc(100% + 10px);right:0;width:min(360px,90vw);background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(28,36,48,.18);padding:18px;display:none;z-index:60}
+    .translate-panel.open{display:block}
+    .translate-panel h4{margin:0 0 10px;font-family:var(--serif);font-size:16px;color:var(--ink)}
+    .translate-panel textarea{width:100%;min-height:70px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14.5px;padding:10px 12px;line-height:1.6;outline:none}
+    .translate-panel textarea:focus{border-color:var(--accent)}
+    .translate-panel .tp-actions{display:flex;gap:10px;margin-top:10px}
+    .translate-panel .tp-output{margin-top:12px;background:var(--accent-soft);border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px;font-size:14.5px;line-height:1.7;color:var(--ink);min-height:44px}
+    .translate-panel .tp-output .placeholder{color:var(--muted)}
+    .translate-panel .tp-err{color:#b3402f;font-size:13px;margin-top:8px}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="nav">
+      <a href="index.html" class="brand"><span class="logo">A</span><span class="brand-text">LearnWithAbid<span class="en">learnwithabid.tech</span></span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="blogs.html" class="active">Blog</a>
+        <a href="index.html#about">About</a>
+        <a href="https://abidhasan27.me" target="_blank" rel="noopener">Portfolio</a>
+      </nav>
+      <div class="translate-widget">
+        <button class="translate-btn" id="translateToggle" type="button" aria-expanded="false" aria-controls="translatePanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg>
+          Translate
+        </button>
+        <div class="translate-panel" id="translatePanel" role="dialog" aria-label="Bangla to English translator">
+          <h4>বাংলা → English</h4>
+          <textarea id="tpInput" placeholder="বাংলা লিখুন বা পেস্ট করুন…" aria-label="Bangla text"></textarea>
+          <div class="tp-actions">
+            <button class="btn btn-primary" id="tpGo" type="button">Translate</button>
+            <button class="btn btn-outline" id="tpCopy" type="button">Copy</button>
+          </div>
+          <div class="tp-output" id="tpOutput"><span class="placeholder">English translation will appear here…</span></div>
+          <div class="tp-err" id="tpErr"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="hero" id="home">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow">LearnWithAbid · All Posts</p>
+        <h1>Blog</h1>
+        <p class="lede">Every article I write — federated learning, AI security, privacy, blockchain, and cryptography — in one place.</p>
+        <div class="hero-stats">
+          <span class="stat-pill"><b id="postCount">1</b> Post</span>
+          <span class="stat-pill"><b>5</b> Topics</span>
+          <span class="stat-pill"><b>bn / en</b> Bilingual</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="section" id="all-posts">
+    <div style="max-width:1280px;margin:0 auto;padding:0 20px">
+      <h2 class="section-title">All Posts</h2>
+      <div class="blog-grid">
+        <a class="post-card" href="blogs/Federated%20Learning%20Book.html">
+          <div class="tag-row">
+            <span class="tag">Federated Learning</span>
+            <span class="tag">Privacy</span>
+            <span class="tag">Hospitals</span>
+          </div>
+          <h3>ফেডারেটেড লার্নিং — হাসপাতালের জন্য উন্নত নির্দেশিকা</h3>
+          <p>A complete advanced guide to federated learning for hospitals: FedAvg/FedOpt, security, differential privacy, blockchain FL, homomorphic encryption, MPC, ZKP, post-quantum crypto, lightweight models, non-IID data, and low-resource deployment.</p>
+          <div class="meta">
+            <span>Nov 2026 · 12 chapters</span>
+            <span class="read">Read →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div style="max-width:1280px;margin:0 auto;padding:0 20px">
+      <div class="about">
+        <div class="about-inner">
+          <div>
+            <p class="eyebrow">About Me</p>
+            <h2 class="about-title">Abid Hasan</h2>
+            <p class="about-desc">
+              Computer Science & Engineering undergraduate at Southeast University and an aspiring
+              AI/ML engineer. I build intelligent systems with deep learning, and I write this blog to
+              share what I learn about federated learning, AI security, privacy, blockchain, and
+              cryptography — explained with real code, diagrams, and hands-on experiments.
+            </p>
+            <div class="about-links">
+              <a href="https://abidhasan27.me" class="btn btn-primary" target="_blank" rel="noopener">View Portfolio →</a>
+              <a href="https://github.com/hasan2733" class="btn btn-outline" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://www.linkedin.com/in/abidhasan720" class="btn btn-outline" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+          <ul class="about-facts">
+            <li><span class="dot"></span><div><strong>Focus:</strong> Artificial Intelligence, Deep Learning & privacy-preserving ML</div></li>
+            <li><span class="dot"></span><div><strong>Frameworks:</strong> PyTorch, TensorFlow, scikit-learn, React, Node.js</div></li>
+            <li><span class="dot"></span><div><strong>Thesis:</strong> Privacy-preserving & federated learning techniques</div></li>
+            <li><span class="dot"></span><div><strong>Elsewhere:</strong> Portfolio, GitHub & LinkedIn links above</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <h4>LearnWithAbid</h4>
+        <p>Tech blog for developers. Federated learning, AI security, privacy, blockchain & cryptography — explained with code, diagrams and experiments.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="blogs.html">All Blogs</a></li>
+          <li><a href="blogs/Federated%20Learning%20Book.html">Federated Learning Book</a></li>
+          <li><a href="index.html#about">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="https://abidhasan27.me" target="_blank" rel="noopener">Portfolio</a></li>
+          <li><a href="https://github.com/hasan2733" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/abidhasan720" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 LearnWithAbid. Tech blog for developers.</span>
+      <span>learnwithabid.tech</span>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var btn = document.getElementById('translateToggle');
+      var panel = document.getElementById('translatePanel');
+      var input = document.getElementById('tpInput');
+      var go = document.getElementById('tpGo');
+      var copy = document.getElementById('tpCopy');
+      var out = document.getElementById('tpOutput');
+      var err = document.getElementById('tpErr');
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        panel.classList.toggle('open');
+        btn.setAttribute('aria-expanded', panel.classList.contains('open'));
+        if (panel.classList.contains('open')) input.focus();
+      });
+      document.addEventListener('click', function(e){
+        if (!panel.contains(e.target) && e.target !== btn) panel.classList.remove('open');
+      });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') panel.classList.remove('open'); });
+      go.addEventListener('click', function(){
+        var q = input.value.trim();
+        err.textContent = '';
+        if (!q){ out.innerHTML = '<span class="placeholder">English translation will appear here…</span>'; return; }
+        out.innerHTML = '<span class="placeholder">Translating…</span>';
+        fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=bn&tl=en&dt=t&q=' + encodeURIComponent(q))
+          .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function(data){
+            var text = Array.isArray(data) && Array.isArray(data[0]) ? data[0].map(function(s){ return s[0]; }).join('') : String(data);
+            out.textContent = text || '(no translation)';
+          })
+          .catch(function(){ out.innerHTML = '<span class="placeholder">Translation failed.</span>'; err.textContent = 'Could not reach the translate service.'; });
+      });
+      copy.addEventListener('click', function(){
+        var t = out.textContent.trim();
+        if (!t || out.querySelector('.placeholder')) return;
+        if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ copy.textContent = 'Copied!'; setTimeout(function(){ copy.textContent = 'Copy'; }, 1500); }); }
+      });
+    })();
+  </script>
+</body>
+</html>
