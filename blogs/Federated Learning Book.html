@@ -178,6 +178,8 @@
       .top-bar-translate{position:relative}
       .translate-btn{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;transition:all .15s;min-height:38px}
       .translate-btn:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+      .translate-btn.active{border-color:var(--accent);color:#fff;background:var(--accent)}
+      .translate-btn:disabled{cursor:wait;opacity:.72}
       .translate-panel{position:absolute;top:calc(100% + 10px);right:0;width:min(360px,90vw);background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(28,36,48,.18);padding:18px;display:none;z-index:60}
       .translate-panel.open{display:block}
       .translate-panel h4{margin:0 0 10px;font-family:var(--serif);font-size:16px;color:var(--ink)}
@@ -216,19 +218,7 @@
       <a href="../index.html" class="top-brand"><span class="logo">A</span>LearnWithAbid</a>
       <a href="../blogs.html" class="top-link">All Blogs</a>
       <div class="top-bar-translate">
-        <button class="translate-btn" id="translateToggle" type="button" aria-expanded="false" aria-controls="translatePanel">
-          Translate
-        </button>
-        <div class="translate-panel" id="translatePanel" role="dialog" aria-label="Bangla to English translator">
-          <h4>বাংলা → English</h4>
-          <textarea id="tpInput" placeholder="বাংলা লিখুন বা পেস্ট করুন…" aria-label="Bangla text"></textarea>
-          <div class="tp-actions">
-            <button class="btn btn-primary" id="tpGo" type="button">Translate</button>
-            <button class="btn btn-outline" id="tpCopy" type="button">Copy</button>
-          </div>
-          <div class="tp-output" id="tpOutput"><span class="placeholder">English translation will appear here…</span></div>
-          <div class="tp-err" id="tpErr"></div>
-        </div>
+        <button class="translate-btn" id="translateToggle" type="button" aria-live="polite">Translate</button>
       </div>
     </div>
   </header>
@@ -1464,52 +1454,109 @@
       // Translate widget (Bangla -> English)
       (function(){
         var btn = document.getElementById('translateToggle');
-        var panel = document.getElementById('translatePanel');
-        var input = document.getElementById('tpInput');
-        var go = document.getElementById('tpGo');
-        var copy = document.getElementById('tpCopy');
-        var out = document.getElementById('tpOutput');
-        var err = document.getElementById('tpErr');
         if (!btn) return;
-        btn.addEventListener('click', function(e){
-          e.stopPropagation();
-          var selected = window.getSelection ? window.getSelection().toString().trim() : '';
-          if (selected) {
-            input.value = selected;
-            panel.classList.add('open');
-            btn.setAttribute('aria-expanded', 'true');
-            go.click();
+
+        var translating = false;
+        var translated = false;
+        var originals = [];
+
+        function collectTextNodes(){
+          var nodes = [];
+          var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+            acceptNode: function(node){
+              if (!node.nodeValue || !/[^\s]/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+              if (!/[ঀ-৿]/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+              var parent = node.parentElement;
+              if (!parent || parent.closest('script,style,textarea,input,select,option,button')) return NodeFilter.FILTER_REJECT;
+              if (parent.closest('.translate-btn')) return NodeFilter.FILTER_REJECT;
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          });
+          var node;
+          while ((node = walker.nextNode())) nodes.push(node);
+          return nodes;
+        }
+
+        function translateBatch(nodes){
+          var separator = '\ue000';
+          var query = nodes.map(function(node){ return node.nodeValue.trim(); }).join(separator);
+          var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=bn&tl=en&dt=t&q=' + encodeURIComponent(query);
+          return fetch(url).then(function(response){
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return response.json();
+          }).then(function(data){
+            var translatedText = Array.isArray(data) && Array.isArray(data[0])
+              ? data[0].map(function(part){ return part[0]; }).join('')
+              : '';
+            var parts = translatedText.split(separator);
+            if (parts.length !== nodes.length) throw new Error('Translation response did not preserve text boundaries.');
+            parts.forEach(function(text, index){ nodes[index].nodeValue = text.trim() || nodes[index].nodeValue; });
+          });
+        }
+
+        function makeBatches(nodes){
+          var batches = [];
+          var batch = [];
+          var chars = 0;
+          nodes.forEach(function(node){
+            var length = node.nodeValue.trim().length;
+            if (batch.length && chars + length > 1800){
+              batches.push(batch);
+              batch = [];
+              chars = 0;
+            }
+            batch.push(node);
+            chars += length;
+          });
+          if (batch.length) batches.push(batch);
+          return batches;
+        }
+
+        function translatePage(){
+          if (translating) return;
+          if (translated){
+            originals.forEach(function(item){ item.node.nodeValue = item.text; });
+            originals = [];
+            translated = false;
+            btn.textContent = 'Translate';
+            btn.classList.remove('active');
             return;
           }
-          panel.classList.toggle('open');
-          btn.setAttribute('aria-expanded', panel.classList.contains('open'));
-          if (panel.classList.contains('open')) input.focus();
-        });
-        document.addEventListener('click', function(e){
-          if (!panel.contains(e.target) && e.target !== btn) panel.classList.remove('open');
-        });
-        document.addEventListener('keydown', function(e){ if (e.key === 'Escape') panel.classList.remove('open'); });
-        go.addEventListener('click', function(){
-          var q = input.value.trim();
-          err.textContent = '';
-          if (!q){ out.innerHTML = '<span class="placeholder">English translation will appear here…</span>'; return; }
-          out.innerHTML = '<span class="placeholder">Translating…</span>';
-          fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=bn&tl=en&dt=t&q=' + encodeURIComponent(q))
-            .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-            .then(function(data){
-              var text = Array.isArray(data) && Array.isArray(data[0]) ? data[0].map(function(s){ return s[0]; }).join('') : String(data);
-              out.textContent = text || '(no translation)';
-            })
-            .catch(function(){ out.innerHTML = '<span class="placeholder">Translation failed.</span>'; err.textContent = 'Could not reach the translate service.'; });
-        });
-        input.addEventListener('keydown', function(e){
-          if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) go.click();
-        });
-        copy.addEventListener('click', function(){
-          var t = out.textContent.trim();
-          if (!t || out.querySelector('.placeholder')) return;
-          if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ copy.textContent = 'Copied!'; setTimeout(function(){ copy.textContent = 'Copy'; }, 1500); }); }
-        });
+
+          var nodes = collectTextNodes();
+          if (!nodes.length){
+            btn.textContent = 'Already English';
+            setTimeout(function(){ btn.textContent = 'Translate'; }, 1600);
+            return;
+          }
+
+          originals = nodes.map(function(node){ return {node: node, text: node.nodeValue}; });
+          translating = true;
+          btn.disabled = true;
+          btn.classList.remove('active');
+          btn.textContent = 'Translating…';
+          var batches = makeBatches(nodes);
+          var chain = Promise.resolve();
+          batches.forEach(function(batch){
+            chain = chain.then(function(){ return translateBatch(batch); });
+          });
+
+          chain.then(function(){
+            translated = true;
+            btn.textContent = 'Restore';
+            btn.classList.add('active');
+          }).catch(function(){
+            originals.forEach(function(item){ item.node.nodeValue = item.text; });
+            originals = [];
+            btn.textContent = 'Translation failed';
+            setTimeout(function(){ btn.textContent = 'Translate'; }, 2200);
+          }).finally(function(){
+            translating = false;
+            btn.disabled = false;
+          });
+        }
+
+        btn.addEventListener('click', translatePage);
       })();
     </script>
   </body>
