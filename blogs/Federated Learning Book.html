@@ -1423,9 +1423,6 @@
         upd();
       })();
     </script>
-        upd();
-      })();
-    </script>
 
     <script>
       // Sidebar minimize / open
@@ -1476,6 +1473,14 @@
         if (!btn) return;
         btn.addEventListener('click', function(e){
           e.stopPropagation();
+          var selected = window.getSelection ? window.getSelection().toString().trim() : '';
+          if (selected) {
+            input.value = selected;
+            panel.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+            go.click();
+            return;
+          }
           panel.classList.toggle('open');
           btn.setAttribute('aria-expanded', panel.classList.contains('open'));
           if (panel.classList.contains('open')) input.focus();
@@ -1496,6 +1501,9 @@
               out.textContent = text || '(no translation)';
             })
             .catch(function(){ out.innerHTML = '<span class="placeholder">Translation failed.</span>'; err.textContent = 'Could not reach the translate service.'; });
+        });
+        input.addEventListener('keydown', function(e){
+          if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) go.click();
         });
         copy.addEventListener('click', function(){
           var t = out.textContent.trim();
