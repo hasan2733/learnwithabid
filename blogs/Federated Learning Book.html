@@ -191,16 +191,14 @@
       .translate-panel .tp-err{color:#b3402f;font-size:13px;margin-top:8px}
 
       /* Sidebar minimize */
-      .toc-collapse{position:absolute;top:12px;right:10px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink-soft);cursor:pointer;font-size:16px;line-height:1;z-index:5}
+      .toc-collapse{position:absolute;top:12px;right:10px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink-soft);cursor:pointer;font-size:18px;line-height:1;z-index:5}
       .toc-collapse:hover{border-color:var(--accent);color:var(--accent-ink)}
       aside.toc .toc-inner{position:relative;padding-right:40px}
       aside.toc.collapsed{width:56px;flex:0 0 56px;padding:28px 10px 40px;border-right:none}
       aside.toc.collapsed .toc-title,
       aside.toc.collapsed .toc-note,
-      aside.toc.collapsed ol,
-      aside.toc.collapsed .toc-collapse .label{display:none}
-      aside.toc.collapsed .toc-collapse .label::before{content:"+";font-size:18px}
-      aside.toc:not(.collapsed) .toc-collapse .label::before{content:"–";font-size:18px}
+      aside.toc.collapsed ol{display:none}
+      aside.toc.collapsed .toc-collapse{right:10px}
       .toc-float{display:none;position:fixed;top:70px;right:14px;z-index:55;width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;border:none;cursor:pointer;font-size:20px;box-shadow:var(--shadow)}
       .toc-float:hover{background:var(--accent-ink)}
       body.toc-hidden aside.toc{display:none}
@@ -1424,7 +1422,7 @@
         btn.className = 'toc-collapse';
         btn.type = 'button';
         btn.setAttribute('aria-label', 'Minimize table of contents');
-        btn.innerHTML = '<span class="label">–</span><span class="ico">☰</span>';
+        btn.innerHTML = '<span class="ico" aria-hidden="true">‹</span>';
         toc.insertBefore(btn, toc.firstChild);
         var floating = document.createElement('button');
         floating.id = 'tocFloatBtn';
@@ -1437,6 +1435,9 @@
         function apply(){
           toc.classList.toggle('collapsed', collapsed);
           floating.style.display = collapsed ? 'flex' : 'none';
+          btn.innerHTML = '<span class="ico" aria-hidden="true">' + (collapsed ? '›' : '‹') + '</span>';
+          btn.setAttribute('aria-label', collapsed ? 'Open table of contents' : 'Minimize table of contents');
+          btn.setAttribute('aria-expanded', String(!collapsed));
         }
         btn.addEventListener('click', function(e){
           e.preventDefault();
@@ -1478,8 +1479,8 @@
         }
 
         function translateBatch(nodes){
-          var separator = '\ue000';
-          var query = nodes.map(function(node){ return node.nodeValue.trim(); }).join(separator);
+          var separator = '\n';
+          var query = nodes.map(function(node){ return node.nodeValue.trim().replace(/\n/g,' '); }).join(separator);
           var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=bn&tl=en&dt=t&q=' + encodeURIComponent(query);
           return fetch(url).then(function(response){
             if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -1489,8 +1490,22 @@
               ? data[0].map(function(part){ return part[0]; }).join('')
               : '';
             var parts = translatedText.split(separator);
-            if (parts.length !== nodes.length) throw new Error('Translation response did not preserve text boundaries.');
-            parts.forEach(function(text, index){ nodes[index].nodeValue = text.trim() || nodes[index].nodeValue; });
+            if (parts.length === nodes.length){
+              parts.forEach(function(text, index){ nodes[index].nodeValue = text.trim() || nodes[index].nodeValue; });
+              return;
+            }
+            return Promise.all(nodes.map(function(node){
+              var singleUrl = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=bn&tl=en&dt=t&q=' + encodeURIComponent(node.nodeValue.trim());
+              return fetch(singleUrl).then(function(response){
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                return response.json();
+              }).then(function(singleData){
+                var text = Array.isArray(singleData) && Array.isArray(singleData[0])
+                  ? singleData[0].map(function(part){ return part[0]; }).join('')
+                  : '';
+                if (text) node.nodeValue = text.trim();
+              });
+            }));
           });
         }
 
