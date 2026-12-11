@@ -12,7 +12,7 @@ function sitemap(posts) {
 }
 const robots = () => `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${site.url}/sitemap.xml\n`;
 function feed(posts) {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>` +
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/xsl" href="/feed.xsl"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>` +
     `<title>${esc(site.name)}</title><link>${site.url}/</link><description>${esc(site.description)}</description>` +
     `<language>en</language><atom:link href="${site.url}/feed.xml" rel="self" type="application/rss+xml"/>\n` +
     posts.map(p => `<item><title>${esc(p.title)}</title><link>${esc(abs(p.url))}</link><guid isPermaLink="true">${esc(p.canonical)}</guid>` +
