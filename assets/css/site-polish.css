@@ -143,3 +143,24 @@ article h3{font-size:clamp(1.2rem,2.6vw,1.4rem)}
   .about-links .btn{flex:1 1 100%}
   main{padding:24px 16px 56px}
 }
+
+/* ===== Screenshot fixes: header offset, 16:9 covers, unified footer ===== */
+html{scroll-padding-top:110px}
+section[id],main[id],#about,#all-posts{scroll-margin-top:110px}
+.hero{padding-top:64px!important}
+.header{z-index:100!important}
+.grid,.blog-grid{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))!important;align-items:stretch!important}
+.post-card{padding:0!important;display:flex!important;flex-direction:column!important;height:100%!important}
+.card-cover{width:100%!important;height:auto!important;aspect-ratio:16/9!important;object-fit:cover!important;object-position:center!important;flex:0 0 auto!important}
+.post-card .post-cover{padding:22px 24px 24px!important;display:flex!important;flex-direction:column!important;flex:1!important;background:transparent!important}
+.post-card .post-excerpt,.post-card p{min-height:4.95em}
+.post-footer,.post-card .meta{margin-top:auto!important}
+.footer{background:#14201f!important;color:#e8f2ef!important;max-width:none!important;margin:56px 0 0!important;padding:48px 24px 32px!important}
+.footer h4,.footer-brand{color:#ffffff!important}
+.footer p,.footer-copy,.footer-bottom{color:#c7d8d3!important}
+.footer a{color:#e8f2ef!important}
+.footer a:hover{color:#ffffff!important}
+.footer-link{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.22)!important;color:#e8f2ef!important}
+.footer-inner{max-width:1240px!important;margin:0 auto!important}
+.related-card .card-cover{aspect-ratio:16/9!important}
+@media(max-width:640px){html{scroll-padding-top:150px}section[id],#about,#all-posts{scroll-margin-top:150px}.hero{padding-top:36px!important}}
