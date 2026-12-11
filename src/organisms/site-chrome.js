@@ -12,7 +12,7 @@ const footer = () => `<footer class="site-footer"><div class="footer-inner">
   </div>
   <nav class="footer-col" aria-label="Explore"><h4>Explore</h4><ul>
     <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li>
-    <li><a href="/#about">About</a></li><li><a href="/feed.xml">RSS Feed</a></li></ul></nav>
+    <li><a href="/#about">About</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
   <nav class="footer-col" aria-label="Elsewhere"><h4>Elsewhere</h4><ul>
     <li><a href="${site.author.url}" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
     <li><a href="${site.author.github}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
