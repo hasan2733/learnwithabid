@@ -43,7 +43,8 @@ function fixAbout(html) {
   return s;
 }
 function injectI18n(html, altUrl = '') {
-  let s = html.replace(/<button type="button" class="lang-toggle"[^>]*>[\s\S]*?<\/button>/g, '');
+  let s = html.replace(/<span class="logo">A<\/span>/g, '<img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="42" height="42">');
+  s = s.replace(/<button type="button" class="lang-toggle"[^>]*>[\s\S]*?<\/button>/g, '');
   const btn = `<button type="button" class="lang-toggle" data-alt-url="${altUrl}" aria-pressed="false" style="font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--line,#ddd5c3);background:transparent;color:inherit;border-radius:999px;padding:6px 14px">বাংলা</button>`;
   s = s.replace(/(<nav class="nav-links"[^>]*>[\s\S]*?)(<\/nav>)/, `$1${btn}$2`);
   s = s.replace(/<script src="\/assets\/js\/(?:translations|i18n)\.js" defer><\/script>\n?/g, '');

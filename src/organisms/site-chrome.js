@@ -2,9 +2,9 @@
 const site = require('../config/site.config');
 const { esc, badge, dateTime } = require('../atoms/html');
 /** Organisms: header, footer, article hero, related posts. */
-const header = (altUrl = '') => `<header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
+const header = (altUrl = '') => `<header><div class="nav"><a class="brand" href="/"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="38" height="38">LearnWithAbid</a>
 <nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/#about">About</a><a href="${site.author.url}" target="_blank" rel="noopener noreferrer">Portfolio</a><button type="button" class="lang-toggle" data-alt-url="${esc(altUrl)}" aria-pressed="false">বাংলা</button></nav></div></header>`;
-const footer = () => `<footer>© ${new Date().getUTCFullYear()} LearnWithAbid · <a href="${site.author.url}" target="_blank" rel="noopener noreferrer">Portfolio</a><a href="${site.author.github}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/feed.xml">RSS</a></footer>`;
+const footer = () => `<footer><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="30" height="30"> © ${new Date().getUTCFullYear()} LearnWithAbid · <a href="${site.author.url}" target="_blank" rel="noopener noreferrer">Portfolio</a><a href="${site.author.github}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/feed.xml">RSS</a></footer>`;
 const articleHero = p => `<div class="article-hero">${badge(p.badge)}
 <h1>${esc(p.title)}</h1>
 <p class="meta">By <a href="${site.author.url}" rel="author">${esc(p.author)}</a> · ${dateTime(p.date)}${p.updated && p.updated !== p.date ? ` · Updated ${dateTime(p.updated)}` : ''} · ${p.readingMinutes} min read</p>

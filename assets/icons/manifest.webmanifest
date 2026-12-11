@@ -1,0 +1,12 @@
+{
+  "name": "LearnWithAbid",
+  "short_name": "LearnWithAbid",
+  "description": "Tech blog by Abid Hasan",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f4ec",
+  "theme_color": "#0e6b62",
+  "icons": [
+    {"src": "/assets/icons/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

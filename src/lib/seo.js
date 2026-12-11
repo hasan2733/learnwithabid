@@ -18,6 +18,11 @@ ${keywords.length ? `<meta name="keywords" content="${esc(keywords.join(', '))}"
 ${alternates.map(a => `<link rel="alternate" hreflang="${esc(a.lang)}" href="${esc(abs(a.url))}">`).join('\n')}${alternates.length ? '\n' : ''}
 <link rel="alternate" type="application/rss+xml" title="${esc(site.name)} RSS" href="${site.url}/feed.xml">
 <meta name="theme-color" content="#0e6b62">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/logo.svg">
+<link rel="manifest" href="/assets/icons/manifest.webmanifest">
+<meta name="application-name" content="${esc(site.name)}">
+<meta name="apple-mobile-web-app-title" content="${esc(site.name)}">
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
@@ -57,7 +62,7 @@ function injectSeo(html, block, title) {
   let s = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`);
   s = s.replace(/<!-- SEO:START -->[\s\S]*?<!-- SEO:END -->\n?/, '');
   s = s.replace(/<meta[^>]+(?:name="(?:description|author|robots|keywords|theme-color|twitter:[^"]+)"|property="(?:og:[^"]+|article:[^"]+)")[^>]*>\n?/gi, '');
-  s = s.replace(/<link[^>]+rel="(?:canonical|alternate)"[^>]*>\n?/gi, '');
+  s = s.replace(/<link[^>]+rel="(?:canonical|alternate|icon|apple-touch-icon|manifest)"[^>]*>\n?/gi, '');
   return s.replace(/<\/head>/i, `${block}\n</head>`);
 }
 module.exports = { seoHead, homeSeo, blogIndexSeo, articleSeo, injectSeo, abs };
