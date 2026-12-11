@@ -64,6 +64,11 @@ Never pick alpha by looking at the test set — that leaks the answer. Use cross
 
 - Choose **Ridge** when many features each carry a little signal, or features are correlated.
 - Choose **Lasso** when you suspect only a few features matter and you want an interpretable, sparse model.
+
+
+![Diagram comparing Ridge circular L2 constraint shrinking coefficients and Lasso diamond L1 constraint pushing coefficients to zero](/assets/figures/ridge-lasso.svg)
+
+*Figure: Ridge (L2) shrinks coefficients toward zero without removing them, while Lasso (L1) can push coefficients exactly to zero and perform feature selection.*
 - **ElasticNet** mixes both penalties when you want sparsity without Lasso's habit of arbitrarily dropping one of two correlated features.
 
 Regularization is one half of honest modeling; the other half is honest evaluation. It also connects back to [gradient descent](/posts/gradient-descent-batch-sgd-mini-batch.html): the penalty simply adds its own gradient term to every update.
