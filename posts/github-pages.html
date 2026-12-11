@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getting Started with GitHub Pages — LearnWithAbid</title>
+<meta name="description" content="Learn how to create a free portfolio website using GitHub Pages and host your projects online with a custom domain.">
+<link rel="canonical" href="https://learnwithabid.tech/posts/github-pages.html">
+<meta property="og:title" content="Getting Started with GitHub Pages"><meta property="og:description" content="Learn how to create a free portfolio website using GitHub Pages and host your projects online with a custom domain."><meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>:root{--bg:#f7f4ec;--paper:#fffdf7;--ink:#1c2430;--ink-soft:#3d4756;--muted:#6b7686;--accent:#0e6b62;--accent-soft:#e3efe9;--line:#ddd5c3;--code-bg:#f0ead9;--serif:"Noto Serif Bengali",serif;--sans:"Hind Siliguri",system-ui,sans-serif;--mono:"IBM Plex Mono",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#10141a;--paper:#171d26;--ink:#e8e4d8;--ink-soft:#c4cbd6;--muted:#8b95a5;--accent:#3fbfae;--accent-soft:#14332e;--line:#2a3342;--code-bg:#1c2430}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75}
+a{color:var(--accent)}header{border-bottom:1px solid var(--line);background:var(--paper)}
+.nav{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;font-size:1.15rem}
+.nav-links a{margin-left:18px;text-decoration:none;color:var(--ink-soft);font-weight:600}
+main{max-width:780px;margin:0 auto;padding:40px 20px 70px}
+.badge{display:inline-block;background:var(--accent-soft);color:var(--accent);padding:2px 12px;border-radius:999px;font-size:.85rem;font-weight:700}
+h1{font-family:var(--serif);line-height:1.3;font-size:2.1rem;margin:.5em 0 .3em}
+.meta{color:var(--muted);margin-bottom:28px}.cover{width:100%;border-radius:14px;margin:10px 0 26px}
+article h2,article h3,article h4{font-family:var(--serif);line-height:1.4;margin:1.6em 0 .5em}
+article img{max-width:100%;border-radius:10px}code{font-family:var(--mono);background:var(--code-bg);padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:var(--code-bg);padding:16px;border-radius:10px;overflow-x:auto}pre code{background:none;padding:0}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:.4em 1em;color:var(--ink-soft);background:var(--paper)}
+.tags{margin-top:36px}.tags span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;margin:0 6px 8px 0;font-size:.85rem;color:var(--ink-soft)}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--muted)}footer a{margin:0 10px}</style>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
+<nav class="nav-links"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="https://abidhasan27.me" target="_blank" rel="noopener">Portfolio</a></nav></div></header>
+<main>
+<span class="badge">Tutorial</span>
+<h1>Getting Started with GitHub Pages</h1>
+<p class="meta">15 Nov 2024 · Abid Hasan</p>
+
+<article>
+<h2>Getting Started with GitHub Pages</h2>
+<p>Learn how to create a free portfolio website using GitHub Pages and host your projects online with a custom domain. GitHub Pages is a fantastic way to showcase your work, and it&#39;s completely free.</p>
+<h3>What is GitHub Pages?</h3>
+<p>GitHub Pages is a static site hosting service from GitHub to hosts your websites directly from your GitHub repository. Just name, branch, and directory, and you&#39;re good to go!</p>
+<h3>Step-by-Step Setup</h3>
+<h4>1. Create Your Repository</h4>
+<p>Create a new GitHub repository. For user or organization pages, the repository name should be your username (e.g., <code>hasan2733.github.io</code>). For project pages, you can name it anything.</p>
+<h4>2. Fork a Template or Use Your Existing Project</h4>
+<p>You can:</p>
+<ul>
+<li>Start with a boilerplate like <a href="https://html5up.net/">HTML5 UP</a> or <a href="https://getbootstrap.com/">Bootstrap</a></li>
+<li>Use your existing local project</li>
+<li>Fork this portfolio template</li>
+</ul>
+<h4>3. Push Your Files</h4>
+<p>Push your <code>index.html</code>, <code>css/</code>, <code>js/</code>, <code>assets/</code> to your repository.</p>
+<pre><code>git init
+git add .
+git commit -m &quot;Initial commit&quot;
+git branch -M main
+git remote add origin https://github.com/hasan2733/abid-portfolio.git
+git push -u origin main</code></pre>
+<h4>4. Enable GitHub Pages</h4>
+<ol>
+<li>Go to your repository settings</li>
+<li>Scroll down to &quot;Pages&quot; section</li>
+<li>Select source: <code>main</code> branch, <code>/ (root)</code></li>
+<li>Click save</li>
+</ol>
+<p>GitHub Pages takes a minute to deploy. Your site will be available at <code>https://username.github.io/repository-name</code>.</p>
+<h3>Custom Domain</h3>
+<p>To use a custom domain:</p>
+<ol>
+<li>Buy a domain from a registrar</li>
+<li>In repository settings → Pages, enter your custom domain</li>
+<li>Configure DNS records at your registrar:</li>
+</ol>
+<ul>
+<li>For <code>CNAME</code>: Add <code>CNAME</code> record pointing to <code>username.github.io</code></li>
+<li>For <code>A</code> records: Use GitHub&#39;s recommended IPs for apex domains</li>
+</ul>
+<h3>Jekyll and Build Tools</h3>
+<p>GitHub Pages supports Jekyll by default, which allows you to add Markdown posts and compile SCSS. If you want to stick with plain HTML/CSS/JS, just commit those files directly.</p>
+<h3>Tips for Success</h3>
+<ol>
+<li><strong>Keep it lightweight</strong> - GitHub Pages has bandwidth limits, optimize images</li>
+<li><strong>Use HTTPS</strong> - GitHub Pages provides free SSL certificates</li>
+<li><strong>Add a <code>.nojekyll</code> file</strong> - If you have files/folders starting with <code>_</code> that shouldn&#39;t be processed by Jekyll</li>
+<li><strong>Use GitHub Actions</strong> - For custom build processes or to automate deployments</li>
+</ol>
+<h3>Conclusion</h3>
+<p>GitHub Pages is an excellent choice for personal portfolios, project showcases, and small websites. It&#39;s reliable, free, and integrates seamlessly with GitHub&#39;s ecosystem. With a bit of setup, your work can be live on the internet in minutes.</p>
+<p><em>This is part of my ongoing learning journey in building robust, performant web experiences.</em></p>
+<p><strong>Further Reading:</strong></p>
+<ul>
+<li><a href="https://docs.github.com/en/pages">GitHub Pages Documentation</a></li>
+<li><a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site">Setting up a custom domain</a></li>
+</ul>
+</article>
+<div class="tags"><span>GitHub</span><span>Web Development</span><span>Tutorial</span></div>
+<p><a href="/blogs.html">← All posts</a></p>
+</main>
+<footer>© LearnWithAbid · <a href="https://abidhasan27.me">Portfolio</a><a href="https://github.com/hasan2733">GitHub</a></footer>
+</body>
+</html>

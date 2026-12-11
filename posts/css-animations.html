@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Animations: Making Web Pages Alive — LearnWithAbid</title>
+<meta name="description" content="Explore how to create stunning CSS animations without JavaScript. Perfect for adding visual appeal to your portfolio.">
+<link rel="canonical" href="https://learnwithabid.tech/posts/css-animations.html">
+<meta property="og:title" content="CSS Animations: Making Web Pages Alive"><meta property="og:description" content="Explore how to create stunning CSS animations without JavaScript. Perfect for adding visual appeal to your portfolio."><meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>:root{--bg:#f7f4ec;--paper:#fffdf7;--ink:#1c2430;--ink-soft:#3d4756;--muted:#6b7686;--accent:#0e6b62;--accent-soft:#e3efe9;--line:#ddd5c3;--code-bg:#f0ead9;--serif:"Noto Serif Bengali",serif;--sans:"Hind Siliguri",system-ui,sans-serif;--mono:"IBM Plex Mono",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#10141a;--paper:#171d26;--ink:#e8e4d8;--ink-soft:#c4cbd6;--muted:#8b95a5;--accent:#3fbfae;--accent-soft:#14332e;--line:#2a3342;--code-bg:#1c2430}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75}
+a{color:var(--accent)}header{border-bottom:1px solid var(--line);background:var(--paper)}
+.nav{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;font-size:1.15rem}
+.nav-links a{margin-left:18px;text-decoration:none;color:var(--ink-soft);font-weight:600}
+main{max-width:780px;margin:0 auto;padding:40px 20px 70px}
+.badge{display:inline-block;background:var(--accent-soft);color:var(--accent);padding:2px 12px;border-radius:999px;font-size:.85rem;font-weight:700}
+h1{font-family:var(--serif);line-height:1.3;font-size:2.1rem;margin:.5em 0 .3em}
+.meta{color:var(--muted);margin-bottom:28px}.cover{width:100%;border-radius:14px;margin:10px 0 26px}
+article h2,article h3,article h4{font-family:var(--serif);line-height:1.4;margin:1.6em 0 .5em}
+article img{max-width:100%;border-radius:10px}code{font-family:var(--mono);background:var(--code-bg);padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:var(--code-bg);padding:16px;border-radius:10px;overflow-x:auto}pre code{background:none;padding:0}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:.4em 1em;color:var(--ink-soft);background:var(--paper)}
+.tags{margin-top:36px}.tags span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;margin:0 6px 8px 0;font-size:.85rem;color:var(--ink-soft)}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--muted)}footer a{margin:0 10px}</style>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
+<nav class="nav-links"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="https://abidhasan27.me" target="_blank" rel="noopener">Portfolio</a></nav></div></header>
+<main>
+<span class="badge">CSS</span>
+<h1>CSS Animations: Making Web Pages Alive</h1>
+<p class="meta">8 Nov 2024 · Abid Hasan</p>
+
+<article>
+<h2>CSS Animations: Making Web Pages Alive</h2>
+<p>Explore how to create stunning CSS animations without JavaScript. Perfect for adding visual appeal to your portfolio. CSS animations have evolved significantly, offering powerful capabilities that were once only possible with JavaScript.</p>
+<h3>Understanding CSS Animations</h3>
+<p>CSS animations allow you to animate transitions between CSS property values. They consist of two main parts:</p>
+<ol>
+<li><strong>Keyframes</strong> - Define the stages of the animation</li>
+<li><strong>Animation properties</strong> - Control how the keyframes are applied</li>
+</ol>
+<h3>Basic Animation Syntax</h3>
+<pre><code>@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.element {
+  animation: fadeIn 0.6s ease-out forwards;
+}</code></pre>
+<h3>Key Animation Properties</h3>
+<p>| Property | Description |</p>
+<p>|----------|-------------|</p>
+<p>| <code>animation-name</code> | Name of the keyframes |</p>
+<p>| <code>animation-duration</code> | How long the animation takes |</p>
+<p>| <code>animation-timing-function</code> | Easing function (ease, linear, ease-in-out, etc.) |</p>
+<p>| <code>animation-delay</code> | Delay before animation starts |</p>
+<p>| <code>animation-iteration-count</code> | Number of times to repeat (infinite for loops) |</p>
+<p>| <code>animation-direction</code> | Direction (normal, reverse, alternate) |</p>
+<p>| <code>animation-fill-mode</code> | How styles are applied before/after (forwards, backwards, both) |</p>
+<p>| <code>animation-play-state</code> | running or paused |</p>
+<h3>Shorthand Syntax</h3>
+<pre><code>/* shorthand: name duration timing-function delay iteration-count direction fill-mode play-state */
+animation: fadeIn 0.6s ease-out 0.2s 1 forwards;</code></pre>
+<h3>Practical Examples</h3>
+<h4>1. Hover Effects</h4>
+<pre><code>.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}</code></pre>
+<h4>2. Loading Spinner</h4>
+<pre><code>@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}</code></pre>
+<h4>3. Scroll-triggered Animations</h4>
+<p>Using Intersection Observer API to trigger animations on scroll:</p>
+<pre><code>const observer = new IntersectionObserver((entries) =&gt; {
+  entries.forEach(entry =&gt; {
+    if (entry.isIntersecting) {
+      entry.target.classList.add(&#39;animate&#39;);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll(&#39;.reveal&#39;).forEach(el =&gt; observer.observe(el));</code></pre>
+<pre><code>.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.animate {
+  opacity: 1;
+  transform: translateY(0);
+}</code></pre>
+<h3>Performance Tips</h3>
+<ol>
+<li><strong>Animate transform and opacity</strong> - These properties are GPU-accelerated</li>
+<li><strong>Avoid animating layout properties</strong> - width, height, margin, padding trigger reflow</li>
+<li><strong>Use <code>will-change</code></strong> - Hint to browser about upcoming animations</li>
+<li><strong>Reduce motion</strong> - Respect <code>prefers-reduced-motion</code> media query</li>
+</ol>
+<pre><code>@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}</code></pre>
+<h3>Advanced: Keyframe Choreography</h3>
+<p>Create complex animations by orchestrating multiple elements:</p>
+<pre><code>@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.stagger-1 { animation: slideUp 0.6s ease-out forwards; }
+.stagger-2 { animation: slideUp 0.6s ease-out 0.1s forwards; }
+.stagger-3 { animation: slideUp 0.6s ease-out 0.2s forwards; }</code></pre>
+<h3>Conclusion</h3>
+<p>CSS animations are a powerful tool for enhancing user experience and adding personality to your websites. With modern CSS, you can create sophisticated animations entirely in stylesheets without JavaScript. Remember to prioritize performance, respect user preferences for reduced motion, and use animations purposefully to guide attention and provide feedback.</p>
+<p><em>Building intelligent systems with a focus on Deep Learning and clean software engineering.</em></p>
+</article>
+<div class="tags"><span>CSS</span><span>Animation</span><span>Design</span></div>
+<p><a href="/blogs.html">← All posts</a></p>
+</main>
+<footer>© LearnWithAbid · <a href="https://abidhasan27.me">Portfolio</a><a href="https://github.com/hasan2733">GitHub</a></footer>
+</body>
+</html>

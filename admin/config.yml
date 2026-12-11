@@ -1,0 +1,45 @@
+# LearnWithAbid admin — Decap CMS with GitHub backend.
+# Login: https://learnwithabid.tech/admin/  (GitHub account hasan2733)
+# Auth uses the same OAuth proxy as the portfolio admin; the OAuth client
+# secret lives only in that Cloudflare Worker, never in this repo.
+# If login fails with an origin/domain error, add learnwithabid.tech to the
+# proxy Worker's allowed domains.
+backend:
+  name: github
+  repo: hasan2733/learnwithabid
+  branch: main
+  base_url: "https://decap-proxy.abidhasan27.workers.dev"
+  auth_endpoint: "/auth"
+  commit_messages:
+    create: "Add {{collection}} \"{{slug}}\""
+    update: "Update {{collection}} \"{{slug}}\""
+    delete: "Delete {{collection}} \"{{slug}}\""
+    uploadMedia: "Add media \"{{path}}\""
+    deleteMedia: "Delete media \"{{path}}\""
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+site_url: https://learnwithabid.tech
+display_url: https://learnwithabid.tech
+
+collections:
+  - name: "posts"
+    label: "Blog Posts"
+    label_singular: "Blog Post"
+    folder: "content/posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sort: "date:desc"
+    summary: "{{date}} — {{title}}"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", time_format: false}
+      - {label: "Badge/Category", name: "badge", widget: "string", default: "Article"}
+      - {label: "Excerpt (shown on cards)", name: "excerpt", widget: "text"}
+      - {label: "Tags (comma-separated)", name: "tags", widget: "string", required: false}
+      - {label: "Cover Image", name: "cover", widget: "image", required: false}
+      - {label: "Featured", name: "featured", widget: "boolean", default: false}
+      - {label: "Draft (hide from site)", name: "draft", widget: "boolean", default: false}
+      - {label: "External URL (optional, for legacy HTML posts)", name: "external_url", widget: "string", required: false}
+      - {label: "Body", name: "body", widget: "markdown"}
