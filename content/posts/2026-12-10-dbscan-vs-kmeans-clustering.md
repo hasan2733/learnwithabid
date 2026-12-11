@@ -61,3 +61,8 @@ Reach for K-means when clusters are compact and you need every point assigned â€
 ## Worked example: tuning eps
 
 Run DBSCAN with `eps` values `0.08, 0.15, 0.25, 0.4` on the moons data and record clusters found plus noise count for each. Small eps fragments the moons and labels many points noise; a middle value recovers two moons; large eps merges everything into one cluster. That table is a far better justification for your chosen eps than a single screenshot.
+
+
+![Diagram comparing DBSCAN following dense curved clusters with KMeans grouping points around round centroids](/assets/figures/dbscan-kmeans.svg)
+
+*Figure: DBSCAN follows dense regions of any shape and can label sparse points as noise, while KMeans assumes round clusters around centroids â€” which is why the two-moons test separates them.*
