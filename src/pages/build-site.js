@@ -79,6 +79,9 @@ function patchLegacy(base, post) {
   let s = fs.readFileSync(fp, 'utf8');
   const bnView = { ...post, title: post.titleBn || post.title, seoTitle: `${post.titleBn || post.title} — LearnWithAbid`, seoDescription: post.excerptBn || post.excerpt, language: 'bn', url: post.bnUrl, canonical: `${site.url}${post.bnUrl}` };
   s = injectSeo(s, articleSeo(bnView, [{ lang: 'en', url: post.enUrl }, { lang: 'bn', url: post.bnUrl }, { lang: 'x-default', url: post.enUrl }]), bnView.seoTitle);
+  if (!/brand-logo/.test(s)) s = s.replace(/<body[^>]*>/i, m => `${m}<header class="header"><div class="nav"><a class="brand" href="/"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="38" height="38"><span>LearnWithAbid</span></a><nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/#about">About</a></nav></div></header>`);
+  s = s.replace(/<footer[\s\S]*?<\/footer>/i, footer());
+  if (!/site-footer/.test(s)) s = s.replace(/<\/body>/i, `${footer()}\n</body>`);
   s = injectAd(s, 'legacyArticle');
   s = injectI18n(s, post.enUrl);
   if (!/class="lang-toggle"/.test(s)) s = s.replace(/<body[^>]*>/i, m => `${m}<p style="text-align:right;padding:12px 20px;margin:0"><button type="button" class="lang-toggle" data-alt-url="${post.enUrl}" aria-pressed="true">English</button></p>`);
