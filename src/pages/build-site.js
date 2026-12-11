@@ -12,6 +12,7 @@ const { sitemap, robots, feed } = require('../lib/feeds');
 const { homeCard, blogCard } = require('../molecules/post-card');
 const { adSlot, adsEnabled } = require('../molecules/ad-slot');
 const { articlePage } = require('../templates/article-template');
+const { footer } = require('../organisms/site-chrome');
 const { loadTranslations, attachTranslations } = require('../lib/translations');
 const uiDict = require('../i18n/ui.json');
 
@@ -65,6 +66,7 @@ function patchStaticPage(base, file, seoBlock, title, cardsHtml, adName) {
   s = injectSeo(s, seoBlock, title);
   s = fixAbout(s);
   s = injectAd(s, adName);
+  s = s.replace(/<footer[\s\S]*?<\/footer>/i, footer());
   s = injectI18n(s);
   s = ensureAdsScript(s);
   fs.writeFileSync(fp, s);

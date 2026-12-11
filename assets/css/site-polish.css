@@ -176,3 +176,16 @@ section[id],main[id],#about,#all-posts{scroll-margin-top:110px}
 .blog-card .post-excerpt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.95em;line-height:1.65;margin:0;color:var(--ink-soft,#3d4756)}
 .blog-card-footer{margin-top:auto!important;padding-top:16px}
 .related-grid{align-items:stretch}
+
+/* ===== Unified footer ===== */
+.site-footer{background:#14201f!important;color:#e8f2ef!important;margin:64px 0 0!important;padding:52px 24px 30px!important}
+.site-footer .footer-inner{max-width:1240px;margin:0 auto;display:grid!important;grid-template-columns:1.6fr 1fr 1fr;gap:40px;align-items:start;padding:0!important;border:0!important}
+.site-footer .footer-brand{display:inline-flex;align-items:center;gap:12px;color:#fff!important;font-family:var(--serif,serif);font-size:24px;font-weight:800;text-decoration:none}
+.site-footer p{color:#c7d8d3!important;max-width:46ch;line-height:1.75;margin:16px 0 0}
+.site-footer h4{color:#fff!important;margin:4px 0 16px;font-size:17px}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.site-footer a{color:#dbe9e5!important;text-decoration:none}
+.site-footer a:hover{color:#fff!important;text-decoration:underline}
+.site-footer .footer-bottom{max-width:1240px;margin:36px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#b9cec8!important;font-size:14px}
+@media(max-width:800px){.site-footer .footer-inner{grid-template-columns:1fr 1fr}.footer-about{grid-column:1/-1}}
+@media(max-width:520px){.site-footer{padding:42px 18px 26px!important}.site-footer .footer-inner{grid-template-columns:1fr;gap:28px}.site-footer .footer-bottom{flex-direction:column}}
