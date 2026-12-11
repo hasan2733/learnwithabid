@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Q table grid world scaling to a DQN neural network">
+<rect width="960" height="540" rx="28" fill="#fffdf7"/><text x="60" y="70" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#173f3a">From Q-table to DQN</text>
+<g stroke="#173f3a" stroke-width="4"><rect x="90" y="130" width="300" height="300" fill="#e3efe9"/><path d="M190 130V430M290 130V430M90 230H390M90 330H390"/></g>
+<path d="M140 380 L240 380 L240 280 L340 280 L340 180" fill="none" stroke="#e9a13b" stroke-width="12" stroke-linecap="round"/>
+<circle cx="340" cy="180" r="24" fill="#0e6b62"/>
+<path d="M430 280 H540" stroke="#173f3a" stroke-width="8"/><path d="M540 280 l-28 -16 v32z" fill="#173f3a"/>
+<g stroke="#9db8b2" stroke-width="4"><path d="M640 170 L760 140M640 170 L760 280M640 170 L760 410M640 280 L760 140M640 280 L760 280M640 280 L760 410M640 390 L760 140M640 390 L760 280M640 390 L760 410M760 140 L860 280M760 280 L860 280M760 410 L860 280"/></g>
+<g fill="#0e6b62"><circle cx="640" cy="170" r="26"/><circle cx="640" cy="280" r="26"/><circle cx="640" cy="390" r="26"/></g><g fill="#e9a13b"><circle cx="760" cy="140" r="26"/><circle cx="760" cy="280" r="26"/><circle cx="760" cy="410" r="26"/></g><circle cx="860" cy="280" r="30" fill="#173f3a"/>
+<text x="105" y="485" font-family="Arial" font-size="28" font-weight="700" fill="#0e6b62">Q-table: exact, small states</text>
+<text x="585" y="485" font-family="Arial" font-size="28" font-weight="700" fill="#9a6414">DQN: approximate, large states</text>
+</svg>
