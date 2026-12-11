@@ -1,0 +1,113 @@
+'use strict';
+/**
+ * Page builder (atomic design): config → atoms → molecules → organisms →
+ * templates → pages. Regenerates cards, article pages, legacy-page SEO/ads,
+ * About anchor fix, sitemap, robots and feed. Zero dependencies.
+ */
+const fs = require('fs'); const path = require('path');
+const site = require('../config/site.config');
+const { loadPosts } = require('../lib/posts');
+const { homeSeo, blogIndexSeo, articleSeo, injectSeo } = require('../lib/seo');
+const { sitemap, robots, feed } = require('../lib/feeds');
+const { homeCard, blogCard } = require('../molecules/post-card');
+const { adSlot, adsEnabled } = require('../molecules/ad-slot');
+const { articlePage } = require('../templates/article-template');
+const { loadTranslations, attachTranslations } = require('../lib/translations');
+const uiDict = require('../i18n/ui.json');
+
+function injectBetween(html, marker, inner) {
+  const re = new RegExp(`(<!-- ${marker}:START -->)[\\s\\S]*?(<!-- ${marker}:END -->)`);
+  if (!re.test(html)) throw new Error(`Missing ${marker} markers`);
+  return html.replace(re, `$1\n${inner}\n        $2`);
+}
+function injectAd(html, name) {
+  const slot = adSlot(name);
+  const marker = new RegExp(`<!-- ad-slot:${name}[^>]*-->|<aside class="ad-slot" data-ad-slot="${name}"[\\s\\S]*?</aside>`);
+  if (marker.test(html)) return html.replace(marker, slot);
+  return html.replace(/<footer[\s>]/i, `${slot}\n  <footer `).replace('<footer  ', '<footer ');
+}
+function ensureAdsScript(html) {
+  html = html.replace(/<script src="\/assets\/js\/ads\.js" defer><\/script>\n?/g, '');
+  return adsEnabled() ? html.replace(/<\/body>/i, '<script src="/assets/js/ads.js" defer></script>\n</body>') : html;
+}
+/** About fix: nav links to #about / index.html#about, so the About section
+ *  must carry id="about" (it was missing on home) and be scroll-offset. */
+function fixAbout(html) {
+  let s = html;
+  if (!/id="about"/.test(s)) {
+    s = s.replace(/(<section[^>]*>\s*<div[^>]*>\s*<div class="about">)/, m => m.replace('<section', '<section id="about"'));
+    if (!/id="about"/.test(s)) s = s.replace(/<div class="about">/, '<div class="about" id="about">');
+  }
+  if (!/#about\{scroll-margin-top/.test(s)) s = s.replace(/<\/style>/i, '#about{scroll-margin-top:96px}\n  </style>');
+  s = s.replace(/<a href="#about">About<\/a>/, '<a href="#about" aria-label="About Abid Hasan">About</a>');
+  return s;
+}
+function injectI18n(html, altUrl = '') {
+  let s = html.replace(/<button type="button" class="lang-toggle"[^>]*>[\s\S]*?<\/button>/g, '');
+  const btn = `<button type="button" class="lang-toggle" data-alt-url="${altUrl}" aria-pressed="false" style="font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--line,#ddd5c3);background:transparent;color:inherit;border-radius:999px;padding:6px 14px">বাংলা</button>`;
+  s = s.replace(/(<nav class="nav-links"[^>]*>[\s\S]*?)(<\/nav>)/, `$1${btn}$2`);
+  s = s.replace(/<script src="\/assets\/js\/(?:translations|i18n)\.js" defer><\/script>\n?/g, '');
+  return s.replace(/<\/body>/i, '<script src="/assets/js/translations.js" defer></script>\n<script src="/assets/js/i18n.js" defer></script>\n</body>');
+}
+function englishHero(html, posts) {
+  const f = posts.find(x => x.featured) || posts[0];
+  if (!f) return html;
+  return html
+    .replace(/<h2 class="card-title">[\s\S]*?<\/h2>/, `<h2 class="card-title" data-bn="${f.titleBn || f.title}">${f.title}<span class="en">Federated Learning, Optimized &amp; Secured</span></h2>`)
+    .replace(/<p class="card-desc">[\s\S]*?<\/p>/, `<p class="card-desc" data-bn="${f.excerptBn || f.excerpt}">${f.excerpt}</p>`)
+    .replace(/href="blogs\/Federated%20Learning%20Book\.html"/g, `href="${f.url.replace(/^\//, '')}"`);
+}
+function patchStaticPage(base, file, seoBlock, title, cardsHtml, adName) {
+  const fp = path.join(base, file);
+  let s = fs.readFileSync(fp, 'utf8');
+  s = injectBetween(s, 'POSTS', cardsHtml);
+  s = injectSeo(s, seoBlock, title);
+  s = fixAbout(s);
+  s = injectAd(s, adName);
+  s = injectI18n(s);
+  s = ensureAdsScript(s);
+  fs.writeFileSync(fp, s);
+}
+function patchLegacy(base, post) {
+  if (!post?.externalUrl?.startsWith('/')) return;
+  const rel = decodeURIComponent(post.externalUrl.slice(1));
+  const fp = path.join(base, rel);
+  if (!fs.existsSync(fp)) return;
+  let s = fs.readFileSync(fp, 'utf8');
+  const bnView = { ...post, title: post.titleBn || post.title, seoTitle: `${post.titleBn || post.title} — LearnWithAbid`, seoDescription: post.excerptBn || post.excerpt, language: 'bn', url: post.bnUrl, canonical: `${site.url}${post.bnUrl}` };
+  s = injectSeo(s, articleSeo(bnView, [{ lang: 'en', url: post.enUrl }, { lang: 'bn', url: post.bnUrl }, { lang: 'x-default', url: post.enUrl }]), bnView.seoTitle);
+  s = injectAd(s, 'legacyArticle');
+  s = injectI18n(s, post.enUrl);
+  if (!/class="lang-toggle"/.test(s)) s = s.replace(/<body[^>]*>/i, m => `${m}<p style="text-align:right;padding:12px 20px;margin:0"><button type="button" class="lang-toggle" data-alt-url="${post.enUrl}" aria-pressed="true">English</button></p>`);
+  s = ensureAdsScript(s);
+  fs.writeFileSync(fp, s);
+}
+function build(base) {
+  const posts = attachTranslations(loadPosts(base), loadTranslations(base));
+  { const fp = path.join(base, 'index.html'); fs.writeFileSync(fp, englishHero(fs.readFileSync(fp, 'utf8'), posts)); }
+  patchStaticPage(base, 'index.html', homeSeo(), `${site.name} — Tech Blog by ${site.author.name}`, posts.map(homeCard).join('\n'), 'home');
+  patchStaticPage(base, 'blogs.html', blogIndexSeo(posts), `All Blogs — ${site.name}`, posts.map(blogCard).join('\n'), 'blogIndex');
+  const blogsFp = path.join(base, 'blogs.html');
+  fs.writeFileSync(blogsFp, fs.readFileSync(blogsFp, 'utf8')
+    .replace(/<b id="postCount">\d+<\/b> Posts?/, `<b id="postCount">${posts.length}</b> Posts`));
+  fs.mkdirSync(path.join(base, 'posts'), { recursive: true });
+  for (const p of posts) {
+    if (p.externalUrl) patchLegacy(base, p);
+    else fs.writeFileSync(path.join(base, 'posts', `${p.slug}.html`), articlePage(p, posts, 'en'));
+    if (p.translation) {
+      fs.mkdirSync(path.join(base, 'bn/posts'), { recursive: true });
+      fs.writeFileSync(path.join(base, 'bn/posts', `${p.slug}.html`), articlePage(p, posts, 'bn'));
+    }
+    if (p.bnUrl && !p.translation) patchLegacy(base, p);
+  }
+  const dict = { ...uiDict };
+  for (const p of posts) { if (p.titleBn) dict[p.title] = p.titleBn; if (p.excerptBn) dict[p.excerpt] = p.excerptBn; }
+  fs.mkdirSync(path.join(base, 'assets/js'), { recursive: true });
+  fs.writeFileSync(path.join(base, 'assets/js/translations.js'),
+    `'use strict';\n/* Generated by build from src/i18n/ui.json + post translations. */\nwindow.LWA_I18N = ${JSON.stringify(dict)};\n`);
+  fs.writeFileSync(path.join(base, 'sitemap.xml'), sitemap(posts));
+  fs.writeFileSync(path.join(base, 'robots.txt'), robots());
+  fs.writeFileSync(path.join(base, 'feed.xml'), feed(posts));
+  console.log(`Built ${posts.length} posts (${posts.filter(p => !p.externalUrl).length} templated articles, ${posts.filter(p => p.externalUrl).length} legacy patched), ads ${adsEnabled() ? 'ON' : 'off (no IDs)'}.`);
+}
+module.exports = { build, fixAbout };

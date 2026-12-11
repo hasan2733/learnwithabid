@@ -1,9 +1,7 @@
 # LearnWithAbid admin — Decap CMS with GitHub backend.
 # Login: https://learnwithabid.tech/admin/  (GitHub account hasan2733)
-# Auth uses the same OAuth proxy as the portfolio admin; the OAuth client
-# secret lives only in that Cloudflare Worker, never in this repo.
-# If login fails with an origin/domain error, add learnwithabid.tech to the
-# proxy Worker's allowed domains.
+# Every post uses the SAME frontmatter form below and renders through the
+# one article template (src/templates/article-template.js).
 backend:
   name: github
   repo: hasan2733/learnwithabid
@@ -36,11 +34,34 @@ collections:
     fields:
       - {label: "Title", name: "title", widget: "string"}
       - {label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", time_format: false}
+      - {label: "Updated date", name: "updated", widget: "datetime", format: "YYYY-MM-DD", time_format: false, required: false}
+      - {label: "Author", name: "author", widget: "string", default: "Abid Hasan"}
       - {label: "Badge/Category", name: "badge", widget: "string", default: "Article"}
       - {label: "Excerpt (shown on cards)", name: "excerpt", widget: "text"}
+      - {label: "SEO title (optional)", name: "seo_title", widget: "string", required: false, hint: "Defaults to Title — LearnWithAbid"}
+      - {label: "SEO description (optional)", name: "seo_description", widget: "text", required: false, hint: "Defaults to the excerpt"}
       - {label: "Tags (comma-separated)", name: "tags", widget: "string", required: false}
       - {label: "Cover Image", name: "cover", widget: "image", required: false}
+      - {label: "Cover image alt text", name: "cover_alt", widget: "string", required: false}
+      - {label: "Language", name: "language", widget: "select", options: ["en", "bn"], default: "en"}
       - {label: "Featured", name: "featured", widget: "boolean", default: false}
       - {label: "Draft (hide from site)", name: "draft", widget: "boolean", default: false}
-      - {label: "External URL (optional, for legacy HTML posts)", name: "external_url", widget: "string", required: false}
+      - {label: "External URL (legacy HTML posts only)", name: "external_url", widget: "string", required: false}
+      - {label: "Bangla title (cards)", name: "title_bn", widget: "string", required: false}
+      - {label: "Bangla excerpt (cards)", name: "excerpt_bn", widget: "text", required: false}
+      - {label: "Bangla version URL (legacy)", name: "bn_url", widget: "string", required: false}
       - {label: "Body", name: "body", widget: "markdown"}
+
+  - name: "translations_bn"
+    label: "Bangla Translations"
+    label_singular: "Bangla Translation"
+    folder: "content/translations"
+    create: true
+    slug: "{{slug}}.bn"
+    summary: "{{title}}"
+    fields:
+      - {label: "Post slug (same as English post)", name: "slug", widget: "string", hint: "File must be named <slug>.bn.md"}
+      - {label: "Bangla title", name: "title", widget: "string"}
+      - {label: "Bangla excerpt", name: "excerpt", widget: "text"}
+      - {label: "Bangla badge/category", name: "badge", widget: "string", required: false}
+      - {label: "Bangla body", name: "body", widget: "markdown"}

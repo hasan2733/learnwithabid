@@ -1,16 +1,21 @@
 ---
 title: "Pale Blue Dot: Reflections on our Place in the Cosmos"
 date: 2026-11-06
-badge: Astronomy & Philosophy
-excerpt: A reflection on NASA's iconic Pale Blue Dot photograph, Carl Sagan's
-  vision, and humanity's enduring quest for fundamental answers amidst rapid
-  technological progress.
-tags: Pale Blue Dot, Voyager 1, Carl Sagan, Astronomy, NASA, Philosophy,
-  Consciousness, Technology, Cosmos
-cover: https://science.nasa.gov/wp-content/uploads/2024/04/pale-blue-dot-revised.jpg?resize=1536,1520
+updated: 2026-11-06
+author: "Abid Hasan"
+badge: "Astronomy & Philosophy"
+excerpt: "A reflection on NASA's iconic Pale Blue Dot photograph, Carl Sagan's vision, and humanity's enduring quest for fundamental answers amidst rapid technological progress."
+seo_title: "Pale Blue Dot: Reflections on our Place in the Cosmos — LearnWithAbid"
+seo_description: "A reflection on NASA's iconic Pale Blue Dot photograph, Carl Sagan's vision, and humanity's enduring quest for fundamental answers amidst rapid technological progress."
+tags: "Pale Blue Dot, Voyager 1, Carl Sagan, Astronomy, NASA, Philosophy, Consciousness, Technology, Cosmos"
+cover: "https://science.nasa.gov/wp-content/uploads/2024/04/pale-blue-dot-revised.jpg?resize=1536,1520"
+cover_alt: "Pale Blue Dot: Reflections on our Place in the Cosmos"
+language: "en"
 featured: false
 draft: false
+external_url: ""
 ---
+
 > **Figure:** *The Pale Blue Dot photograph, captured by NASA’s Voyager 1 spacecraft on February 14, 1990, from approximately 3.7 billion miles (6 billion kilometers) away from the Sun. Inspired by Carl Sagan’s book Pale Blue Dot: A Vision of the Human Future in Space. The enhanced Pale Blue Dot Revisited version was released in 2020 to commemorate the photograph’s 30th anniversary.*
 
 # **The Iconic Perspective**

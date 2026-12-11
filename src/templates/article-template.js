@@ -1,0 +1,56 @@
+'use strict';
+const { esc } = require('../atoms/html');
+const { articleSeo } = require('../lib/seo');
+const { markdown } = require('../lib/markdown');
+const { breadcrumbs, tagList } = require('../molecules/breadcrumbs');
+const { adSlot, adsEnabled } = require('../molecules/ad-slot');
+const { header, footer, articleHero, relatedPosts } = require('../organisms/site-chrome');
+/** THE one article template — every post, English primary + Bangla variant. */
+function insertInContentAd(html) {
+  const slot = adSlot('articleInContent');
+  let seen = 0;
+  return html.replace(/<\/p>/g, m => (++seen === 3 ? `</p>\n${slot}` : m));
+}
+function articlePage(p, posts, lang = 'en') {
+  const bn = lang === 'bn';
+  const view = bn && p.translation ? { ...p, title: p.translation.title || p.titleBn || p.title,
+    excerpt: p.translation.excerpt || p.excerptBn || p.excerpt, badge: p.translation.badge || p.badge,
+    seoTitle: `${p.translation.title || p.title} — LearnWithAbid`, seoDescription: p.translation.excerpt || p.excerpt,
+    language: 'bn', url: p.bnUrl, canonical: `https://learnwithabid.tech${p.bnUrl}`, body: p.translation.body } : p;
+  const alternates = p.bnUrl ? [{ lang: 'en', url: p.enUrl || p.url }, { lang: 'bn', url: p.bnUrl }, { lang: 'x-default', url: p.enUrl || p.url }] : [];
+  const altUrl = bn ? (p.enUrl || p.url) : p.bnUrl;
+  const body = insertInContentAd(markdown(view.body));
+  return `<!DOCTYPE html>
+<html lang="${esc(view.language)}">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>${esc(view.seoTitle)}</title>
+${articleSeo(view, alternates)}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/article.css">
+</head>
+<body data-page-lang="${esc(view.language)}">
+${header(altUrl)}
+<main>
+${breadcrumbs(view)}
+${articleHero(view)}
+${adSlot('articleTop')}
+<article>
+${body}
+</article>
+${tagList(view)}
+${adSlot('articleBottom')}
+${relatedPosts(view, posts)}
+<p><a href="/blogs.html">← All posts</a></p>
+</main>
+${footer()}
+<script src="/assets/js/translations.js" defer></script>
+<script src="/assets/js/i18n.js" defer></script>
+${adsEnabled() ? '<script src="/assets/js/ads.js" defer></script>' : ''}
+</body>
+</html>
+`;
+}
+module.exports = { articlePage };

@@ -1,0 +1,56 @@
+'use strict';
+const { esc, slugify } = require('../atoms/html');
+/** Safe Markdown subset: HTML is escaped first, then formatting applied.
+ *  Supports headings (with ids), tables, lists, quotes, code, images, links.
+ *  The first H1 is dropped because the article template renders the title. */
+function inline(s) {
+  return esc(s)
+    .replace(/!\[([^\]]*)\]\((https?:[^)\s]+|\/[^)\s]+)\)/g, '<img src="$2" alt="$1" loading="lazy" decoding="async">')
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(/\[([^\]]+)\]\((\/[^)\s]+|#[^)\s]+|[^)\s]+\.html(?:#[^)\s]+)?)\)/g, '<a href="$2">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+const cells = line => line.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+function markdown(src) {
+  const out = []; let list = null, code = null, quote = [], table = [], droppedH1 = false;
+  const flushList = () => { if (list) { out.push(`</${list}>`); list = null; } };
+  const flushQuote = () => { if (quote.length) { out.push(`<blockquote>${quote.map(inline).join('<br>')}</blockquote>`); quote = []; } };
+  const flushTable = () => {
+    if (!table.length) return;
+    const [head, ...rows] = table;
+    out.push('<div class="table-wrap"><table><thead><tr>' + head.map(c => `<th scope="col">${inline(c)}</th>`).join('') + '</tr></thead><tbody>' +
+      rows.map(r => '<tr>' + r.map(c => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>');
+    table = [];
+  };
+  const flushAll = () => { flushList(); flushQuote(); flushTable(); };
+  for (const line of String(src).split(/\r?\n/)) {
+    if (code !== null) { if (/^```/.test(line)) { out.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`); code = null; } else code.push(line); continue; }
+    if (/^```/.test(line)) { flushAll(); code = []; continue; }
+    if (/^\s*\|.*\|\s*$/.test(line)) {
+      if (/^\s*\|[\s:|-]+\|\s*$/.test(line)) continue;
+      flushList(); flushQuote(); table.push(cells(line)); continue;
+    }
+    flushTable();
+    const h = line.match(/^(#{1,4})\s+(.*)/);
+    if (h) {
+      flushList(); flushQuote();
+      if (h[1].length === 1 && !droppedH1) { droppedH1 = true; continue; }
+      const n = Math.min(Math.max(h[1].length, 2), 4);
+      const text = h[2].replace(/\*\*/g, '');
+      out.push(`<h${n} id="${slugify(text)}">${inline(text)}</h${n}>`); continue;
+    }
+    if (/^\s*---+\s*$/.test(line)) { flushAll(); out.push('<hr>'); continue; }
+    if (/^>\s?/.test(line)) { flushList(); quote.push(line.replace(/^>\s?/, '')); continue; }
+    const li = line.match(/^\s*(?:[-*]|\d+\.)\s+(.*)/);
+    if (li) { flushQuote(); const t = /^\s*\d+\./.test(line) ? 'ol' : 'ul'; if (list !== t) { flushList(); out.push(`<${t}>`); list = t; } out.push(`<li>${inline(li[1])}</li>`); continue; }
+    flushList(); flushQuote();
+    if (line.trim()) out.push(`<p>${inline(line.trim())}</p>`);
+  }
+  flushAll();
+  if (code !== null) out.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`);
+  return out.join('\n');
+}
+const wordCount = s => String(s).replace(/[#>*`\-|\[\]()]/g, ' ').split(/\s+/).filter(Boolean).length;
+module.exports = { markdown, inline, wordCount };

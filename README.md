@@ -9,26 +9,25 @@ so all articles live in one place on this domain.
 1. Open **https://learnwithabid.tech/admin/**
 2. Log in with GitHub (account `hasan2733`).
 3. **Blog Posts → New Blog Post**, write in the editor, then **Publish**.
-4. The post is committed to `content/posts/` in this repo; GitHub Actions
-   rebuilds the site and it goes live in about a minute.
+4. The post is committed to `content/posts/`; GitHub Actions rebuilds the
+   site and it goes live in about a minute.
 
-Drafts: tick **Draft** to hide a post from the site.
-Images: upload in the editor; they are stored in `assets/uploads/`.
+Every post uses the same form (title, date, updated, author, badge, excerpt,
+SEO title/description, tags, cover + alt text, language, featured, draft)
+and renders through one article template. Drafts stay hidden; images upload
+to `assets/uploads/`.
 
-## How it works
+## Atomic structure, SEO and ads
 
-- Static site on GitHub Pages (custom domain via `CNAME`).
-- `content/posts/*.md` — one Markdown file per post (frontmatter + body).
-  The legacy Federated Learning guide stays as HTML in `blogs/` and is listed
-  via its `external_url`.
-- `node build.js` (zero dependencies) regenerates post cards in `index.html`
-  / `blogs.html`, article pages in `posts/`, plus `sitemap.xml`, `robots.txt`,
-  and `feed.xml`.
-- Admin is Decap CMS (`admin/`) with the GitHub backend. Authentication uses
-  the same OAuth proxy Worker as the portfolio admin
-  (`decap-proxy.abidhasan27.workers.dev`); no secrets are stored in this repo.
-  If login ever fails with a domain/origin error, add `learnwithabid.tech`
-  to that Worker's allowed domains.
+The build is split into atomic modules — config → atoms → molecules →
+organisms → templates → pages — under `src/`. SEO (meta/canonical/Open
+Graph/Twitter/JSON-LD/sitemap/robots/RSS) is generated for home, blog index,
+every article and the legacy Federated Learning page (same URL).
+
+Ad slots (home, blog index, article top/in-content/bottom, legacy) are
+built in but **off** until real AdSense IDs are added. See
+[`docs/ATOMIC-SEO-ADS.md`](docs/ATOMIC-SEO-ADS.md) for the layout and the
+exact steps/IDs needed to turn ads on.
 
 ## Local preview
 

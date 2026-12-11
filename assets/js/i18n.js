@@ -1,0 +1,43 @@
+'use strict';
+/* EN (default) / BN toggle. UI strings come from window.LWA_I18N (generated
+   at build from src/i18n/ui.json + post translations). Choice persists in
+   localStorage. Article pages also link to their translated URL version. */
+(function () {
+  var KEY = 'learnwithabid-lang';
+  var dict = window.LWA_I18N || {};
+  var originals = new WeakMap();
+  function current() { try { return localStorage.getItem(KEY) === 'bn' ? 'bn' : 'en'; } catch (e) { return 'en'; } }
+  function apply(lang) {
+    document.documentElement.lang = lang === 'bn' ? 'bn' : (document.body.dataset.pageLang || 'en');
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) { return n.parentElement && !/SCRIPT|STYLE|CODE|PRE/.test(n.parentElement.tagName) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }
+    });
+    var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (n) {
+      if (!originals.has(n)) originals.set(n, n.nodeValue);
+      var orig = originals.get(n); var trimmed = orig.trim();
+      n.nodeValue = lang === 'bn' && dict[trimmed] ? orig.replace(trimmed, dict[trimmed]) : orig;
+    });
+    document.querySelectorAll('[data-bn]').forEach(function (el) {
+      if (!el.dataset.en) el.dataset.en = el.textContent;
+      el.textContent = lang === 'bn' ? el.dataset.bn : el.dataset.en;
+    });
+    document.querySelectorAll('.lang-toggle').forEach(function (b) {
+      b.textContent = lang === 'bn' ? 'English' : 'বাংলা';
+      b.setAttribute('aria-label', lang === 'bn' ? 'Switch to English' : 'বাংলায় অনুবাদ করুন');
+      b.setAttribute('aria-pressed', lang === 'bn' ? 'true' : 'false');
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    apply(current());
+    document.querySelectorAll('.lang-toggle').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = current() === 'bn' ? 'en' : 'bn';
+        try { localStorage.setItem(KEY, next); } catch (e) {}
+        var alt = b.dataset.altUrl;
+        if (alt) { location.href = alt; return; }
+        apply(next);
+      });
+    });
+  });
+})();

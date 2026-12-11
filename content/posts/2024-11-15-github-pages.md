@@ -1,13 +1,21 @@
 ---
 title: "Getting Started with GitHub Pages"
 date: 2024-11-15
+updated: 2024-11-15
+author: "Abid Hasan"
 badge: "Tutorial"
 excerpt: "Learn how to create a free portfolio website using GitHub Pages and host your projects online with a custom domain."
+seo_title: "Getting Started with GitHub Pages — LearnWithAbid"
+seo_description: "Learn how to create a free portfolio website using GitHub Pages and host your projects online with a custom domain."
 tags: "GitHub, Web Development, Tutorial"
 cover: ""
+cover_alt: ""
+language: "en"
 featured: false
 draft: false
+external_url: ""
 ---
+
 # Getting Started with GitHub Pages
 
 Learn how to create a free portfolio website using GitHub Pages and host your projects online with a custom domain. GitHub Pages is a fantastic way to showcase your work, and it's completely free.

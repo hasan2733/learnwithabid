@@ -1,0 +1,4 @@
+# AdSense ads.txt — add your real publisher line after approval, e.g.:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# (Replace pub-XXXXXXXXXXXXXXXX with the ID from your AdSense account.
+#  No line is active yet, so no seller is authorized until you add it.)

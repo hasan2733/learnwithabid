@@ -1,13 +1,21 @@
 ---
 title: "CSS Animations: Making Web Pages Alive"
 date: 2024-11-08
+updated: 2024-11-08
+author: "Abid Hasan"
 badge: "CSS"
 excerpt: "Explore how to create stunning CSS animations without JavaScript. Perfect for adding visual appeal to your portfolio."
+seo_title: "CSS Animations: Making Web Pages Alive — LearnWithAbid"
+seo_description: "Explore how to create stunning CSS animations without JavaScript. Perfect for adding visual appeal to your portfolio."
 tags: "CSS, Animation, Design"
 cover: ""
+cover_alt: ""
+language: "en"
 featured: false
 draft: false
+external_url: ""
 ---
+
 # CSS Animations: Making Web Pages Alive
 
 Explore how to create stunning CSS animations without JavaScript. Perfect for adding visual appeal to your portfolio. CSS animations have evolved significantly, offering powerful capabilities that were once only possible with JavaScript.

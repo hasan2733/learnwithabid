@@ -1,0 +1,6 @@
+/* Reserved ad space: fixed min-height prevents layout shift (CLS).
+   Slots render only when real AdSense IDs are configured. */
+.ad-slot{max-width:780px;margin:28px auto;padding:10px 12px;border:1px solid var(--line,#ddd5c3);border-radius:12px;background:var(--paper,#fffdf7);text-align:center;min-height:120px}
+.ad-slot .ad-label{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#6b7686);margin-bottom:8px}
+.ad-slot ins{display:block;min-height:90px}
+@media(max-width:640px){.ad-slot{margin:20px 16px;min-height:100px}}
