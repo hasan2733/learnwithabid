@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="DBSCAN follows dense curved clusters while KMeans groups around centroids">
+<rect width="960" height="540" rx="28" fill="#fffdf7"/><text x="60" y="70" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#173f3a">Density vs distance</text>
+<path d="M110 360 Q250 150 420 300" fill="none" stroke="#0e6b62" stroke-width="26" stroke-linecap="round" stroke-dasharray="1 42"/>
+<path d="M140 190 Q300 400 450 210" fill="none" stroke="#e9a13b" stroke-width="26" stroke-linecap="round" stroke-dasharray="1 42"/>
+<g fill="#bcd8d1"><circle cx="650" cy="240" r="95"/><circle cx="820" cy="360" r="85"/></g>
+<g fill="#173f3a"><circle cx="650" cy="240" r="14"/><circle cx="820" cy="360" r="14"/></g>
+<text x="105" y="470" font-family="Arial" font-size="30" font-weight="700" fill="#0e6b62">DBSCAN: any shape, noise-aware</text>
+<text x="590" y="470" font-family="Arial" font-size="30" font-weight="700" fill="#9a6414">KMeans: round, centroid-based</text>
+</svg>
