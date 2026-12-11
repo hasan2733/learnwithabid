@@ -68,6 +68,11 @@ model.compile(optimizer="adam", loss="mse")
 
 Training follows the same Bellman update as the table version — target = reward + γ · max Q(next state) — with epsilon decaying from 1.0 toward 0.01 so the agent explores early and exploits late. Production DQN adds two stabilizers worth knowing by name: **experience replay** (train on shuffled past transitions to break correlation) and a **target network** (a slowly-updated copy for computing targets). The notebook version is deliberately minimal; adding those two pieces is the natural next experiment.
 
+
+![Diagram showing a Q-table grid-world path scaling up to a DQN neural network that approximates Q-values](/assets/figures/q-learning-dqn.svg)
+
+*Figure: A Q-table stores exact values for a small grid, but it cannot scale to large state spaces. DQN replaces the table with a neural network that approximates Q-values.*
+
 ## The thread through this series
 
 Notice the pattern across these posts: [gradient descent](/posts/gradient-descent-batch-sgd-mini-batch.html) optimizes, [regularization](/posts/ridge-vs-lasso-regularization.html) restrains, [cross-validation](/posts/cross-validation-and-gridsearch.html) keeps evaluation honest, [DBSCAN](/posts/dbscan-vs-kmeans-clustering.html) finds structure without labels — and reinforcement learning closes the loop by learning from consequences. That is the arc of the [Artificial Intelligence learning path](https://github.com/hasan2733/artificial-intelligence), and of this blog.
