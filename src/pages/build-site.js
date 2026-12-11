@@ -72,8 +72,9 @@ function patchStaticPage(base, file, seoBlock, title, cardsHtml, adName) {
   fs.writeFileSync(fp, s);
 }
 function patchLegacy(base, post) {
-  if (!post?.externalUrl?.startsWith('/')) return;
-  const rel = decodeURIComponent(post.externalUrl.slice(1));
+  const legacyUrl = post?.externalUrl || post?.bnUrl;
+  if (!legacyUrl?.startsWith('/')) return;
+  const rel = decodeURIComponent(legacyUrl.slice(1));
   const fp = path.join(base, rel);
   if (!fs.existsSync(fp)) return;
   let s = fs.readFileSync(fp, 'utf8');
