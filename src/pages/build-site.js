@@ -55,7 +55,7 @@ function englishHero(html, posts) {
   const f = posts.find(x => x.featured) || posts[0];
   if (!f) return html;
   return html
-    .replace(/<h2 class="card-title">[\s\S]*?<\/h2>/, `<h2 class="card-title" data-bn="${f.titleBn || f.title}">${f.title}<span class="en">Federated Learning, Optimized &amp; Secured</span></h2>`)
+    .replace(/<h2 class="card-title">[\s\S]*?<\/h2>/, `<h2 class="card-title" data-bn="${f.titleBn || f.title}">${f.title}< span class="en">Federated Learning, Optimized &amp; Secured</span></h2>`)
     .replace(/<p class="card-desc">[\s\S]*?<\/p>/, `<p class="card-desc" data-bn="${f.excerptBn || f.excerpt}">${f.excerpt}</p>`)
     .replace(/href="blogs\/Federated%20Learning%20Book\.html"/g, `href="${f.url.replace(/^\//, '')}"`);
 }
