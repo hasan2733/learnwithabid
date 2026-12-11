@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSS Feed — LearnWithAbid</title><meta name="description" content="Latest LearnWithAbid articles in a human-readable RSS feed page.">
+<link rel="alternate" type="application/rss+xml" title="LearnWithAbid RSS Feed" href="https://learnwithabid.tech/feed.xml">
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png"><link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png"><link rel="manifest" href="/assets/icons/manifest.webmanifest">
+<style>body{margin:0;background:#f7f4ec;color:#173f3a;font-family:Georgia,serif}header{border-bottom:1px solid #e5ddcb;background:#fffdf7}nav,main{max-width:880px;margin:0 auto;padding:20px}nav{display:flex;justify-content:space-between;align-items:center;font:700 1rem Arial}a{color:#0e6b62}main{padding-top:44px;padding-bottom:64px}.kicker{letter-spacing:.18em;text-transform:uppercase;color:#0e6b62;font:700 .8rem Arial}h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:.2em 0}.note{background:#e3efe9;border:1px solid #bcd8d1;border-radius:16px;padding:16px 20px;font:1rem/1.6 Arial}code{background:#fff;padding:2px 7px;border-radius:6px;word-break:break-all}article{background:#fffdf7;border:1px solid #e5ddcb;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 8px 28px rgba(23,63,58,.07)}h2{margin:.25em 0;font-size:1.55rem;line-height:1.25}time,.cats{font:.85rem Arial;color:#68756f}p{font:1.05rem/1.65 Arial;color:#33413d}.cats span{display:inline-block;background:#f1ead9;border-radius:999px;padding:3px 10px;margin:4px 4px 0 0}footer{max-width:880px;margin:0 auto;padding:0 20px 40px;font:.9rem Arial;color:#68756f}</style>
+</head><body>
+<header><nav><a href="/">LearnWithAbid</a><span><a href="/blogs.html">Blog</a> · <a href="/feed.xml">RSS XML</a></span></nav></header>
+<main><p class="kicker">RSS Feed</p><h1>Latest articles</h1>
+<p>A human-readable view of the LearnWithAbid RSS feed.</p>
+<p class="note">To subscribe in a feed reader, copy this URL: <code>https://learnwithabid.tech/feed.xml</code></p>
+<div id="posts"><p>Loading latest articles…</p></div>
+<noscript><p>JavaScript is off — read the <a href="/feed.xml">RSS XML feed</a> or browse <a href="/blogs.html">all blogs</a>.</p></noscript>
+</main><footer>© 2026 LearnWithAbid · <a href="/">Home</a> · <a href="/feed.xml">Feed XML for readers</a></footer>
+<script>
+fetch('/feed.xml').then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(xml=>{
+ const doc=new DOMParser().parseFromString(xml,'text/xml');
+ const box=document.getElementById('posts');box.textContent='';
+ doc.querySelectorAll('item').forEach(item=>{
+  const get=t=>item.querySelector(t)?.textContent?.trim()||'';
+  const a=document.createElement('article');
+  const time=document.createElement('time');time.textContent=get('pubDate');a.append(time);
+  const h=document.createElement('h2');const link=document.createElement('a');link.href=get('link');link.textContent=get('title');h.append(link);a.append(h);
+  const p=document.createElement('p');p.textContent=get('description');a.append(p);
+  const cats=document.createElement('p');cats.className='cats';
+  item.querySelectorAll('category').forEach(c=>{const s=document.createElement('span');s.textContent=c.textContent;cats.append(s)});
+  a.append(cats);
+  const more=document.createElement('p');const m=document.createElement('a');m.href=get('link');m.textContent='Read article →';more.append(m);a.append(more);
+  box.append(a);
+ });
+ if(!box.children.length)box.textContent='No articles in the feed yet.';
+}).catch(()=>{document.getElementById('posts').innerHTML='<p>Could not load the feed. Open <a href="/feed.xml">feed.xml</a> directly.</p>'});
+</script></body></html>
