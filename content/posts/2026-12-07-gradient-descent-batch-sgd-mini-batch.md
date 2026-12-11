@@ -8,8 +8,8 @@ excerpt: "How gradient descent actually updates weights, and how batch, stochast
 seo_title: "Gradient Descent: Batch vs SGD vs Mini-Batch — LearnWithAbid"
 seo_description: "Batch, stochastic and mini-batch gradient descent explained with NumPy code: update rules, learning rate, scaling, and when to use each variant."
 tags: "Gradient Descent, Machine Learning, NumPy, Optimization, SGD"
-cover: ""
-cover_alt: ""
+cover: "/assets/covers/gradient-descent-batch-sgd-mini-batch.svg"
+cover_alt: "Gradient descent cover illustration showing a cost curve descending toward a minimum"
 language: "en"
 featured: false
 draft: false
@@ -79,3 +79,7 @@ Batches are large enough to use vectorized math and GPUs efficiently, yet small 
 | Mini-batch | 32–256 samples | mostly smooth | deep learning, large data |
 
 In practice: use mini-batches, scale your features, and tune the learning rate first — it matters more than the variant. Next, see how [regularization keeps regression honest](/posts/ridge-vs-lasso-regularization.html), and how to [evaluate models without fooling yourself](/posts/cross-validation-and-gridsearch.html).
+
+## Worked example: one update by hand
+
+Suppose one scaled sample has `x = [0.5, 0.25]`, target `y = 0.8`, weights `w = [0.4, 0.2]`, bias `b = 0.1`, learning rate `0.1`. Prediction is `0.5*0.4 + 0.25*0.2 + 0.1 = 0.35`, error `0.45`. SGD gradients are `-2*x*error = [-0.45, -0.225]`, so weights become `[0.445, 0.2225]` and bias `0.19`. The next prediction moves toward the target — that small, repeated correction is all of training.

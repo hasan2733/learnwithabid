@@ -8,8 +8,8 @@ excerpt: "A Q-table on a 4x4 grid teaches the core reinforcement-learning loop; 
 seo_title: "Q-Learning to DQN Explained — LearnWithAbid"
 seo_description: "Reinforcement learning from tabular Q-learning on a grid to Deep Q-Networks on CartPole: rewards, discount factor, epsilon-greedy exploration, and code."
 tags: "Reinforcement Learning, Q-Learning, DQN, Deep Learning, CartPole"
-cover: ""
-cover_alt: ""
+cover: "/assets/covers/q-learning-to-dqn.svg"
+cover_alt: "Q-learning to DQN cover illustration showing an agent path through a grid"
 language: "en"
 featured: false
 draft: false
@@ -71,3 +71,7 @@ Training follows the same Bellman update as the table version — target = rewar
 ## The thread through this series
 
 Notice the pattern across these posts: [gradient descent](/posts/gradient-descent-batch-sgd-mini-batch.html) optimizes, [regularization](/posts/ridge-vs-lasso-regularization.html) restrains, [cross-validation](/posts/cross-validation-and-gridsearch.html) keeps evaluation honest, [DBSCAN](/posts/dbscan-vs-kmeans-clustering.html) finds structure without labels — and reinforcement learning closes the loop by learning from consequences. That is the arc of the [Artificial Intelligence learning path](https://github.com/hasan2733/artificial-intelligence), and of this blog.
+
+## Worked example: one Q update
+
+If `Q[state, action] = 0.2`, reward is `0`, the best next-state value is `0.9`, learning rate `0.8` and discount `0.95`, the target is `0 + 0.95*0.9 = 0.855`. The new value is `0.2 + 0.8*(0.855-0.2) = 0.724`. Value has propagated one step backward from the goal — repeated thousands of times, this fills the whole grid with a path to reward.

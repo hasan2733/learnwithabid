@@ -31,3 +31,7 @@ for name, model in models.items():
 ## কোনটি বাছবেন
 
 Alpha কখনো test set দেখে বাছবেন না — [cross-validation](/bn/posts/cross-validation-and-gridsearch.html) দিয়ে `0.01, 0.1, 1, 10, 100` পরীক্ষা করুন। অনেক ফিচারে অল্প অল্প সিগন্যাল থাকলে **Ridge**, অল্প ফিচার গুরুত্বপূর্ণ হলে ও ব্যাখ্যাযোগ্য মডেল চাইলে **Lasso**, দুটোর মিশ্রণ চাইলে **ElasticNet**। এটি [gradient descent](/bn/posts/gradient-descent-batch-sgd-mini-batch.html)-এর সঙ্গেও যুক্ত: পেনাল্টি প্রতিটি আপডেটে নিজের গ্র্যাডিয়েন্ট যোগ করে।
+
+## হাতে-কলমে উদাহরণ
+
+`alpha` মান `0.01, 0.1, 1, 10, 100` cross-validation দিয়ে পরীক্ষা করে validation RMSE দেখুন। Curve প্রথমে কমে, minimum-এ পৌঁছায়, তারপর underfit-এ বাড়ে। Validation minimum-এর alpha-ই বাছুন।

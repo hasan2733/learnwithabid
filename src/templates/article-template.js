@@ -43,7 +43,6 @@ ${body}
 ${tagList(view)}
 ${adSlot('articleBottom')}
 ${relatedPosts(view, posts)}
-<p><a href="/blogs.html">← All posts</a></p>
 </main>
 ${footer()}
 <script src="/assets/js/translations.js" defer></script>

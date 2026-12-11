@@ -12,7 +12,18 @@ ${p.cover ? `<img class="cover" src="${esc(p.cover)}" alt="${esc(p.coverAlt)}" f
 const relatedPosts = (p, posts) => {
   const rel = posts.filter(o => o.slug !== p.slug && o.tags.some(t => p.tags.includes(t)))
     .concat(posts.filter(o => o.slug !== p.slug)).filter((v, i, a) => a.indexOf(v) === i).slice(0, 3);
-  return rel.length ? `<section class="related" aria-labelledby="related-title"><h2 id="related-title">Related articles</h2><ul>${
-    rel.map(o => `<li><a href="${esc(o.url)}">${esc(o.title)}</a> ${dateTime(o.date)}</li>`).join('')}</ul></section>` : '';
+  if (!rel.length) return '';
+  const bn = p.language === 'bn';
+  const card = o => `<article class="related-card">
+    ${o.cover ? `<a href="${esc(o.url)}" tabindex="-1" aria-hidden="true"><img class="card-cover" src="${esc(o.cover)}" alt="${esc(o.coverAlt)}" width="1200" height="630" loading="lazy" decoding="async"></a>` : ''}
+    <div class="related-body">
+      <div class="related-meta"><span class="badge">${esc(o.badge)}</span>${dateTime(o.date)}</div>
+      <h3><a href="${esc(o.url)}"${bn && o.titleBn ? ` data-bn="${esc(o.titleBn)}"` : ''}>${esc(bn && o.titleBn ? o.titleBn : o.title)}</a></h3>
+      <p${bn && o.excerptBn ? ` data-bn="${esc(o.excerptBn)}"` : ''}>${esc(bn && o.excerptBn ? o.excerptBn : o.excerpt)}</p>
+      <a class="related-read" href="${esc(o.url)}">${bn ? 'আর্টিকেল পড়ুন →' : 'Read article →'}</a>
+    </div></article>`;
+  return `<section class="related" aria-labelledby="related-title"><h2 id="related-title">${bn ? 'সম্পর্কিত আর্টিকেল' : 'Related articles'}</h2>
+  <div class="related-grid">${rel.map(card).join('')}</div>
+  <p class="all-posts"><a class="all-posts-btn" href="/blogs.html">${bn ? '← সব পোস্ট' : '← All posts'}</a></p></section>`;
 };
 module.exports = { header, footer, articleHero, relatedPosts };

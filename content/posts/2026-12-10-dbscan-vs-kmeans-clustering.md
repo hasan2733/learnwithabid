@@ -8,8 +8,8 @@ excerpt: "K-means assumes round clusters and needs k in advance. DBSCAN follows 
 seo_title: "DBSCAN vs K-Means Clustering Explained — LearnWithAbid"
 seo_description: "DBSCAN density-based clustering vs K-means: eps and min_samples, noise points, arbitrary shapes, and a runnable make_moons comparison in scikit-learn."
 tags: "DBSCAN, K-Means, Clustering, Unsupervised Learning, scikit-learn"
-cover: ""
-cover_alt: ""
+cover: "/assets/covers/dbscan-vs-kmeans-clustering.svg"
+cover_alt: "DBSCAN versus K-Means cover illustration showing curved density clusters"
 language: "en"
 featured: false
 draft: false
@@ -57,3 +57,7 @@ You do **not** choose the number of clusters — DBSCAN discovers it from the de
 | Weakness | non-round shapes | varying density, high dimensions |
 
 Reach for K-means when clusters are compact and you need every point assigned — customer segmentation, image colour quantization. Reach for DBSCAN when shapes are irregular or outliers are real and should be flagged, not hidden. And whichever you choose, remember the lesson from [cross-validation](/posts/cross-validation-and-gridsearch.html): validate your choices instead of trusting one lucky run — for clustering, try several `eps` values and watch how clusters merge, split, or dissolve into noise.
+
+## Worked example: tuning eps
+
+Run DBSCAN with `eps` values `0.08, 0.15, 0.25, 0.4` on the moons data and record clusters found plus noise count for each. Small eps fragments the moons and labels many points noise; a middle value recovers two moons; large eps merges everything into one cluster. That table is a far better justification for your chosen eps than a single screenshot.

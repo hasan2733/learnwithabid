@@ -33,3 +33,7 @@ Training একই Bellman update, epsilon ধীরে ধীরে কমে�
 ## এই সিরিজের সূত্র
 
 [Gradient descent](/bn/posts/gradient-descent-batch-sgd-mini-batch.html) optimize করে, [regularization](/bn/posts/ridge-vs-lasso-regularization.html) সংযত রাখে, [cross-validation](/bn/posts/cross-validation-and-gridsearch.html) মূল্যায়ন সৎ রাখে, [DBSCAN](/bn/posts/dbscan-vs-kmeans-clustering.html) label ছাড়া গঠন খুঁজে পায় — আর reinforcement learning পরিণতি থেকে শিখে লুপটি সম্পূর্ণ করে।
+
+## হাতে-কলমে উদাহরণ
+
+`Q=0.2`, reward `0`, সেরা next value `0.9`, α `0.8`, γ `0.95` হলে target `0.855`, নতুন Q `0.724`। এভাবে value goal থেকে এক ধাপ পিছিয়ে ছড়ায়।

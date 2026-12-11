@@ -8,8 +8,8 @@ excerpt: "Plain linear regression memorizes noise. Ridge (L2) and Lasso (L1) pen
 seo_title: "Ridge vs Lasso Regression Explained — LearnWithAbid"
 seo_description: "Ridge (L2) vs Lasso (L1) regularization: how each penalty works, why scaling matters, how alpha controls strength, and runnable scikit-learn code."
 tags: "Ridge, Lasso, Regularization, Regression, scikit-learn, Overfitting"
-cover: ""
-cover_alt: ""
+cover: "/assets/covers/ridge-vs-lasso-regularization.svg"
+cover_alt: "Ridge versus Lasso cover illustration comparing coefficient shrinkage paths"
 language: "en"
 featured: false
 draft: false
@@ -67,3 +67,7 @@ Never pick alpha by looking at the test set — that leaks the answer. Use cross
 - **ElasticNet** mixes both penalties when you want sparsity without Lasso's habit of arbitrarily dropping one of two correlated features.
 
 Regularization is one half of honest modeling; the other half is honest evaluation. It also connects back to [gradient descent](/posts/gradient-descent-batch-sgd-mini-batch.html): the penalty simply adds its own gradient term to every update.
+
+## Worked example: reading alpha
+
+Try `alpha` values `0.01, 0.1, 1, 10, 100` with cross-validation and plot validation RMSE. Typically the curve falls as mild regularization removes noise-fitting, reaches a minimum, then rises when the penalty is so strong the model underfits. Choose the alpha at the validation minimum — never the one with the best test score.

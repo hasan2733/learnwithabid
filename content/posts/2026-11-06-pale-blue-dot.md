@@ -8,8 +8,8 @@ excerpt: "A reflection on NASA's iconic Pale Blue Dot photograph, Carl Sagan's v
 seo_title: "Pale Blue Dot: Reflections on our Place in the Cosmos — LearnWithAbid"
 seo_description: "A reflection on NASA's iconic Pale Blue Dot photograph, Carl Sagan's vision, and humanity's enduring quest for fundamental answers amidst rapid technological progress."
 tags: "Pale Blue Dot, Voyager 1, Carl Sagan, Astronomy, NASA, Philosophy, Consciousness, Technology, Cosmos"
-cover: "https://science.nasa.gov/wp-content/uploads/2024/04/pale-blue-dot-revised.jpg?resize=1536,1520"
-cover_alt: "Pale Blue Dot: Reflections on our Place in the Cosmos"
+cover: "/assets/covers/pale-blue-dot.svg"
+cover_alt: "Pale Blue Dot cover illustration with Earth as a small blue circle in space"
 language: "en"
 featured: false
 draft: false

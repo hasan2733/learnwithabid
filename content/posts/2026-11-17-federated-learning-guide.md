@@ -8,8 +8,8 @@ excerpt: "From FedAvg and FedOpt to gradient-leakage defense, differential priva
 seo_title: "Federated Learning — An Advanced Guide for Hospitals — LearnWithAbid"
 seo_description: "An advanced federated learning guide for hospitals: FedAvg to FedOpt, gradient-leakage defense, differential privacy, Secure Aggregation, blockchain FL, homomorphic encryption, post-quantum crypto and model compression."
 tags: "Federated Learning, Privacy, Hospitals, Differential Privacy, Blockchain, Cryptography"
-cover: ""
-cover_alt: ""
+cover: "/assets/covers/federated-learning-guide.svg"
+cover_alt: "Federated Learning cover illustration showing hospitals connected to a shared model"
 language: "en"
 featured: true
 draft: false

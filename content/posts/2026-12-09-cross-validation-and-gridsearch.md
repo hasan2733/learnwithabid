@@ -8,8 +8,8 @@ excerpt: "One train/test split can lie. K-fold cross-validation gives a trustwor
 seo_title: "K-Fold Cross-Validation and GridSearchCV — LearnWithAbid"
 seo_description: "Why a single train/test split misleads, how K-fold cross-validation works, and how GridSearchCV tunes hyperparameters honestly with scikit-learn code."
 tags: "Cross-Validation, GridSearchCV, Hyperparameter Tuning, scikit-learn, Model Evaluation"
-cover: ""
-cover_alt: ""
+cover: "/assets/covers/cross-validation-and-gridsearch.svg"
+cover_alt: "Cross-validation cover illustration showing data folds and hyperparameter search"
 language: "en"
 featured: false
 draft: false
@@ -73,3 +73,7 @@ That grid is 3 × 3 × 2 = 18 combinations × 5 folds = **90 model fits**. Grids
 - More folds means less bias but more compute and more correlated training sets; 5 or 10 is the usual sweet spot.
 
 Honest evaluation is what separates a model that demos well from one that works. Next, see an algorithm that needs no labels at all: [DBSCAN clustering](/posts/dbscan-vs-kmeans-clustering.html).
+
+## Worked example: counting the fits
+
+A grid with 4 learning rates, 3 depths and 2 leaf sizes contains `4*3*2 = 24` combinations. With 5-fold cross-validation that is `120` fits before the final refit. If each fit takes 2 seconds, the search takes about 4 minutes — estimate this before launching a grid, and shrink the grid or switch to randomized search if the estimate is too large.

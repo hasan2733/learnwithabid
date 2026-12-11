@@ -38,3 +38,7 @@ print(grid.best_params_, grid.best_score_)
 - ৫ বা ১০ fold সাধারণত সেরা ভারসাম্য।
 
 এরপর label ছাড়া শেখা অ্যালগরিদম: [DBSCAN clustering](/bn/posts/dbscan-vs-kmeans-clustering.html)।
+
+## হাতে-কলমে উদাহরণ
+
+4টি learning rate, 3টি depth, 2টি leaf size মানে `24` combination; 5-fold-এ `120` fit। প্রতি fit 2 সেকেন্ড হলে প্রায় 4 মিনিট — grid চালানোর আগে এই হিসাব করুন।

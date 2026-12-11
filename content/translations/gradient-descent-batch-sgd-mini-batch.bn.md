@@ -35,3 +35,7 @@ for epoch in range(epochs):
 ```
 
 বাস্তবে mini-batch ব্যবহার করুন, ফিচার স্কেল করুন, আর সবার আগে learning rate টিউন করুন। এরপর পড়ুন [Ridge বনাম Lasso](/bn/posts/ridge-vs-lasso-regularization.html) ও [cross-validation](/bn/posts/cross-validation-and-gridsearch.html)।
+
+## হাতে-কলমে উদাহরণ
+
+একটি scaled sample `x=[0.5,0.25]`, target `y=0.8`, `w=[0.4,0.2]`, `b=0.1` হলে prediction `0.35`, error `0.45`। Learning rate `0.1` দিয়ে SGD আপডেটে ওজন হয় `[0.445, 0.2225]` — ছোট ছোট সংশোধনই পুরো training।

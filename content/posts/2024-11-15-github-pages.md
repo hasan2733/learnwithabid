@@ -8,8 +8,8 @@ excerpt: "Learn how to create a free portfolio website using GitHub Pages and ho
 seo_title: "Getting Started with GitHub Pages — LearnWithAbid"
 seo_description: "Learn how to create a free portfolio website using GitHub Pages and host your projects online with a custom domain."
 tags: "GitHub, Web Development, Tutorial"
-cover: ""
-cover_alt: ""
+cover: "/assets/covers/github-pages.svg"
+cover_alt: "GitHub Pages cover illustration showing a website publishing path"
 language: "en"
 featured: false
 draft: false
