@@ -1,0 +1,56 @@
+/* LearnWithAbid premium polish — loaded on every page via the SEO head block.
+   Equal-height cards, clamped text, aligned meta/footer, readable type,
+   accessible focus, responsive nav/About/translate. */
+:root{--radius:16px;--shadow-lg:0 2px 6px rgba(28,36,48,.06),0 18px 40px rgba(28,36,48,.10)}
+html{scroll-behavior:smooth}
+body{text-rendering:optimizeLegibility}
+:focus-visible{outline:3px solid var(--accent,#0e6b62);outline-offset:3px;border-radius:6px}
+::selection{background:var(--accent,#0e6b62);color:#fff}
+.header{box-shadow:0 1px 0 var(--line-soft,#e9e3d3),0 10px 30px rgba(28,36,48,.05)}
+.nav-links{align-items:center}
+.lang-toggle{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--line,#ddd5c3);background:var(--paper,#fffdf7);color:var(--ink,#1c2430);border-radius:999px;padding:7px 16px;min-height:40px;transition:background .2s,border-color .2s,transform .2s}
+.lang-toggle:hover{background:var(--accent-soft,#e3efe9);border-color:var(--accent,#0e6b62);transform:translateY(-1px)}
+.hero h1,.section-title,.about-title{letter-spacing:-.01em}
+.btn{border-radius:12px;min-height:48px}
+.btn-primary{box-shadow:0 10px 24px rgba(14,107,98,.22)}
+.hero-card,.about,.feature{border-radius:var(--radius);box-shadow:var(--shadow-lg)}
+/* ---- Equal cards (home .grid + blog .blog-grid) ---- */
+.grid,.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:24px;align-items:stretch}
+.post-card{display:flex;flex-direction:column;height:100%;border-radius:var(--radius);overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.post-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--accent,#0e6b62)}
+.post-cover{display:flex;flex-direction:column;flex:1;padding:26px}
+.post-meta,.post-card .meta{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+.post-tag,.post-card .tag{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.post-time,.post-card .meta time{flex:0 0 auto;color:var(--muted,#6b7686);font-size:.92rem}
+.post-title,.post-card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;line-height:1.3;margin:14px 0 10px}
+.post-title a{color:inherit;text-decoration:none}
+.post-title a:hover{color:var(--accent,#0e6b62)}
+.post-excerpt,.post-card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.65;margin:0}
+.post-footer,.post-card .meta{margin-top:auto;padding-top:18px}
+.post-card .tag-row{display:flex;gap:8px;flex-wrap:nowrap;overflow:hidden;min-height:30px}
+.read-more{font-weight:700}
+.section{padding:56px 0}
+.about{padding:clamp(24px,4vw,44px)}
+.about-inner{gap:clamp(24px,4vw,48px)}
+.footer{margin-top:40px}
+.ad-slot{border-style:dashed}
+@media(max-width:900px){
+  .hero{padding:64px 0 48px}
+  .hero-inner{grid-template-columns:1fr;gap:36px}
+  .nav{flex-wrap:wrap;gap:10px}
+  .nav-links{flex-wrap:wrap;gap:6px}
+  .nav-links a{padding:8px 10px}
+}
+@media(max-width:560px){
+  body{font-size:16px}
+  .grid,.blog-grid{gap:18px}
+  .post-cover{padding:22px}
+  .post-title,.post-card h3{min-height:0}
+  .hero-buttons .btn{flex:1 1 100%}
+  .lang-toggle{padding:6px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .post-card,.lang-toggle{transition:none}
+  .post-card:hover{transform:none}
+}

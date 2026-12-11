@@ -1,0 +1,33 @@
+---
+title: "Ridge বনাম Lasso: ওভারফিটিং থামানোর রেগুলারাইজেশন"
+excerpt: "Ridge (L2) ও Lasso (L1) পেনাল্টি কীভাবে কোএফিসিয়েন্ট ছোট করে এবং কোনটি কখন ব্যবহার করবেন — scikit-learn কোডসহ।"
+badge: "মেশিন লার্নিং"
+---
+সাধারণ linear regression-এর একটি নীরব ব্যর্থতা আছে: যথেষ্ট ফিচার পেলে এটি training data-র noise পর্যন্ত মুখস্থ করে ফেলে, তারপর নতুন ডেটায় খারাপ করে। এটাই **overfitting**। **Regularization** বড় কোএফিসিয়েন্টের ওপর পেনাল্টি বসিয়ে এটি ঠেকায়। এই পোস্ট আমার রিপোর [Ridge and Lasso notebook](https://github.com/hasan2733/artificial-intelligence/blob/main/Notebooks/ML/Ridge_Lasso_Regression.ipynb) অনুসরণ করে, যেখানে Bangalore-এর বাড়ির দাম প্রেডিক্ট করা হয়েছে।
+
+## দুই পেনাল্টি, দুই স্বভাব
+
+- **Ridge (L2)**: কোএফিসিয়েন্টের *বর্গের* যোগফলের পেনাল্টি। সব কোএফিসিয়েন্ট শূন্যের দিকে ছোট হয়, কিন্তু প্রায় কখনোই ঠিক শূন্য হয় না।
+- **Lasso (L1)**: *পরম মানের* যোগফলের পেনাল্টি। কিছু কোএফিসিয়েন্ট ঠিক **শূন্য** হয়ে যায় — অর্থাৎ feature selection নিজে থেকেই হয়।
+
+পেনাল্টির শক্তি নিয়ন্ত্রণ করে `alpha`: 0 মানে সাধারণ regression, alpha বাড়লে মডেল সরল হয়, শেষে underfit করে।
+
+## কোড: ন্যায্য তুলনা
+
+ফিচার একই স্কেলে না থাকলে পেনাল্টি অর্থহীন, তাই প্রতিটি মডেল `StandardScaler` pipeline-এ মোড়ানো:
+
+```python
+models = {
+    'Linear': make_pipeline(StandardScaler(), LinearRegression()),
+    'Ridge':  make_pipeline(StandardScaler(), Ridge(alpha=1.0)),
+    'Lasso':  make_pipeline(StandardScaler(), Lasso(alpha=1.0, max_iter=10000)),
+}
+for name, model in models.items():
+    model.fit(X_train, y_train)
+    pred = model.predict(X_test)
+    print(name, 'R2 =', round(r2_score(y_test, pred), 4))
+```
+
+## কোনটি বাছবেন
+
+Alpha কখনো test set দেখে বাছবেন না — [cross-validation](/bn/posts/cross-validation-and-gridsearch.html) দিয়ে `0.01, 0.1, 1, 10, 100` পরীক্ষা করুন। অনেক ফিচারে অল্প অল্প সিগন্যাল থাকলে **Ridge**, অল্প ফিচার গুরুত্বপূর্ণ হলে ও ব্যাখ্যাযোগ্য মডেল চাইলে **Lasso**, দুটোর মিশ্রণ চাইলে **ElasticNet**। এটি [gradient descent](/bn/posts/gradient-descent-batch-sgd-mini-batch.html)-এর সঙ্গেও যুক্ত: পেনাল্টি প্রতিটি আপডেটে নিজের গ্র্যাডিয়েন্ট যোগ করে।

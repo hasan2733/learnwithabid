@@ -28,6 +28,7 @@ ${img ? `<meta property="og:image" content="${esc(img)}">\n<meta property="og:im
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 ${img ? `<meta name="twitter:image" content="${esc(img)}">\n<meta name="twitter:image:alt" content="${esc(imageAlt || title)}">\n` : ''}<link rel="stylesheet" href="/assets/css/ads.css">
+<link rel="stylesheet" href="/assets/css/site-polish.css">
 ${jsonLd({ '@context': 'https://schema.org', '@graph': graph })}
 <!-- SEO:END -->`;
 }
