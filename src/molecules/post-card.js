@@ -1,21 +1,21 @@
 'use strict';
 const { esc, dateTime, tag } = require('../atoms/html');
-/** One card molecule, two layout variants — same data/form for every post. */
-const coverImg = p => p.cover ? `<img class="card-cover" src="${esc(p.cover)}" alt="${esc(p.coverAlt)}" width="1200" height="630" loading="lazy" decoding="async">` : '';
-const homeCard = p => `        <article class="post-card">
-          ${coverImg(p)}
-          <div class="post-cover">
-            <div class="post-meta"><span class="post-tag">${esc(p.badge)}</span><span class="post-time">${dateTime(p.date)}</span></div>
-            <h2 class="post-title"><a href="${esc(p.url)}"${p.titleBn ? ` data-bn="${esc(p.titleBn)}"` : ''}>${esc(p.title)}</a></h2>
-            <p class="post-excerpt"${p.excerptBn ? ` data-bn="${esc(p.excerptBn)}"` : ''}>${esc(p.excerpt)}</p>
-            <div class="post-footer"><a href="${esc(p.url)}" class="read-more" aria-label="Read article: ${esc(p.title)}">Read article<span class="arrow"></span></a></div>
-          </div>
-        </article>`;
-const blogCard = p => `        <a class="post-card" href="${esc(p.url)}" aria-label="Read article: ${esc(p.title)}">
-          ${coverImg(p)}
-          <div class="post-cover"><div class="tag-row">${p.tags.slice(0, 3).map(tag).join('')}</div>
-          <h3${p.titleBn ? ` data-bn="${esc(p.titleBn)}"` : ''}>${esc(p.title)}</h3>
-          <p${p.excerptBn ? ` data-bn="${esc(p.excerptBn)}"` : ''}>${esc(p.excerpt)}</p>
-          <div class="meta">${dateTime(p.date)}<span class="read">Read →</span></div></div>
-        </a>`;
-module.exports = { homeCard, blogCard };
+/** THE one BlogCard component — identical on home, blog index and related. */
+function blogCard(p, lang = 'en') {
+  const bn = lang === 'bn';
+  const title = bn && p.titleBn ? p.titleBn : p.title;
+  const excerpt = bn && p.excerptBn ? p.excerptBn : p.excerpt;
+  return `<article class="blog-card post-card">
+  ${p.cover ? `<a class="blog-card-media" href="${esc(p.url)}" tabindex="-1" aria-hidden="true"><img class="card-cover" src="${esc(p.cover)}" alt="${esc(p.coverAlt)}" width="1200" height="630" loading="lazy" decoding="async"></a>` : ''}
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">${esc(p.badge)}</span>${dateTime(p.date)}</div>
+    <div class="tag-row">${p.tags.slice(0, 3).map(tag).join('')}</div>
+    <h3 class="post-title"><a href="${esc(p.url)}"${p.titleBn ? ` data-bn="${esc(p.titleBn)}"` : ''}>${esc(title)}</a></h3>
+    <p class="post-excerpt"${p.excerptBn ? ` data-bn="${esc(p.excerptBn)}"` : ''}>${esc(excerpt)}</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="${esc(p.url)}" aria-label="Read article: ${esc(p.title)}">${bn ? 'আর্টিকেল পড়ুন' : 'Read article'}<span class="arrow"></span></a></div>
+  </div>
+</article>`;
+}
+const homeCard = p => blogCard(p);
+const blogIndexCard = p => blogCard(p);
+module.exports = { blogCard, homeCard, blogCard: blogIndexCard };
