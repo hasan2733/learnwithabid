@@ -18,8 +18,9 @@ ${keywords.length ? `<meta name="keywords" content="${esc(keywords.join(', '))}"
 ${alternates.map(a => `<link rel="alternate" hreflang="${esc(a.lang)}" href="${esc(abs(a.url))}">`).join('\n')}${alternates.length ? '\n' : ''}
 <link rel="alternate" type="application/rss+xml" title="${esc(site.name)} RSS" href="${site.url}/feed.xml">
 <meta name="theme-color" content="#0e6b62">
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png">
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/icons/logo.svg">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/assets/icons/manifest.webmanifest">
 <meta name="application-name" content="${esc(site.name)}">
 <meta name="apple-mobile-web-app-title" content="${esc(site.name)}">
@@ -33,7 +34,7 @@ ${img ? `<meta property="og:image" content="${esc(img)}">\n<meta property="og:im
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 ${img ? `<meta name="twitter:image" content="${esc(img)}">\n<meta name="twitter:image:alt" content="${esc(imageAlt || title)}">\n` : ''}<link rel="stylesheet" href="/assets/css/ads.css">
-<link rel="stylesheet" href="/assets/css/site-polish.css?v=3">
+<link rel="stylesheet" href="/assets/css/site-polish.css?v=4">
 ${jsonLd({ '@context': 'https://schema.org', '@graph': graph })}
 <!-- SEO:END -->`;
 }
