@@ -83,3 +83,7 @@ In practice: use mini-batches, scale your features, and tune the learning rate f
 ## Worked example: one update by hand
 
 Suppose one scaled sample has `x = [0.5, 0.25]`, target `y = 0.8`, weights `w = [0.4, 0.2]`, bias `b = 0.1`, learning rate `0.1`. Prediction is `0.5*0.4 + 0.25*0.2 + 0.1 = 0.35`, error `0.45`. SGD gradients are `-2*x*error = [-0.45, -0.225]`, so weights become `[0.445, 0.2225]` and bias `0.19`. The next prediction moves toward the target — that small, repeated correction is all of training.
+![Diagram of gradient descent steps moving down a loss curve toward the minimum, comparing batch, SGD and mini-batch](/assets/figures/gradient-descent.svg)
+
+*Figure: Gradient descent repeatedly steps downhill on the loss curve. Batch steps are smooth, SGD steps are noisy, and mini-batch balances the two.*
+
