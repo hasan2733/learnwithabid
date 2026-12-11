@@ -10,6 +10,7 @@ backend:
   branch: main
   base_url: "https://decap-proxy.abidhasan27.workers.dev"
   auth_endpoint: "/auth"
+  auth_scope: repo
   commit_messages:
     create: "Add {{collection}} \"{{slug}}\""
     update: "Update {{collection}} \"{{slug}}\""
