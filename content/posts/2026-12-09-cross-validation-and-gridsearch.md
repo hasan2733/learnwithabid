@@ -66,6 +66,11 @@ print('Test accuracy:', accuracy_score(y_test, grid.predict(X_test)))
 
 That grid is 3 × 3 × 2 = 18 combinations × 5 folds = **90 model fits**. Grids explode combinatorially, so keep them small and focused; for wide searches, `RandomizedSearchCV` samples combinations and usually finds near-best settings far faster.
 
+
+![Diagram of five-fold cross-validation rotating which fold is used for validation while the others train](/assets/figures/cross-validation.svg)
+
+*Figure: In 5-fold cross-validation each fold takes a turn as the validation set. Averaging the five scores gives a steadier estimate, and GridSearchCV uses that mean to choose hyperparameters.*
+
 ## The golden rules
 
 - The **test set is touched once**, at the very end. Tuning decisions come from cross-validation on training data.
