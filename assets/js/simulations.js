@@ -1,5 +1,5 @@
 /* LearnWithAbid interactive simulations — standalone Canvas 2D, zero dependencies.
-   Usage: <div data-sim="css|backprop|vit|diffusion|sql|logistic|pale-blue-dot|xai|embedded-iot|dbscan-kmeans"
+   Usage: <div data-sim="css|backprop|vit|diffusion|sql|logistic|pale-blue-dot|xai|embedded-iot"
                data-title="…" data-autoplay></div>
    Every sim: play/pause, step, reset, labelled sliders, live status text,
    keyboard (Space play · → step · ← back · R reset), pointer/touch drag,
@@ -469,6 +469,150 @@
       ? "<strong>Epoch " + s.epoch + "</strong> · log-loss " + s.loss.toFixed(3) + " · accuracy " +
         Math.round(s.acc*100) + "%. Raise λ and retrain — the shading softens as weights shrink."
       : "Press <strong>Play</strong>. Background shading is P(class 1); the line is the 50% boundary."; }
+  };
+
+  /* ================= Federated learning (FedAvg across hospitals) ================= */
+  var federated = {
+    title: "FedAvg: hospitals train together, data stays home", kicker: "Federated learning",
+    tickMs: 1400,
+    desc: "Step through one federated round: broadcast, local training, upload, weighted averaging.",
+    fallback: "One FedAvg round has four moves. (1) Broadcast — the server sends the current " +
+      "global model to every hospital. (2) Local training — each hospital trains on its own " +
+      "patients; raw records never leave the building, but because patient populations differ " +
+      "(non-IID data) the local models drift in different directions. (3) Upload — hospitals " +
+      "send only model weights, optionally with differential-privacy noise added. (4) Aggregate " +
+      "— the server averages the weights, weighting each hospital by its number of patients: " +
+      "w = Σ (n_k / n) · w_k. Repeat for many rounds and the global model improves for everyone, " +
+      "including small hospitals that could never train a good model alone. Raise the " +
+      "heterogeneity slider to see client drift grow, and the privacy-noise slider to see the " +
+      "accuracy cost of stronger privacy.",
+    sliders: [
+      { id:"het", label:"Data heterogeneity (non-IID)", min:0, max:1, step:0.05, value:0.55,
+        fmt:function(v){return Math.round(v*100)+"%";} },
+      { id:"noise", label:"Privacy noise (DP)", min:0, max:0.5, step:0.02, value:0.08,
+        fmt:function(v){return "σ="+v.toFixed(2);} }],
+    PHASES: ["1 · Broadcast global model","2 · Train locally (data stays home)",
+      "3 · Upload weights only","4 · Weighted average (FedAvg)"],
+    HOSP: [
+      { name:"Hospital A", n:120, opt:[1.6,0.4] },
+      { name:"Hospital B", n:80,  opt:[-0.6,1.7] },
+      { name:"Hospital C", n:200, opt:[0.9,-1.2] },
+      { name:"Hospital D", n:60,  opt:[-1.5,-0.8] }],
+    init: function (s) {
+      s.round = 1; s.phase = 0; s.global = [0,0]; s.local = null;
+      s.history = []; s.losses = [federated.loss(s,[0,0],0.55)]; s.drift = 0;
+    },
+    optimum: function (het) {
+      var tot = 0, o = [0,0];
+      federated.HOSP.forEach(function (h) { tot += h.n;
+        o[0] += h.n * h.opt[0] * het; o[1] += h.n * h.opt[1] * het; });
+      return [o[0]/tot, o[1]/tot];
+    },
+    loss: function (s, w, het) {
+      var o = federated.optimum(het);
+      return Math.hypot(w[0]-o[0], w[1]-o[1]);
+    },
+    snap: function (s) {
+      return JSON.stringify({ round:s.round, phase:s.phase, global:s.global,
+        local:s.local, losses:s.losses, drift:s.drift });
+    },
+    step: function (s, p) {
+      s.history.push(federated.snap(s)); if (s.history.length > 200) s.history.shift();
+      if (s.phase === 0) { /* local training: drift toward each hospital's optimum */
+        s.local = federated.HOSP.map(function (h) {
+          return [s.global[0] + 0.55*(h.opt[0]*p.het - s.global[0]),
+                  s.global[1] + 0.55*(h.opt[1]*p.het - s.global[1])];
+        });
+        s.drift = s.local.reduce(function (a, w) {
+          return a + Math.hypot(w[0]-s.global[0], w[1]-s.global[1]); }, 0) / s.local.length;
+        s.phase = 1;
+      } else if (s.phase === 1) {
+        s.phase = 2; /* upload: nothing moves except weights */
+      } else if (s.phase === 2) { /* FedAvg weighted by patient count + DP noise */
+        var tot = federated.HOSP.reduce(function (a,h){return a+h.n;},0), g = [0,0];
+        s.local.forEach(function (w, i) {
+          g[0] += federated.HOSP[i].n/tot * w[0];
+          g[1] += federated.HOSP[i].n/tot * w[1];
+        });
+        var r = rng(s.seed + s.round * 7919);
+        g[0] += gauss(r) * p.noise; g[1] += gauss(r) * p.noise;
+        s.global = g; s.phase = 3;
+        s.losses.push(federated.loss(s, g, p.het));
+        if (s.losses.length > 40) s.losses.shift();
+      } else {
+        s.phase = 0; s.round++; s.local = null;
+      }
+    },
+    back: function (s) {
+      var prev = s.history.pop(); if (!prev) return;
+      var o = JSON.parse(prev);
+      ["round","phase","global","local","losses","drift"].forEach(function (k) { s[k] = o[k]; });
+    },
+    draw: function (ctx, W, H, s, p, C) {
+      text(ctx, "Round " + s.round + " · " + federated.PHASES[s.phase], 28, 34, 19, C.ink, "left", 800);
+      text(ctx, "global w = [" + s.global[0].toFixed(2) + ", " + s.global[1].toFixed(2) + "]",
+        W-28, 34, 15, C.teal, "right", 700);
+      var sx = W/2, sy = 118;
+      var xs = [128, 336, 544, 752], hy = 372;
+      xs.forEach(function (x, i) {
+        var up = s.phase === 2, down = s.phase === 0;
+        ctx.strokeStyle = up ? C.coral : C.teal;
+        ctx.globalAlpha = (up || down) ? .95 : .28;
+        ctx.lineWidth = (up || down) ? 3.5 : 1.6;
+        ctx.beginPath(); ctx.moveTo(sx, sy+44); ctx.lineTo(x, hy-64); ctx.stroke();
+        var t = up ? 0.22 : 0.78, ax = lerp(sx, x, t), ay = lerp(sy+44, hy-64, t);
+        ctx.beginPath(); ctx.arc(ax, ay, 6, 0, 6.283);
+        ctx.fillStyle = up ? C.coral : C.teal; ctx.fill(); ctx.globalAlpha = 1;
+        if (down) text(ctx, "model ↓", (sx+x)/2, (sy+44+hy-64)/2 - 14, 12, C.faint, "center", 600);
+        if (up) text(ctx, "weights ↑", (sx+x)/2, (sy+44+hy-64)/2 - 14, 12, C.coral, "center", 700);
+      });
+      roundRect(ctx, sx-118, sy-44, 236, 88, 16);
+      ctx.fillStyle = C.deep; ctx.fill();
+      text(ctx, "☁  Central server", sx, sy-14, 18, "#ffffff", "center", 800);
+      text(ctx, s.phase === 3 ? "averaging…" : "global model", sx, sy+18, 14, "#bfe8df", "center", 600);
+      xs.forEach(function (x, i) {
+        var h = federated.HOSP[i];
+        roundRect(ctx, x-92, hy-58, 184, 128, 16);
+        ctx.fillStyle = C.card; ctx.fill();
+        ctx.strokeStyle = s.phase === 1 ? C.gold : C.line;
+        ctx.lineWidth = s.phase === 1 ? 3 : 1.5; ctx.stroke();
+        text(ctx, "🏥 " + h.name, x, hy-30, 16, C.ink, "center", 800);
+        text(ctx, h.n + " patients · data stays here 🔒", x, hy-4, 12.5, C.faint, "center", 600);
+        var w = s.local ? s.local[i] : s.global;
+        text(ctx, "w = [" + w[0].toFixed(2) + ", " + w[1].toFixed(2) + "]",
+          x, hy+24, 14, s.local ? C.coral : C.teal, "center", 700);
+        text(ctx, "weight " + Math.round(h.n/460*100) + "% in average", x, hy+48, 12, C.faint, "center", 600);
+      });
+      var bx = 28, by = H-52, bw = 300, bh = 34;
+      text(ctx, "global-model error ↓", bx, by-14, 12, C.faint, "left", 700);
+      ctx.strokeStyle = C.line; ctx.lineWidth = 1.5;
+      ctx.strokeRect(bx, by, bw, bh);
+      if (s.losses.length > 1) {
+        var max = Math.max.apply(null, s.losses.concat([0.4]));
+        ctx.strokeStyle = C.teal; ctx.lineWidth = 2.5; ctx.beginPath();
+        s.losses.forEach(function (v, i) {
+          var px = bx + bw * i/(s.losses.length-1), py = by + bh - 4 - (bh-8) * v/max;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+      }
+      text(ctx, "error " + s.losses[s.losses.length-1].toFixed(2) +
+        (s.drift ? " · avg client drift " + s.drift.toFixed(2) : ""),
+        W-28, H-34, 14, C.ink, "right", 700);
+    },
+    status: function (s, p) {
+      if (s.phase === 0) return "<strong>Round " + s.round + ", broadcast.</strong> Every hospital " +
+        "receives the same global model. Press <strong>Next</strong> to train locally.";
+      if (s.phase === 1) return "<strong>Local training.</strong> Patient data never leaves each " +
+        "hospital 🔒, but different patient mixes pull the models apart — average drift " +
+        "<strong>" + s.drift.toFixed(2) + "</strong>. More heterogeneity = more drift.";
+      if (s.phase === 2) return "<strong>Upload.</strong> Only weights travel, never records. " +
+        "With privacy noise σ=" + p.noise.toFixed(2) + " the server sees even less about any " +
+        "single patient — at some accuracy cost.";
+      return "<strong>FedAvg done.</strong> New global w = [" + s.global[0].toFixed(2) + ", " +
+        s.global[1].toFixed(2) + "], weighted by patient count (Hospital C counts most). " +
+        "Error is now <strong>" + s.losses[s.losses.length-1].toFixed(2) + "</strong>. Next round ↻";
+    }
   };
 
   /* ================= Pale Blue Dot zoom (real NASA image) ================= */
@@ -960,116 +1104,7 @@
     }
   };
 
-
-  /* ================= DBSCAN vs K-Means (two moons, real algorithms) ================= */
-  var dbscan = {
-    title: "DBSCAN vs K-Means on two moons", kicker: "Clustering",
-    desc: "Same points, two ideas: K-Means cuts with straight lines between centers, DBSCAN follows density. Drag eps and watch clusters merge, split, or dissolve into noise.",
-    fallback: "K-Means chooses k centers and assigns every point to its nearest center, so its " +
-      "borders are straight lines and it cannot follow a curved moon shape; outliers are forced " +
-      "into a cluster. DBSCAN instead grows a cluster from any core point that has at least " +
-      "min_samples neighbours within radius eps, then expands through density-connected points. " +
-      "It discovers the number of clusters, follows any shape, and labels sparse points as noise " +
-      "(grey). Small eps fragments the moons and creates noise; a middle eps recovers two moons; " +
-      "large eps merges everything into one cluster. Use the eps, min_samples and k sliders, " +
-      "or press Play to sweep eps automatically.",
-    sliders: [
-      { id:"eps", label:"DBSCAN eps (radius)", min:0.06, max:0.45, step:0.01, value:0.16, fmt:function(v){return v.toFixed(2);} },
-      { id:"minPts", label:"DBSCAN min_samples", min:2, max:12, step:1, value:5, fmt:function(v){return String(Math.round(v));} },
-      { id:"k", label:"K-Means k", min:2, max:5, step:1, value:2, fmt:function(v){return String(Math.round(v));} }],
-    init: function (s) {
-      var r = rng(s.seed); s.data = [];
-      for (var i = 0; i < 150; i++) { var a = Math.PI * r();
-        s.data.push({ x: Math.cos(a) + gauss(r)*.07, y: Math.sin(a)*.72 + gauss(r)*.07 }); }
-      for (var j = 0; j < 150; j++) { var b = Math.PI * r();
-        s.data.push({ x: 1 - Math.cos(b) + gauss(r)*.07, y: .45 - Math.sin(b)*.72 + gauss(r)*.07 }); }
-      for (var n = 0; n < 14; n++) s.data.push({ x: -1.15 + r()*3.3, y: -.75 + r()*1.9 });
-      s.dir = 1;
-    },
-    runDbscan: function (s, eps, minPts) {
-      var pts = s.data, labels = pts.map(function(){return -2;}), cluster = 0;
-      function neighbours(i){ var out=[]; pts.forEach(function(q,j){
-        var dx=q.x-pts[i].x, dy=q.y-pts[i].y; if (dx*dx+dy*dy <= eps*eps) out.push(j); }); return out; }
-      pts.forEach(function (_, i) {
-        if (labels[i] !== -2) return;
-        var nb = neighbours(i);
-        if (nb.length < minPts) { labels[i] = -1; return; }
-        labels[i] = cluster; var queue = nb.slice();
-        while (queue.length) { var j = queue.pop();
-          if (labels[j] === -1) labels[j] = cluster;
-          if (labels[j] !== -2) continue;
-          labels[j] = cluster;
-          var nb2 = neighbours(j);
-          if (nb2.length >= minPts) nb2.forEach(function(m){ if (labels[m] < 0) queue.push(m); });
-        }
-        cluster++;
-      });
-      return { labels: labels, clusters: cluster,
-               noise: labels.filter(function(l){return l===-1;}).length };
-    },
-    runKmeans: function (s, k) {
-      var r = rng(987654), cents = [], i;
-      for (i = 0; i < k; i++) { var p = s.data[Math.floor(r()*s.data.length)]; cents.push([p.x, p.y]); }
-      var labels = s.data.map(function(){return 0;});
-      for (var it = 0; it < 60; it++) {
-        s.data.forEach(function (d, di) { var best = 0, bd = 1e18;
-          cents.forEach(function (c, ci) { var dx=d.x-c[0], dy=d.y-c[1], dist=dx*dx+dy*dy;
-            if (dist < bd) { bd = dist; best = ci; } });
-          labels[di] = best; });
-        cents = cents.map(function (c, ci) { var sx=0, sy=0, n=0;
-          s.data.forEach(function (d, di) { if (labels[di]===ci){ sx+=d.x; sy+=d.y; n++; } });
-          return n ? [sx/n, sy/n] : c; });
-      }
-      return { labels: labels, cents: cents };
-    },
-    step: function (s, p, setParam) {
-      var e = p.eps + s.dir * 0.01;
-      if (e >= 0.45) { e = 0.45; s.dir = -1; }
-      if (e <= 0.06) { e = 0.06; s.dir = 1; }
-      setParam("eps", Math.round(e*100)/100);
-    },
-    back: function (s, p, setParam) { setParam("eps", Math.max(0.06, Math.round((p.eps-0.02)*100)/100)); },
-    draw: function (ctx, W, H, s, p, C) {
-      var db = dbscan.runDbscan(s, p.eps, Math.round(p.minPts));
-      var km = dbscan.runKmeans(s, Math.round(p.k));
-      var cols = [C.teal, C.coral, C.gold, "#7c3aed", "#0369a1", "#be185d"];
-      function panel(ox, title, labels, cents) {
-        var size = 360, oy = 78, R = 1.75, cx = 0.5, cy = 0.22;
-        var px = function(x){ return ox + (x-cx+R)/(2*R)*size; };
-        var py = function(y){ return oy + (cy+R-y)/(2*R)*size; };
-        text(ctx, title, ox, 48, 17, C.ink, "left", 800);
-        ctx.strokeStyle = C.line; ctx.strokeRect(ox, oy, size, size);
-        s.data.forEach(function (d, i) { var l = labels[i];
-          ctx.beginPath(); ctx.arc(px(d.x), py(d.y), l < 0 ? 3.4 : 4.6, 0, 6.283);
-          ctx.fillStyle = l < 0 ? "#9aa39d" : cols[l % cols.length];
-          ctx.globalAlpha = l < 0 ? .75 : .92; ctx.fill(); ctx.globalAlpha = 1; });
-        if (cents) cents.forEach(function (c, ci) {
-          ctx.strokeStyle = C.deep; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.arc(px(c[0]), py(c[1]), 11, 0, 6.283); ctx.stroke();
-          text(ctx, "×", px(c[0]), py(c[1])+1, 20, C.deep, "center", 800); });
-        return { px: px, py: py };
-      }
-      panel(45, "DBSCAN · eps=" + p.eps.toFixed(2) + ", min_samples=" + Math.round(p.minPts), db.labels, null);
-      panel(475, "K-Means · k=" + Math.round(p.k) + " (× = center)", km.labels, km.cents);
-      text(ctx, db.clusters + " clusters found · " + db.noise + " noise points (grey)", 45, 472, 15, C.teal, "left", 700);
-      text(ctx, "every point forced into a cluster", 475, 472, 15, C.coral, "left", 700);
-      text(ctx, "Drag on the canvas or press Play to sweep eps: too small fragments, too large merges.", 45, 502, 13.5, C.faint);
-      s._db = db;
-    },
-    status: function (s, p) {
-      var db = s._db || dbscan.runDbscan(s, p.eps, Math.round(p.minPts));
-      if (db.clusters === 0) return "<strong>eps too small:</strong> no point has " + Math.round(p.minPts) +
-        " neighbours within " + p.eps.toFixed(2) + ", so everything is noise. Raise eps.";
-      if (db.clusters === 1) return "<strong>eps too large:</strong> both moons merged into one cluster (" +
-        db.noise + " noise). Lower eps until the moons separate.";
-      if (db.clusters === 2) return "<strong>eps = " + p.eps.toFixed(2) + ":</strong> DBSCAN recovered the two moons " +
-        "and labelled " + db.noise + " sparse points as noise. K-Means still cuts both moons in half.";
-      return "<strong>eps = " + p.eps.toFixed(2) + ":</strong> " + db.clusters + " fragments and " + db.noise +
-        " noise points — eps is too small, the moons are shattering. Raise eps slowly.";
-    }
-  };
-
-  var SIMS = { css:cssSim, backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, "pale-blue-dot":pale, "embedded-iot":embeddedIot, xai:xai , "dbscan-kmeans":dbscan };
+  var SIMS = { css:cssSim, backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, federated:federated, "pale-blue-dot":pale, "embedded-iot":embeddedIot, xai:xai };
 
   /* ================= shell: controls, a11y, lifecycle ================= */
   /* Map a blog post to its simulation, so every article gets an animated sim:
@@ -1077,11 +1112,11 @@
   function suggestSim(title, category) {
     var t = ((title || "") + " " + (category || "")).toLowerCase();
     if (/css|animation|keyframe|easing/.test(t)) return "css";
+    if (/federated|fedavg|privacy-preserving/.test(t)) return "federated";
     if (/backprop|gradient|neural|perceptron|deep learning/.test(t)) return "backprop";
     if (/vision|vit|image|attention|convolution|cnn/.test(t)) return "vit";
     if (/diffusion|generative|gan|denois|stable/.test(t)) return "diffusion";
     if (/explainab|xai|shap|lime|grad-cam|interpretab/.test(t)) return "xai";
-    if (/dbscan|k-?means|cluster/.test(t)) return "dbscan-kmeans";
     if (/sql|database|query|index|join/.test(t)) return "sql";
     if (/embedded|iot|sensor|microcontroller|esp32|arduino|mqtt|gateway/.test(t)) return "embedded-iot";
       return "logistic"; /* regression / classification / ML basics */

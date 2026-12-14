@@ -253,53 +253,26 @@ and no external fonts or linked assets, so no external credit is required.
 - Source page: https://commons.wikimedia.org/wiki/File:CAM_and_Grad-CAM_example.png
 - Changes: resized, converted to WebP.
 
-# Image sources — LearnWithAbid U-Net blog
+## css-animations
 
-No hotlinking and no AI-generated images. The image below was downloaded locally from
-Wikimedia Commons after verifying author, licence and source URL via the Commons API
-(`action=query`, `prop=imageinfo`, `iiprop=url|size|mime|extmetadata`) on 2026-12-15.
-It is CC BY-SA, so the credit line must stay with the image in the article and adaptations
-(the resized cover/diagram below) are under the same licence.
+### figure: `assets/images/css-animations-easing.svg` (1200×675)
 
-## u-net
+- Original diagram for LearnWithAbid (not AI-generated, not a photograph): easing curves for
+  linear, ease, ease-in-out and easeOutBounce plotted from the CSS timing-function definitions.
+- Credit line: Source: Original diagram for LearnWithAbid.
+- Licence: original work for this site.
 
-### cover: `assets/images/u-net-cover.webp` (1200×630, 26732 bytes)
+## federated-learning
 
-- Alt: U-Net architecture diagram: a 3×256×256 image enters three down-convolution blocks
-  separated by max pooling, a fourth down block at the bottom, then up-sampling blocks that
-  concatenate the matching encoder features through horizontal skip connections, ending in
-  k 256×256 segmentation masks
-- Caption: The U shape in one picture: shrink to capture context, expand back to full
-  resolution, and let skip connections carry the fine detail across.
-- Credit line: Image: Mehrdad Yazdani, CC BY-SA 4.0, via Wikimedia Commons (resized on a white background).
-- Author: Mehrdad Yazdani (Commons user Crude2refined; "Own work", 2019-08-05)
+### diagram: `assets/images/federated-learning-process.webp` (906×435)
+
+- Real diagram, not AI-generated: "Federated learning process in central orchestrator case"
+  by Jeromemetronome (2019), four steps: server chooses model, transmits to nodes,
+  nodes train locally, server pools results into one global model.
+- Credit line: Jeromemetronome, Wikimedia Commons, CC BY-SA 4.0 (converted to WebP).
 - Licence: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
-- Source page: https://commons.wikimedia.org/wiki/File:Example_architecture_of_U-Net_for_producing_k_256-by-256_image_masks_for_a_256-by-256_RGB_image.png
-- Original file: https://upload.wikimedia.org/wikipedia/commons/2/2b/Example_architecture_of_U-Net_for_producing_k_256-by-256_image_masks_for_a_256-by-256_RGB_image.png (711×360 PNG)
-- Changes: flattened onto white, upscaled to fit 1200×630 on a white background
-  (no cropping, mild sharpening), converted to WebP
-- Provenance: Wikimedia Commons, verified via Commons API (extmetadata) 2026-12-15
-
-### diagram: `assets/images/u-net-diagram.webp` (711×360, 4570 bytes)
-
-- Alt: Same U-Net architecture diagram at native size: down-convolution and max-pool blocks
-  on the left, up-sample and concatenation blocks on the right, horizontal skip connections
-  joining matching levels, from a 3×256×256 input image to k 256×256 masks
-- Caption: Each horizontal arrow is a skip connection: encoder features are concatenated
-  into the matching decoder level instead of being thrown away by pooling.
-- Credit line: Image: Mehrdad Yazdani, CC BY-SA 4.0, via Wikimedia Commons (converted to WebP).
-- Author: Mehrdad Yazdani (Commons user Crude2refined; "Own work", 2019-08-05)
-- Licence: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
-- Source page: https://commons.wikimedia.org/wiki/File:Example_architecture_of_U-Net_for_producing_k_256-by-256_image_masks_for_a_256-by-256_RGB_image.png
-- Original file: https://upload.wikimedia.org/wikipedia/commons/2/2b/Example_architecture_of_U-Net_for_producing_k_256-by-256_image_masks_for_a_256-by-256_RGB_image.png (711×360 PNG)
-- Changes: flattened onto white at native 711×360 size (not upscaled), converted to
-  lossless WebP
-- Provenance: Wikimedia Commons, verified via Commons API (extmetadata) 2026-12-15
-
-### Note on depth (diagram vs simulation)
-
-This licensed diagram is a shallower example: three max-pools, so a 256×256 input reaches
-32×32 at the bottom block (Down conv4). The interactive simulation (`sim-u-net.js`) walks a
-four-pool variant, 256 → 128 → 64 → 32 → 16 and back, as specified for the article. Do not
-caption the diagram as showing a 16×16 bottleneck; the two are the same pattern at
-different depths.
+- Source page: https://commons.wikimedia.org/wiki/File:Federated_learning_process_central_case.png
+- Original file: https://upload.wikimedia.org/wikipedia/commons/e/e2/Federated_learning_process_central_case.png (906×435, 73 KB)
+- Changes: converted PNG → WebP (quality 82), no crop, no text changes.
+- Provenance: Wikimedia Commons, verified via Commons API (extmetadata: CC BY-SA 4.0,
+  attribution required) 2026-12-15.
