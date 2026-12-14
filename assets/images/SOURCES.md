@@ -277,8 +277,78 @@ and no external fonts or linked assets, so no external credit is required.
 - Provenance: Wikimedia Commons, verified via Commons API (extmetadata: CC BY-SA 4.0,
   attribution required) 2026-12-15.
 
-## Convolutional Neural Network (2026-12-15)
+---
 
-- `convolutional-neural-network-cover.svg` — Original diagram for LearnWithAbid (1200x630).
-- `convolutional-neural-network-diagram.svg` — Original diagram for LearnWithAbid (1200x675).
-- References: LeCun et al. 1998 (doi:10.1109/5.726791), Stanford CS231n, Krizhevsky et al. 2012 (NeurIPS).
+# Image sources — Microprocessor vs Microcontroller (LearnWithAbid)
+
+No AI-generated images and no hotlinking. Both cover photographs are real photos
+downloaded locally from Wikimedia Commons after verifying author, licence and source
+URL via the Commons API (`imageinfo` / `extmetadata`) on 2026-12-15. Changes made to
+each licensed photo are stated below and must stay with the credit line in the article.
+
+## Cover composite
+
+Files (all in `assets/images/`):
+
+- `microprocessor-vs-microcontroller-cover.webp` — 1200×630, 59296 bytes
+- `microprocessor-vs-microcontroller-cover-800.webp` — 800×420, 29258 bytes
+- `microprocessor-vs-microcontroller-cover-640.webp` — 640×336, 20316 bytes
+
+- Alt: Side by side — an Intel Core i7 microprocessor chip labelled "Microprocessor,
+  CPU only" and a black ATmega328P microcontroller chip labelled "Microcontroller,
+  a whole computer on one chip", with a "vs" badge between them
+- Caption: A microprocessor is just the CPU. A microcontroller is a whole small
+  computer on one chip.
+- Credit line (use verbatim in the article): Cover photos: Jacek Halicki, CC BY-SA 4.0,
+  and oomlout, CC BY-SA 2.0, via Wikimedia Commons (both cropped and resized, combined
+  into a labelled composite).
+- Changes (composite as a whole): the two photos were cropped, resized, placed side by
+  side on a cream background in white panels, given "MICROPROCESSOR" / "MICROCONTROLLER"
+  labels, sub-labels and a "vs" badge, and converted to WebP (quality 82). The 800 px
+  and 640 px files are resized copies of the same 1200×630 composite.
+- Licence note: this labelled composite is an adaptation of two ShareAlike photos.
+  Keep both attributions and licence links with it; the composite is shared under
+  CC BY-SA 4.0 (the CC BY-SA 2.0 photo permits distribution of adaptations under a
+  later version of the licence).
+
+### Left photo — microprocessor (Intel Core i7-12700KF)
+
+- Author: Jacek Halicki (own work)
+- Licence: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+- Source page: https://commons.wikimedia.org/wiki/File:2023_Intel_Core_i7_12700KF_(5).jpg
+- Original file: https://upload.wikimedia.org/wikipedia/commons/1/1c/2023_Intel_Core_i7_12700KF_%285%29.jpg (4591×2775)
+- Description on Commons: "Intel Core i7 12700KF"
+- Changes: cropped to the top-view chip only (the original also shows the underside
+  next to it), resized, placed in the left panel of the composite, converted to WebP.
+- Provenance: Wikimedia Commons, verified via Commons API (extmetadata) 2026-12-15.
+  Attribution required: yes.
+
+### Right photo — microcontroller (ATmega328P-PU)
+
+- Author: oomlout
+- Credit on Commons: Flickr: ATMEGA328 - IC-ATM328-01
+- Licence: CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0
+- Source page: https://commons.wikimedia.org/wiki/File:ATMEGA328P-PU.jpg
+- Original file: https://upload.wikimedia.org/wikipedia/commons/0/0c/ATMEGA328P-PU.jpg (2214×1476)
+- Description on Commons: "ATmega328P-PU."
+- Changes: cropped to trim the white background around the chip, resized, placed in
+  the right panel of the composite, converted to WebP. The chip itself is unaltered.
+- Provenance: Wikimedia Commons, verified via Commons API (extmetadata) 2026-12-15.
+  Attribution required: yes.
+
+## Diagram
+
+File: `assets/images/microprocessor-vs-microcontroller-diagram.svg` — 1200×720 viewBox,
+7582 bytes, editable SVG.
+
+- Alt: Diagram — left, a microprocessor CPU connected over a system bus to external
+  RAM, ROM, I/O ports and separate timer/ADC/UART chips; right, a microcontroller
+  single chip containing CPU, RAM, ROM, timers, GPIO and ADC
+- Caption: The same job, two ways: a microprocessor needs helper chips around it,
+  a microcontroller already has them inside.
+- Credit line: Original diagram for LearnWithAbid.
+- Author: LearnWithAbid (original, drawn for this article)
+- Licence: Original work — site owner's own diagram
+- Changes: drawn from scratch as SVG in a cream/teal palette; labelled
+  "Original diagram for LearnWithAbid" in the image. Not copied or traced from any
+  source figure.

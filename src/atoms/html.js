@@ -13,6 +13,7 @@ const slugify = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[^
 const RESPONSIVE_COVERS = new Set([
   'backpropagation-cover', 'latent-diffusion-explained-cover', 'logistic-regression-cover',
   'pale-blue-dot-cover', 'sql-joins-cover', 'vision-transformer-explained-cover',
+  'microprocessor-vs-microcontroller-cover',
 ]);
 function coverSrcset(cover, sizes) {
   const m = String(cover || '').match(/^(\/assets\/images\/)([a-z0-9-]+-cover)\.webp$/);
