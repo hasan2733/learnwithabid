@@ -1239,7 +1239,232 @@
     }
   };
 
-  var SIMS = { css:cssSim, backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, federated:federated, "pale-blue-dot":pale, "embedded-iot":embeddedIot, xai:xai , "ridge-lasso":ridgeLasso };
+  /* ================= CNN convolution scan ================= */
+var cnn = {
+    title: "Convolution: how a CNN scans an image", kicker: "Computer vision",
+    tickMs: 900,
+    desc: "A tiny 3 × 3 kernel slides over a 10 × 10 image of the letter A. At every stop it " +
+      "multiplies the nine pixels under it by its nine weights and adds the products up — that " +
+      "single number becomes one cell of the feature map. Press Play to watch the map fill in, " +
+      "switch the kernel between Edge, Blur and Sharpen, change the stride, or click any cell " +
+      "of the image or feature map to jump straight to that window.",
+    fallback: "Convolution in plain words: take a small grid of weights called a kernel " +
+      "(here 3 × 3) and slide it across the image one stop at a time. At each stop, multiply " +
+      "every pixel under the kernel by the weight sitting on top of it and add all nine " +
+      "products together; that sum is written into the matching cell of a new grid called the " +
+      "feature map. This is 'valid' convolution — no padding is added, so a 10 × 10 image " +
+      "with a 3 × 3 kernel gives an 8 × 8 feature map at stride 1. Stride is the size of the " +
+      "jump between stops: stride 2 skips every other position and shrinks the map to 4 × 4. " +
+      "The kernel's nine weights never change as it slides (weight sharing), which is why one " +
+      "kernel detects the same pattern everywhere in the image. An Edge kernel (centre 8, " +
+      "neighbours −1) answers near zero on flat areas — the first window here is all 0.1 " +
+      "background, so 0.1 × 8 plus eight lots of 0.1 × −1 is exactly 0 — and answers strongly, " +
+      "positive or negative, where brightness changes suddenly. A Blur kernel (every weight " +
+      "1/9) writes the local average, smoothing detail away. A Sharpen kernel (centre 5, " +
+      "direct neighbours −1) boosts each pixel against its neighbours and exaggerates detail. " +
+      "A real CNN learns hundreds of such kernels from data instead of using hand-made ones, " +
+      "and stacks many layers so later kernels combine simple edges into shapes and objects.",
+    sliders: [
+      { id:"kernel", label:"Kernel", min:0, max:2, step:1, value:0,
+        fmt:function(v){ return ["Edge","Blur","Sharpen"][clamp(Math.round(v),0,2)]; } },
+      { id:"stride", label:"Stride", min:1, max:2, step:1, value:1,
+        fmt:function(v){ return Math.round(v) + " px"; } }],
+    NAMES: ["Edge","Blur","Sharpen"],
+    KERNELS: [
+      [[-1,-1,-1],[-1,8,-1],[-1,-1,-1]],                              /* Edge    */
+      [[1/9,1/9,1/9],[1/9,1/9,1/9],[1/9,1/9,1/9]],                    /* Blur    */
+      [[0,-1,0],[-1,5,-1],[0,-1,0]]],                                /* Sharpen */
+    IMG: [ /* 10 × 10 letter A — "#" = 0.9 (stroke), "." = 0.1 (background) */
+      "....##....",
+      "...####...",
+      "...#..#...",
+      "..##..##..",
+      "..##..##..",
+      ".########.",
+      ".##....##.",
+      ".##....##.",
+      ".##....##.",
+      ".........."],
+    init: function (s) { s.pos = 0; },
+    calc: function (s, p) { /* everything the current window implies, from s.pos + params */
+      var kIdx = clamp(Math.round((p && p.kernel) || 0), 0, 2);
+      var stride = clamp(Math.round((p && p.stride) || 1), 1, 2);
+      var outN = Math.floor((10 - 3) / stride) + 1;      /* valid conv: 8 (stride 1) or 4 (stride 2) */
+      var total = outN * outN;
+      var pos = ((Math.round(s.pos || 0) % total) + total) % total;
+      s.pos = pos;                                       /* keep state valid if stride just changed */
+      var row = Math.floor(pos / outN), col = pos % outN;
+      var kern = cnn.KERNELS[kIdx], feature = [], terms = [], sum = 0, i, j, r, c, v;
+      function pix(rr, cc) { return cnn.IMG[rr].charAt(cc) === "#" ? 0.9 : 0.1; }
+      for (r = 0; r < outN; r++) for (c = 0; c < outN; c++) {
+        v = 0;
+        for (i = 0; i < 3; i++) for (j = 0; j < 3; j++)
+          v += pix(r * stride + i, c * stride + j) * kern[i][j];
+        feature.push(v);
+      }
+      for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) {
+        var px = pix(row * stride + i, col * stride + j);
+        terms.push({ px:px, w:kern[i][j] });
+        sum += px * kern[i][j];
+      }
+      return { kIdx:kIdx, name:cnn.NAMES[kIdx], kern:kern, stride:stride, outN:outN,
+               total:total, pos:pos, row:row, col:col,
+               top:row * stride, left:col * stride, pix:pix,
+               feature:feature, terms:terms, sum:sum };
+    },
+    step: function (s, p) { var c = cnn.calc(s, p); s.pos = (c.pos + 1) % c.total; },
+    back: function (s, p) { var c = cnn.calc(s, p); s.pos = (c.pos - 1 + c.total) % c.total; },
+    pointer: function (s, p, x, y, set) { /* x,y in 0..1 of canvas — click to jump */
+      var c = cnn.calc(s, p), px = x * 880, py = y * 520;
+      if (px >= 36 && px < 336 && py >= 80 && py < 380) {            /* input image */
+        var ic = Math.floor((px - 36) / 30), ir = Math.floor((py - 80) / 30);
+        s.pos = clamp(Math.floor(ir / c.stride), 0, c.outN - 1) * c.outN +
+                clamp(Math.floor(ic / c.stride), 0, c.outN - 1);
+      } else if (px >= 572 && px < 844 && py >= 94 && py < 366) {    /* feature map */
+        var cell = 272 / c.outN;
+        s.pos = clamp(Math.floor((py - 94) / cell), 0, c.outN - 1) * c.outN +
+                clamp(Math.floor((px - 572) / cell), 0, c.outN - 1);
+      } else if (set && px >= 388 && px < 520 && py >= 164 && py < 296) {
+        set("kernel", (c.kIdx + 1) % 3);                              /* kernel: cycle it */
+      }
+    },
+    draw: function (ctx, W, H, s, p, C) {
+      var c = cnn.calc(s, p), i, j, r, col, x, y, v, n, a;
+      function f2(vv) { var t = vv.toFixed(2); return t === "-0.00" ? "0.00" : t; }
+      function wLabel(w) { return c.kIdx === 1 ? "1/9" : String(w).replace("-", "−"); }
+      function panel(px, py, pw, ph) {
+        ctx.fillStyle = C.card; roundRect(ctx, px, py, pw, ph, 12); ctx.fill();
+        ctx.strokeStyle = C.line; ctx.lineWidth = 1; roundRect(ctx, px, py, pw, ph, 12); ctx.stroke();
+      }
+      function arrow(x1, x2, yy, label) {
+        text(ctx, label, (x1 + x2) / 2, yy - 20, 11.5, C.faint, "center", 700);
+        ctx.strokeStyle = C.teal; ctx.lineWidth = 2.5; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(x1, yy); ctx.lineTo(x2 - 8, yy); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = C.teal; ctx.beginPath();
+        ctx.moveTo(x2, yy); ctx.lineTo(x2 - 9, yy - 5); ctx.lineTo(x2 - 9, yy + 5);
+        ctx.closePath(); ctx.fill();
+      }
+
+      /* headings */
+      text(ctx, "Input image", 186, 38, 15, C.deep, "center", 750);
+      text(ctx, "10 × 10 pixels · letter A", 186, 60, 12.5, C.faint, "center", 600);
+      text(ctx, "Kernel (filter)", 454, 38, 15, C.deep, "center", 750);
+      text(ctx, "3 × 3 · " + c.name, 454, 60, 12.5, C.faint, "center", 600);
+      text(ctx, "Feature map", 708, 38, 15, C.deep, "center", 750);
+      text(ctx, c.outN + " × " + c.outN + " · stride " + c.stride + " · valid, no padding",
+           708, 60, 12.5, C.faint, "center", 600);
+
+      /* ---- left: input image with the sliding 3 × 3 window ---- */
+      panel(28, 72, 316, 316);
+      for (r = 0; r < 10; r++) for (col = 0; col < 10; col++) {
+        v = c.pix(r, col); x = 36 + col * 30; y = 80 + r * 30;
+        ctx.fillStyle = C.soft; ctx.fillRect(x + 1, y + 1, 28, 28);
+        ctx.fillStyle = C.ink; ctx.globalAlpha = 0.06 + 0.88 * v;
+        ctx.fillRect(x + 1, y + 1, 28, 28); ctx.globalAlpha = 1;
+      }
+      x = 36 + c.left * 30; y = 80 + c.top * 30;                     /* window highlight */
+      ctx.fillStyle = C.gold; ctx.globalAlpha = 0.20; ctx.fillRect(x, y, 90, 90);
+      ctx.globalAlpha = 1;
+      for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) {
+        v = c.pix(c.top + i, c.left + j);
+        text(ctx, v.toFixed(1), x + j * 30 + 15, y + i * 30 + 15, 11,
+             v > 0.5 ? C.card : C.ink, "center", 700);
+      }
+      ctx.strokeStyle = C.coral; ctx.lineWidth = 3.5; ctx.strokeRect(x + 1.5, y + 1.5, 87, 87);
+      text(ctx, "0.9 = stroke · 0.1 = background", 186, 404, 12, C.faint, "center", 600);
+
+      arrow(344, 384, 230, "slide");
+
+      /* ---- middle: kernel matrix ---- */
+      panel(380, 156, 148, 148);
+      var maxAbs = 0;
+      for (i = 0; i < 3; i++) for (j = 0; j < 3; j++)
+        maxAbs = Math.max(maxAbs, Math.abs(c.kern[i][j]));
+      for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) {
+        v = c.kern[i][j]; x = 388 + j * 44; y = 164 + i * 44;
+        a = v === 0 ? 0 : 0.22 + 0.68 * Math.abs(v) / maxAbs;
+        ctx.fillStyle = C.soft; ctx.fillRect(x + 1, y + 1, 42, 42);
+        if (a > 0) { ctx.fillStyle = v >= 0 ? C.teal : C.coral; ctx.globalAlpha = a;
+                     ctx.fillRect(x + 1, y + 1, 42, 42); ctx.globalAlpha = 1; }
+        text(ctx, wLabel(v), x + 22, y + 22, 15, a > 0.55 ? C.card : C.ink, "center", 750);
+      }
+      text(ctx, "same 9 weights", 454, 326, 12.5, C.teal, "center", 700);
+      text(ctx, "at every stop", 454, 346, 12.5, C.faint, "center", 600);
+      text(ctx, "click kernel to switch", 454, 374, 11.5, C.faint, "center", 600);
+
+      arrow(528, 568, 230, "write");
+
+      /* ---- right: feature map, filled cell by cell up to the current stop ---- */
+      panel(564, 86, 288, 288);
+      var cell = 272 / c.outN;
+      for (r = 0; r < c.outN; r++) for (col = 0; col < c.outN; col++) {
+        var idx = r * c.outN + col;
+        x = 572 + col * cell; y = 94 + r * cell;
+        ctx.fillStyle = C.soft; ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+        if (idx <= c.pos) {
+          v = c.feature[idx];
+          n = c.kIdx === 0 ? clamp(v / 6, -1, 1)
+            : c.kIdx === 1 ? clamp(v, 0, 1)
+            : clamp(v / 3, -1, 1);
+          a = 0.16 + 0.74 * Math.abs(n);
+          ctx.fillStyle = n >= 0 ? C.teal : C.coral; ctx.globalAlpha = a;
+          ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2); ctx.globalAlpha = 1;
+          text(ctx, f2(v), x + cell / 2, y + cell / 2, cell > 40 ? 14 : 10.5,
+               a > 0.55 ? C.card : C.ink, "center", idx === c.pos ? 800 : 650);
+        } else {
+          text(ctx, "·", x + cell / 2, y + cell / 2, 14, C.faint, "center", 700);
+        }
+        if (idx === c.pos) {
+          ctx.strokeStyle = C.coral; ctx.lineWidth = 3.5;
+          ctx.strokeRect(x + 1.5, y + 1.5, cell - 3, cell - 3);
+        }
+      }
+      text(ctx, "teal = positive · coral = negative", 708, 390, 12, C.faint, "center", 600);
+      ctx.fillStyle = C.soft; roundRect(ctx, 572, 404, 272, 6, 3); ctx.fill();
+      ctx.fillStyle = C.teal;
+      roundRect(ctx, 572, 404, Math.max(6, 272 * (c.pos + 1) / c.total), 6, 3); ctx.fill();
+
+      /* ---- bottom: numeric multiply-add readout for the current window ---- */
+      ctx.fillStyle = C.soft; roundRect(ctx, 36, 424, 808, 74, 12); ctx.fill();
+      text(ctx, "This window: multiply each pixel by the weight on top of it, add all nine.",
+           56, 446, 13.5, C.ink, "left", 650);
+      text(ctx, "cell " + (c.pos + 1) + " / " + c.total + "  →  feature[" + c.row + "][" + c.col +
+           "] = " + f2(c.sum), 824, 446, 13.5, C.deep, "right", 800);
+      var line = c.terms.map(function (t) {
+        return t.px.toFixed(2) + "×" + wLabel(t.w);
+      }).join(" + ") + "  =  " + f2(c.sum);
+      var size = 14.5;
+      ctx.font = "700 " + size + "px Inter, system-ui, sans-serif";
+      while (ctx.measureText(line).width > 768 && size > 10) {
+        size -= 0.5; ctx.font = "700 " + size + "px Inter, system-ui, sans-serif";
+      }
+      text(ctx, line, 440, 476, size, C.deep, "center", 700);
+    },
+    status: function (s, p) {
+      var c = cnn.calc(s, p);
+      var t = c.sum.toFixed(2); if (t === "-0.00") t = "0.00";
+      var meaning = c.kIdx === 0
+        ? (Math.abs(c.sum) < 0.05
+            ? "Near zero — this patch is flat, so there is no edge here."
+            : "A strong answer means brightness changes suddenly here: an edge.")
+        : c.kIdx === 1
+        ? "That is the average brightness of the patch — detail is smoothed away."
+        : "The centre pixel is boosted against its neighbours, exaggerating detail.";
+      return "<strong>" + c.name + " kernel, stride " + c.stride + " — cell " + (c.pos + 1) +
+        " of " + c.total + ".</strong> The window over input rows " + (c.top + 1) + "–" +
+        (c.top + 3) + ", columns " + (c.left + 1) + "–" + (c.left + 3) + " gives <strong>" +
+        t + "</strong>. " + meaning +
+        (c.pos === c.total - 1
+          ? " That was the last cell — Next wraps back to the start and refills the map."
+          : " Press Play and watch the feature map fill in one cell per stop.") +
+        (c.stride === 2
+          ? " <em>Stride 2 jumps two pixels at a time, so the map shrinks from 8 × 8 to 4 × 4.</em>"
+          : "");
+    }
+  };
+
+  var SIMS = { cnn:cnn, css:cssSim, backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, federated:federated, "pale-blue-dot|cnn":pale, "embedded-iot":embeddedIot, xai:xai , "ridge-lasso":ridgeLasso };
 
   /* ================= shell: controls, a11y, lifecycle ================= */
   /* Map a blog post to its simulation, so every article gets an animated sim:
@@ -1249,7 +1474,8 @@
     if (/css|animation|keyframe|easing/.test(t)) return "css";
     if (/federated|fedavg|privacy-preserving/.test(t)) return "federated";
     if (/backprop|gradient|neural|perceptron|deep learning/.test(t)) return "backprop";
-    if (/vision|vit|image|attention|convolution|cnn/.test(t)) return "vit";
+    if (/convolution|cnn/.test(t)) return "cnn";
+    if (/vision|vit|image|attention/.test(t)) return "vit";
     if (/diffusion|generative|gan|denois|stable/.test(t)) return "diffusion";
     if (/explainab|xai|shap|lime|grad-cam|interpretab/.test(t)) return "xai";
     if (/sql|database|query|index|join/.test(t)) return "sql";
