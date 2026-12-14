@@ -1239,232 +1239,257 @@
     }
   };
 
-  /* ================= CNN convolution scan ================= */
-var cnn = {
-    title: "Convolution: how a CNN scans an image", kicker: "Computer vision",
-    tickMs: 900,
-    desc: "A tiny 3 × 3 kernel slides over a 10 × 10 image of the letter A. At every stop it " +
-      "multiplies the nine pixels under it by its nine weights and adds the products up — that " +
-      "single number becomes one cell of the feature map. Press Play to watch the map fill in, " +
-      "switch the kernel between Edge, Blur and Sharpen, change the stride, or click any cell " +
-      "of the image or feature map to jump straight to that window.",
-    fallback: "Convolution in plain words: take a small grid of weights called a kernel " +
-      "(here 3 × 3) and slide it across the image one stop at a time. At each stop, multiply " +
-      "every pixel under the kernel by the weight sitting on top of it and add all nine " +
-      "products together; that sum is written into the matching cell of a new grid called the " +
-      "feature map. This is 'valid' convolution — no padding is added, so a 10 × 10 image " +
-      "with a 3 × 3 kernel gives an 8 × 8 feature map at stride 1. Stride is the size of the " +
-      "jump between stops: stride 2 skips every other position and shrinks the map to 4 × 4. " +
-      "The kernel's nine weights never change as it slides (weight sharing), which is why one " +
-      "kernel detects the same pattern everywhere in the image. An Edge kernel (centre 8, " +
-      "neighbours −1) answers near zero on flat areas — the first window here is all 0.1 " +
-      "background, so 0.1 × 8 plus eight lots of 0.1 × −1 is exactly 0 — and answers strongly, " +
-      "positive or negative, where brightness changes suddenly. A Blur kernel (every weight " +
-      "1/9) writes the local average, smoothing detail away. A Sharpen kernel (centre 5, " +
-      "direct neighbours −1) boosts each pixel against its neighbours and exaggerates detail. " +
-      "A real CNN learns hundreds of such kernels from data instead of using hand-made ones, " +
-      "and stacks many layers so later kernels combine simple edges into shapes and objects.",
-    sliders: [
-      { id:"kernel", label:"Kernel", min:0, max:2, step:1, value:0,
-        fmt:function(v){ return ["Edge","Blur","Sharpen"][clamp(Math.round(v),0,2)]; } },
-      { id:"stride", label:"Stride", min:1, max:2, step:1, value:1,
-        fmt:function(v){ return Math.round(v) + " px"; } }],
-    NAMES: ["Edge","Blur","Sharpen"],
-    KERNELS: [
-      [[-1,-1,-1],[-1,8,-1],[-1,-1,-1]],                              /* Edge    */
-      [[1/9,1/9,1/9],[1/9,1/9,1/9],[1/9,1/9,1/9]],                    /* Blur    */
-      [[0,-1,0],[-1,5,-1],[0,-1,0]]],                                /* Sharpen */
-    IMG: [ /* 10 × 10 letter A — "#" = 0.9 (stroke), "." = 0.1 (background) */
-      "....##....",
-      "...####...",
-      "...#..#...",
-      "..##..##..",
-      "..##..##..",
-      ".########.",
-      ".##....##.",
-      ".##....##.",
-      ".##....##.",
-      ".........."],
-    init: function (s) { s.pos = 0; },
-    calc: function (s, p) { /* everything the current window implies, from s.pos + params */
-      var kIdx = clamp(Math.round((p && p.kernel) || 0), 0, 2);
-      var stride = clamp(Math.round((p && p.stride) || 1), 1, 2);
-      var outN = Math.floor((10 - 3) / stride) + 1;      /* valid conv: 8 (stride 1) or 4 (stride 2) */
-      var total = outN * outN;
-      var pos = ((Math.round(s.pos || 0) % total) + total) % total;
-      s.pos = pos;                                       /* keep state valid if stride just changed */
-      var row = Math.floor(pos / outN), col = pos % outN;
-      var kern = cnn.KERNELS[kIdx], feature = [], terms = [], sum = 0, i, j, r, c, v;
-      function pix(rr, cc) { return cnn.IMG[rr].charAt(cc) === "#" ? 0.9 : 0.1; }
-      for (r = 0; r < outN; r++) for (c = 0; c < outN; c++) {
-        v = 0;
-        for (i = 0; i < 3; i++) for (j = 0; j < 3; j++)
-          v += pix(r * stride + i, c * stride + j) * kern[i][j];
-        feature.push(v);
-      }
-      for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) {
-        var px = pix(row * stride + i, col * stride + j);
-        terms.push({ px:px, w:kern[i][j] });
-        sum += px * kern[i][j];
-      }
-      return { kIdx:kIdx, name:cnn.NAMES[kIdx], kern:kern, stride:stride, outN:outN,
-               total:total, pos:pos, row:row, col:col,
-               top:row * stride, left:col * stride, pix:pix,
-               feature:feature, terms:terms, sum:sum };
-    },
-    step: function (s, p) { var c = cnn.calc(s, p); s.pos = (c.pos + 1) % c.total; },
-    back: function (s, p) { var c = cnn.calc(s, p); s.pos = (c.pos - 1 + c.total) % c.total; },
-    pointer: function (s, p, x, y, set) { /* x,y in 0..1 of canvas — click to jump */
-      var c = cnn.calc(s, p), px = x * 880, py = y * 520;
-      if (px >= 36 && px < 336 && py >= 80 && py < 380) {            /* input image */
-        var ic = Math.floor((px - 36) / 30), ir = Math.floor((py - 80) / 30);
-        s.pos = clamp(Math.floor(ir / c.stride), 0, c.outN - 1) * c.outN +
-                clamp(Math.floor(ic / c.stride), 0, c.outN - 1);
-      } else if (px >= 572 && px < 844 && py >= 94 && py < 366) {    /* feature map */
-        var cell = 272 / c.outN;
-        s.pos = clamp(Math.floor((py - 94) / cell), 0, c.outN - 1) * c.outN +
-                clamp(Math.floor((px - 572) / cell), 0, c.outN - 1);
-      } else if (set && px >= 388 && px < 520 && py >= 164 && py < 296) {
-        set("kernel", (c.kIdx + 1) % 3);                              /* kernel: cycle it */
-      }
-    },
-    draw: function (ctx, W, H, s, p, C) {
-      var c = cnn.calc(s, p), i, j, r, col, x, y, v, n, a;
-      function f2(vv) { var t = vv.toFixed(2); return t === "-0.00" ? "0.00" : t; }
-      function wLabel(w) { return c.kIdx === 1 ? "1/9" : String(w).replace("-", "−"); }
-      function panel(px, py, pw, ph) {
-        ctx.fillStyle = C.card; roundRect(ctx, px, py, pw, ph, 12); ctx.fill();
-        ctx.strokeStyle = C.line; ctx.lineWidth = 1; roundRect(ctx, px, py, pw, ph, 12); ctx.stroke();
-      }
-      function arrow(x1, x2, yy, label) {
-        text(ctx, label, (x1 + x2) / 2, yy - 20, 11.5, C.faint, "center", 700);
-        ctx.strokeStyle = C.teal; ctx.lineWidth = 2.5; ctx.setLineDash([5, 4]);
-        ctx.beginPath(); ctx.moveTo(x1, yy); ctx.lineTo(x2 - 8, yy); ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.fillStyle = C.teal; ctx.beginPath();
-        ctx.moveTo(x2, yy); ctx.lineTo(x2 - 9, yy - 5); ctx.lineTo(x2 - 9, yy + 5);
-        ctx.closePath(); ctx.fill();
-      }
-
-      /* headings */
-      text(ctx, "Input image", 186, 38, 15, C.deep, "center", 750);
-      text(ctx, "10 × 10 pixels · letter A", 186, 60, 12.5, C.faint, "center", 600);
-      text(ctx, "Kernel (filter)", 454, 38, 15, C.deep, "center", 750);
-      text(ctx, "3 × 3 · " + c.name, 454, 60, 12.5, C.faint, "center", 600);
-      text(ctx, "Feature map", 708, 38, 15, C.deep, "center", 750);
-      text(ctx, c.outN + " × " + c.outN + " · stride " + c.stride + " · valid, no padding",
-           708, 60, 12.5, C.faint, "center", 600);
-
-      /* ---- left: input image with the sliding 3 × 3 window ---- */
-      panel(28, 72, 316, 316);
-      for (r = 0; r < 10; r++) for (col = 0; col < 10; col++) {
-        v = c.pix(r, col); x = 36 + col * 30; y = 80 + r * 30;
-        ctx.fillStyle = C.soft; ctx.fillRect(x + 1, y + 1, 28, 28);
-        ctx.fillStyle = C.ink; ctx.globalAlpha = 0.06 + 0.88 * v;
-        ctx.fillRect(x + 1, y + 1, 28, 28); ctx.globalAlpha = 1;
-      }
-      x = 36 + c.left * 30; y = 80 + c.top * 30;                     /* window highlight */
-      ctx.fillStyle = C.gold; ctx.globalAlpha = 0.20; ctx.fillRect(x, y, 90, 90);
-      ctx.globalAlpha = 1;
-      for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) {
-        v = c.pix(c.top + i, c.left + j);
-        text(ctx, v.toFixed(1), x + j * 30 + 15, y + i * 30 + 15, 11,
-             v > 0.5 ? C.card : C.ink, "center", 700);
-      }
-      ctx.strokeStyle = C.coral; ctx.lineWidth = 3.5; ctx.strokeRect(x + 1.5, y + 1.5, 87, 87);
-      text(ctx, "0.9 = stroke · 0.1 = background", 186, 404, 12, C.faint, "center", 600);
-
-      arrow(344, 384, 230, "slide");
-
-      /* ---- middle: kernel matrix ---- */
-      panel(380, 156, 148, 148);
-      var maxAbs = 0;
-      for (i = 0; i < 3; i++) for (j = 0; j < 3; j++)
-        maxAbs = Math.max(maxAbs, Math.abs(c.kern[i][j]));
-      for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) {
-        v = c.kern[i][j]; x = 388 + j * 44; y = 164 + i * 44;
-        a = v === 0 ? 0 : 0.22 + 0.68 * Math.abs(v) / maxAbs;
-        ctx.fillStyle = C.soft; ctx.fillRect(x + 1, y + 1, 42, 42);
-        if (a > 0) { ctx.fillStyle = v >= 0 ? C.teal : C.coral; ctx.globalAlpha = a;
-                     ctx.fillRect(x + 1, y + 1, 42, 42); ctx.globalAlpha = 1; }
-        text(ctx, wLabel(v), x + 22, y + 22, 15, a > 0.55 ? C.card : C.ink, "center", 750);
-      }
-      text(ctx, "same 9 weights", 454, 326, 12.5, C.teal, "center", 700);
-      text(ctx, "at every stop", 454, 346, 12.5, C.faint, "center", 600);
-      text(ctx, "click kernel to switch", 454, 374, 11.5, C.faint, "center", 600);
-
-      arrow(528, 568, 230, "write");
-
-      /* ---- right: feature map, filled cell by cell up to the current stop ---- */
-      panel(564, 86, 288, 288);
-      var cell = 272 / c.outN;
-      for (r = 0; r < c.outN; r++) for (col = 0; col < c.outN; col++) {
-        var idx = r * c.outN + col;
-        x = 572 + col * cell; y = 94 + r * cell;
-        ctx.fillStyle = C.soft; ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
-        if (idx <= c.pos) {
-          v = c.feature[idx];
-          n = c.kIdx === 0 ? clamp(v / 6, -1, 1)
-            : c.kIdx === 1 ? clamp(v, 0, 1)
-            : clamp(v / 3, -1, 1);
-          a = 0.16 + 0.74 * Math.abs(n);
-          ctx.fillStyle = n >= 0 ? C.teal : C.coral; ctx.globalAlpha = a;
-          ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2); ctx.globalAlpha = 1;
-          text(ctx, f2(v), x + cell / 2, y + cell / 2, cell > 40 ? 14 : 10.5,
-               a > 0.55 ? C.card : C.ink, "center", idx === c.pos ? 800 : 650);
-        } else {
-          text(ctx, "·", x + cell / 2, y + cell / 2, 14, C.faint, "center", 700);
-        }
-        if (idx === c.pos) {
-          ctx.strokeStyle = C.coral; ctx.lineWidth = 3.5;
-          ctx.strokeRect(x + 1.5, y + 1.5, cell - 3, cell - 3);
-        }
-      }
-      text(ctx, "teal = positive · coral = negative", 708, 390, 12, C.faint, "center", 600);
-      ctx.fillStyle = C.soft; roundRect(ctx, 572, 404, 272, 6, 3); ctx.fill();
-      ctx.fillStyle = C.teal;
-      roundRect(ctx, 572, 404, Math.max(6, 272 * (c.pos + 1) / c.total), 6, 3); ctx.fill();
-
-      /* ---- bottom: numeric multiply-add readout for the current window ---- */
-      ctx.fillStyle = C.soft; roundRect(ctx, 36, 424, 808, 74, 12); ctx.fill();
-      text(ctx, "This window: multiply each pixel by the weight on top of it, add all nine.",
-           56, 446, 13.5, C.ink, "left", 650);
-      text(ctx, "cell " + (c.pos + 1) + " / " + c.total + "  →  feature[" + c.row + "][" + c.col +
-           "] = " + f2(c.sum), 824, 446, 13.5, C.deep, "right", 800);
-      var line = c.terms.map(function (t) {
-        return t.px.toFixed(2) + "×" + wLabel(t.w);
-      }).join(" + ") + "  =  " + f2(c.sum);
-      var size = 14.5;
-      ctx.font = "700 " + size + "px Inter, system-ui, sans-serif";
-      while (ctx.measureText(line).width > 768 && size > 10) {
-        size -= 0.5; ctx.font = "700 " + size + "px Inter, system-ui, sans-serif";
-      }
-      text(ctx, line, 440, 476, size, C.deep, "center", 700);
-    },
-    status: function (s, p) {
-      var c = cnn.calc(s, p);
-      var t = c.sum.toFixed(2); if (t === "-0.00") t = "0.00";
-      var meaning = c.kIdx === 0
-        ? (Math.abs(c.sum) < 0.05
-            ? "Near zero — this patch is flat, so there is no edge here."
-            : "A strong answer means brightness changes suddenly here: an edge.")
-        : c.kIdx === 1
-        ? "That is the average brightness of the patch — detail is smoothed away."
-        : "The centre pixel is boosted against its neighbours, exaggerating detail.";
-      return "<strong>" + c.name + " kernel, stride " + c.stride + " — cell " + (c.pos + 1) +
-        " of " + c.total + ".</strong> The window over input rows " + (c.top + 1) + "–" +
-        (c.top + 3) + ", columns " + (c.left + 1) + "–" + (c.left + 3) + " gives <strong>" +
-        t + "</strong>. " + meaning +
-        (c.pos === c.total - 1
-          ? " That was the last cell — Next wraps back to the start and refills the map."
-          : " Press Play and watch the feature map fill in one cell per stop.") +
-        (c.stride === 2
-          ? " <em>Stride 2 jumps two pixels at a time, so the map shrinks from 8 × 8 to 4 × 4.</em>"
-          : "");
+var microprocessor = {
+  title: "Microprocessor vs microcontroller: where does the data travel?",
+  kicker: "Microprocessors & microcontrollers",
+  tickMs: 460,
+  desc: "Step through fetching an instruction, reading data and switching an LED. " +
+    "Watch the pulse: on the left it must leave the CPU chip every time; on the " +
+    "right everything it needs is already inside one chip.",
+  fallback: "A microprocessor is a CPU on its own: the chip contains the processor " +
+    "core, but program memory (ROM/Flash), working memory (RAM) and input/output " +
+    "live on separate chips, joined by buses on the circuit board. A microcontroller " +
+    "puts the CPU, Flash program memory, RAM, timers, GPIO pins and often an ADC " +
+    "inside a single chip. Walk through three jobs. (1) Fetch an instruction: the " +
+    "microprocessor reads it from the external ROM chip, so the instruction crosses " +
+    "the chip boundary over the board; the microcontroller reads it from Flash on " +
+    "the same chip. (2) Read data: the microprocessor fetches it from the external " +
+    "RAM chip, crossing the boundary again; the microcontroller reads its internal " +
+    "RAM. (3) Switch an LED: the microprocessor sends the command out to a separate " +
+    "I/O chip, which drives the LED; the microcontroller drives its own GPIO pin " +
+    "directly (the LED itself is external in both cases). Because the microcontroller " +
+    "needs fewer chips, its whole system is usually cheaper, lower-power and simpler " +
+    "to build — ideal for washing machines, remotes and sensors. The microprocessor " +
+    "system costs more, uses more power and is more complex to lay out, but you can " +
+    "choose bigger memory and faster parts, so it suits computers and high-performance " +
+    "work. Neither is 'better': it is a trade-off between flexibility and simplicity.",
+  sliders: [
+    { id: "stage", label: "Stage", min: 1, max: 3, step: 1, value: 1,
+      fmt: function (v) {
+        return ["", "1 · Fetch instruction", "2 · Read data", "3 · Control LED"][Math.round(v)] || "";
+      } }],
+  STAGES: [
+    { name: "Fetch instruction", packet: "instruction",
+      leftFrom: "ROM", rightFrom: "Flash",
+      what: "the next instruction" },
+    { name: "Read data", packet: "data",
+      leftFrom: "RAM", rightFrom: "RAM",
+      what: "the data it needs" },
+    { name: "Control output pin / LED", packet: "control",
+      leftFrom: "I/O chip", rightFrom: "GPIO",
+      what: "the 'LED on' command" }
+  ],
+  init: function (s) {
+    s.t = 0.3; /* pulse part-way along the bus, so frame 1 already shows the idea */
+  },
+  stageOf: function (p) { return clamp(Math.round(p.stage || 1), 1, 3); },
+  step: function (s, p, setParam) {
+    if (s.t < 0.999) { s.t = Math.min(1, s.t + 0.25); return; }
+    s.t = 0;
+    if (setParam) setParam("stage", microprocessor.stageOf(p) % 3 + 1);
+  },
+  back: function (s, p, setParam) {
+    if (s.t > 0.001) { s.t = Math.max(0, s.t - 0.25); return; }
+    s.t = 0.75;
+    if (setParam) setParam("stage", (microprocessor.stageOf(p) + 1) % 3 + 1);
+  },
+  /* point at fraction t along a polyline path [[x,y],...] */
+  pointOn: function (path, t) {
+    var lens = [], total = 0, i, dx, dy;
+    for (i = 1; i < path.length; i++) {
+      dx = path[i][0] - path[i - 1][0]; dy = path[i][1] - path[i - 1][1];
+      lens.push(Math.sqrt(dx * dx + dy * dy)); total += lens[i - 1];
     }
-  };
+    var d = clamp(t, 0, 1) * total;
+    for (i = 0; i < lens.length; i++) {
+      if (d <= lens[i] || i === lens.length - 1) {
+        var f = lens[i] ? d / lens[i] : 0;
+        return [lerp(path[i][0], path[i + 1][0], f), lerp(path[i][1], path[i + 1][1], f)];
+      }
+      d -= lens[i];
+    }
+    return path[path.length - 1];
+  },
+  chip: function (ctx, C, x, y, w, h, label, sub, hot) {
+    ctx.fillStyle = hot ? C.soft : C.card;
+    roundRect(ctx, x, y, w, h, 9); ctx.fill();
+    ctx.strokeStyle = hot ? C.gold : C.teal; ctx.lineWidth = hot ? 3.5 : 2; ctx.stroke();
+    /* pins */
+    ctx.strokeStyle = C.faint; ctx.lineWidth = 2;
+    for (var px = x + 14; px < x + w - 6; px += 18) {
+      ctx.beginPath(); ctx.moveTo(px, y); ctx.lineTo(px, y - 6); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px, y + h); ctx.lineTo(px, y + h + 6); ctx.stroke();
+    }
+    text(ctx, label, x + w / 2, y + h / 2 - (sub ? 10 : 0), 15, C.ink, "center", 800);
+    if (sub) text(ctx, sub, x + w / 2, y + h / 2 + 13, 11.5, C.faint, "center", 600);
+  },
+  wire: function (ctx, C, path, active) {
+    ctx.strokeStyle = active ? C.gold : C.line;
+    ctx.lineWidth = active ? 3.5 : 2;
+    ctx.beginPath();
+    path.forEach(function (pt, i) { i ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]); });
+    ctx.stroke();
+  },
+  pulse: function (ctx, C, path, t, color) {
+    for (var k = 2; k >= 0; k--) { /* trailing dots behind the head */
+      var pt = microprocessor.pointOn(path, t - k * 0.07);
+      if (t - k * 0.07 < 0) continue;
+      ctx.beginPath(); ctx.arc(pt[0], pt[1], k === 0 ? 7 : 5 - k, 0, 6.283);
+      ctx.fillStyle = color; ctx.globalAlpha = k === 0 ? 1 : 0.45 - k * 0.15;
+      ctx.fill(); ctx.globalAlpha = 1;
+      if (k === 0) { ctx.strokeStyle = C.card; ctx.lineWidth = 2; ctx.stroke(); }
+    }
+  },
+  packetLabel: function (ctx, C, path, t, label, color) {
+    var pt = microprocessor.pointOn(path, t);
+    var w = label.length * 7.2 + 18, x = clamp(pt[0], 40 + w / 2, 840 - w / 2);
+    var y = Math.max(66, pt[1] - 24);
+    ctx.fillStyle = C.card; roundRect(ctx, x - w / 2, y - 11, w, 22, 11); ctx.fill();
+    ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.stroke();
+    text(ctx, label, x, y + 1, 12, color, "center", 800);
+  },
+  led: function (ctx, C, x, y, on) {
+    if (on) {
+      ctx.strokeStyle = C.gold; ctx.lineWidth = 2.5;
+      for (var a = 0; a < 8; a++) {
+        var th = a * 0.785 + 0.39;
+        ctx.beginPath();
+        ctx.moveTo(x + Math.cos(th) * 21, y + Math.sin(th) * 21);
+        ctx.lineTo(x + Math.cos(th) * 28, y + Math.sin(th) * 28); ctx.stroke();
+      }
+    }
+    ctx.beginPath(); ctx.arc(x, y, 16, 0, 6.283);
+    ctx.fillStyle = on ? C.gold : C.soft; ctx.fill();
+    ctx.strokeStyle = on ? C.gold : C.faint; ctx.lineWidth = 2.5; ctx.stroke();
+    text(ctx, "LED", x + 24, y - 8, 13, C.ink, "left", 800);
+    text(ctx, on ? "ON" : "off", x + 24, y + 10, 12, on ? C.gold : C.faint, "left", 700);
+  },
+  meters: function (ctx, C, x, values, words) {
+    var labels = ["Cost (whole system)", "Power use", "Board complexity"];
+    labels.forEach(function (lab, i) {
+      var y = 428 + i * 26;
+      text(ctx, lab, x, y, 13, C.ink, "left", 650);
+      for (var d = 0; d < 5; d++) {
+        ctx.beginPath(); ctx.arc(x + 172 + d * 20, y, 6, 0, 6.283);
+        ctx.fillStyle = d < values[i] ? (values[i] >= 4 ? C.coral : C.teal) : C.line;
+        ctx.fill();
+      }
+      text(ctx, words[i], x + 282, y, 13, values[i] >= 4 ? C.coral : C.teal, "left", 800);
+    });
+  },
+  draw: function (ctx, W, H, s, p, C) {
+    var stage = microprocessor.stageOf(p), st = microprocessor.STAGES[stage - 1];
+    var t = clamp(s.t || 0, 0, 1), ledOn = stage === 3 && t >= 0.72;
 
-  var SIMS = { cnn:cnn, css:cssSim, backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, federated:federated, "pale-blue-dot|cnn":pale, "embedded-iot":embeddedIot, xai:xai , "ridge-lasso":ridgeLasso };
+    /* ---- stage banner + progress dots ---- */
+    text(ctx, "Stage " + stage + " of 3 · " + st.name, 28, 30, 18, C.deep, "left", 800);
+    text(ctx, "same job, two designs — follow the pulse", 852, 30, 13, C.faint, "right", 600);
+    for (var i = 0; i < 3; i++) {
+      ctx.beginPath(); ctx.arc(404 + i * 36, 30, i === stage - 1 ? 7 : 5, 0, 6.283);
+      ctx.fillStyle = i < stage - 1 ? C.teal : i === stage - 1 ? C.gold : C.line; ctx.fill();
+    }
+
+    /* ---- panels ---- */
+    [[24, "MICROPROCESSOR", "CPU only — the brain, alone on its chip"],
+     [448, "MICROCONTROLLER", "CPU + memory + I/O — a whole computer on one chip"]]
+      .forEach(function (pn) {
+        ctx.fillStyle = C.card; roundRect(ctx, pn[0], 54, 408, 348, 14); ctx.fill();
+        ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; ctx.stroke();
+        text(ctx, pn[1], pn[0] + 20, 74, 16, C.deep, "left", 850);
+        text(ctx, pn[2], pn[0] + 20, 93, 12.5, C.faint, "left", 600);
+      });
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; ctx.setLineDash([5, 6]);
+    ctx.beginPath(); ctx.moveTo(440, 66); ctx.lineTo(440, 390); ctx.stroke(); ctx.setLineDash([]);
+
+    /* ---- LEFT: microprocessor + external chips over board buses ---- */
+    var leftPaths = [
+      [[268, 137], [215, 137], [215, 196], [164, 196]],                    /* ROM -> CPU */
+      [[268, 207], [164, 207]],                                            /* RAM -> CPU */
+      [[164, 196], [215, 196], [215, 277], [268, 277], [332, 277], [332, 320]] /* CPU -> I/O -> LED */
+    ];
+    /* idle bus trunk + wires first, so chips sit on top */
+    microprocessor.wire(ctx, C, [[215, 137], [215, 277]], false);
+    leftPaths.forEach(function (path, j) {
+      microprocessor.wire(ctx, C, path, j === stage - 1);
+    });
+    text(ctx, "bus on the circuit board", 215, 324, 11.5, C.faint, "center", 600);
+    /* dashed boundary around the CPU chip alone */
+    ctx.strokeStyle = C.coral; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
+    roundRect(ctx, 44, 142, 128, 116, 12); ctx.stroke(); ctx.setLineDash([]);
+    text(ctx, "chip boundary", 108, 130, 11.5, C.coral, "center", 750);
+    microprocessor.chip(ctx, C, 52, 152, 112, 96, "CPU core", "processor only", true);
+    microprocessor.chip(ctx, C, 268, 110, 128, 54, "ROM / Flash", "program", stage === 1);
+    microprocessor.chip(ctx, C, 268, 180, 128, 54, "RAM", "data", stage === 2);
+    microprocessor.chip(ctx, C, 268, 250, 128, 54, "I/O chip", "ports", stage === 3);
+    microprocessor.led(ctx, C, 332, 338, ledOn);
+    microprocessor.pulse(ctx, C, leftPaths[stage - 1], t, C.coral);
+    microprocessor.packetLabel(ctx, C, leftPaths[stage - 1], t, st.packet, C.coral);
+    /* verdict pill */
+    ctx.fillStyle = C.soft; roundRect(ctx, 44, 364, 238, 30, 15); ctx.fill();
+    ctx.strokeStyle = C.coral; ctx.lineWidth = 1.5; ctx.stroke();
+    text(ctx, "✕ crosses the chip boundary", 163, 380, 13, C.coral, "center", 800);
+
+    /* ---- RIGHT: everything inside one microcontroller chip ---- */
+    var rightPaths = [
+      [[628, 148], [614, 148], [614, 172], [602, 172]],                    /* Flash -> CPU */
+      [[771, 122], [771, 100], [614, 100], [614, 172], [602, 172]],        /* RAM -> CPU */
+      [[602, 208], [614, 208], [614, 280], [628, 280], [770, 280], [770, 354]] /* CPU -> GPIO -> pin -> LED */
+    ];
+    /* the single chip outline, with pins */
+    ctx.fillStyle = C.soft; roundRect(ctx, 476, 110, 352, 232, 14); ctx.fill();
+    ctx.strokeStyle = C.deep; ctx.lineWidth = 3; ctx.stroke();
+    ctx.strokeStyle = C.faint; ctx.lineWidth = 2;
+    for (var px = 496; px < 816; px += 24) {
+      if (Math.abs(px - 770) > 10) {
+        ctx.beginPath(); ctx.moveTo(px, 342); ctx.lineTo(px, 352); ctx.stroke();
+      }
+    }
+    text(ctx, "← one chip outline", 494, 324, 12, C.deep, "left", 800);
+    rightPaths.forEach(function (path, j) {
+      microprocessor.wire(ctx, C, path, j === stage - 1);
+    });
+    microprocessor.chip(ctx, C, 494, 140, 108, 92, "CPU core", "", true);
+    microprocessor.chip(ctx, C, 628, 122, 86, 52, "Flash", "program", stage === 1);
+    microprocessor.chip(ctx, C, 728, 122, 86, 52, "RAM", "data", stage === 2);
+    microprocessor.chip(ctx, C, 628, 188, 86, 52, "Timers", "", false);
+    microprocessor.chip(ctx, C, 728, 188, 86, 52, "ADC", "analog in", false);
+    microprocessor.chip(ctx, C, 628, 254, 186, 52, "GPIO", "output pins", stage === 3);
+    microprocessor.led(ctx, C, 770, 372, ledOn);
+    microprocessor.pulse(ctx, C, rightPaths[stage - 1], t, C.teal);
+    microprocessor.packetLabel(ctx, C, rightPaths[stage - 1], t, st.packet, C.teal);
+    ctx.fillStyle = C.soft; roundRect(ctx, 468, 364, 238, 30, 15); ctx.fill();
+    ctx.strokeStyle = C.teal; ctx.lineWidth = 1.5; ctx.stroke();
+    text(ctx, "✓ stays inside one chip", 587, 380, 13, C.teal, "center", 800);
+
+    /* ---- cost / power / complexity indicators ---- */
+    microprocessor.meters(ctx, C, 44, [4, 4, 5], ["High", "High", "Highest"]);
+    microprocessor.meters(ctx, C, 468, [2, 1, 2], ["Low", "Lowest", "Low"]);
+    text(ctx, "Trade-off: flexibility & raw power  vs  cheap, simple, low-power",
+      W / 2, 506, 13, C.faint, "center", 650);
+  },
+  status: function (s, p) {
+    var stage = microprocessor.stageOf(p), st = microprocessor.STAGES[stage - 1];
+    var t = clamp(s.t || 0, 0, 1);
+    var head = "<strong>Stage " + stage + " of 3 — " + st.name.toLowerCase() + ".</strong> ";
+    if (stage === 3) {
+      return head + "Left: the CPU must send " + st.what + " <strong>out of its chip</strong>, " +
+        "across the board bus to a separate <strong>I/O chip</strong>, which drives the LED" +
+        (t >= 0.72 ? " — LED <strong>ON</strong>." : ".") +
+        " Right: the CPU drives its own <strong>GPIO pin</strong> on the same chip" +
+        (t >= 0.72 ? " — LED <strong>ON</strong>." : ".") +
+        " (The LED itself sits outside both chips.) Fewer chips means the microcontroller " +
+        "system is cheaper, lower-power and simpler to build. Press <strong>Next</strong> to run it again.";
+    }
+    return head + "Left: " + st.what + " lives on the external <strong>" + st.leftFrom +
+      " chip</strong>, so it travels over the board bus and <strong>crosses the CPU's chip " +
+      "boundary</strong>. Right: the <strong>" + st.rightFrom + "</strong> is on the same chip " +
+      "as the CPU, so the " + st.packet + " <strong>never leaves the chip</strong>. " +
+      "Press <strong>Next</strong> to follow the pulse" +
+      (stage === 1 ? ", then read data." : ", then switch the LED.");
+  }
+};
+
+  var SIMS = { css:cssSim, backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, federated:federated, "pale-blue-dot":pale, "embedded-iot":embeddedIot, xai:xai , "ridge-lasso":ridgeLasso, microprocessor:microprocessor };
 
   /* ================= shell: controls, a11y, lifecycle ================= */
   /* Map a blog post to its simulation, so every article gets an animated sim:
@@ -1474,12 +1499,12 @@ var cnn = {
     if (/css|animation|keyframe|easing/.test(t)) return "css";
     if (/federated|fedavg|privacy-preserving/.test(t)) return "federated";
     if (/backprop|gradient|neural|perceptron|deep learning/.test(t)) return "backprop";
-    if (/convolution|cnn/.test(t)) return "cnn";
-    if (/vision|vit|image|attention/.test(t)) return "vit";
+    if (/vision|vit|image|attention|convolution|cnn/.test(t)) return "vit";
     if (/diffusion|generative|gan|denois|stable/.test(t)) return "diffusion";
     if (/explainab|xai|shap|lime|grad-cam|interpretab/.test(t)) return "xai";
     if (/sql|database|query|index|join/.test(t)) return "sql";
-    if (/embedded|iot|sensor|microcontroller|esp32|arduino|mqtt|gateway/.test(t)) return "embedded-iot";
+    if (/microprocessor|microcontroller/.test(t)) return "microprocessor";
+    if (/embedded|iot|sensor|esp32|arduino|mqtt|gateway/.test(t)) return "embedded-iot";
       if (/ridge|lasso|regular|overfit/.test(t)) return "ridge-lasso";
     return "logistic"; /* regression / classification / ML basics */
   }
