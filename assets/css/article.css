@@ -29,3 +29,5 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;colo
 .cover-credit a,article p:has(>img[src*="pale-blue-dot-nasa"])+p a{font-weight:700;text-underline-offset:3px}
 div[data-sim="pale-blue-dot"]{margin-top:26px;margin-bottom:30px}
 @media(max-width:640px){.cover-figure:has(img[src*="pale-blue-dot"]) img.cover,article p:has(>img[src*="pale-blue-dot-nasa"]) img{aspect-ratio:16/10}}
+div[data-sim="pale-blue-dot"] canvas{filter:contrast(1.22) brightness(.78) saturate(1.05);border-radius:14px}
+
