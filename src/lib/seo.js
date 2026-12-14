@@ -89,6 +89,25 @@ function pillarSeo(posts) {
       crumbs([{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs.html' }, { name: 'Computer Vision', url: '/computer-vision.html' }]),
       { '@type': 'ItemList', '@id': `${url}#itemlist`, name: 'Computer vision and generative AI articles', numberOfItems: posts.length, itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, item: abs(p.url) })) }] });
 }
+/** Databases pillar hub (CollectionPage + ItemList), EN + BN. */
+function databasesSeo(dbPosts, lang = 'en') {
+  const bn = lang === 'bn';
+  const url = bn ? '/bn/databases.html' : '/databases.html';
+  const title = bn ? 'ডেটাবেস ব্যাখ্যা: SQL JOIN, Indexing ও ডিজাইন — LearnWithAbid'
+    : 'Databases Explained: SQL JOINs, Indexing & Design — LearnWithAbid';
+  const description = bn
+    ? 'নতুনদের ডেটাবেস টিউটোরিয়াল: SQL JOIN, indexing, normalization ও ডিজাইন — worked example, ডায়াগ্রাম আর সিমুলেশনসহ, বাংলায়।'
+    : 'Database tutorial for beginners: SQL JOINs, indexing, normalization and design explained with worked examples, diagrams and interactive simulations.';
+  const cover = (dbPosts.find(p => p.cover) || {}).cover || site.ogImage;
+  return seoHead({ title, description, canonical: `${site.url}${url}`, lang,
+    image: cover, imageAlt: bn ? 'ডেটাবেস টেবিল ও SQL JOIN-এর ছবি' : 'Database tables and SQL joins illustration',
+    keywords: ['database tutorial for beginners', 'sql joins explained', 'sql indexing explained', 'database normalization', 'mysql tutorial', 'ডেটাবেস টিউটোরিয়াল'],
+    alternates: [{ lang: 'en', url: '/databases.html' }, { lang: 'bn', url: '/bn/databases.html' }, { lang: 'x-default', url: '/databases.html' }],
+    graph: [website, person, blog,
+      { '@type': 'CollectionPage', '@id': `${site.url}${url}#webpage`, url: `${site.url}${url}`, name: title, description, isPartOf: { '@id': website['@id'] }, about: { '@id': blog['@id'] }, inLanguage: lang, mainEntity: { '@id': `${site.url}${url}#itemlist` } },
+      crumbs([{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs.html' }, { name: 'Databases', url }]),
+      { '@type': 'ItemList', '@id': `${site.url}${url}#itemlist`, name: bn ? 'ডেটাবেস আর্টিকেল' : 'Database articles', numberOfItems: dbPosts.length, itemListOrder: 'https://schema.org/ItemListOrderAscending', itemListElement: dbPosts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: bn && p.titleBn ? p.titleBn : p.title, item: abs(bn && p.bnUrl ? p.bnUrl : p.url) })) }] });
+}
 /** Replace/insert the SEO block in an existing static page, de-duplicating tags. */
 function injectSeo(html, block, title) {
   let s = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`);
@@ -114,4 +133,4 @@ function aboutSeo(lang = 'en') {
         mainEntity: { '@id': person['@id'] } },
       crumbs([{ name: 'Home', url: '/' }, { name: bn ? 'লেখক সম্পর্কে' : 'About', url }])] });
 }
-module.exports = { seoHead, homeSeo, blogIndexSeo, articleSeo, pillarSeo, aboutSeo, injectSeo, abs };
+module.exports = { seoHead, homeSeo, blogIndexSeo, articleSeo, pillarSeo, aboutSeo, databasesSeo, injectSeo, abs };

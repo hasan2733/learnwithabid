@@ -12,6 +12,7 @@ const { sitemap, robots, feed } = require('../lib/feeds');
 const { homeCard, blogIndexCard } = require('../molecules/post-card');
 const { adSlot, adsEnabled } = require('../molecules/ad-slot');
 const { articlePage } = require('../templates/article-template');
+const { databasesPillarPage } = require('../templates/databases-pillar');
 const { footer } = require('../organisms/site-chrome');
 const { loadTranslations, attachTranslations } = require('../lib/translations');
 const uiDict = require('../i18n/ui.json');
@@ -134,6 +135,9 @@ function build(base) {
     }
     if (p.bnUrl && !p.translation) patchLegacy(base, p);
   }
+  fs.writeFileSync(path.join(base, 'databases.html'), databasesPillarPage(posts, 'en'));
+  fs.mkdirSync(path.join(base, 'bn'), { recursive: true });
+  fs.writeFileSync(path.join(base, 'bn/databases.html'), databasesPillarPage(posts, 'bn'));
   const dict = { ...uiDict };
   for (const p of posts) { if (p.titleBn) dict[p.title] = p.titleBn; if (p.excerptBn) dict[p.excerpt] = p.excerptBn; }
   fs.mkdirSync(path.join(base, 'assets/js'), { recursive: true });
