@@ -9,4 +9,15 @@ function fmtDate(d) {
 }
 const dateTime = d => `<time datetime="${esc(d)}">${fmtDate(d)}</time>`;
 const slugify = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '') || 'section';
-module.exports = { esc, badge, tag, fmtDate, dateTime, slugify };
+/** Covers that have 640w/800w WebP derivatives in assets/images (responsive srcset). */
+const RESPONSIVE_COVERS = new Set([
+  'backpropagation-cover', 'latent-diffusion-explained-cover', 'logistic-regression-cover',
+  'pale-blue-dot-cover', 'sql-joins-cover', 'vision-transformer-explained-cover',
+]);
+function coverSrcset(cover, sizes) {
+  const m = String(cover || '').match(/^(\/assets\/images\/)([a-z0-9-]+-cover)\.webp$/);
+  if (!m || !RESPONSIVE_COVERS.has(m[2])) return '';
+  const base = `${m[1]}${m[2]}`;
+  return ` srcset="${base}-640.webp 640w, ${base}-800.webp 800w, ${base}.webp 1200w" sizes="${sizes}"`;
+}
+module.exports = { esc, badge, tag, fmtDate, dateTime, slugify, coverSrcset };

@@ -1,12 +1,12 @@
 'use strict';
-const { esc, dateTime, tag } = require('../atoms/html');
+const { esc, dateTime, tag, coverSrcset } = require('../atoms/html');
 /** THE one BlogCard component — identical on home, blog index and related. */
 function blogCard(p, lang = 'en', index = 99) {
   const bn = lang === 'bn';
   const title = bn && p.titleBn ? p.titleBn : p.title;
   const excerpt = bn && p.excerptBn ? p.excerptBn : p.excerpt;
   return `<article class="blog-card post-card" data-blog-card data-title="${esc(title)}" data-category="${esc(p.category||p.badge)}" data-tags="${esc(p.tags.join(','))}" data-series="${esc(p.series||'')}" data-date="${esc(p.date)}" data-reading="${p.readingMinutes}">
-  ${p.cover ? `<a class="blog-card-media" href="${esc(p.url)}" tabindex="-1" aria-label="${bn ? 'আর্টিকেল পড়ুন' : 'Read article'}: ${esc(title)}"><img class="card-cover" src="${esc(p.cover)}" alt="" width="1200" height="630" ${index < 3 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async"></a>` : ''}
+  ${p.cover ? `<a class="blog-card-media" href="${esc(p.url)}" tabindex="-1" aria-label="${bn ? 'আর্টিকেল পড়ুন' : 'Read article'}: ${esc(title)}"><img class="card-cover" src="${esc(p.cover)}"${coverSrcset(p.cover, '(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px')} alt="" width="1200" height="630" ${index < 3 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async"></a>` : ''}
   <div class="blog-card-body post-cover">
     <div class="blog-card-meta post-meta"><span class="post-tag">${esc(p.badge)}</span>${dateTime(p.date)}</div>
     <div class="tag-row">${p.tags.slice(0, 3).map(tag).join('')}</div>
