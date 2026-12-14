@@ -5,7 +5,7 @@ updated: 2026-12-11
 author: "Abid Hasan"
 badge: "Reinforcement Learning"
 excerpt: "A Q-table on a 4x4 grid teaches the core reinforcement-learning loop; DQN replaces the table with a neural network for states too large to enumerate."
-seo_title: "Q-Learning to DQN Explained — LearnWithAbid"
+seo_title: "Q-Learning to DQN: Reinforcement Learning — LearnWithAbid"
 seo_description: "Reinforcement learning from tabular Q-learning on a grid to Deep Q-Networks on CartPole: rewards, discount factor, epsilon-greedy exploration, and code."
 tags: "Reinforcement Learning, Q-Learning, DQN, Deep Learning, CartPole"
 cover: "/assets/covers/q-learning-to-dqn.svg"

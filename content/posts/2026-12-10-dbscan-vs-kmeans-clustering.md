@@ -66,3 +66,4 @@ Run DBSCAN with `eps` values `0.08, 0.15, 0.25, 0.4` on the moons data and recor
 ![Diagram comparing DBSCAN following dense curved clusters with KMeans grouping points around round centroids](/assets/figures/dbscan-kmeans.svg)
 
 *Figure: DBSCAN follows dense regions of any shape and can label sparse points as noise, while KMeans assumes round clusters around centroids — which is why the two-moons test separates them.*
+Clustering is unsupervised; for a supervised contrast see [Logistic Regression](/posts/logistic-regression.html), and to merge the datasets you cluster, see [SQL JOINs Explained](/posts/sql-joins.html).

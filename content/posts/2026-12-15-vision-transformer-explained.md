@@ -115,3 +115,4 @@ A Vision Transformer turns an image into a sequence: cut it into patches, embed 
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762) — the Transformer architecture ViT borrows.
 - [Training data-efficient image transformers & distillation through attention](https://arxiv.org/abs/2012.12877) — how distillation helps ViT on smaller datasets.
 - Related on this blog: [gradient descent](/posts/gradient-descent-batch-sgd-mini-batch.html) for how these weights are optimised, and [cross-validation](/posts/cross-validation-and-gridsearch.html) for evaluating a fine-tuned model honestly.
+For the generative side of modern vision, continue with [Latent Diffusion Explained](/posts/latent-diffusion-explained.html).
