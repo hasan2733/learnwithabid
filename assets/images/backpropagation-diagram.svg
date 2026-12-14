@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-label="Backpropagation: forward pass, loss, backward gradients and weight update">
+<title>Backpropagation: forward pass, loss, backward gradients and weight update</title>
+<rect width="1200" height="700" fill="#ffffff"/>
+<style>text{font-family:'DejaVu Sans',sans-serif;fill:#14213d} .small{font-size:21px;fill:#5a6b7f} .lab{font-size:24px;font-weight:bold} .box{font-size:25px;font-weight:bold}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0e7c7b"/></marker>
+<marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs>
+
+<line x1="220" y1="210" x2="520" y2="150" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="220" y1="210" x2="520" y2="290" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="220" y1="210" x2="520" y2="430" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="220" y1="210" x2="520" y2="570" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="220" y1="350" x2="520" y2="150" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="220" y1="350" x2="520" y2="290" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="220" y1="350" x2="520" y2="430" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="220" y1="350" x2="520" y2="570" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="220" y1="490" x2="520" y2="150" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="220" y1="490" x2="520" y2="290" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="220" y1="490" x2="520" y2="430" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="220" y1="490" x2="520" y2="570" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="520" y1="150" x2="820" y2="280" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="520" y1="150" x2="820" y2="440" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="520" y1="290" x2="820" y2="280" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="520" y1="290" x2="820" y2="440" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="520" y1="430" x2="820" y2="280" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="520" y1="430" x2="820" y2="440" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="520" y1="570" x2="820" y2="280" stroke="#b9c9d9" stroke-width="2"/>
+<line x1="520" y1="570" x2="820" y2="440" stroke="#b9c9d9" stroke-width="2"/>
+<circle cx="220" cy="210" r="34" fill="#eef3f8" stroke="#14213d" stroke-width="3"/>
+<circle cx="220" cy="350" r="34" fill="#eef3f8" stroke="#14213d" stroke-width="3"/>
+<circle cx="220" cy="490" r="34" fill="#eef3f8" stroke="#14213d" stroke-width="3"/>
+<text x="220" y="662" text-anchor="middle" class="lab">Input</text>
+<circle cx="520" cy="150" r="34" fill="#eef3f8" stroke="#14213d" stroke-width="3"/>
+<circle cx="520" cy="290" r="34" fill="#eef3f8" stroke="#14213d" stroke-width="3"/>
+<circle cx="520" cy="430" r="34" fill="#eef3f8" stroke="#14213d" stroke-width="3"/>
+<circle cx="520" cy="570" r="34" fill="#eef3f8" stroke="#14213d" stroke-width="3"/>
+<text x="520" y="662" text-anchor="middle" class="lab">Hidden</text>
+<circle cx="820" cy="280" r="34" fill="#eef3f8" stroke="#14213d" stroke-width="3"/>
+<circle cx="820" cy="440" r="34" fill="#eef3f8" stroke="#14213d" stroke-width="3"/>
+<text x="820" y="662" text-anchor="middle" class="lab">Output</text>
+<path d="M370 95 H900" stroke="#0e7c7b" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+<text x="640" y="72" text-anchor="middle" class="lab" fill="#0e7c7b">1 · Forward pass: make a prediction</text>
+<rect x="935" y="285" width="220" height="130" rx="16" fill="#fdeee2" stroke="#e07a2f" stroke-width="3"/>
+<text x="1045" y="335" text-anchor="middle" class="box">Loss L</text>
+<text x="1045" y="372" text-anchor="middle" class="small">prediction vs</text><text x="1045" y="398" text-anchor="middle" class="small">true answer</text>
+<path d="M860 350 H930" stroke="#0e7c7b" stroke-width="5" marker-end="url(#arr)"/>
+<path d="M1045 425 V612 H275" stroke="#c0392b" stroke-width="5" fill="none" marker-end="url(#arrR)"/>
+<text x="700" y="598" text-anchor="middle" class="lab" fill="#c0392b">2 · Backward pass: gradients ∂L/∂w (chain rule)</text>
+<rect x="30" y="24" width="300" height="86" rx="14" fill="#eef3f8" stroke="#14213d" stroke-width="2"/>
+<text x="180" y="59" text-anchor="middle" class="small">3 · Update each weight</text>
+<text x="180" y="94" text-anchor="middle" font-size="26" font-weight="bold">w ← w − η · ∂L/∂w</text>
+<text x="1176" y="682" text-anchor="end" font-size="18" fill="#5a6b7f">Original diagram for LearnWithAbid</text></svg>

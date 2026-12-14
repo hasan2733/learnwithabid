@@ -59,10 +59,17 @@ function englishHero(html, posts) {
     .replace(/<p class="card-desc">[\s\S]*?<\/p>/, `<p class="card-desc" data-bn="${f.excerptBn || f.excerpt}">${f.excerpt}</p>`)
     .replace(/href="blogs\/Federated%20Learning%20Book\.html"/g, `href="${f.url.replace(/^\//, '')}"`);
 }
+const blogTools = `<div class="lwa-blog-tools"><div class="lwa-search"><input data-blog-search type="search" placeholder="Search articles…" aria-label="Search articles"><kbd>/</kbd></div><span data-blog-count></span><select data-blog-sort aria-label="Sort articles"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="title">Title</option><option value="shortest">Shortest read</option></select></div><nav data-topic-bar aria-label="Topics"></nav><p class="lwa-blog-empty" data-blog-empty hidden>No articles match.</p>`;
 function patchStaticPage(base, file, seoBlock, title, cardsHtml, adName) {
   const fp = path.join(base, file);
   let s = fs.readFileSync(fp, 'utf8');
   s = injectBetween(s, 'POSTS', cardsHtml);
+  if (file === 'blogs.html') {
+    s = s.replace(/<div class="lwa-blog-tools">[\s\S]*?<p class="lwa-blog-empty"[^>]*>[\s\S]*?<\/p>\n?/, '');
+    s = s.replace(/(<div class="blog-grid">)/, `${blogTools}\n      $1`);
+  }
+  s = s.replace(/<script src="\/assets\/js\/(?:premium|simulations)\.js" defer><\/script>\n?/g, '');
+  s = s.replace(/<\/body>/i, '<script src="/assets/js/premium.js" defer></script>\n<script src="/assets/js/simulations.js" defer></script>\n</body>');
   s = injectSeo(s, seoBlock, title);
   s = fixAbout(s);
   s = injectAd(s, adName);

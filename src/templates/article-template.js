@@ -37,9 +37,9 @@ ${header(altUrl)}
 ${breadcrumbs(view)}
 ${articleHero(view)}
 ${adSlot('articleTop')}
-<article>
+<div class="lwa-layout"><article class="lwa-article" data-reading-progress>
 ${body}
-</article>
+</article><nav data-toc aria-label="Table of contents"></nav></div>
 ${tagList(view)}
 ${adSlot('articleBottom')}
 ${relatedPosts(view, posts)}
@@ -47,6 +47,8 @@ ${relatedPosts(view, posts)}
 ${footer()}
 <script src="/assets/js/translations.js" defer></script>
 <script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/premium.js" defer></script>
+<script src="/assets/js/simulations.js" defer></script>
 ${adsEnabled() ? '<script src="/assets/js/ads.js" defer></script>' : ''}
 </body>
 </html>

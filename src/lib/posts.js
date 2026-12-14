@@ -14,6 +14,8 @@ function normalize(data, slug, body) {
     date: data.date || '', updated: data.updated || data.date || '',
     author: data.author || site.author.name,
     badge: data.badge || 'Article', excerpt,
+    category: data.category || ({'Machine Learning':'Machine Learning','Reinforcement Learning':'Machine Learning','Federated Learning':'Machine Learning','CSS':'Web Development','Tutorial':'Web Development','Astronomy & Philosophy':'Science'}[data.badge] || data.badge || 'Article'),
+    series: data.series || '', coverCredit: data.cover_credit || '', coverSourceUrl: data.cover_source_url || '', coverLicense: data.cover_license || '', sim: data.sim || '',
     seoTitle: data.seo_title || `${title} — ${site.name}`,
     seoDescription: data.seo_description || excerpt,
     tags: String(data.tags || '').split(',').map(t => t.trim()).filter(Boolean),

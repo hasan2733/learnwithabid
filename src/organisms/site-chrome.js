@@ -21,7 +21,7 @@ const footer = () => `<footer class="site-footer"><div class="footer-inner">
 const articleHero = p => `<div class="article-hero">${badge(p.badge)}
 <h1>${esc(p.title)}</h1>
 <p class="meta">By <a href="${site.author.url}" rel="author">${esc(p.author)}</a> · ${dateTime(p.date)}${p.updated && p.updated !== p.date ? ` · Updated ${dateTime(p.updated)}` : ''} · ${p.readingMinutes} min read</p>
-${p.cover ? `<img class="cover" src="${esc(p.cover)}" alt="${esc(p.coverAlt)}" fetchpriority="high" decoding="async">` : ''}</div>`;
+${p.cover ? `<figure class="cover-figure"><img class="cover" src="${esc(p.cover)}" alt="${esc(p.coverAlt)}" width="1200" height="630" fetchpriority="high" decoding="async">${p.coverCredit ? `<figcaption class="cover-credit">${p.coverSourceUrl ? `<a href="${esc(p.coverSourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.coverCredit)}</a>` : esc(p.coverCredit)}</figcaption>` : ''}</figure>` : ''}</div>`;
 const relatedPosts = (p, posts) => {
   const rel = posts.filter(o => o.slug !== p.slug && o.tags.some(t => p.tags.includes(t)))
     .concat(posts.filter(o => o.slug !== p.slug)).filter((v, i, a) => a.indexOf(v) === i).slice(0, 3);

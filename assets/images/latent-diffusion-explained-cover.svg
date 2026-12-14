@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Latent diffusion pipeline: text conditioning, denoising in latent space, decoding to an image">
+<title>Latent diffusion pipeline: text conditioning, denoising in latent space, decoding to an image</title>
+<rect width="1200" height="630" fill="#ffffff"/>
+<style>text{font-family:'DejaVu Sans',sans-serif;fill:#14213d} .small{font-size:21px;fill:#5a6b7f} .lab{font-size:24px;font-weight:bold} .box{font-size:25px;font-weight:bold}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0e7c7b"/></marker>
+<marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs>
+
+<rect x="40" y="60" width="250" height="110" rx="18" fill="#eef3f8" stroke="#14213d" stroke-width="3"/><text x="165.0" y="109.0" text-anchor="middle" class="box">Text prompt</text><text x="165.0" y="145.0" text-anchor="middle" class="small">“a cat on a roof”</text>
+<rect x="380" y="60" width="270" height="110" rx="18" fill="#e6f2f2" stroke="#0e7c7b" stroke-width="3"/><text x="515.0" y="109.0" text-anchor="middle" class="box">Text encoder</text><text x="515.0" y="145.0" text-anchor="middle" class="small">conditioning</text>
+<path d="M295 115 H375" stroke="#0e7c7b" stroke-width="5" marker-end="url(#arr)"/>
+<path d="M515 175 V255" stroke="#0e7c7b" stroke-width="4" stroke-dasharray="9 7" marker-end="url(#arr)"/>
+<text x="535" y="222" class="small">cross-attention</text>
+<rect x="40" y="330" width="220" height="170" rx="18" fill="#fdeee2" stroke="#e07a2f" stroke-width="3"/><text x="150.0" y="409.0" text-anchor="middle" class="box">Random noise</text><text x="150.0" y="445.0" text-anchor="middle" class="small">latent z_T</text>
+<circle cx="147" cy="454" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="166" cy="448" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="83" cy="479" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="89" cy="468" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="214" cy="448" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="194" cy="458" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="74" cy="450" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="176" cy="471" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="82" cy="460" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="88" cy="480" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="173" cy="448" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="209" cy="452" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="122" cy="485" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="225" cy="482" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="80" cy="481" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="214" cy="470" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="77" cy="459" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="76" cy="480" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="99" cy="463" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="172" cy="454" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="203" cy="452" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="211" cy="464" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="208" cy="456" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="91" cy="482" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="211" cy="485" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="113" cy="468" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="89" cy="480" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="81" cy="481" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="80" cy="484" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="117" cy="476" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="201" cy="472" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="145" cy="474" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="214" cy="474" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="157" cy="464" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="128" cy="456" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="127" cy="450" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="212" cy="464" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="199" cy="476" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="152" cy="473" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="138" cy="483" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="83" cy="452" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="196" cy="471" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="107" cy="466" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="103" cy="476" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="172" cy="447" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<circle cx="84" cy="480" r="3.5" fill="#e07a2f" opacity="0.65"/>
+<rect x="340" y="300" width="330" height="230" rx="18" fill="#e6f2f2" stroke="#0e7c7b" stroke-width="3"/><text x="505.0" y="409.0" text-anchor="middle" class="box">Denoising U-Net</text><text x="505.0" y="445.0" text-anchor="middle" class="small">repeat many steps</text>
+
+<text x="520" y="500" text-anchor="middle" class="small">predict &amp; remove noise</text>
+<rect x="730" y="330" width="180" height="170" rx="18" fill="#eef3f8" stroke="#14213d" stroke-width="3"/><text x="820.0" y="409.0" text-anchor="middle" class="box">Clean latent</text><text x="820.0" y="445.0" text-anchor="middle" class="small">compressed z</text>
+<rect x="945" y="300" width="220" height="230" rx="18" fill="#fdeee2" stroke="#e07a2f" stroke-width="3"/><text x="1055.0" y="409.0" text-anchor="middle" class="box">VAE decoder</text><text x="1055.0" y="445.0" text-anchor="middle" class="small">latent → pixels</text>
+<path d="M265 415 H335" stroke="#0e7c7b" stroke-width="6" marker-end="url(#arr)"/>
+<path d="M675 415 H745" stroke="#0e7c7b" stroke-width="6" marker-end="url(#arr)"/>
+<path d="M915 415 H940" stroke="#0e7c7b" stroke-width="6" marker-end="url(#arr)"/>
+<text x="600" y="580" text-anchor="middle" class="lab">Diffusion happens in latent space — not on full-size pixels</text>
+<text x="1176" y="612" text-anchor="end" font-size="18" fill="#5a6b7f">Original diagram for LearnWithAbid</text></svg>

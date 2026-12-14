@@ -26,8 +26,10 @@ function markdown(src) {
   };
   const flushAll = () => { flushList(); flushQuote(); flushTable(); };
   for (const line of String(src).split(/\r?\n/)) {
-    if (code !== null) { if (/^```/.test(line)) { out.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`); code = null; } else code.push(line); continue; }
-    if (/^```/.test(line)) { flushAll(); code = []; continue; }
+    const sim = line.trim().match(/^\{\{sim:([a-z-]+)\}\}$/);
+    if (sim && code === null) { flushAll(); const name = {'sql-joins':'sql','logistic-regression':'logistic'}[sim[1]] || sim[1]; out.push(`<div data-sim="${name}"></div>`); continue; }
+    if (code !== null) { if (/^```/.test(line)) { out.push(`<pre><code class="language-${esc(code.lang||'text')}">${esc(code.join('\n'))}</code></pre>`); code = null; } else code.push(line); continue; }
+    const fence = line.match(/^```(\w+)?/); if (fence) { flushAll(); code = []; code.lang = fence[1] || ''; continue; }
     if (/^\s*\|.*\|\s*$/.test(line)) {
       if (/^\s*\|[\s:|-]+\|\s*$/.test(line)) continue;
       flushList(); flushQuote(); table.push(cells(line)); continue;
