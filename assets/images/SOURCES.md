@@ -237,3 +237,11 @@ Photo: DavesCodeMusings, CC0, via Wikimedia Commons.
 Original diagram created for this project (sensor → microcontroller →
 gateway → cloud → app). It contains no third-party or AI-generated imagery
 and no external fonts or linked assets, so no external credit is required.
+
+
+## graph-convolutional-networks
+
+### cover: `assets/images/gcn-cover.svg` (1200×630)
+- Original diagram for LearnWithAbid. No external/AI-generated image.
+### diagram: `assets/images/gcn-diagram.svg` (1200×675)
+- Original diagram for LearnWithAbid. Reference: Kipf & Welling 2017, arXiv:1609.02907.
