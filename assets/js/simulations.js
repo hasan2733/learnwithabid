@@ -1,5 +1,5 @@
 /* LearnWithAbid interactive simulations — standalone Canvas 2D, zero dependencies.
-   Usage: <div data-sim="backprop|vit|diffusion|sql|logistic"
+   Usage: <div data-sim="backprop|vit|diffusion|sql|logistic|pale-blue-dot"
                data-title="…" data-autoplay></div>
    Every sim: play/pause, step, reset, labelled sliders, live status text,
    keyboard (Space play · → step · ← back · R reset), pointer/touch drag,
@@ -471,7 +471,62 @@
       : "Press <strong>Play</strong>. Background shading is P(class 1); the line is the 50% boundary."; }
   };
 
-  var SIMS = { backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic };
+  /* ================= Pale Blue Dot zoom (real NASA image) ================= */
+  var paleImg = null;
+  var pale = {
+    title: "Zoom into the Pale Blue Dot", kicker: "Voyager 1 · 1990",
+    fallback: "Voyager 1 photographed Earth on 14 February 1990 from about 6 billion " +
+      "kilometres away. Earth occupies less than one pixel, visible as a pale speck " +
+      "inside a scattered ray of sunlight. Zooming in does not reveal continents or " +
+      "cities — only that one faint point of light, which contains everyone we know.",
+    sliders: [
+      { id:"zoom", label:"Zoom", min:1, max:10, step:0.1, value:1,
+        fmt:function(v){return v.toFixed(1)+"×";} }],
+    init: function (s) {
+      s.dir = 1;
+      if (!paleImg) { paleImg = new Image(); paleImg.src = "/assets/images/pale-blue-dot-nasa.webp"; }
+    },
+    step: function (s, p, setParam) {
+      var z = p.zoom + s.dir * 0.25;
+      if (z >= 10) { z = 10; s.dir = -1; }
+      if (z <= 1) { z = 1; s.dir = 1; }
+      setParam("zoom", z);
+    },
+    back: function (s, p, setParam) { setParam("zoom", Math.max(1, p.zoom - 0.5)); },
+    draw: function (ctx, W, H, s, p, C) {
+      ctx.fillStyle = "#0a1420"; ctx.fillRect(0, 0, W, H);
+      var dx = 0.585, dy = 0.545; /* Earth position in the NASA frame */
+      if (paleImg && paleImg.complete && paleImg.naturalWidth) {
+        var iw = paleImg.naturalWidth, ih = paleImg.naturalHeight;
+        var sw = iw / p.zoom, sh = sw * H / W;
+        if (sh > ih) { sh = ih; sw = sh * W / H; }
+        var sx = clamp(dx * iw - sw / 2, 0, iw - sw);
+        var sy = clamp(dy * ih - sh / 2, 0, ih - sh);
+        ctx.drawImage(paleImg, sx, sy, sw, sh, 0, 0, W, H);
+        var ex = (dx * iw - sx) / sw * W, ey = (dy * ih - sy) / sh * H;
+        ctx.strokeStyle = "rgba(147,197,253,.9)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(ex, ey, 26, 0, 6.283); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ex + 26, ey); ctx.lineTo(ex + 90, ey - 34); ctx.stroke();
+        text(ctx, "Earth — less than one pixel", ex + 96, ey - 38, 16, "#dbeafe", "left", 700);
+      } else {
+        text(ctx, "Loading the NASA photograph…", W / 2, H / 2, 17, "#dbeafe", "center", 600);
+        if (paleImg) paleImg.onload = function () {
+          document.querySelectorAll("[data-sim='pale-blue-dot'] canvas")
+            .forEach(function (c) { c.dispatchEvent(new Event("resize")); });
+        };
+      }
+      text(ctx, "Voyager 1 · 14 Feb 1990 · ~6 billion km", 24, H - 26, 14, "rgba(219,234,254,.85)");
+      text(ctx, p.zoom.toFixed(1) + "×", W - 24, 34, 20, "#dbeafe", "right", 800);
+    },
+    status: function (s, p) {
+      return p.zoom < 2
+        ? "The whole frame: Earth is the pale speck inside the sunbeam. Press <strong>Play</strong> to zoom in."
+        : "<strong>" + p.zoom.toFixed(1) + "× zoom.</strong> Still just one faint point of light — " +
+          "everyone you know lives on it. Image: NASA/JPL-Caltech (PIA23645).";
+    }
+  };
+
+  var SIMS = { backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, "pale-blue-dot":pale };
 
   /* ================= shell: controls, a11y, lifecycle ================= */
   /* Map a blog post to its simulation, so every article gets an animated sim:

@@ -191,3 +191,18 @@ reviewed and deliberately not reused.
 - Licence: NOT licence-verified — small educational crop from provided PDF material; do not use as cover/hero or for merchandise; replace with licensed/redrawn version if rights holder objects
 - Changes: Cropped to the figure only (no cover page, teacher/team/course/ID material), resized, converted to WebP.
 - Provenance: Provided PDF material: logistic regression notes, p.51 figure extracted at native small size. Other figures in that PDF looked AI-generated/stock and were deliberately not reused; this diagram's original source is not stated — not licence-verified.
+
+## pale-blue-dot
+
+### cover: `assets/images/pale-blue-dot-cover.webp` (1200×630) + article: `assets/images/pale-blue-dot-nasa.webp` (1200×900)
+
+- Real photograph, not AI-generated: "Pale Blue Dot Revisited" (PIA23645), Earth photographed
+  by Voyager 1 on 14 February 1990 from ~6 billion km; reprocessed 2020 by Kevin M. Gill with
+  Candy Hansen and William Kosmann.
+- Credit line: Image: NASA/JPL-Caltech (Pale Blue Dot Revisited, PIA23645), cropped and resized.
+- Licence: NASA media is generally not copyrighted (NASA media usage guidelines); credit required.
+- Source page: https://science.nasa.gov/photojournal/pale-blue-dot-revisited/
+- Original file: https://images-assets.nasa.gov/image/PIA23645/PIA23645~orig.jpg (5230×5175),
+  via NASA Image Library API (images-api.nasa.gov), downloaded 2026-12-15.
+- Changes: centre-cropped to 1200×630 (cover) / 1200×900 (article), converted to WebP.
+  The zoom simulation crops the same article image in-canvas; no pixels are altered.
