@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Convolutional Neural Network Explained — LearnWithAbid</title>
+<!-- SEO:START -->
+<meta name="description" content="Convolutional neural network explained visually: kernels, feature maps, stride, padding, pooling and softmax, with a worked numeric example and NumPy code.">
+<meta name="author" content="Abid Hasan">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="keywords" content="Convolutional Neural Network, CNN, Computer Vision, Deep Learning, Image Classification, NumPy">
+<link rel="canonical" href="https://learnwithabid.tech/posts/convolutional-neural-network.html">
+<link rel="alternate" hreflang="en" href="https://learnwithabid.tech/posts/convolutional-neural-network.html">
+<link rel="alternate" hreflang="bn" href="https://learnwithabid.tech/bn/posts/convolutional-neural-network.html">
+<link rel="alternate" hreflang="x-default" href="https://learnwithabid.tech/posts/convolutional-neural-network.html">
+
+<link rel="alternate" type="application/rss+xml" title="LearnWithAbid RSS" href="https://learnwithabid.tech/feed.xml">
+<meta name="theme-color" content="#0e6b62">
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/assets/icons/manifest.webmanifest">
+<meta name="application-name" content="LearnWithAbid">
+<meta name="apple-mobile-web-app-title" content="LearnWithAbid">
+<meta property="og:site_name" content="LearnWithAbid">
+<meta property="og:title" content="Convolutional Neural Network Explained — LearnWithAbid">
+<meta property="og:description" content="Convolutional neural network explained visually: kernels, feature maps, stride, padding, pooling and softmax, with a worked numeric example and NumPy code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://learnwithabid.tech/posts/convolutional-neural-network.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://learnwithabid.tech/assets/images/og/convolutional-neural-network.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Convolutional neural network diagram showing an image, sliding kernels, feature maps, pooling and class probabilities">
+<meta property="og:locale:alternate" content="bn_BD">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:modified_time" content="2026-12-15">
+<meta property="article:author" content="https://abidhasan27.me">
+<meta property="article:section" content="Computer Vision">
+<meta property="article:tag" content="Convolutional Neural Network">
+<meta property="article:tag" content="CNN">
+<meta property="article:tag" content="Computer Vision">
+<meta property="article:tag" content="Deep Learning">
+<meta property="article:tag" content="Image Classification">
+<meta property="article:tag" content="NumPy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Convolutional Neural Network Explained — LearnWithAbid">
+<meta name="twitter:description" content="Convolutional neural network explained visually: kernels, feature maps, stride, padding, pooling and softmax, with a worked numeric example and NumPy code.">
+<meta name="twitter:image" content="https://learnwithabid.tech/assets/images/og/convolutional-neural-network.png">
+<meta name="twitter:image:alt" content="Convolutional neural network diagram showing an image, sliding kernels, feature maps, pooling and class probabilities">
+<link rel="stylesheet" href="/assets/css/site-polish.css?v=9">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://learnwithabid.tech/#website","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://learnwithabid.tech/blogs.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://learnwithabid.tech/#author","name":"Abid Hasan","url":"https://learnwithabid.tech/about.html","mainEntityOfPage":"https://learnwithabid.tech/about.html","image":"https://avatars.githubusercontent.com/u/155909255?v=4&s=160","jobTitle":"Computer Science & Engineering undergraduate","description":"I explain machine learning, neural networks, federated learning and web development with code, diagrams and interactive simulations — the way I wish someone had explained them to me.","alumniOf":{"@type":"CollegeOrUniversity","name":"Southeast University"},"knowsAbout":["Machine Learning","Neural Networks","Federated Learning","Explainable AI","Computer Vision","Generative AI","SQL","Web Development"],"sameAs":["https://abidhasan27.me","https://github.com/hasan2733","https://www.linkedin.com/in/abidhasan720"]},{"@type":"Blog","@id":"https://learnwithabid.tech/blogs.html#blog","name":"LearnWithAbid","url":"https://learnwithabid.tech/blogs.html","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"isPartOf":{"@id":"https://learnwithabid.tech/#website"},"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"}},{"@type":"BlogPosting","@id":"https://learnwithabid.tech/posts/convolutional-neural-network.html#article","headline":"Convolutional Neural Network Explained Visually: Kernels to Classes","description":"Convolutional neural network explained visually: kernels, feature maps, stride, padding, pooling and softmax, with a worked numeric example and NumPy code.","url":"https://learnwithabid.tech/posts/convolutional-neural-network.html","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"en","keywords":"Convolutional Neural Network, CNN, Computer Vision, Deep Learning, Image Classification, NumPy","articleSection":"Computer Vision","author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"isPartOf":{"@id":"https://learnwithabid.tech/blogs.html#blog"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://learnwithabid.tech/posts/convolutional-neural-network.html"},"wordCount":1632,"timeRequired":"PT8M","thumbnailUrl":"https://learnwithabid.tech/assets/images/og/convolutional-neural-network.png","image":{"@type":"ImageObject","@id":"https://learnwithabid.tech/posts/convolutional-neural-network.html#primaryimage","url":"https://learnwithabid.tech/assets/images/og/convolutional-neural-network.png","contentUrl":"https://learnwithabid.tech/assets/images/og/convolutional-neural-network.png","width":1200,"height":630,"caption":"Convolutional neural network diagram showing an image, sliding kernels, feature maps, pooling and class probabilities"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"Convolutional Neural Network Explained Visually: Kernels to Classes","item":"https://learnwithabid.tech/posts/convolutional-neural-network.html"}]}]}</script>
+<!-- SEO:END -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/images/convolutional-neural-network-cover.svg" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/article.css">
+<link rel="stylesheet" href="/assets/css/premium.css?v=7">
+</head>
+<body data-page-lang="en">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
+<nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/glossary.html">Glossary</a><a href="/about.html">About</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a><a class="lang-toggle" href="/bn/posts/convolutional-neural-network.html" hreflang="bn" lang="bn" data-alt-url="/bn/posts/convolutional-neural-network.html" aria-label="বাংলায় পড়ুন">বাংলা</a></nav></div></header>
+<main class="article-main" id="main-content" tabindex="-1">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+  <li><a href="/">Home</a></li><li><a href="/blogs.html">Blog</a></li>
+  <li aria-current="page">Computer Vision</li></ol></nav>
+<div class="article-hero"><span class="badge">Computer Vision</span>
+<h1>Convolutional Neural Network Explained Visually: Kernels to Classes</h1>
+<p class="meta">By <a href="/about.html" rel="author">Abid Hasan</a> · <time datetime="2026-12-15">15 Dec 2026</time> · 8 min read</p>
+<figure class="cover-figure"><img class="cover" src="/assets/images/convolutional-neural-network-cover.svg" alt="Convolutional neural network diagram showing an image, sliding kernels, feature maps, pooling and class probabilities" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption class="cover-credit">Original diagram for LearnWithAbid.</figcaption></figure></div>
+<!-- ad-slot:articleTop disabled (add AdSense IDs in src/config/site.config.js) -->
+<div class="article-layout"><article>
+<p>A <strong>convolutional neural network (CNN)</strong> is built around one observation about images: nearby pixels belong together. An edge is a sudden change between neighbours, an eye is a local pattern, and a cat is still a cat in any corner of the photo. So a CNN slides many small pattern detectors across the picture, records where each pattern appears, and combines those local clues into a decision. This post follows that journey from one kernel to the final class probabilities.</p>
+<h2 id="why-a-plain-mlp-struggles-with-images">Why a plain MLP struggles with images</h2>
+<p>A multilayer perceptron (MLP) expects a flat list of numbers, so the image must be flattened first. That destroys the two-dimensional structure: neighbouring pixels become distant entries. The cost is also severe. A <code>224 × 224 × 3</code> colour image has 150,528 values; connecting them to 1,000 hidden neurons needs about 150.5 million weights in the first layer alone. Each weight is also tied to one position, so an edge learned top-left teaches nothing about the same edge bottom-right. A CNN fixes both problems with <strong>locality</strong> — each detector sees only a small patch — and <strong>weight sharing</strong> — the same detector is reused everywhere.</p>
+<h2 id="convolution-a-small-kernel-slides-over-the-image">Convolution: a small kernel slides over the image</h2>
+<p>The detector is a <strong>kernel</strong> (or filter): a small grid of learnable weights, commonly <code>3 × 3</code>. Convolution places it over one patch, multiplies each weight by the pixel beneath it, adds the products and a bias, writes the result into an output grid, then slides and repeats. (Frameworks technically compute cross-correlation, without flipping the kernel, but everyone calls it convolution.)</p>
+<!-- ad-slot:articleInContent disabled (add AdSense IDs in src/config/site.config.js) -->
+<h3 id="worked-example-detecting-a-vertical-edge">Worked example: detecting a vertical edge</h3>
+<p>Take a tiny greyscale image, bright (<code>10</code>) on the left and dark (<code>0</code>) on the right, every row identical:</p>
+<pre><code class="language-text">10 10 0 0 0
+10 10 0 0 0
+10 10 0 0 0
+10 10 0 0 0
+10 10 0 0 0</code></pre>
+<p>Use a vertical-edge kernel that rewards bright pixels on its left and dark pixels on its right:</p>
+<pre><code class="language-text"> 1 0 -1
+ 1 0 -1
+ 1 0 -1</code></pre>
+<p>Over the top-left patch, the multiply-and-add calculation is:</p>
+<pre><code class="language-text">Each row: 10×1 + 10×0 + 0×(-1) = 10
+Total (bias = 0): 10 + 10 + 10 = 30</code></pre>
+<p>The large positive response, <code>30</code>, says a bright-to-dark vertical edge is here. Slide one step right, over columns <code>10, 0, 0</code>, and the total is again <code>30</code>. Slide once more into the all-dark region and the response is <code>0</code>. A uniform bright patch also gives <code>0</code>, since each row computes <code>10 - 10</code>. Exactly right: an edge detector should stay silent in flat regions and fire where brightness changes.</p>
+<p><img src="/assets/images/convolutional-neural-network-diagram.svg" alt="Diagram of a convolutional neural network: an input image, a sliding 3x3 kernel producing feature maps, ReLU and pooling, stacked layers, then flattening into a classifier with softmax probabilities" width="1200" height="560" loading="lazy" decoding="async"></p>
+<p><em>Source: Original diagram for LearnWithAbid.</em></p>
+<div data-sim="cnn"></div>
+<h2 id="feature-maps-one-map-per-pattern">Feature maps: one map per pattern</h2>
+<p>One kernel&#39;s output grid is a <strong>feature map</strong>: where its pattern occurs and how strongly. A layer runs many kernels in parallel — say 64 — producing 64 stacked maps, called <strong>channels</strong>: edges, corners, textures, whatever training finds useful. For colour input each kernel extends through all channels, so a <code>3 × 3</code> kernel over RGB has <code>3 × 3 × 3 = 27</code> weights plus a bias. Sixty-four such kernels need only 1,792 parameters, shared across the whole image. Compare that with the MLP&#39;s 150 million.</p>
+<h2 id="stride-and-padding-control-the-output-size">Stride and padding control the output size</h2>
+<p><strong>Stride</strong> is the step size: stride 1 visits every position; stride 2 skips every other one and roughly halves the output. <strong>Padding</strong> adds a border of zeros so the kernel can centre on edge pixels and the output need not shrink. For input size <code>W</code>, kernel <code>K</code>, padding <code>P</code>, and stride <code>S</code>:</p>
+<pre><code class="language-text">W_out = floor((W + 2P - K) / S) + 1</code></pre>
+<p>Check the worked example: <code>W = 5</code>, <code>K = 3</code>, <code>P = 0</code>, <code>S = 1</code> gives <code>(5 - 3) + 1 = 3</code>, the three positions we computed. For a real image, <code>W = 224</code>, <code>K = 3</code>, <code>P = 1</code>, <code>S = 1</code> gives <code>224</code> — padding of one preserves size, which is why &quot;same&quot; padding is so common. This formula prevents the most frequent beginner bug: shapes that surprise the next layer.</p>
+<h2 id="relu-keeping-the-useful-signal">ReLU: keeping the useful signal</h2>
+<p>Each convolution output passes through an activation, usually <strong>ReLU</strong>: <code>max(0, x)</code>. Positive responses pass unchanged; negative ones become <code>0</code>. Our <code>30</code> stays <code>30</code>, while an opposite-direction edge scoring <code>-12</code> becomes <code>0</code> for this kernel, leaving another kernel to report it. Without this nonlinearity, stacked layers would collapse into one linear operation however deep the network became. ReLU is also cheap, and its gradient is <code>1</code> for positive inputs, helping training signals survive through many layers.</p>
+<h2 id="pooling-shrinking-while-keeping-the-strongest-clue">Pooling: shrinking while keeping the strongest clue</h2>
+<p><strong>Pooling</strong> downsamples each feature map, most often with <code>2 × 2</code> max pooling: split the map into blocks of four and keep only the largest value, so a block of <code>30, 12, 4, 28</code> becomes <code>30</code>. The map halves in each dimension — <code>112 × 112 × 64</code> becomes <code>56 × 56 × 64</code> — while channels stay untouched. This tolerates small shifts — a strong response matters more than its exact position — and cuts later computation. Some modern architectures use strided convolutions instead, learning how to downsample.</p>
+<h2 id="stacking-layers-edges-parts-objects">Stacking layers: edges, parts, objects</h2>
+<p>Stacked blocks build a hierarchy. The first layer sees tiny patches, so it learns edges, colour contrasts, and simple textures. The next combines those into corners, curves, and repeated patterns. Deeper layers assemble parts — an eye, a wheel, a window — and the deepest respond to whole objects. Each layer&#39;s <strong>receptive field</strong> — the region influencing one value — grows with depth. Nobody programmes this hierarchy; it emerges because reusing simple features economically explains many images.</p>
+<h2 id="flatten-fully-connected-layers-and-softmax">Flatten, fully connected layers, and softmax</h2>
+<p>After the last block, the feature maps are <strong>flattened</strong> into a vector and passed through fully connected layers that weigh evidence from every remaining feature. The final layer outputs one raw score, or <strong>logit</strong>, per class, and <strong>softmax</strong> converts logits into probabilities summing to one: logits <code>[2, 1, 0]</code> become roughly <code>[0.67, 0.24, 0.09]</code>. That step is essentially <a href="/posts/logistic-regression.html">logistic regression</a> generalised to many classes, on learned features. Some architectures use global average pooling instead of flattening to reduce overfitting.</p>
+<h2 id="how-the-kernels-learn">How the kernels learn</h2>
+<p>Kernel values are not hand-chosen. Training starts from small random kernels, shows labelled images, measures error with a loss such as cross-entropy, and adjusts every weight to reduce it. Gradients come from <a href="/posts/backpropagation.html">backpropagation</a>; because a kernel is shared across positions, its gradient sums contributions from everywhere it was used, so a detector that helped anywhere is reinforced everywhere. Random noise gradually sharpens into edge, texture, and part detectors.</p>
+<h2 id="a-tiny-convolution-in-numpy">A tiny convolution in NumPy</h2>
+<p>This reproduces the worked example, giving feature-map rows of <code>[30, 30, 0]</code>:</p>
+<pre><code class="language-python">import numpy as np
+
+image = np.tile([10, 10, 0, 0, 0], (5, 1)).astype(float)
+kernel = np.array([[1, 0, -1],
+                   [1, 0, -1],
+                   [1, 0, -1]], dtype=float)
+
+def conv2d(x, k):
+    kh, kw = k.shape
+    out = np.zeros((x.shape[0] - kh + 1, x.shape[1] - kw + 1))
+    for i in range(out.shape[0]):
+        for j in range(out.shape[1]):
+            out[i, j] = np.sum(x[i:i+kh, j:j+kw] * k)
+    return out
+
+print(np.maximum(0, conv2d(image, kernel)))  # ReLU
+# [[30. 30.  0.] [30. 30.  0.] [30. 30.  0.]]</code></pre>
+<p>Frameworks vectorise this, but the arithmetic is identical: multiply, sum, slide, repeat.</p>
+<h2 id="cnn-or-vision-transformer">CNN or Vision Transformer?</h2>
+<p>CNNs bake in locality and translation equivariance, so they learn well from modest datasets. A <a href="/posts/vision-transformer-explained.html">Vision Transformer</a> cuts the image into patches and lets self-attention relate every patch to every other from layer one; with very large pre-training it can match or beat CNNs, but it must learn spatial structure a CNN gets for free. Convolution also powers generative models: the denoising network in <a href="/posts/latent-diffusion-explained.html">latent diffusion</a> is built largely from convolutional blocks.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Forgetting channel depth</strong>: a kernel over RGB input has depth 3; each output channel needs its own full kernel.</li>
+<li><strong>Guessing output shapes</strong> instead of applying the stride and padding formula first.</li>
+<li><strong>Pooling too aggressively</strong> early, deleting small but decisive details.</li>
+<li><strong>Skipping pixel normalisation</strong>, causing huge activations and unstable training.</li>
+<li><strong>Treating softmax as guaranteed truth</strong>: <code>0.67</code> is relative confidence, not a promise.</li>
+<li><strong>Training from scratch</strong> when fine-tuning pre-trained weights would usually win.</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<p>A CNN reads an image locally and hierarchically. Shared kernels slide over pixels, each producing a feature map. ReLU keeps positive evidence, pooling shrinks maps while preserving strong signals, and stacked layers build edges into parts and parts into objects. Flattening, fully connected layers, and softmax give class probabilities; backpropagation tunes every kernel from examples.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="why-are-kernels-usually-3-3">Why are kernels usually 3 × 3?</h3>
+<p>Two stacked <code>3 × 3</code> layers see the same area as one <code>5 × 5</code> layer with fewer parameters and an extra ReLU between them, so small kernels are cheaper and more expressive.</p>
+<h3 id="does-pooling-lose-information">Does pooling lose information?</h3>
+<p>Yes, deliberately: exact positions and weaker responses are traded for smaller maps, shift tolerance, and less computation.</p>
+<h3 id="can-a-cnn-work-on-non-image-data">Can a CNN work on non-image data?</h3>
+<p>Yes. One-dimensional convolutions suit audio and time series; three-dimensional ones suit video and medical scans — anywhere neighbours are related and patterns can appear in different places.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>LeCun, Y., Bottou, L., Bengio, Y., &amp; Haffner, P. (1998). <em>Gradient-Based Learning Applied to Document Recognition.</em> Proceedings of the IEEE, 86(11), 2278–2324. https://doi.org/10.1109/5.726791</li>
+<li>Karpathy, A., Johnson, J., &amp; Yeung, S. <em>CS231n: Convolutional Neural Networks for Visual Recognition</em> (Stanford course notes). http://cs231n.github.io/convolutional-networks/</li>
+<li>Krizhevsky, A., Sutskever, I., &amp; Hinton, G. E. (2012). <em>ImageNet Classification with Deep Convolutional Neural Networks.</em> Advances in Neural Information Processing Systems 25. https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf</li>
+</ul>
+</article><nav class="article-toc" data-toc aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li><a href="#why-a-plain-mlp-struggles-with-images" data-depth="2" data-toc-link="why-a-plain-mlp-struggles-with-images">Why a plain MLP struggles with images</a></li><li><a href="#convolution-a-small-kernel-slides-over-the-image" data-depth="2" data-toc-link="convolution-a-small-kernel-slides-over-the-image">Convolution: a small kernel slides over the image</a></li><li><a href="#worked-example-detecting-a-vertical-edge" data-depth="3" data-toc-link="worked-example-detecting-a-vertical-edge">Worked example: detecting a vertical edge</a></li><li><a href="#feature-maps-one-map-per-pattern" data-depth="2" data-toc-link="feature-maps-one-map-per-pattern">Feature maps: one map per pattern</a></li><li><a href="#stride-and-padding-control-the-output-size" data-depth="2" data-toc-link="stride-and-padding-control-the-output-size">Stride and padding control the output size</a></li><li><a href="#relu-keeping-the-useful-signal" data-depth="2" data-toc-link="relu-keeping-the-useful-signal">ReLU: keeping the useful signal</a></li><li><a href="#pooling-shrinking-while-keeping-the-strongest-clue" data-depth="2" data-toc-link="pooling-shrinking-while-keeping-the-strongest-clue">Pooling: shrinking while keeping the strongest clue</a></li><li><a href="#stacking-layers-edges-parts-objects" data-depth="2" data-toc-link="stacking-layers-edges-parts-objects">Stacking layers: edges, parts, objects</a></li><li><a href="#flatten-fully-connected-layers-and-softmax" data-depth="2" data-toc-link="flatten-fully-connected-layers-and-softmax">Flatten, fully connected layers, and softmax</a></li><li><a href="#how-the-kernels-learn" data-depth="2" data-toc-link="how-the-kernels-learn">How the kernels learn</a></li><li><a href="#a-tiny-convolution-in-numpy" data-depth="2" data-toc-link="a-tiny-convolution-in-numpy">A tiny convolution in NumPy</a></li><li><a href="#cnn-or-vision-transformer" data-depth="2" data-toc-link="cnn-or-vision-transformer">CNN or Vision Transformer?</a></li><li><a href="#common-mistakes" data-depth="2" data-toc-link="common-mistakes">Common mistakes</a></li><li><a href="#summary" data-depth="2" data-toc-link="summary">Summary</a></li><li><a href="#faq" data-depth="2" data-toc-link="faq">FAQ</a></li><li><a href="#why-are-kernels-usually-3-3" data-depth="3" data-toc-link="why-are-kernels-usually-3-3">Why are kernels usually 3 × 3?</a></li><li><a href="#does-pooling-lose-information" data-depth="3" data-toc-link="does-pooling-lose-information">Does pooling lose information?</a></li><li><a href="#can-a-cnn-work-on-non-image-data" data-depth="3" data-toc-link="can-a-cnn-work-on-non-image-data">Can a CNN work on non-image data?</a></li><li><a href="#references" data-depth="2" data-toc-link="references">References</a></li></ol></nav></div>
+<div class="tags" aria-label="Tags"><span>Convolutional Neural Network</span><span>CNN</span><span>Computer Vision</span><span>Deep Learning</span><span>Image Classification</span><span>NumPy</span></div>
+<section class="author-box" aria-labelledby="author-box-title">
+  <img class="author-box-avatar" src="https://avatars.githubusercontent.com/u/155909255?v=4&amp;s=160" alt="Abid Hasan" width="72" height="72" loading="lazy" decoding="async">
+  <div class="author-box-body">
+    <p class="author-box-kicker">Written by</p>
+    <h2 id="author-box-title"><a href="/about.html" rel="author">Abid Hasan</a></h2>
+    <p class="author-box-role">CSE undergraduate at Southeast University · ML &amp; web developer</p>
+    <p class="author-box-bio">I explain machine learning, neural networks, federated learning and web development with code, diagrams and interactive simulations — the way I wish someone had explained them to me.</p>
+    <ul class="author-box-links"><li><a href="/about.html">About the author</a></li><li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li><li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/abidhasan720" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/blogs.html">All articles</a></li></ul>
+  </div>
+</section>
+<!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
+<section class="related" aria-labelledby="related-title"><h2 id="related-title">Related articles</h2>
+  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="Vision Transformer Explained: An Image as a Sequence of Patches" data-category="Computer Vision" data-tags="Vision Transformer,ViT,Computer Vision,Self-Attention,Deep Learning,PyTorch" data-series="Computer Vision" data-date="2026-12-15" data-reading="10">
+  <a class="blog-card-media" href="/posts/vision-transformer-explained.html" tabindex="-1" aria-label="Read article: Vision Transformer Explained: An Image as a Sequence of Patches"><img class="card-cover" src="/assets/images/vision-transformer-explained-cover.webp" srcset="/assets/images/vision-transformer-explained-cover-640.webp 640w, /assets/images/vision-transformer-explained-cover-800.webp 800w, /assets/images/vision-transformer-explained-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Computer Vision</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Vision Transformer</span><span class="tag">ViT</span><span class="tag">Computer Vision</span></div>
+    <h3 class="post-title"><a href="/posts/vision-transformer-explained.html" data-bn="Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence">Vision Transformer Explained: An Image as a Sequence of Patches</a></h3>
+    <p class="post-excerpt" data-bn="Vision Transformer ছবিকে patch-এ কেটে প্রতিটিকে token বানায়, তারপর self-attention দিয়ে ছবির প্রতিটি অংশের সঙ্গে বাকি অংশের সম্পর্ক শেখে।">A Vision Transformer cuts an image into patches, turns each patch into a token, and lets self-attention decide how every part of the picture relates to every other part.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/vision-transformer-explained.html" aria-label="Read article: Vision Transformer Explained: An Image as a Sequence of Patches">Read article<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="U-Net Architecture Explained: Skip Connections for Precise Segmentation" data-category="Computer Vision" data-tags="U-Net,semantic segmentation,medical imaging,encoder-decoder,skip connections,PyTorch,computer vision,deep learning" data-series="Computer Vision" data-date="2026-12-15" data-reading="9">
+  <a class="blog-card-media" href="/posts/u-net-architecture-explained.html" tabindex="-1" aria-label="Read article: U-Net Architecture Explained: Skip Connections for Precise Segmentation"><img class="card-cover" src="/assets/images/u-net-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Computer Vision</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">U-Net</span><span class="tag">semantic segmentation</span><span class="tag">medical imaging</span></div>
+    <h3 class="post-title"><a href="/posts/u-net-architecture-explained.html" data-bn="U-Net আর্কিটেকচার ব্যাখ্যা: নির্ভুল সেগমেন্টেশনের জন্য স্কিপ কানেকশন">U-Net Architecture Explained: Skip Connections for Precise Segmentation</a></h3>
+    <p class="post-excerpt" data-bn="প্রথম নীতি থেকে U-Net আর্কিটেকচার ব্যাখ্যা: সংকোচন ও সম্প্রসারণ পথ, স্কিপ কানেকশন এবং কনক্যাটেনেশন কীভাবে পিক্সেল-নির্ভুল সেগমেন্টেশন ম্যাপ তৈরি করে — টেনসর শেপ ও PyTorch কোডসহ।">U-Net architecture explained from first principles: how the contracting and expansive paths, skip connections, and concatenation produce pixel-accurate segmentation maps, with tensor shapes and PyTorch code.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/u-net-architecture-explained.html" aria-label="Read article: U-Net Architecture Explained: Skip Connections for Precise Segmentation">Read article<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="Backpropagation Explained: How Neural Networks Learn from Mistakes" data-category="Neural Networks" data-tags="Backpropagation,Neural Networks,Deep Learning,Chain Rule,NumPy" data-series="Neural Networks" data-date="2026-12-15" data-reading="10">
+  <a class="blog-card-media" href="/posts/backpropagation.html" tabindex="-1" aria-label="Read article: Backpropagation Explained: How Neural Networks Learn from Mistakes"><img class="card-cover" src="/assets/images/backpropagation-cover.webp" srcset="/assets/images/backpropagation-cover-640.webp 640w, /assets/images/backpropagation-cover-800.webp 800w, /assets/images/backpropagation-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Neural Networks</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Backpropagation</span><span class="tag">Neural Networks</span><span class="tag">Deep Learning</span></div>
+    <h3 class="post-title"><a href="/posts/backpropagation.html" data-bn="ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে">Backpropagation Explained: How Neural Networks Learn from Mistakes</a></h3>
+    <p class="post-excerpt" data-bn="ফরোয়ার্ড পাস, চেইন রুল, হাতে-কলমে সংখ্যার উদাহরণ আর NumPy কোডসহ ব্যাকপ্রোপাগেশন ধাপে ধাপে।">Backpropagation step by step: the forward pass, the chain rule, a fully worked numeric example, and NumPy code for a tiny neural network.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/backpropagation.html" aria-label="Read article: Backpropagation Explained: How Neural Networks Learn from Mistakes">Read article<span class="arrow"></span></a></div>
+  </div>
+</article></div>
+  <p class="all-posts"><a class="all-posts-btn" href="/blogs.html">← All posts</a></p></section>
+</main>
+<footer class="site-footer"><div class="subscribe-strip">
+  <p><strong>New articles, no spam.</strong> Subscribe via RSS — no account or email needed.</p>
+  <p class="subscribe-strip-actions"><a class="subscribe-strip-btn" href="/feed.html">Subscribe</a>
+  <button type="button" class="subscribe-strip-copy" data-copy-feed="https://learnwithabid.tech/feed.xml">Copy feed URL</button></p>
+  <p class="subscribe-status" role="status" aria-live="polite" data-copy-status></p>
+</div><div class="footer-inner">
+  <div class="footer-col footer-about">
+    <a class="footer-brand" href="/"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="38" height="38"><span>LearnWithAbid</span></a>
+    <p>Tech blog for developers — federated learning, AI security, privacy, blockchain, cryptography and machine learning, explained with code and experiments.</p>
+  </div>
+  <nav class="footer-col" aria-label="Explore"><h2>Explore</h2><ul>
+    <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li><li><a href="/glossary.html">ML Glossary (বাংলা)</a></li><li><a href="/computer-vision.html">Computer Vision</a></li>
+    <li><a href="/about.html">About the Author</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
+  <nav class="footer-col" aria-label="Elsewhere"><h2>Elsewhere</h2><ul>
+    <li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
+    <li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    <li><a href="https://hasan2733.github.io/artificial-intelligence" target="_blank" rel="noopener noreferrer">AI Learning Path</a></li></ul></nav>
+</div><div class="footer-bottom"><span>© 2026 LearnWithAbid. Tech blog for developers.</span><span>learnwithabid.tech</span></div></footer>
+<script src="/assets/js/translations.js" defer></script>
+
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/premium.js" defer></script>
+<script src="/assets/js/simulations.js?v=3" defer></script>
+
+
+</body>
+</html>

@@ -26,7 +26,10 @@ const imageTags = images => (images || []).map(i =>
 function sitemap(posts) {
   const alt = p => p.bnUrl ? [['en', abs(p.enUrl || p.url)], ['bn', abs(p.bnUrl)], ['x-default', abs(p.enUrl || p.url)]] : [];
   const covers = posts.map(p => postImages(p)[0]).filter(Boolean);
+  const aboutAlt = [['en', `${site.url}/about.html`], ['bn', `${site.url}/bn/about.html`], ['x-default', `${site.url}/about.html`]];
   const rows = [{ loc: `${site.url}/`, lastmod: posts[0]?.updated, images: covers },
+    { loc: `${site.url}/about.html`, lastmod: posts[0]?.updated, alt: aboutAlt },
+    { loc: `${site.url}/bn/about.html`, lastmod: posts[0]?.updated, alt: aboutAlt },
     { loc: `${site.url}/blogs.html`, lastmod: posts[0]?.updated, images: covers },
     { loc: `${site.url}/glossary.html`, lastmod: posts[0]?.updated },
     { loc: `${site.url}/computer-vision.html`, lastmod: posts[0]?.updated, images: posts.filter(p => ['Computer Vision', 'Generative AI'].includes(p.category)).map(p => postImages(p)[0]).filter(Boolean) },

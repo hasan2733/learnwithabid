@@ -4,7 +4,13 @@ const { esc } = require('../atoms/html');
 const { adsEnabled } = require('../molecules/ad-slot');
 const abs = u => /^https?:\/\//.test(u || '') ? u : `${site.url}${String(u || '').startsWith('/') ? '' : '/'}${u || ''}`;
 const jsonLd = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
-const person = { '@type': 'Person', '@id': `${site.url}/#author`, name: site.author.name, url: site.author.url, sameAs: [site.author.url, site.author.github, site.author.linkedin].filter(Boolean) };
+const person = { '@type': 'Person', '@id': `${site.url}/#author`, name: site.author.name,
+  url: `${site.url}/about.html`, mainEntityOfPage: `${site.url}/about.html`,
+  image: site.author.avatar, jobTitle: 'Computer Science & Engineering undergraduate',
+  description: site.author.bio,
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Southeast University' },
+  knowsAbout: ['Machine Learning', 'Neural Networks', 'Federated Learning', 'Explainable AI', 'Computer Vision', 'Generative AI', 'SQL', 'Web Development'],
+  sameAs: [site.author.url, site.author.github, site.author.linkedin].filter(Boolean) };
 const website = { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: `${site.url}/`, description: site.description, inLanguage: ['en', 'bn'], author: { '@id': person['@id'] }, publisher: { '@id': person['@id'] },
   potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${site.url}/blogs.html?q={search_term_string}` }, 'query-input': 'required name=search_term_string' } };
 const blog = { '@type': 'Blog', '@id': `${site.url}/blogs.html#blog`, name: site.name, url: `${site.url}/blogs.html`, description: site.description, inLanguage: ['en', 'bn'], isPartOf: { '@id': website['@id'] }, author: { '@id': person['@id'] }, publisher: { '@id': person['@id'] } };
@@ -91,4 +97,21 @@ function injectSeo(html, block, title) {
   s = s.replace(/<link[^>]+rel="(?:canonical|alternate|icon|apple-touch-icon|manifest)"[^>]*>\n?/gi, '');
   return s.replace(/<\/head>/i, `${block}\n</head>`);
 }
-module.exports = { seoHead, homeSeo, blogIndexSeo, articleSeo, pillarSeo, injectSeo, abs };
+function aboutSeo(lang = 'en') {
+  const bn = lang === 'bn';
+  const url = bn ? '/bn/about.html' : '/about.html';
+  const title = bn ? 'আবিদ হাসান সম্পর্কে — LearnWithAbid-এর লেখক' : 'About Abid Hasan — Author of LearnWithAbid';
+  return seoHead({ title,
+    description: bn
+      ? 'আবিদ হাসান — সাউথইস্ট ইউনিভার্সিটির CSE শিক্ষার্থী, ওপেন-সোর্স কন্ট্রিবিউটর ও LearnWithAbid-এর লেখক। মেশিন লার্নিং, ফেডারেটেড লার্নিং ও ওয়েব ডেভেলপমেন্ট কোড, ডায়াগ্রাম ও সিমুলেশন দিয়ে বোঝান।'
+      : 'Abid Hasan is a CSE undergraduate at Southeast University, open-source contributor and author of LearnWithAbid — machine learning, federated learning and web development explained with code, diagrams and simulations.',
+    canonical: abs(url), type: 'profile', lang,
+    keywords: ['Abid Hasan', 'LearnWithAbid', 'machine learning blog', 'federated learning', 'Southeast University'],
+    alternates: [{ lang: 'en', url: '/about.html' }, { lang: 'bn', url: '/bn/about.html' }, { lang: 'x-default', url: '/about.html' }],
+    graph: [website, person, blog,
+      { '@type': 'ProfilePage', '@id': `${abs(url)}#webpage`, url: abs(url), name: title,
+        isPartOf: { '@id': website['@id'] }, inLanguage: bn ? 'bn' : 'en',
+        mainEntity: { '@id': person['@id'] } },
+      crumbs([{ name: 'Home', url: '/' }, { name: bn ? 'লেখক সম্পর্কে' : 'About', url }])] });
+}
+module.exports = { seoHead, homeSeo, blogIndexSeo, articleSeo, pillarSeo, aboutSeo, injectSeo, abs };

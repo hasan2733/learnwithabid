@@ -28,13 +28,13 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://learnwithabid.tech/assets/images/ridge-lasso-cover.webp">
+<meta property="og:image" content="https://learnwithabid.tech/assets/images/og/ridge-vs-lasso-regularization.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Lasso and Ridge coefficient paths for two features: Lasso reaches the axis and zeroes one coefficient, Ridge curves smoothly inside its circle">
+<meta property="og:image:alt" content="Ridge versus Lasso cover illustration comparing coefficient shrinkage paths">
 <meta property="og:locale:alternate" content="bn_BD">
 <meta property="article:published_time" content="2026-12-08">
-<meta property="article:modified_time" content="2026-12-15">
+<meta property="article:modified_time" content="2026-12-11">
 <meta property="article:author" content="https://abidhasan27.me">
 <meta property="article:section" content="Machine Learning">
 <meta property="article:tag" content="Ridge">
@@ -46,29 +46,29 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ridge vs Lasso Regression Explained — LearnWithAbid">
 <meta name="twitter:description" content="Ridge (L2) vs Lasso (L1) regularization: how each penalty works, why scaling matters, how alpha controls strength, and runnable scikit-learn code.">
-<meta name="twitter:image" content="https://learnwithabid.tech/assets/images/ridge-lasso-cover.webp">
-<meta name="twitter:image:alt" content="Lasso and Ridge coefficient paths for two features: Lasso reaches the axis and zeroes one coefficient, Ridge curves smoothly inside its circle">
+<meta name="twitter:image" content="https://learnwithabid.tech/assets/images/og/ridge-vs-lasso-regularization.png">
+<meta name="twitter:image:alt" content="Ridge versus Lasso cover illustration comparing coefficient shrinkage paths">
 <link rel="stylesheet" href="/assets/css/site-polish.css?v=9">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://learnwithabid.tech/#website","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://learnwithabid.tech/blogs.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://learnwithabid.tech/#author","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://abidhasan27.me","https://github.com/hasan2733","https://www.linkedin.com/in/abidhasan720"]},{"@type":"Blog","@id":"https://learnwithabid.tech/blogs.html#blog","name":"LearnWithAbid","url":"https://learnwithabid.tech/blogs.html","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"isPartOf":{"@id":"https://learnwithabid.tech/#website"},"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"}},{"@type":"BlogPosting","@id":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html#article","headline":"Ridge vs Lasso: Regularization That Stops Overfitting","description":"Ridge (L2) vs Lasso (L1) regularization: how each penalty works, why scaling matters, how alpha controls strength, and runnable scikit-learn code.","url":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html","datePublished":"2026-12-08","dateModified":"2026-12-15","inLanguage":"en","keywords":"Ridge, Lasso, Regularization, Regression, scikit-learn, Overfitting","articleSection":"Machine Learning","author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"isPartOf":{"@id":"https://learnwithabid.tech/blogs.html#blog"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html"},"wordCount":676,"timeRequired":"PT4M","thumbnailUrl":"https://learnwithabid.tech/assets/images/ridge-lasso-cover.webp","image":{"@type":"ImageObject","@id":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html#primaryimage","url":"https://learnwithabid.tech/assets/images/ridge-lasso-cover.webp","contentUrl":"https://learnwithabid.tech/assets/images/ridge-lasso-cover.webp","width":1200,"height":630,"caption":"Lasso and Ridge coefficient paths for two features: Lasso reaches the axis and zeroes one coefficient, Ridge curves smoothly inside its circle"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"Ridge vs Lasso: Regularization That Stops Overfitting","item":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://learnwithabid.tech/#website","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://learnwithabid.tech/blogs.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://learnwithabid.tech/#author","name":"Abid Hasan","url":"https://learnwithabid.tech/about.html","mainEntityOfPage":"https://learnwithabid.tech/about.html","image":"https://avatars.githubusercontent.com/u/155909255?v=4&s=160","jobTitle":"Computer Science & Engineering undergraduate","description":"I explain machine learning, neural networks, federated learning and web development with code, diagrams and interactive simulations — the way I wish someone had explained them to me.","alumniOf":{"@type":"CollegeOrUniversity","name":"Southeast University"},"knowsAbout":["Machine Learning","Neural Networks","Federated Learning","Explainable AI","Computer Vision","Generative AI","SQL","Web Development"],"sameAs":["https://abidhasan27.me","https://github.com/hasan2733","https://www.linkedin.com/in/abidhasan720"]},{"@type":"Blog","@id":"https://learnwithabid.tech/blogs.html#blog","name":"LearnWithAbid","url":"https://learnwithabid.tech/blogs.html","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"isPartOf":{"@id":"https://learnwithabid.tech/#website"},"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"}},{"@type":"BlogPosting","@id":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html#article","headline":"Ridge vs Lasso: Regularization That Stops Overfitting","description":"Ridge (L2) vs Lasso (L1) regularization: how each penalty works, why scaling matters, how alpha controls strength, and runnable scikit-learn code.","url":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html","datePublished":"2026-12-08","dateModified":"2026-12-11","inLanguage":"en","keywords":"Ridge, Lasso, Regularization, Regression, scikit-learn, Overfitting","articleSection":"Machine Learning","author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"isPartOf":{"@id":"https://learnwithabid.tech/blogs.html#blog"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html"},"wordCount":535,"timeRequired":"PT3M","thumbnailUrl":"https://learnwithabid.tech/assets/images/og/ridge-vs-lasso-regularization.png","image":{"@type":"ImageObject","@id":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html#primaryimage","url":"https://learnwithabid.tech/assets/images/og/ridge-vs-lasso-regularization.png","contentUrl":"https://learnwithabid.tech/assets/images/og/ridge-vs-lasso-regularization.png","width":1200,"height":630,"caption":"Ridge versus Lasso cover illustration comparing coefficient shrinkage paths"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"Ridge vs Lasso: Regularization That Stops Overfitting","item":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html"}]}]}</script>
 <!-- SEO:END -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/assets/images/ridge-lasso-cover.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/covers/ridge-vs-lasso-regularization.svg" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/article.css">
 <link rel="stylesheet" href="/assets/css/premium.css?v=7">
 </head>
 <body data-page-lang="en">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
-<nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/glossary.html">Glossary</a><a href="/#about">About</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a><a class="lang-toggle" href="/bn/posts/ridge-vs-lasso-regularization.html" hreflang="bn" lang="bn" data-alt-url="/bn/posts/ridge-vs-lasso-regularization.html" aria-label="বাংলায় পড়ুন">বাংলা</a></nav></div></header>
+<nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/glossary.html">Glossary</a><a href="/about.html">About</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a><a class="lang-toggle" href="/bn/posts/ridge-vs-lasso-regularization.html" hreflang="bn" lang="bn" data-alt-url="/bn/posts/ridge-vs-lasso-regularization.html" aria-label="বাংলায় পড়ুন">বাংলা</a></nav></div></header>
 <main class="article-main" id="main-content" tabindex="-1">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
   <li><a href="/">Home</a></li><li><a href="/blogs.html">Blog</a></li>
   <li aria-current="page">Machine Learning</li></ol></nav>
 <div class="article-hero"><span class="badge">Machine Learning</span>
 <h1>Ridge vs Lasso: Regularization That Stops Overfitting</h1>
-<p class="meta">By <a href="https://abidhasan27.me" rel="author">Abid Hasan</a> · <time datetime="2026-12-08">8 Dec 2026</time> · Updated <time datetime="2026-12-15">15 Dec 2026</time> · 4 min read</p>
-<figure class="cover-figure"><img class="cover" src="/assets/images/ridge-lasso-cover.webp" srcset="/assets/images/ridge-lasso-cover-640.webp 640w, /assets/images/ridge-lasso-cover-800.webp 800w, /assets/images/ridge-lasso-cover.webp 1200w" sizes="(max-width: 1020px) 100vw, 860px" alt="Lasso and Ridge coefficient paths for two features: Lasso reaches the axis and zeroes one coefficient, Ridge curves smoothly inside its circle" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption class="cover-credit"><a href="https://commons.wikimedia.org/wiki/File:2dlassoridge.png" target="_blank" rel="noopener noreferrer">Image: Chamaemelum, CC BY-SA 3.0, via Wikimedia Commons (resized and padded).</a></figcaption></figure></div>
+<p class="meta">By <a href="/about.html" rel="author">Abid Hasan</a> · <time datetime="2026-12-08">8 Dec 2026</time> · Updated <time datetime="2026-12-11">11 Dec 2026</time> · 3 min read</p>
+<figure class="cover-figure"><img class="cover" src="/assets/covers/ridge-vs-lasso-regularization.svg" alt="Ridge versus Lasso cover illustration comparing coefficient shrinkage paths" width="1200" height="630" fetchpriority="high" decoding="async"></figure></div>
 <!-- ad-slot:articleTop disabled (add AdSense IDs in src/config/site.config.js) -->
 <div class="article-layout"><article>
 <p>Plain linear regression has a quiet failure mode: given enough features, it fits the training data beautifully — including its noise — and then disappoints on new data. That is <strong>overfitting</strong>. <strong>Regularization</strong> fights it by adding a penalty for large coefficients, trading a little training accuracy for a model that generalizes. This post follows the <a href="https://github.com/hasan2733/artificial-intelligence/blob/main/Notebooks/ML/Ridge_Lasso_Regression.ipynb" target="_blank" rel="noopener noreferrer">Ridge and Lasso notebook</a> in my Artificial Intelligence repo, which predicts Bangalore home prices.</p>
@@ -78,12 +78,9 @@
 <li><strong>Lasso (L1)</strong> penalizes the sum of <em>absolute</em> coefficients. Its geometry pushes some coefficients to <strong>exactly zero</strong>, effectively performing feature selection.</li>
 </ul>
 <p>The strength of either penalty is controlled by <code>alpha</code>: <code>alpha=0</code> is plain regression, and as alpha grows the model becomes simpler and eventually underfits.</p>
-<h2 id="try-it-drag-alpha-and-watch-the-coefficients">Try it: drag alpha and watch the coefficients</h2>
-<p>The simulation below fits both models live on synthetic data — 8 features, but only 3 of them truly matter (true weights 3, 1.5 and 2; the rest are really zero). Drag <strong>alpha</strong> and compare the bars: Ridge (teal) shrinks everything smoothly, Lasso (gold) switches the useless features off exactly. The right panel is the validation error curve — the U-shape you will meet again when choosing alpha.</p>
-<!-- ad-slot:articleInContent disabled (add AdSense IDs in src/config/site.config.js) -->
-<div data-sim="ridge-lasso"></div>
 <h2 id="code-compare-all-three-fairly">Code: compare all three fairly</h2>
 <p>Regularization only makes sense when features share a scale — otherwise the penalty punishes features measured in large units. So each model is wrapped in a pipeline with <code>StandardScaler</code>, and the scaler is fitted inside the pipeline to avoid leaking test data into training:</p>
+<!-- ad-slot:articleInContent disabled (add AdSense IDs in src/config/site.config.js) -->
 <pre><code class="language-python">import pandas as pd
 from sklearn.linear_model import LinearRegression, Ridge, Lasso
 from sklearn.model_selection import train_test_split
@@ -114,31 +111,38 @@ for name, model in models.items():
 <li>Choose <strong>Ridge</strong> when many features each carry a little signal, or features are correlated.</li>
 <li>Choose <strong>Lasso</strong> when you suspect only a few features matter and you want an interpretable, sparse model.</li>
 </ul>
-<p><img src="/assets/images/ridge-lasso-paths.webp" alt="Lasso coefficient paths: as alpha grows on a log scale, each weight curve bends down and reaches exactly zero" width="1200" height="776" loading="lazy" decoding="async"></p>
-<p><em>Figure: Lasso coefficient paths. As alpha grows, weights do not just shrink — they arrive at exactly zero and stay there, which is feature selection happening in front of you. Image: Chamaemelum, CC BY-SA 4.0, via <a href="https://commons.wikimedia.org/wiki/File:Lassoreg.png" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> (resized).</em></p>
+<p><img src="/assets/figures/ridge-lasso.svg" alt="Diagram comparing Ridge circular L2 constraint shrinking coefficients and Lasso diamond L1 constraint pushing coefficients to zero" width="960" height="540" loading="lazy" decoding="async"></p>
+<p><em>Figure: Ridge (L2) shrinks coefficients toward zero without removing them, while Lasso (L1) can push coefficients exactly to zero and perform feature selection.</em></p>
 <ul>
 <li><strong>ElasticNet</strong> mixes both penalties when you want sparsity without Lasso&#39;s habit of arbitrarily dropping one of two correlated features.</li>
 </ul>
 <p>Regularization is one half of honest modeling; the other half is honest evaluation. It also connects back to <a href="/posts/gradient-descent-batch-sgd-mini-batch.html">gradient descent</a>: the penalty simply adds its own gradient term to every update.</p>
 <h2 id="worked-example-reading-alpha">Worked example: reading alpha</h2>
 <p>Try <code>alpha</code> values <code>0.01, 0.1, 1, 10, 100</code> with cross-validation and plot validation RMSE. Typically the curve falls as mild regularization removes noise-fitting, reaches a minimum, then rises when the penalty is so strong the model underfits. Choose the alpha at the validation minimum — never the one with the best test score.</p>
-<p><img src="/assets/images/ridge-lasso-alpha.webp" alt="Cross-validation MSE against alpha for Lasso, with a clear minimum at the best alpha" width="1200" height="785" loading="lazy" decoding="async"></p>
-<p><em>Figure: 5-fold cross-validation MSE versus alpha. The minimum of this curve — not the test score — is how you choose alpha. Image: Chamaemelum, CC BY 4.0, via <a href="https://commons.wikimedia.org/wiki/File:Optimalalpha.png" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> (resized).</em></p>
-</article><nav class="article-toc" data-toc aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li><a href="#two-penalties-two-personalities" data-depth="2" data-toc-link="two-penalties-two-personalities">Two penalties, two personalities</a></li><li><a href="#try-it-drag-alpha-and-watch-the-coefficients" data-depth="2" data-toc-link="try-it-drag-alpha-and-watch-the-coefficients">Try it: drag alpha and watch the coefficients</a></li><li><a href="#code-compare-all-three-fairly" data-depth="2" data-toc-link="code-compare-all-three-fairly">Code: compare all three fairly</a></li><li><a href="#choosing-alpha-and-choosing-the-penalty" data-depth="2" data-toc-link="choosing-alpha-and-choosing-the-penalty">Choosing alpha and choosing the penalty</a></li><li><a href="#worked-example-reading-alpha" data-depth="2" data-toc-link="worked-example-reading-alpha">Worked example: reading alpha</a></li></ol></nav></div>
+</article><nav class="article-toc" data-toc aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li><a href="#two-penalties-two-personalities" data-depth="2" data-toc-link="two-penalties-two-personalities">Two penalties, two personalities</a></li><li><a href="#code-compare-all-three-fairly" data-depth="2" data-toc-link="code-compare-all-three-fairly">Code: compare all three fairly</a></li><li><a href="#choosing-alpha-and-choosing-the-penalty" data-depth="2" data-toc-link="choosing-alpha-and-choosing-the-penalty">Choosing alpha and choosing the penalty</a></li><li><a href="#worked-example-reading-alpha" data-depth="2" data-toc-link="worked-example-reading-alpha">Worked example: reading alpha</a></li></ol></nav></div>
 <div class="tags" aria-label="Tags"><span>Ridge</span><span>Lasso</span><span>Regularization</span><span>Regression</span><span>scikit-learn</span><span>Overfitting</span></div>
 <section class="author-box" aria-labelledby="author-box-title">
   <img class="author-box-avatar" src="https://avatars.githubusercontent.com/u/155909255?v=4&amp;s=160" alt="Abid Hasan" width="72" height="72" loading="lazy" decoding="async">
   <div class="author-box-body">
     <p class="author-box-kicker">Written by</p>
-    <h2 id="author-box-title"><a href="https://abidhasan27.me" rel="author">Abid Hasan</a></h2>
+    <h2 id="author-box-title"><a href="/about.html" rel="author">Abid Hasan</a></h2>
     <p class="author-box-role">CSE undergraduate at Southeast University · ML &amp; web developer</p>
     <p class="author-box-bio">I explain machine learning, neural networks, federated learning and web development with code, diagrams and interactive simulations — the way I wish someone had explained them to me.</p>
-    <ul class="author-box-links"><li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li><li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/abidhasan720" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/blogs.html">All articles</a></li></ul>
+    <ul class="author-box-links"><li><a href="/about.html">About the author</a></li><li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li><li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/abidhasan720" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/blogs.html">All articles</a></li></ul>
   </div>
 </section>
 <!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
 <section class="related" aria-labelledby="related-title"><h2 id="related-title">Related articles</h2>
-  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries" data-category="Machine Learning" data-tags="Logistic Regression,Classification,Machine Learning,Sigmoid,Python" data-series="Machine Learning" data-date="2026-12-15" data-reading="10">
+  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="Cross-Validation and GridSearchCV: Evaluate Without Fooling Yourself" data-category="Machine Learning" data-tags="Cross-Validation,GridSearchCV,Hyperparameter Tuning,scikit-learn,Model Evaluation" data-series="" data-date="2026-12-09" data-reading="3">
+  <a class="blog-card-media" href="/posts/cross-validation-and-gridsearch.html" tabindex="-1" aria-label="Read article: Cross-Validation and GridSearchCV: Evaluate Without Fooling Yourself"><img class="card-cover" src="/assets/covers/cross-validation-and-gridsearch.svg" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-09">9 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Cross-Validation</span><span class="tag">GridSearchCV</span><span class="tag">Hyperparameter Tuning</span></div>
+    <h3 class="post-title"><a href="/posts/cross-validation-and-gridsearch.html" data-bn="Cross-Validation ও GridSearchCV: নিজেকে না ঠকিয়ে মূল্যায়ন">Cross-Validation and GridSearchCV: Evaluate Without Fooling Yourself</a></h3>
+    <p class="post-excerpt" data-bn="একটি train/test split বিভ্রান্ত করতে পারে। K-fold cross-validation বিশ্বস্ত স্কোর দেয়, GridSearchCV তা দিয়ে হাইপারপ্যারামিটার টিউন করে।">One train/test split can lie. K-fold cross-validation gives a trustworthy score, and GridSearchCV uses it to tune hyperparameters without touching the test set.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/cross-validation-and-gridsearch.html" aria-label="Read article: Cross-Validation and GridSearchCV: Evaluate Without Fooling Yourself">Read article<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries" data-category="Machine Learning" data-tags="Logistic Regression,Classification,Machine Learning,Sigmoid,Python" data-series="Machine Learning" data-date="2026-12-15" data-reading="10">
   <a class="blog-card-media" href="/posts/logistic-regression.html" tabindex="-1" aria-label="Read article: Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries"><img class="card-cover" src="/assets/images/logistic-regression-cover.webp" srcset="/assets/images/logistic-regression-cover-640.webp 640w, /assets/images/logistic-regression-cover-800.webp 800w, /assets/images/logistic-regression-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
   <div class="blog-card-body post-cover">
     <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-15">15 Dec 2026</time></div>
@@ -147,23 +151,14 @@ for name, model in models.items():
     <p class="post-excerpt" data-bn="সিগময়েড ফাংশন, লগ লস, হাতে-কলমে উদাহরণ আর Python কোডসহ লজিস্টিক রিগ্রেশন শুরু থেকে।">Logistic regression from scratch: the sigmoid function, log loss, a worked numeric example, and NumPy plus scikit-learn code for binary classification.</p>
     <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/logistic-regression.html" aria-label="Read article: Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries">Read article<span class="arrow"></span></a></div>
   </div>
-</article><article class="blog-card post-card" data-blog-card data-title="From Q-Learning to DQN: How Agents Learn by Trial and Error" data-category="Machine Learning" data-tags="Reinforcement Learning,Q-Learning,DQN,SARSA,Bellman Equation,Machine Learning" data-series="Machine Learning" data-date="2026-12-11" data-reading="8">
-  <a class="blog-card-media" href="/posts/q-learning-to-dqn.html" tabindex="-1" aria-label="Read article: From Q-Learning to DQN: How Agents Learn by Trial and Error"><img class="card-cover" src="/assets/images/q-learning-to-dqn-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+</article><article class="blog-card post-card" data-blog-card data-title="Gradient Descent Explained: Batch vs SGD vs Mini-Batch" data-category="Machine Learning" data-tags="Gradient Descent,Machine Learning,NumPy,Optimization,SGD" data-series="" data-date="2026-12-07" data-reading="4">
+  <a class="blog-card-media" href="/posts/gradient-descent-batch-sgd-mini-batch.html" tabindex="-1" aria-label="Read article: Gradient Descent Explained: Batch vs SGD vs Mini-Batch"><img class="card-cover" src="/assets/covers/gradient-descent-batch-sgd-mini-batch.svg" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
   <div class="blog-card-body post-cover">
-    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-11">11 Dec 2026</time></div>
-    <div class="tag-row"><span class="tag">Reinforcement Learning</span><span class="tag">Q-Learning</span><span class="tag">DQN</span></div>
-    <h3 class="post-title"><a href="/posts/q-learning-to-dqn.html" data-bn="Q-Learning থেকে DQN: ট্রায়াল-অ্যান্ড-এররে এজেন্টের শেখা">From Q-Learning to DQN: How Agents Learn by Trial and Error</a></h3>
-    <p class="post-excerpt" data-bn="MDP, Bellman, SARSA ও Double Q সহ 4x4 গ্রিডে Q-table, তারপর neural network দিয়ে DQN।">MDPs, the Bellman equation, SARSA and Double Q on a 4x4 grid — then DQN replaces the Q-table with a neural network.</p>
-    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/q-learning-to-dqn.html" aria-label="Read article: From Q-Learning to DQN: How Agents Learn by Trial and Error">Read article<span class="arrow"></span></a></div>
-  </div>
-</article><article class="blog-card post-card" data-blog-card data-title="Cross-Validation and GridSearchCV: Evaluate Without Fooling Yourself" data-category="Machine Learning" data-tags="Cross-Validation,GridSearchCV,Hyperparameter Tuning,scikit-learn,Model Evaluation" data-series="" data-date="2026-12-09" data-reading="3">
-  <a class="blog-card-media" href="/posts/cross-validation-and-gridsearch.html" tabindex="-1" aria-label="Read article: Cross-Validation and GridSearchCV: Evaluate Without Fooling Yourself"><img class="card-cover" src="/assets/covers/cross-validation-and-gridsearch.svg" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
-  <div class="blog-card-body post-cover">
-    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-09">9 Dec 2026</time></div>
-    <div class="tag-row"><span class="tag">Cross-Validation</span><span class="tag">GridSearchCV</span><span class="tag">Hyperparameter Tuning</span></div>
-    <h3 class="post-title"><a href="/posts/cross-validation-and-gridsearch.html" data-bn="Cross-Validation ও GridSearchCV: নিজেকে না ঠকিয়ে মূল্যায়ন">Cross-Validation and GridSearchCV: Evaluate Without Fooling Yourself</a></h3>
-    <p class="post-excerpt" data-bn="একটি train/test split বিভ্রান্ত করতে পারে। K-fold cross-validation বিশ্বস্ত স্কোর দেয়, GridSearchCV তা দিয়ে হাইপারপ্যারামিটার টিউন করে।">One train/test split can lie. K-fold cross-validation gives a trustworthy score, and GridSearchCV uses it to tune hyperparameters without touching the test set.</p>
-    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/cross-validation-and-gridsearch.html" aria-label="Read article: Cross-Validation and GridSearchCV: Evaluate Without Fooling Yourself">Read article<span class="arrow"></span></a></div>
+    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-07">7 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Gradient Descent</span><span class="tag">Machine Learning</span><span class="tag">NumPy</span></div>
+    <h3 class="post-title"><a href="/posts/gradient-descent-batch-sgd-mini-batch.html" data-bn="গ্র্যাডিয়েন্ট ডিসেন্ট: Batch vs SGD vs Mini-Batch">Gradient Descent Explained: Batch vs SGD vs Mini-Batch</a></h3>
+    <p class="post-excerpt" data-bn="গ্র্যাডিয়েন্ট ডিসেন্ট কীভাবে ওজন আপডেট করে এবং batch, stochastic ও mini-batch ধরনের পার্থক্য — NumPy কোডসহ।">How gradient descent actually updates weights, and how batch, stochastic and mini-batch variants differ in speed, stability and noise — with runnable NumPy code.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/gradient-descent-batch-sgd-mini-batch.html" aria-label="Read article: Gradient Descent Explained: Batch vs SGD vs Mini-Batch">Read article<span class="arrow"></span></a></div>
   </div>
 </article></div>
   <p class="all-posts"><a class="all-posts-btn" href="/blogs.html">← All posts</a></p></section>
@@ -180,7 +175,7 @@ for name, model in models.items():
   </div>
   <nav class="footer-col" aria-label="Explore"><h2>Explore</h2><ul>
     <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li><li><a href="/glossary.html">ML Glossary (বাংলা)</a></li><li><a href="/computer-vision.html">Computer Vision</a></li>
-    <li><a href="/#about">About</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
+    <li><a href="/about.html">About the Author</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
   <nav class="footer-col" aria-label="Elsewhere"><h2>Elsewhere</h2><ul>
     <li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
     <li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li>
@@ -190,7 +185,6 @@ for name, model in models.items():
 
 <script src="/assets/js/i18n.js" defer></script>
 <script src="/assets/js/premium.js" defer></script>
-<script src="/assets/js/simulations.js?v=3" defer></script>
 
 
 </body>

@@ -10,7 +10,7 @@ const header = (altUrl = '', lang = 'en') => {
     ? `<a class="lang-toggle" href="${esc(altUrl)}" hreflang="${lang === 'bn' ? 'en' : 'bn'}" lang="${lang === 'bn' ? 'en' : 'bn'}" data-alt-url="${esc(altUrl)}" aria-label="${lang === 'bn' ? 'Read in English' : 'বাংলায় পড়ুন'}">${lang === 'bn' ? 'English' : 'বাংলা'}</a>`
     : `<button type="button" class="lang-toggle" data-alt-url="" aria-pressed="false">বাংলা</button>`;
   return `<header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
-<nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/glossary.html">Glossary</a><a href="/#about">About</a><a href="${site.author.url}" target="_blank" rel="noopener noreferrer">Portfolio</a>${toggle}</nav></div></header>`;
+<nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/glossary.html">Glossary</a><a href="${lang === 'bn' ? '/bn/about.html' : '/about.html'}">About</a><a href="${site.author.url}" target="_blank" rel="noopener noreferrer">Portfolio</a>${toggle}</nav></div></header>`;
 };
 
 /** Subscribe box: RSS-first, no spam. No email is collected unless a real
@@ -60,7 +60,7 @@ const footer = () => `<footer class="site-footer">${subscribeStrip()}<div class=
   </div>
   <nav class="footer-col" aria-label="Explore"><h2>Explore</h2><ul>
     <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li><li><a href="/glossary.html">ML Glossary (বাংলা)</a></li><li><a href="/computer-vision.html">Computer Vision</a></li>
-    <li><a href="/#about">About</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
+    <li><a href="/about.html">About the Author</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
   <nav class="footer-col" aria-label="Elsewhere"><h2>Elsewhere</h2><ul>
     <li><a href="${site.author.url}" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
     <li><a href="${site.author.github}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
@@ -68,17 +68,17 @@ const footer = () => `<footer class="site-footer">${subscribeStrip()}<div class=
 </div><div class="footer-bottom"><span>© ${new Date().getUTCFullYear()} LearnWithAbid. Tech blog for developers.</span><span>learnwithabid.tech</span></div></footer>`;
 const articleHero = p => `<div class="article-hero">${badge(p.badge)}
 <h1>${esc(p.title)}</h1>
-<p class="meta">By <a href="${site.author.url}" rel="author">${esc(p.author)}</a> · ${dateTime(p.date)}${p.updated && p.updated !== p.date ? ` · Updated ${dateTime(p.updated)}` : ''} · ${p.readingMinutes} min read</p>
+<p class="meta">By <a href="${p.language === 'bn' ? '/bn/about.html' : '/about.html'}" rel="author">${esc(p.author)}</a> · ${dateTime(p.date)}${p.updated && p.updated !== p.date ? ` · Updated ${dateTime(p.updated)}` : ''} · ${p.readingMinutes} min read</p>
 ${p.cover ? `<figure class="cover-figure"><img class="cover" src="${esc(p.cover)}"${coverSrcset(p.cover, '(max-width: 1020px) 100vw, 860px')} alt="${esc(p.coverAlt)}" width="1200" height="630" fetchpriority="high" decoding="async">${p.coverCredit ? `<figcaption class="cover-credit">${p.coverSourceUrl ? `<a href="${esc(p.coverSourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.coverCredit)}</a>` : esc(p.coverCredit)}</figcaption>` : ''}</figure>` : ''}</div>`;
 const authorBox = p => {
   const bn = p.language === 'bn'; const a = site.author;
-  const links = [[a.url, 'Portfolio'], [a.github, 'GitHub'], [a.linkedin, 'LinkedIn'],
+  const links = [[bn ? '/bn/about.html' : '/about.html', bn ? 'লেখক সম্পর্কে' : 'About the author'], [a.url, 'Portfolio'], [a.github, 'GitHub'], [a.linkedin, 'LinkedIn'],
     ['/blogs.html', bn ? 'সব আর্টিকেল' : 'All articles']].filter(([href]) => href);
   return `<section class="author-box" aria-labelledby="author-box-title">
   <img class="author-box-avatar" src="${esc(a.avatar)}" alt="${esc(a.name)}" width="72" height="72" loading="lazy" decoding="async">
   <div class="author-box-body">
     <p class="author-box-kicker">${bn ? 'লিখেছেন' : 'Written by'}</p>
-    <h2 id="author-box-title"><a href="${esc(a.url)}" rel="author">${esc(a.name)}</a></h2>
+    <h2 id="author-box-title"><a href="${bn ? '/bn/about.html' : '/about.html'}" rel="author">${esc(a.name)}</a></h2>
     <p class="author-box-role">${esc(bn ? a.roleBn : a.role)}</p>
     <p class="author-box-bio">${esc(bn ? a.bioBn : a.bio)}</p>
     <ul class="author-box-links">${links.map(([href, label]) => `<li><a href="${esc(href)}"${href.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(label)}</a></li>`).join('')}</ul>
