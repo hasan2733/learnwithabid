@@ -21,6 +21,11 @@ module.exports = {
     url: 'https://abidhasan27.me',
     github: 'https://github.com/hasan2733',
     linkedin: 'https://www.linkedin.com/in/abidhasan720',
+    avatar: 'https://avatars.githubusercontent.com/u/155909255?v=4&s=160',
+    role: 'CSE undergraduate at Southeast University · ML & web developer',
+    roleBn: 'সাউথইস্ট ইউনিভার্সিটির CSE শিক্ষার্থী · ML ও ওয়েব ডেভেলপার',
+    bio: 'I explain machine learning, neural networks, federated learning and web development with code, diagrams and interactive simulations — the way I wish someone had explained them to me.',
+    bioBn: 'আমি মেশিন লার্নিং, নিউরাল নেটওয়ার্ক, ফেডারেটেড লার্নিং আর ওয়েব ডেভেলপমেন্ট কোড, ডায়াগ্রাম ও ইন্টারঅ্যাক্টিভ সিমুলেশন দিয়ে বোঝাই — যেভাবে আমি নিজে বুঝতে চেয়েছিলাম।',
   },
   ads: {
     enabled: false,

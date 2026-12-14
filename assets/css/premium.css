@@ -145,3 +145,18 @@ article img{height:auto;background:#fffdf7}
 .lwa-sim canvas{touch-action:pan-y}
 @media(max-width:640px){.blog-tools select{flex:1 1 160px;width:auto}.topic-nav{top:118px}.lwa-sim__controls{gap:8px}.lwa-sim__btn{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Author box (article end, aligns with related grid) */
+.author-box{width:min(1120px,94vw);margin:44px 0 0 50%;transform:translateX(-50%);display:flex;gap:22px;align-items:flex-start;background:var(--paper,#fffdf7);border:1px solid var(--line,#ddd5c3);border-radius:18px;padding:26px 28px;box-shadow:0 2px 6px rgba(28,36,48,.06),0 14px 32px rgba(28,36,48,.08);box-sizing:border-box;text-align:left}
+.author-box-avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--accent-soft,#e3efe9)}
+.author-box-body{min-width:0}
+.author-box-kicker{margin:0;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-weight:700;color:var(--accent,#0e6b62)}
+.author-box h2{margin:2px 0 0;font-family:var(--serif,serif);font-size:1.45rem;line-height:1.25}
+.author-box h2 a{color:var(--ink,#1c2430);text-decoration:none}
+.author-box h2 a:hover{color:var(--accent,#0e6b62)}
+.author-box-role{margin:4px 0 0;color:var(--muted,#626e7e);font-weight:600;font-size:.95rem}
+.author-box-bio{margin:8px 0 0;color:var(--ink-soft,#3d4756);line-height:1.7;max-width:72ch}
+.author-box-links{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0;padding:0}
+.author-box-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--line,#ddd5c3);border-radius:999px;background:var(--bg,#f7f4ec);color:var(--ink,#1c2430);font-weight:700;text-decoration:none}
+.author-box-links a:hover{border-color:var(--accent,#0e6b62);color:var(--accent,#0e6b62)}
+@media(max-width:620px){.author-box{flex-direction:column;gap:14px;padding:22px}}

@@ -4,7 +4,7 @@ const { articleSeo } = require('../lib/seo');
 const { markdown } = require('../lib/markdown');
 const { breadcrumbs, tagList } = require('../molecules/breadcrumbs');
 const { adSlot, adsEnabled } = require('../molecules/ad-slot');
-const { header, footer, articleHero, relatedPosts } = require('../organisms/site-chrome');
+const { header, footer, articleHero, relatedPosts, authorBox } = require('../organisms/site-chrome');
 /** THE one article template — every post, English primary + Bangla variant. */
 function insertInContentAd(html) {
   const slot = adSlot('articleInContent');
@@ -46,6 +46,7 @@ ${adSlot('articleTop')}
 ${body}
 </article><nav class="article-toc" data-toc aria-label="${bn ? 'সূচিপত্র' : 'Table of contents'}">${tocHtml}</nav></div>
 ${tagList(view)}
+${authorBox(view)}
 ${adSlot('articleBottom')}
 ${relatedPosts(view, posts)}
 </main>
