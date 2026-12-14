@@ -263,3 +263,88 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+
+/* Share buttons + copy link (article pages only) */
+(function () {
+  "use strict";
+  function initShare() {
+    var main = document.querySelector("main.article-main");
+    if (!main || document.querySelector(".share-bar")) return;
+    var h1 = main.querySelector("h1");
+    if (!h1) return;
+    var bn = (document.documentElement.lang || "").toLowerCase().indexOf("bn") === 0 ||
+      location.pathname.indexOf("/bn/") === 0;
+    var canonical = document.querySelector('link[rel="canonical"]');
+    var url = (canonical && canonical.href) || location.href.split("#")[0];
+    var title = h1.textContent.trim();
+    var u = encodeURIComponent(url), t = encodeURIComponent(title);
+    var L = bn
+      ? { label: "শেয়ার করুন", copy: "লিংক কপি করুন", copied: "কপি হয়েছে ✓", share: "শেয়ার", via: "দিয়ে শেয়ার করুন" }
+      : { label: "Share this article", copy: "Copy link", copied: "Copied ✓", share: "Share", via: "Share on" };
+    var style = document.createElement("style");
+    style.textContent =
+      ".share-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:28px 0 4px;padding:18px 20px;background:var(--paper,#fffdf7);border:1px solid var(--line,#ddd5c3);border-radius:16px;box-shadow:0 2px 6px rgba(28,36,48,.06)}" +
+      ".share-bar__label{font-weight:800;color:var(--ink,#1c2430);margin-right:2px}" +
+      ".share-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;border:1px solid var(--line,#ddd5c3);border-radius:999px;background:var(--bg,#f7f4ec);color:var(--ink,#1c2430);font:inherit;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer}" +
+      ".share-btn:hover{border-color:var(--accent,#0e6b62);color:var(--accent,#0e6b62)}" +
+      ".share-btn svg{width:17px;height:17px;flex:none;fill:currentColor}" +
+      ".share-btn--copy{background:var(--accent,#0e6b62);border-color:var(--accent,#0e6b62);color:#fff}" +
+      ".share-btn--copy:hover{color:#fff;opacity:.92}" +
+      "@media(max-width:620px){.share-bar{padding:16px}.share-bar__label{flex:1 1 100%}}";
+    document.head.appendChild(style);
+    var icons = {
+      x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg>',
+      fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.6V4.6c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.4H7.8V14h2.7v8h3z"/></svg>',
+      li: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9.5 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.7 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg>',
+      wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>',
+      link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a4 4 0 0 0 5.7 0l3-3a4 4 0 1 0-5.7-5.7l-1.5 1.5 1.4 1.4 1.5-1.5a2 2 0 1 1 2.9 2.9l-3 3a2 2 0 0 1-2.9 0l-1.4 1.4zM13.4 10.6a4 4 0 0 0-5.7 0l-3 3a4 4 0 1 0 5.7 5.7l1.5-1.5-1.4-1.4-1.5 1.5a2 2 0 1 1-2.9-2.9l3-3a2 2 0 0 1 2.9 0l1.4-1.4z"/></svg>'
+    };
+    var bar = document.createElement("div");
+    bar.className = "share-bar";
+    bar.setAttribute("aria-label", L.label);
+    var html = '<span class="share-bar__label">' + L.label + "</span>";
+    var targets = [
+      ["X", icons.x, "https://twitter.com/intent/tweet?text=" + t + "&url=" + u],
+      ["Facebook", icons.fb, "https://www.facebook.com/sharer/sharer.php?u=" + u],
+      ["LinkedIn", icons.li, "https://www.linkedin.com/sharing/share-offsite/?url=" + u],
+      ["WhatsApp", icons.wa, "https://wa.me/?text=" + t + "%20" + u]
+    ];
+    targets.forEach(function (x) {
+      html += '<a class="share-btn" href="' + x[2] + '" target="_blank" rel="noopener noreferrer" aria-label="' +
+        L.via + " " + x[0] + '">' + x[1] + x[0] + "</a>";
+    });
+    html += '<button type="button" class="share-btn share-btn--copy">' + icons.link +
+      '<span class="share-copy-text">' + L.copy + "</span></button>";
+    if (navigator.share) {
+      html += '<button type="button" class="share-btn share-btn--native">' + L.share + "…</button>";
+    }
+    bar.innerHTML = html;
+    var copyBtn = bar.querySelector(".share-btn--copy");
+    var copyText = bar.querySelector(".share-copy-text");
+    copyBtn.addEventListener("click", function () {
+      function done() {
+        copyText.textContent = L.copied;
+        setTimeout(function () { copyText.textContent = L.copy; }, 2200);
+      }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) { /* leave label unchanged */ }
+        ta.remove();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, fallback);
+      } else fallback();
+    });
+    var nativeBtn = bar.querySelector(".share-btn--native");
+    if (nativeBtn) nativeBtn.addEventListener("click", function () {
+      navigator.share({ title: title, url: url }).catch(function () {});
+    });
+    var anchor = main.querySelector(".author-box") || main.querySelector(".related");
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor);
+    else main.appendChild(bar);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initShare);
+  else initShare();
+})();
