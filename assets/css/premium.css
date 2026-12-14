@@ -113,13 +113,13 @@ article figure img{width:100%;height:auto;display:block;border-radius:12px;borde
 
 /* CLS reserves: layout is final before JS/images/simulations load */
 .article-toc{min-height:320px}
-.topic-nav{min-height:58px}.blog-tools{min-height:46px}
+.topic-nav,[data-topic-bar]{min-height:58px}.blog-tools{min-height:46px}
 article img{height:auto;background:#fffdf7}
 .cover{aspect-ratio:1200/630;object-fit:cover}
-[data-sim]{min-height:580px}
+[data-sim]{min-height:780px}
 .code-wrap{margin:1em 0}.code-wrap pre{margin:0}
 @media(max-width:1020px){.article-toc{min-height:0}}
-@media(max-width:640px){[data-sim]{min-height:540px}.topic-nav{min-height:58px}}
+@media(max-width:640px){[data-sim]{min-height:680px}.topic-nav{min-height:58px}}
 
 /* Simulation containment: never paint under the TOC sidebar */
 .article-layout{grid-template-columns:minmax(0,1fr) 260px}

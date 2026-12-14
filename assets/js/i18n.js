@@ -28,7 +28,7 @@
       b.setAttribute('aria-pressed', lang === 'bn' ? 'true' : 'false');
     });
   }
-  document.addEventListener('DOMContentLoaded', function () {
+  (function () { /* defer: DOM already parsed, apply before first paint */
     apply(current());
     document.querySelectorAll('.lang-toggle').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -39,5 +39,5 @@
         apply(next);
       });
     });
-  });
+  })();
 })();

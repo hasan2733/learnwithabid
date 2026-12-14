@@ -59,7 +59,7 @@ function englishHero(html, posts) {
     .replace(/<p class="card-desc"[^>]*>[\s\S]*?<\/p>/, `<p class="card-desc" data-bn="${f.excerptBn || f.excerpt}">${f.excerpt}</p>`)
     .replace(/href="blogs\/Federated%20Learning%20Book\.html"/g, `href="${f.url.replace(/^\//, '')}"`);
 }
-const blogTools = `<nav data-topic-bar aria-label="Topics"></nav><div class="blog-tools"><div class="blog-search"><input data-blog-search type="search" placeholder="Search articles…" aria-label="Search articles"></div><span class="blog-count" data-blog-count></span><select data-blog-sort aria-label="Sort articles"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="title">Title</option><option value="shortest">Shortest read</option></select></div><p class="blog-empty" data-blog-empty hidden>No articles match. Try another topic or search.</p>`;
+const blogTools = `<nav class="topic-nav" data-topic-bar aria-label="Topics"></nav><div class="blog-tools"><div class="blog-search"><input data-blog-search type="search" placeholder="Search articles…" aria-label="Search articles"></div><span class="blog-count" data-blog-count></span><select data-blog-sort aria-label="Sort articles"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="title">Title</option><option value="shortest">Shortest read</option></select></div><p class="blog-empty" data-blog-empty hidden>No articles match. Try another topic or search.</p>`;
 function patchStaticPage(base, file, seoBlock, title, cardsHtml, adName) {
   const fp = path.join(base, file);
   let s = fs.readFileSync(fp, 'utf8');
@@ -68,7 +68,7 @@ function patchStaticPage(base, file, seoBlock, title, cardsHtml, adName) {
     s = s.replace(/<div class="lwa-blog-tools">[\s\S]*?<\/select><\/div>\s*/g, '');
     s = s.replace(/<nav data-topic-bar[\s\S]*?<p class="(?:lwa-)?blog-empty"[^>]*>[\s\S]*?<\/p>\n?/, '');
     s = s.replace(/<link rel="stylesheet" href="\/assets\/css\/premium\.css[^"]*">\n?/g, '');
-    s = s.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/css/premium.css?v=4">\n</head>');
+    s = s.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/css/premium.css?v=5">\n</head>');
     s = s.replace(/(<div class="blog-grid">)/, `${blogTools}\n      $1`);
   }
   s = s.replace(/<script src="\/assets\/js\/(?:premium|simulations)\.js" defer><\/script>\n?/g, '');
