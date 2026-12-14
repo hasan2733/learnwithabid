@@ -9,7 +9,13 @@ const IMG_SIZE = {
   '/assets/images/vision-transformer-explained-diagram.webp': [1000, 949],
 };
 const imgTag = (alt, src) => { const [w, h] = IMG_SIZE[src] || (src.includes('/assets/figures/') ? [960, 540] : [1200, 560]);
-  return `<img src="${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async">`; };
+  const clean = String(alt || '').trim();
+  const generic = /^(image|photo|picture|diagram|figure|cover|img|screenshot)$/i.test(clean);
+  const text = clean && !generic ? clean : src.split('/').pop().replace(/\.[a-z0-9]+$/i, '')
+    .replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  // Image SEO guard above: never ship empty/generic alt; descriptive
+  // kebab-case filenames (sql-joins-diagram.webp) become the fallback alt.
+  return `<img src="${src}" alt="${text}" width="${w}" height="${h}" loading="lazy" decoding="async">`; };
 /** Safe Markdown subset: HTML is escaped first, then formatting applied.
  *  Supports headings (with ids), tables, lists, quotes, code, images, links.
  *  The first H1 is dropped because the article template renders the title. */

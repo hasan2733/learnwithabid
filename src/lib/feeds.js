@@ -2,15 +2,38 @@
 const site = require('../config/site.config');
 const { esc } = require('../atoms/html');
 const { abs } = require('./seo');
+/** Image SEO: descriptive filenames + alt text are emitted as Google
+ *  image-sitemap entries (cover + in-article figures) for every page. */
+const humanizeFile = src => String(src || '').split('/').pop().replace(/\.[a-z0-9]+$/i, '')
+  .replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()).trim();
+function postImages(p, lang = 'en') {
+  const seen = new Set(); const images = [];
+  const add = (src, alt) => {
+    if (!src) return;
+    const loc = abs(src);
+    if (seen.has(loc)) return;
+    seen.add(loc);
+    const caption = String(alt || '').trim() || humanizeFile(src);
+    images.push({ loc, title: caption, caption });
+  };
+  add(p.cover, p.coverAlt || p.title);
+  const body = lang === 'bn' && p.translation ? p.translation.body : p.body;
+  for (const m of String(body || '').matchAll(/!\[([^\]]*)\]\((https?:[^)\s]+|\/[^)\s]+)\)/g)) add(m[2], m[1]);
+  return images;
+}
+const imageTags = images => (images || []).map(i =>
+  `<image:image><image:loc>${esc(i.loc)}</image:loc><image:title>${esc(i.title)}</image:title><image:caption>${esc(i.caption)}</image:caption></image:image>`).join('');
 function sitemap(posts) {
   const alt = p => p.bnUrl ? [['en', abs(p.enUrl || p.url)], ['bn', abs(p.bnUrl)], ['x-default', abs(p.enUrl || p.url)]] : [];
-  const rows = [{ loc: `${site.url}/`, lastmod: posts[0]?.updated },
-    { loc: `${site.url}/blogs.html`, lastmod: posts[0]?.updated },
-    ...posts.map(p => ({ loc: p.canonical, lastmod: p.updated || p.date, alt: alt(p) })),
-    ...posts.filter(p => p.bnUrl).map(p => ({ loc: abs(p.bnUrl), lastmod: p.updated || p.date, alt: alt(p) }))];
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+  const covers = posts.map(p => postImages(p)[0]).filter(Boolean);
+  const rows = [{ loc: `${site.url}/`, lastmod: posts[0]?.updated, images: covers },
+    { loc: `${site.url}/blogs.html`, lastmod: posts[0]?.updated, images: covers },
+    ...posts.map(p => ({ loc: p.canonical, lastmod: p.updated || p.date, alt: alt(p), images: postImages(p) })),
+    ...posts.filter(p => p.bnUrl).map(p => ({ loc: abs(p.bnUrl), lastmod: p.updated || p.date, alt: alt(p), images: postImages(p, 'bn') }))];
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
     rows.map(r => `  <url><loc>${esc(r.loc)}</loc>${r.lastmod ? `<lastmod>${esc(r.lastmod)}</lastmod>` : ''}` +
-      (r.alt || []).map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${esc(href)}"/>`).join('') + '</url>').join('\n') + '\n</urlset>\n';
+      (r.alt || []).map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${esc(href)}"/>`).join('') +
+      imageTags(r.images) + '</url>').join('\n') + '\n</urlset>\n';
 }
 const robots = () => `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${site.url}/sitemap.xml\n`;
 function feed(posts) {
