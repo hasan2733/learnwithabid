@@ -9,7 +9,7 @@ const site = require('../config/site.config');
 const { loadPosts } = require('../lib/posts');
 const { homeSeo, blogIndexSeo, articleSeo, injectSeo } = require('../lib/seo');
 const { sitemap, robots, feed } = require('../lib/feeds');
-const { homeCard, blogCard } = require('../molecules/post-card');
+const { homeCard, blogIndexCard } = require('../molecules/post-card');
 const { adSlot, adsEnabled } = require('../molecules/ad-slot');
 const { articlePage } = require('../templates/article-template');
 const { footer } = require('../organisms/site-chrome');
@@ -73,7 +73,7 @@ function patchStaticPage(base, file, seoBlock, title, cardsHtml, adName) {
   }
   s = s.replace(/<script src="\/assets\/js\/(?:premium|simulations)\.js" defer><\/script>\n?/g, '');
   if (file === 'blogs.html') s = s.replace(/<\/body>/i, '<script src="/assets/js/premium.js" defer></script>\n</body>');
-  s = s.replace('family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800', 'family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800');
+  s = s.replace(/family=Hind\+Siliguri:wght@[0-9;]+&family=Noto\+Serif\+Bengali:wght@[0-9;]+&family=IBM\+Plex\+Mono:wght@[0-9;]+/, 'family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400');
   s = injectSeo(s, seoBlock, title);
   s = fixAbout(s);
   s = injectAd(s, adName);
@@ -104,7 +104,7 @@ function build(base) {
   const posts = attachTranslations(loadPosts(base), loadTranslations(base));
   { const fp = path.join(base, 'index.html'); fs.writeFileSync(fp, englishHero(fs.readFileSync(fp, 'utf8'), posts)); }
   patchStaticPage(base, 'index.html', homeSeo(), `${site.name} — Tech Blog by ${site.author.name}`, posts.map(homeCard).join('\n'), 'home');
-  patchStaticPage(base, 'blogs.html', blogIndexSeo(posts), `All Blogs — ${site.name}`, posts.map(blogCard).join('\n'), 'blogIndex');
+  patchStaticPage(base, 'blogs.html', blogIndexSeo(posts), `All Blogs — ${site.name}`, posts.map(blogIndexCard).join('\n'), 'blogIndex');
   const blogsFp = path.join(base, 'blogs.html');
   fs.writeFileSync(blogsFp, fs.readFileSync(blogsFp, 'utf8')
     .replace(/<b id="postCount">\d+<\/b> Posts?/, `<b id="postCount">${posts.length}</b> Posts`)

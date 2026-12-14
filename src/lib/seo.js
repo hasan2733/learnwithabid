@@ -1,6 +1,7 @@
 'use strict';
 const site = require('../config/site.config');
 const { esc } = require('../atoms/html');
+const { adsEnabled } = require('../molecules/ad-slot');
 const abs = u => /^https?:\/\//.test(u || '') ? u : `${site.url}${String(u || '').startsWith('/') ? '' : '/'}${u || ''}`;
 const jsonLd = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 const person = { '@type': 'Person', '@id': `${site.url}/#author`, name: site.author.name, url: site.author.url, sameAs: [site.author.url, site.author.github] };
@@ -37,8 +38,7 @@ ${alternates.map(a => `<link rel="alternate" hreflang="${esc(a.lang)}" href="${e
 ${img ? `<meta property="og:image" content="${esc(img)}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="${esc(imageAlt || title)}">\n` : ''}<meta property="og:locale:alternate" content="${lang === 'bn' ? site.locale : 'bn_BD'}">\n${published ? `<meta property="article:published_time" content="${esc(published)}">\n<meta property="article:modified_time" content="${esc(updated || published)}">\n<meta property="article:author" content="${esc(site.author.url)}">\n${section ? `<meta property="article:section" content="${esc(section)}">\n` : ''}${tags.map(t => `<meta property="article:tag" content="${esc(t)}">`).join('\n')}${tags.length ? '\n' : ''}` : ''}<meta name="twitter:card" content="${img ? 'summary_large_image' : 'summary'}">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
-${img ? `<meta name="twitter:image" content="${esc(img)}">\n<meta name="twitter:image:alt" content="${esc(imageAlt || title)}">\n` : ''}<link rel="stylesheet" href="/assets/css/ads.css">
-<link rel="stylesheet" href="/assets/css/site-polish.css?v=7">
+${img ? `<meta name="twitter:image" content="${esc(img)}">\n<meta name="twitter:image:alt" content="${esc(imageAlt || title)}">\n` : ''}${adsEnabled() ? '<link rel="stylesheet" href="/assets/css/ads.css">\n' : ''}<link rel="stylesheet" href="/assets/css/site-polish.css?v=7">
 ${jsonLd({ '@context': 'https://schema.org', '@graph': graph })}
 <!-- SEO:END -->`;
 }

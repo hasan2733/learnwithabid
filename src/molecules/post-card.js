@@ -1,12 +1,12 @@
 'use strict';
 const { esc, dateTime, tag } = require('../atoms/html');
 /** THE one BlogCard component — identical on home, blog index and related. */
-function blogCard(p, lang = 'en') {
+function blogCard(p, lang = 'en', index = 99) {
   const bn = lang === 'bn';
   const title = bn && p.titleBn ? p.titleBn : p.title;
   const excerpt = bn && p.excerptBn ? p.excerptBn : p.excerpt;
   return `<article class="blog-card post-card" data-blog-card data-title="${esc(title)}" data-category="${esc(p.category||p.badge)}" data-tags="${esc(p.tags.join(','))}" data-series="${esc(p.series||'')}" data-date="${esc(p.date)}" data-reading="${p.readingMinutes}">
-  ${p.cover ? `<a class="blog-card-media" href="${esc(p.url)}" tabindex="-1" aria-hidden="true"><img class="card-cover" src="${esc(p.cover)}" alt="${esc(p.coverAlt)}" width="1200" height="630" loading="lazy" decoding="async"></a>` : ''}
+  ${p.cover ? `<a class="blog-card-media" href="${esc(p.url)}" tabindex="-1" aria-hidden="true"><img class="card-cover" src="${esc(p.cover)}" alt="${esc(p.coverAlt)}" width="1200" height="630" ${index < 3 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async"></a>` : ''}
   <div class="blog-card-body post-cover">
     <div class="blog-card-meta post-meta"><span class="post-tag">${esc(p.badge)}</span>${dateTime(p.date)}</div>
     <div class="tag-row">${p.tags.slice(0, 3).map(tag).join('')}</div>
@@ -16,6 +16,6 @@ function blogCard(p, lang = 'en') {
   </div>
 </article>`;
 }
-const homeCard = p => blogCard(p);
-const blogIndexCard = p => blogCard(p);
-module.exports = { blogCard, homeCard, blogCard: blogIndexCard };
+const homeCard = (p, i) => blogCard(p, 'en', i);
+const blogIndexCard = (p, i) => blogCard(p, 'en', i);
+module.exports = { blogCard, homeCard, blogIndexCard };
