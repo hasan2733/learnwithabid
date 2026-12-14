@@ -120,3 +120,12 @@ article img{aspect-ratio:16/9;object-fit:contain;background:#fffdf7}
 .code-wrap{margin:1em 0}.code-wrap pre{margin:0}
 @media(max-width:1020px){.article-toc{min-height:0}}
 @media(max-width:640px){[data-sim]{min-height:540px}.topic-nav{min-height:58px}}
+
+/* Simulation containment: never paint under the TOC sidebar */
+.article-layout{grid-template-columns:minmax(0,1fr) 260px}
+.article-layout>*{min-width:0}
+[data-sim],.lwa-sim{width:100%;max-width:100%;box-sizing:border-box;overflow:hidden}
+.lwa-sim__stage{max-width:100%;overflow:hidden}
+.lwa-sim canvas{width:100%;max-width:100%;height:auto;box-sizing:border-box}
+.article-toc{z-index:2;background:var(--bg,#f7f4ec);min-width:0}
+@media(max-width:1020px){.article-toc{background:var(--paper,#fffdf7)}}
