@@ -1,7 +1,7 @@
 ---
 title: "Federated Learning — An Advanced Guide for Hospitals"
 date: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-15
 author: "Abid Hasan"
 badge: "Federated Learning"
 excerpt: "From FedAvg and FedOpt to gradient-leakage defense, differential privacy, Secure Aggregation, blockchain FL, homomorphic encryption, post-quantum cryptography, and model compression."
@@ -46,3 +46,9 @@ Sharing updates is not automatically private. **Gradient-leakage attacks** can r
 ## Reading the full guide
 
 The Bangla edition goes chapter by chapter through the mathematics, threat models, defenses and practical deployment trade-offs, with diagrams and worked examples. Switch with the **বাংলা** button above.
+
+## Keep reading
+
+- [Backpropagation Explained](/posts/backpropagation.html) — the learning rule every federated client runs locally.
+- [Gradient Descent: Batch vs SGD vs Mini-Batch](/posts/gradient-descent-batch-sgd-mini-batch.html) — the optimizer underneath federated averaging.
+- [Logistic Regression Explained](/posts/logistic-regression.html) — a simple, interpretable model hospitals actually use.

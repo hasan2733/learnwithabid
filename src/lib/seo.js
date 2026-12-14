@@ -3,17 +3,21 @@ const site = require('../config/site.config');
 const { esc } = require('../atoms/html');
 const abs = u => /^https?:\/\//.test(u || '') ? u : `${site.url}${String(u || '').startsWith('/') ? '' : '/'}${u || ''}`;
 const jsonLd = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
-const person = { '@type': 'Person', name: site.author.name, url: site.author.url, sameAs: [site.author.github] };
-const website = { '@type': 'WebSite', name: site.name, url: `${site.url}/`, description: site.description, inLanguage: ['en', 'bn'], author: person, publisher: person };
+const person = { '@type': 'Person', '@id': `${site.url}/#author`, name: site.author.name, url: site.author.url, sameAs: [site.author.url, site.author.github] };
+const website = { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: `${site.url}/`, description: site.description, inLanguage: ['en', 'bn'], author: { '@id': person['@id'] }, publisher: { '@id': person['@id'] },
+  potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${site.url}/blogs.html?q={search_term_string}` }, 'query-input': 'required name=search_term_string' } };
+/** Social crawlers ignore SVG og:images, so SVG covers map to a PNG card. */
+const ogImageFor = p => !p.cover ? site.ogImage : (/\.svg$/i.test(p.cover) ? `/assets/images/og/${p.slug}.png` : p.cover);
+const clip = (t, n = 160) => { t = String(t || '').trim(); if (t.length <= n) return t; const cut = t.slice(0, n - 1); return `${cut.slice(0, cut.lastIndexOf(' '))}…`; };
 const crumbs = items => ({ '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: abs(it.url) })) });
 /** Full SEO head block shared by home, blog index, articles and legacy page. */
-function seoHead({ title, description, canonical, type = 'website', image = '', imageAlt = '', keywords = [], published = '', updated = '', lang = 'en', graph = [], alternates = [] }) {
-  const desc = String(description || site.description).slice(0, 300);
+function seoHead({ title, description, canonical, type = 'website', image = site.ogImage, imageAlt = '', keywords = [], published = '', updated = '', lang = 'en', graph = [], alternates = [], section = '', tags = [] }) {
+  const desc = clip(description || site.description);
   const img = image ? abs(image) : '';
   return `<!-- SEO:START -->
 <meta name="description" content="${esc(desc)}">
 <meta name="author" content="${esc(site.author.name)}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 ${keywords.length ? `<meta name="keywords" content="${esc(keywords.join(', '))}">\n` : ''}<link rel="canonical" href="${esc(canonical)}">
 ${alternates.map(a => `<link rel="alternate" hreflang="${esc(a.lang)}" href="${esc(abs(a.url))}">`).join('\n')}${alternates.length ? '\n' : ''}
 <link rel="alternate" type="application/rss+xml" title="${esc(site.name)} RSS" href="${site.url}/feed.xml">
@@ -30,7 +34,7 @@ ${alternates.map(a => `<link rel="alternate" hreflang="${esc(a.lang)}" href="${e
 <meta property="og:type" content="${esc(type)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:locale" content="${lang === 'bn' ? 'bn_BD' : site.locale}">
-${img ? `<meta property="og:image" content="${esc(img)}">\n<meta property="og:image:alt" content="${esc(imageAlt || title)}">\n` : ''}${published ? `<meta property="article:published_time" content="${esc(published)}">\n<meta property="article:modified_time" content="${esc(updated || published)}">\n<meta property="article:author" content="${esc(site.author.url)}">\n` : ''}<meta name="twitter:card" content="${img ? 'summary_large_image' : 'summary'}">
+${img ? `<meta property="og:image" content="${esc(img)}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="${esc(imageAlt || title)}">\n` : ''}<meta property="og:locale:alternate" content="${lang === 'bn' ? site.locale : 'bn_BD'}">\n${published ? `<meta property="article:published_time" content="${esc(published)}">\n<meta property="article:modified_time" content="${esc(updated || published)}">\n<meta property="article:author" content="${esc(site.author.url)}">\n${section ? `<meta property="article:section" content="${esc(section)}">\n` : ''}${tags.map(t => `<meta property="article:tag" content="${esc(t)}">`).join('\n')}${tags.length ? '\n' : ''}` : ''}<meta name="twitter:card" content="${img ? 'summary_large_image' : 'summary'}">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 ${img ? `<meta name="twitter:image" content="${esc(img)}">\n<meta name="twitter:image:alt" content="${esc(imageAlt || title)}">\n` : ''}<link rel="stylesheet" href="/assets/css/ads.css">
@@ -41,7 +45,7 @@ ${jsonLd({ '@context': 'https://schema.org', '@graph': graph })}
 function homeSeo() {
   return seoHead({ title: `${site.name} — Tech Blog by ${site.author.name}`, description: site.description, canonical: `${site.url}/`,
     keywords: ['federated learning', 'AI security', 'privacy', 'blockchain', 'cryptography', 'web development'],
-    graph: [website, person, { '@type': 'Blog', name: site.name, url: `${site.url}/blogs.html`, author: person }] });
+    graph: [website, person, { '@type': 'Blog', '@id': `${site.url}/blogs.html#blog`, name: site.name, url: `${site.url}/blogs.html`, author: { '@id': person['@id'] }, publisher: { '@id': person['@id'] } }] });
 }
 function blogIndexSeo(posts) {
   return seoHead({ title: `All Blogs — ${site.name}`, description: `Every article on ${site.name}: ${posts.map(p => p.badge).filter((v, i, a) => a.indexOf(v) === i).join(', ')}.`,
@@ -50,13 +54,18 @@ function blogIndexSeo(posts) {
       { '@type': 'ItemList', itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(p.url), name: p.title })) }] });
 }
 function articleSeo(p, alternates = []) {
-  const article = { '@type': 'BlogPosting', headline: p.title, description: p.seoDescription, url: p.canonical,
+  const og = ogImageFor(p);
+  const words = String(p.body || '').split(/\s+/).filter(Boolean).length;
+  const article = { '@type': 'BlogPosting', '@id': `${p.canonical}#article`, headline: p.title, description: p.seoDescription, url: p.canonical,
     datePublished: p.date, dateModified: p.updated || p.date, inLanguage: p.language, keywords: p.tags.join(', '),
-    articleSection: p.badge, author: person, publisher: person, mainEntityOfPage: p.canonical,
-    ...(p.cover ? { image: abs(p.cover) } : {}) };
+    articleSection: p.category || p.badge, author: { '@id': person['@id'] }, publisher: { '@id': person['@id'] },
+    isPartOf: { '@id': website['@id'] }, mainEntityOfPage: { '@type': 'WebPage', '@id': p.canonical },
+    ...(words ? { wordCount: words, timeRequired: `PT${p.readingMinutes || Math.max(1, Math.round(words / 200))}M` } : {}),
+    image: { '@type': 'ImageObject', url: abs(og), width: 1200, height: 630, caption: p.coverAlt || p.title } };
   return seoHead({ title: p.seoTitle, description: p.seoDescription, canonical: p.canonical, type: 'article',
-    image: p.cover, imageAlt: p.coverAlt, keywords: p.tags, published: p.date, updated: p.updated, lang: p.language,
-    alternates, graph: [website, article, crumbs([{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs.html' }, { name: p.title, url: p.url }])] });
+    image: og, imageAlt: p.coverAlt, keywords: p.tags, published: p.date, updated: p.updated, lang: p.language,
+    section: p.category || p.badge, tags: p.tags,
+    alternates, graph: [website, person, article, crumbs([{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs.html' }, { name: p.title, url: p.url }])] });
 }
 /** Replace/insert the SEO block in an existing static page, de-duplicating tags. */
 function injectSeo(html, block, title) {

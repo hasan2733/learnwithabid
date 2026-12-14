@@ -30,8 +30,8 @@ function articlePage(p, posts, lang = 'en') {
 <title>${esc(view.seoTitle)}</title>
 ${articleSeo(view, alternates)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/article.css">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+${view.cover ? `<link rel="preload" as="image" href="${esc(view.cover)}" fetchpriority="high">\n` : ''}<link rel="stylesheet" href="/assets/css/article.css">
 <link rel="stylesheet" href="/assets/css/premium.css?v=3">
 </head>
 <body data-page-lang="${esc(view.language)}">
@@ -51,7 +51,7 @@ ${footer()}
 <script src="/assets/js/translations.js" defer></script>
 <script src="/assets/js/i18n.js" defer></script>
 <script src="/assets/js/premium.js" defer></script>
-<script src="/assets/js/simulations.js?v=2" defer></script>
+${/\{\{sim:/.test(view.body) ? '<script src="/assets/js/simulations.js?v=2" defer></script>\n' : ''}
 ${adsEnabled() ? '<script src="/assets/js/ads.js" defer></script>' : ''}
 </body>
 </html>

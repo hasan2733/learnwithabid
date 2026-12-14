@@ -3,12 +3,14 @@ const site = require('../config/site.config');
 const { esc } = require('../atoms/html');
 const { abs } = require('./seo');
 function sitemap(posts) {
-  const rows = [{ loc: `${site.url}/`, lastmod: posts[0]?.updated, priority: '1.0' },
-    { loc: `${site.url}/blogs.html`, lastmod: posts[0]?.updated, priority: '0.9' },
-    ...posts.map(p => ({ loc: p.canonical, lastmod: p.updated || p.date, priority: '0.8' })),
-    ...posts.filter(p => p.bnUrl).map(p => ({ loc: abs(p.bnUrl), lastmod: p.updated || p.date, priority: '0.7' }))];
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    rows.map(r => `  <url><loc>${esc(r.loc)}</loc>${r.lastmod ? `<lastmod>${esc(r.lastmod)}</lastmod>` : ''}<priority>${r.priority}</priority></url>`).join('\n') + '\n</urlset>\n';
+  const alt = p => p.bnUrl ? [['en', abs(p.enUrl || p.url)], ['bn', abs(p.bnUrl)], ['x-default', abs(p.enUrl || p.url)]] : [];
+  const rows = [{ loc: `${site.url}/`, lastmod: posts[0]?.updated },
+    { loc: `${site.url}/blogs.html`, lastmod: posts[0]?.updated },
+    ...posts.map(p => ({ loc: p.canonical, lastmod: p.updated || p.date, alt: alt(p) })),
+    ...posts.filter(p => p.bnUrl).map(p => ({ loc: abs(p.bnUrl), lastmod: p.updated || p.date, alt: alt(p) }))];
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+    rows.map(r => `  <url><loc>${esc(r.loc)}</loc>${r.lastmod ? `<lastmod>${esc(r.lastmod)}</lastmod>` : ''}` +
+      (r.alt || []).map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${esc(href)}"/>`).join('') + '</url>').join('\n') + '\n</urlset>\n';
 }
 const robots = () => `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${site.url}/sitemap.xml\n`;
 function feed(posts) {

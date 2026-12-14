@@ -7,7 +7,7 @@
 <!-- SEO:START -->
 <meta name="description" content="Logistic regression explained simply: sigmoid, odds, log loss, threshold choice, a hand-worked example and runnable Python code.">
 <meta name="author" content="Abid Hasan">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="keywords" content="Logistic Regression, Classification, Machine Learning, Sigmoid, Python">
 <link rel="canonical" href="https://learnwithabid.tech/posts/logistic-regression.html">
 <link rel="alternate" hreflang="en" href="https://learnwithabid.tech/posts/logistic-regression.html">
@@ -29,23 +29,33 @@
 <meta property="og:url" content="https://learnwithabid.tech/posts/logistic-regression.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://learnwithabid.tech/assets/images/logistic-regression-cover.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Illustration of an S-shaped sigmoid curve separating two classes of points">
+<meta property="og:locale:alternate" content="bn_BD">
 <meta property="article:published_time" content="2026-12-15">
 <meta property="article:modified_time" content="2026-12-15">
 <meta property="article:author" content="https://abidhasan27.me">
+<meta property="article:section" content="Machine Learning">
+<meta property="article:tag" content="Logistic Regression">
+<meta property="article:tag" content="Classification">
+<meta property="article:tag" content="Machine Learning">
+<meta property="article:tag" content="Sigmoid">
+<meta property="article:tag" content="Python">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Logistic Regression Explained with Examples — LearnWithAbid">
 <meta name="twitter:description" content="Logistic regression explained simply: sigmoid, odds, log loss, threshold choice, a hand-worked example and runnable Python code.">
 <meta name="twitter:image" content="https://learnwithabid.tech/assets/images/logistic-regression-cover.webp">
 <meta name="twitter:image:alt" content="Illustration of an S-shaped sigmoid curve separating two classes of points">
 <link rel="stylesheet" href="/assets/css/ads.css">
-<link rel="stylesheet" href="/assets/css/site-polish.css?v=5">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Tech blog by Abid Hasan on federated learning, AI security, privacy, blockchain, cryptography and web development — explained with code, diagrams and experiments.","inLanguage":["en","bn"],"author":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]},"publisher":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]}},{"@type":"BlogPosting","headline":"Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries","description":"Logistic regression explained simply: sigmoid, odds, log loss, threshold choice, a hand-worked example and runnable Python code.","url":"https://learnwithabid.tech/posts/logistic-regression.html","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"en","keywords":"Logistic Regression, Classification, Machine Learning, Sigmoid, Python","articleSection":"Machine Learning","author":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]},"publisher":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]},"mainEntityOfPage":"https://learnwithabid.tech/posts/logistic-regression.html","image":"https://learnwithabid.tech/assets/images/logistic-regression-cover.webp"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries","item":"https://learnwithabid.tech/posts/logistic-regression.html"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/site-polish.css?v=7">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://learnwithabid.tech/#website","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://learnwithabid.tech/blogs.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://learnwithabid.tech/#author","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://abidhasan27.me","https://github.com/hasan2733"]},{"@type":"BlogPosting","@id":"https://learnwithabid.tech/posts/logistic-regression.html#article","headline":"Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries","description":"Logistic regression explained simply: sigmoid, odds, log loss, threshold choice, a hand-worked example and runnable Python code.","url":"https://learnwithabid.tech/posts/logistic-regression.html","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"en","keywords":"Logistic Regression, Classification, Machine Learning, Sigmoid, Python","articleSection":"Machine Learning","author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"isPartOf":{"@id":"https://learnwithabid.tech/#website"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://learnwithabid.tech/posts/logistic-regression.html"},"wordCount":1708,"timeRequired":"PT9M","image":{"@type":"ImageObject","url":"https://learnwithabid.tech/assets/images/logistic-regression-cover.webp","width":1200,"height":630,"caption":"Illustration of an S-shaped sigmoid curve separating two classes of points"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries","item":"https://learnwithabid.tech/posts/logistic-regression.html"}]}]}</script>
 <!-- SEO:END -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/images/logistic-regression-cover.webp" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=2">
+<link rel="stylesheet" href="/assets/css/premium.css?v=3">
 </head>
 <body data-page-lang="en">
 <header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
@@ -179,7 +189,8 @@ print(&quot;class probabilities:&quot;, model.predict_proba([[0.85, 0.75]]))</co
 <script src="/assets/js/translations.js" defer></script>
 <script src="/assets/js/i18n.js" defer></script>
 <script src="/assets/js/premium.js" defer></script>
-<script src="/assets/js/simulations.js" defer></script>
+<script src="/assets/js/simulations.js?v=2" defer></script>
+
 
 </body>
 </html>

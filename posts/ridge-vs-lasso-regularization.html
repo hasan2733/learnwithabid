@@ -7,7 +7,7 @@
 <!-- SEO:START -->
 <meta name="description" content="Ridge (L2) vs Lasso (L1) regularization: how each penalty works, why scaling matters, how alpha controls strength, and runnable scikit-learn code.">
 <meta name="author" content="Abid Hasan">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="keywords" content="Ridge, Lasso, Regularization, Regression, scikit-learn, Overfitting">
 <link rel="canonical" href="https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html">
 <link rel="alternate" hreflang="en" href="https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html">
@@ -28,24 +28,35 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://learnwithabid.tech/assets/covers/ridge-vs-lasso-regularization.svg">
+<meta property="og:image" content="https://learnwithabid.tech/assets/images/og/ridge-vs-lasso-regularization.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ridge versus Lasso cover illustration comparing coefficient shrinkage paths">
+<meta property="og:locale:alternate" content="bn_BD">
 <meta property="article:published_time" content="2026-12-08">
 <meta property="article:modified_time" content="2026-12-11">
 <meta property="article:author" content="https://abidhasan27.me">
+<meta property="article:section" content="Machine Learning">
+<meta property="article:tag" content="Ridge">
+<meta property="article:tag" content="Lasso">
+<meta property="article:tag" content="Regularization">
+<meta property="article:tag" content="Regression">
+<meta property="article:tag" content="scikit-learn">
+<meta property="article:tag" content="Overfitting">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ridge vs Lasso Regression Explained — LearnWithAbid">
 <meta name="twitter:description" content="Ridge (L2) vs Lasso (L1) regularization: how each penalty works, why scaling matters, how alpha controls strength, and runnable scikit-learn code.">
-<meta name="twitter:image" content="https://learnwithabid.tech/assets/covers/ridge-vs-lasso-regularization.svg">
+<meta name="twitter:image" content="https://learnwithabid.tech/assets/images/og/ridge-vs-lasso-regularization.png">
 <meta name="twitter:image:alt" content="Ridge versus Lasso cover illustration comparing coefficient shrinkage paths">
 <link rel="stylesheet" href="/assets/css/ads.css">
-<link rel="stylesheet" href="/assets/css/site-polish.css?v=5">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Tech blog by Abid Hasan on federated learning, AI security, privacy, blockchain, cryptography and web development — explained with code, diagrams and experiments.","inLanguage":["en","bn"],"author":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]},"publisher":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]}},{"@type":"BlogPosting","headline":"Ridge vs Lasso: Regularization That Stops Overfitting","description":"Ridge (L2) vs Lasso (L1) regularization: how each penalty works, why scaling matters, how alpha controls strength, and runnable scikit-learn code.","url":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html","datePublished":"2026-12-08","dateModified":"2026-12-11","inLanguage":"en","keywords":"Ridge, Lasso, Regularization, Regression, scikit-learn, Overfitting","articleSection":"Machine Learning","author":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]},"publisher":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]},"mainEntityOfPage":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html","image":"https://learnwithabid.tech/assets/covers/ridge-vs-lasso-regularization.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"Ridge vs Lasso: Regularization That Stops Overfitting","item":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/site-polish.css?v=7">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://learnwithabid.tech/#website","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://learnwithabid.tech/blogs.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://learnwithabid.tech/#author","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://abidhasan27.me","https://github.com/hasan2733"]},{"@type":"BlogPosting","@id":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html#article","headline":"Ridge vs Lasso: Regularization That Stops Overfitting","description":"Ridge (L2) vs Lasso (L1) regularization: how each penalty works, why scaling matters, how alpha controls strength, and runnable scikit-learn code.","url":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html","datePublished":"2026-12-08","dateModified":"2026-12-11","inLanguage":"en","keywords":"Ridge, Lasso, Regularization, Regression, scikit-learn, Overfitting","articleSection":"Machine Learning","author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"isPartOf":{"@id":"https://learnwithabid.tech/#website"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html"},"wordCount":535,"timeRequired":"PT3M","image":{"@type":"ImageObject","url":"https://learnwithabid.tech/assets/images/og/ridge-vs-lasso-regularization.png","width":1200,"height":630,"caption":"Ridge versus Lasso cover illustration comparing coefficient shrinkage paths"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"Ridge vs Lasso: Regularization That Stops Overfitting","item":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html"}]}]}</script>
 <!-- SEO:END -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/covers/ridge-vs-lasso-regularization.svg" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=2">
+<link rel="stylesheet" href="/assets/css/premium.css?v=3">
 </head>
 <body data-page-lang="en">
 <header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
@@ -158,7 +169,7 @@ for name, model in models.items():
 <script src="/assets/js/translations.js" defer></script>
 <script src="/assets/js/i18n.js" defer></script>
 <script src="/assets/js/premium.js" defer></script>
-<script src="/assets/js/simulations.js" defer></script>
+
 
 </body>
 </html>

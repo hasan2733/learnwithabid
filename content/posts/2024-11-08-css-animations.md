@@ -1,7 +1,7 @@
 ---
 title: "CSS Animations: Making Web Pages Alive"
 date: 2024-11-08
-updated: 2024-11-08
+updated: 2026-12-15
 author: "Abid Hasan"
 badge: "CSS"
 excerpt: "Explore how to create stunning CSS animations without JavaScript. Perfect for adding visual appeal to your portfolio."
@@ -163,3 +163,8 @@ Create complex animations by orchestrating multiple elements:
 CSS animations are a powerful tool for enhancing user experience and adding personality to your websites. With modern CSS, you can create sophisticated animations entirely in stylesheets without JavaScript. Remember to prioritize performance, respect user preferences for reduced motion, and use animations purposefully to guide attention and provide feedback.
 
 *Building intelligent systems with a focus on Deep Learning and clean software engineering.*
+
+## Keep reading
+
+- [Getting Started with GitHub Pages](/posts/github-pages.html) — publish the page you just animated, free, with a custom domain.
+- [All LearnWithAbid articles](/blogs.html) — machine learning, databases and web development, explained with code and simulations.

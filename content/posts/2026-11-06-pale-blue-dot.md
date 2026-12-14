@@ -58,3 +58,9 @@ We are like passengers on a bus who do not know where the journey started or whe
 Every answer we find seems to open deeper questions. That is not failure; that is how knowledge grows. The Pale Blue Dot is a reminder to hold two ideas at once: we are tiny, and we are curious. A species that can build a spacecraft, send it 6 billion kilometres away, turn it around, and recognise itself in a single pixel is not insignificant. It is just getting started.
 
 So look again at that dot. That is here. That is home. That is us — and there is still so much left to understand.
+
+## Keep reading
+
+- [Vision Transformer (ViT) Explained](/posts/vision-transformer-explained.html) — how modern AI learned to see images in patches.
+- [Latent Diffusion Explained](/posts/latent-diffusion-explained.html) — how AI generates images from noise.
+- [All LearnWithAbid articles](/blogs.html)

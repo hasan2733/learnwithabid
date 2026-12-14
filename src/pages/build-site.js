@@ -73,6 +73,7 @@ function patchStaticPage(base, file, seoBlock, title, cardsHtml, adName) {
   }
   s = s.replace(/<script src="\/assets\/js\/(?:premium|simulations)\.js" defer><\/script>\n?/g, '');
   if (file === 'blogs.html') s = s.replace(/<\/body>/i, '<script src="/assets/js/premium.js" defer></script>\n</body>');
+  s = s.replace('family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800', 'family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800');
   s = injectSeo(s, seoBlock, title);
   s = fixAbout(s);
   s = injectAd(s, adName);

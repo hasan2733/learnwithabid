@@ -12,9 +12,10 @@
 module.exports = {
   name: 'LearnWithAbid',
   url: 'https://learnwithabid.tech',
-  description: 'Tech blog by Abid Hasan on federated learning, AI security, privacy, blockchain, cryptography and web development — explained with code, diagrams and experiments.',
+  description: 'Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.',
   language: 'en',
   locale: 'en_US',
+  ogImage: '/assets/images/og-default.png',
   author: {
     name: 'Abid Hasan',
     url: 'https://abidhasan27.me',
