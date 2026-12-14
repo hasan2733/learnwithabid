@@ -38,11 +38,10 @@ K-means দুটি moon-কেই মাঝখান দিয়ে কেট
 *Figure: eps বৃত্তের ভিতরে core point-এর অন্তত min_samples প্রতিবেশী থাকে এবং সে cluster বাড়াতে পারে; border point যোগ দেয় কিন্তু বাড়াতে পারে না; খুব কম প্রতিবেশী থাকলে point-টি noise। LearnWithAbid-এর মূল ডায়াগ্রাম।*
 
 
-{{sim:dbscan-kmeans}}
+
 
 নিজে চেষ্টা করো: **eps** ছোট থেকে বড় করো। খুব ছোট হলে moon দুটো টুকরো আর noise হয়ে যায়; মাঝামাঝি DBSCAN দুটো moon-ই ফিরে পায়; খুব বড় হলে সব এক cluster-এ মিশে যায় — আর K-Means প্রতিটি k-তেই দুটো moon কেটে ফেলে।
 
-![মূল ডায়াগ্রাম: DBSCAN-এর eps প্রতিবেশ — ব্যাসার্ধের ভিতরে যথেষ্ট প্রতিবেশীসহ core point, border point, এবং দূরে ধূসর noise point](/assets/figures/dbscan-eps-neighbourhood.svg)
 
 *Figure: eps বৃত্তের ভিতরে core point-এর অন্তত min_samples প্রতিবেশী থাকে এবং সে cluster বাড়াতে পারে; border point যোগ দেয় কিন্তু বাড়াতে পারে না; খুব কম প্রতিবেশী থাকলে point-টি noise। LearnWithAbid-এর মূল ডায়াগ্রাম।*
 
