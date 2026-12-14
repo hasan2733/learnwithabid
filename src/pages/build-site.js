@@ -59,14 +59,14 @@ function englishHero(html, posts) {
     .replace(/<p class="card-desc"[^>]*>[\s\S]*?<\/p>/, `<p class="card-desc" data-bn="${f.excerptBn || f.excerpt}">${f.excerpt}</p>`)
     .replace(/href="blogs\/Federated%20Learning%20Book\.html"/g, `href="${f.url.replace(/^\//, '')}"`);
 }
-const blogTools = `<nav class="topic-nav" data-topic-bar aria-label="Topics"></nav><div class="blog-tools"><div class="blog-search"><input data-blog-search type="search" placeholder="Search articles…" aria-label="Search articles"></div><span class="blog-count" data-blog-count></span><select data-blog-sort aria-label="Sort articles"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="title">Title</option><option value="shortest">Shortest read</option></select></div><p class="blog-empty" data-blog-empty hidden>No articles match. Try another topic or search.</p>`;
+const blogTools = `<nav class="topic-nav" data-topic-bar aria-label="Browse by topic"></nav><div class="blog-tools"><div class="blog-search"><input data-blog-search type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Search articles…" aria-label="Search articles"></div><span class="blog-count" data-blog-count role="status" aria-live="polite"></span><select data-blog-sort aria-label="Sort articles"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="title">Title</option><option value="shortest">Shortest read</option></select></div><p class="blog-empty" data-blog-empty hidden>No articles match. Try another topic or search.</p>`;
 function patchStaticPage(base, file, seoBlock, title, cardsHtml, adName) {
   const fp = path.join(base, file);
   let s = fs.readFileSync(fp, 'utf8');
   s = injectBetween(s, 'POSTS', cardsHtml);
   if (file === 'blogs.html') {
     s = s.replace(/<div class="lwa-blog-tools">[\s\S]*?<\/select><\/div>\s*/g, '');
-    s = s.replace(/<nav data-topic-bar[\s\S]*?<p class="(?:lwa-)?blog-empty"[^>]*>[\s\S]*?<\/p>\n?/, '');
+    s = s.replace(/<nav[^>]*data-topic-bar[\s\S]*?<p class="(?:lwa-)?blog-empty"[^>]*>[\s\S]*?<\/p>\n?/, '');
     s = s.replace(/<link rel="stylesheet" href="\/assets\/css\/premium\.css[^"]*">\n?/g, '');
     s = s.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/css/premium.css?v=5">\n</head>');
     s = s.replace(/(<div class="blog-grid">)/, `${blogTools}\n      $1`);
@@ -80,6 +80,8 @@ function patchStaticPage(base, file, seoBlock, title, cardsHtml, adName) {
   s = s.replace(/<footer[\s\S]*?<\/footer>/i, footer());
   s = injectI18n(s);
   s = ensureAdsScript(s);
+  if (!/class="skip-link"/.test(s)) s = s.replace(/<body[^>]*>/i, m => `${m}\n  <a class="skip-link" href="#home">Skip to content</a>`);
+  s = s.replace('<main class="hero" id="home">', '<main class="hero" id="home" tabindex="-1">');
   fs.writeFileSync(fp, s);
 }
 function patchLegacy(base, post) {
@@ -98,6 +100,8 @@ function patchLegacy(base, post) {
   s = injectI18n(s, post.enUrl);
   if (!/class="lang-toggle"/.test(s)) s = s.replace(/<body[^>]*>/i, m => `${m}<p style="text-align:right;padding:12px 20px;margin:0"><button type="button" class="lang-toggle" data-alt-url="${post.enUrl}" aria-pressed="true">English</button></p>`);
   s = ensureAdsScript(s);
+  if (!/class="skip-link"/.test(s)) s = s.replace(/<body[^>]*>/i, m => `${m}<a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>`);
+  if (!/id="main-content"/.test(s)) s = s.replace(/<main\b/i, '<main id="main-content" tabindex="-1"');
   fs.writeFileSync(fp, s);
 }
 function build(base) {

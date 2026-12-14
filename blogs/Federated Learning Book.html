@@ -252,11 +252,11 @@
 <meta name="twitter:description" content="FedAvg থেকে FedOpt, গ্র্যাডিয়েন্ট-লিকেজ প্রতিরোধ, ডিফারেনশিয়াল প্রাইভেসি, Secure Aggregation, ব্লকচেইন FL, হোমোমরফিক এনক্রিপশন, পোস্ট-কোয়ান্টাম…">
 <meta name="twitter:image" content="https://learnwithabid.tech/assets/images/og/federated-learning-guide.png">
 <meta name="twitter:image:alt" content="Federated Learning cover illustration showing hospitals connected to a shared model">
-<link rel="stylesheet" href="/assets/css/site-polish.css?v=7">
+<link rel="stylesheet" href="/assets/css/site-polish.css?v=8">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://learnwithabid.tech/#website","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://learnwithabid.tech/blogs.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://learnwithabid.tech/#author","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://abidhasan27.me","https://github.com/hasan2733"]},{"@type":"BlogPosting","@id":"https://learnwithabid.tech/blogs/Federated%20Learning%20Book.html#article","headline":"ফেডারেটেড লার্নিং — হাসপাতালের জন্য উন্নত নির্দেশিকা","description":"FedAvg থেকে FedOpt, গ্র্যাডিয়েন্ট-লিকেজ প্রতিরোধ, ডিফারেনশিয়াল প্রাইভেসি, Secure Aggregation, ব্লকচেইন FL, হোমোমরফিক এনক্রিপশন, পোস্ট-কোয়ান্টাম ক্রিপ্টোগ্রাফি ও মডেল কমপ্রেশন পর্যন্ত।","url":"https://learnwithabid.tech/blogs/Federated%20Learning%20Book.html","datePublished":"2026-11-17","dateModified":"2026-12-15","inLanguage":"bn","keywords":"Federated Learning, Privacy, Hospitals, Differential Privacy, Blockchain, Cryptography","articleSection":"Machine Learning","author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"isPartOf":{"@id":"https://learnwithabid.tech/#website"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://learnwithabid.tech/blogs/Federated%20Learning%20Book.html"},"wordCount":351,"timeRequired":"PT2M","image":{"@type":"ImageObject","url":"https://learnwithabid.tech/assets/images/og/federated-learning-guide.png","width":1200,"height":630,"caption":"Federated Learning cover illustration showing hospitals connected to a shared model"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"ফেডারেটেড লার্নিং — হাসপাতালের জন্য উন্নত নির্দেশিকা","item":"https://learnwithabid.tech/blogs/Federated%20Learning%20Book.html"}]}]}</script>
 <!-- SEO:END -->
 </head>
-  <body><header class="header"><div class="nav"><a class="brand" href="/"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="38" height="38"><span>LearnWithAbid</span></a><nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/#about">About</a><button type="button" class="lang-toggle" data-alt-url="/posts/federated-learning-guide.html" aria-pressed="false" style="font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--line,#ddd5c3);background:transparent;color:inherit;border-radius:999px;padding:6px 14px">বাংলা</button></nav></div></header>
+  <body><a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a><header class="header"><div class="nav"><a class="brand" href="/"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="38" height="38"><span>LearnWithAbid</span></a><nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/#about">About</a><button type="button" class="lang-toggle" data-alt-url="/posts/federated-learning-guide.html" aria-pressed="false" style="font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--line,#ddd5c3);background:transparent;color:inherit;border-radius:999px;padding:6px 14px">বাংলা</button></nav></div></header>
   <header class="top-bar">
     <div class="top-bar-inner">
       <a href="../index.html" class="top-brand"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="42" height="42">LearnWithAbid</a>
@@ -288,7 +288,7 @@
         <p class="toc-note">পড়ার ধরন: প্রতিটি অধ্যায়ে আছে মূল ধারণা, গাণিতিক সূত্র, বাস্তব পেপারের ফলাফল, সংখ্যার উদাহরণ আর ভিজ্যুয়ালাইজেশন। যেখানে সংখ্যাটি কোনো নির্দিষ্ট পেপারের, সেখানে <b>(পেপার)</b> লেখা আছে; যেখানে সাধারণ অনুশীলনের নিয়ম, সেখানে <b>(সাধারণ অনুশীলন)</b> লেখা আছে।</p>
       </aside>
 
-      <main>
+      <main id="main-content" tabindex="-1">
         <details class="mobile-toc">
           <summary>সূচিপত্র <span aria-hidden="true">▾</span></summary>
           <nav>
@@ -1378,10 +1378,10 @@
     <a class="footer-brand" href="/"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="38" height="38"><span>LearnWithAbid</span></a>
     <p>Tech blog for developers — federated learning, AI security, privacy, blockchain, cryptography and machine learning, explained with code and experiments.</p>
   </div>
-  <nav class="footer-col" aria-label="Explore"><h4>Explore</h4><ul>
+  <nav class="footer-col" aria-label="Explore"><h2>Explore</h2><ul>
     <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li>
     <li><a href="/#about">About</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
-  <nav class="footer-col" aria-label="Elsewhere"><h4>Elsewhere</h4><ul>
+  <nav class="footer-col" aria-label="Elsewhere"><h2>Elsewhere</h2><ul>
     <li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
     <li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li>
     <li><a href="https://hasan2733.github.io/artificial-intelligence" target="_blank" rel="noopener noreferrer">AI Learning Path</a></li></ul></nav>

@@ -21,7 +21,7 @@ function articlePage(p, posts, lang = 'en') {
   const altUrl = bn ? (p.enUrl || p.url) : p.bnUrl;
   const body = insertInContentAd(markdown(view.body));
   const tocItems = [...String(view.body).matchAll(/^(#{2,3})\s+(.+)$/gm)].map(m => ({ depth: m[1].length, text: m[2].replace(/\*\*/g, '').trim() }));
-  const tocHtml = tocItems.length > 1 ? `<p class="toc-title">On this page</p><ol>${tocItems.map(h => `<li><a href="#${slugify(h.text)}" data-depth="${h.depth}" data-toc-link="${slugify(h.text)}">${esc(h.text)}</a></li>`).join('')}</ol>` : '';
+  const tocHtml = tocItems.length > 1 ? `<p class="toc-title">${bn ? 'এই পেজে' : 'On this page'}</p><ol>${tocItems.map(h => `<li><a href="#${slugify(h.text)}" data-depth="${h.depth}" data-toc-link="${slugify(h.text)}">${esc(h.text)}</a></li>`).join('')}</ol>` : '';
   return `<!DOCTYPE html>
 <html lang="${esc(view.language)}">
 <head>
@@ -35,14 +35,15 @@ ${view.cover ? `<link rel="preload" as="image" href="${esc(view.cover)}" fetchpr
 <link rel="stylesheet" href="/assets/css/premium.css?v=5">
 </head>
 <body data-page-lang="${esc(view.language)}">
+<a class="skip-link" href="#main-content">${bn ? 'মূল কনটেন্টে যান' : 'Skip to content'}</a>
 ${header(altUrl)}
-<main class="article-main">
+<main class="article-main" id="main-content" tabindex="-1">
 ${breadcrumbs(view)}
 ${articleHero(view)}
 ${adSlot('articleTop')}
 <div class="article-layout"><article>
 ${body}
-</article><nav class="article-toc" data-toc aria-label="Table of contents">${tocHtml}</nav></div>
+</article><nav class="article-toc" data-toc aria-label="${bn ? 'সূচিপত্র' : 'Table of contents'}">${tocHtml}</nav></div>
 ${tagList(view)}
 ${adSlot('articleBottom')}
 ${relatedPosts(view, posts)}
