@@ -28,6 +28,7 @@ function sitemap(posts) {
   const covers = posts.map(p => postImages(p)[0]).filter(Boolean);
   const rows = [{ loc: `${site.url}/`, lastmod: posts[0]?.updated, images: covers },
     { loc: `${site.url}/blogs.html`, lastmod: posts[0]?.updated, images: covers },
+    { loc: `${site.url}/glossary.html`, lastmod: posts[0]?.updated },
     { loc: `${site.url}/computer-vision.html`, lastmod: posts[0]?.updated, images: posts.filter(p => ['Computer Vision', 'Generative AI'].includes(p.category)).map(p => postImages(p)[0]).filter(Boolean) },
     ...posts.map(p => ({ loc: p.canonical, lastmod: p.updated || p.date, alt: alt(p), images: postImages(p) })),
     ...posts.filter(p => p.bnUrl).map(p => ({ loc: abs(p.bnUrl), lastmod: p.updated || p.date, alt: alt(p), images: postImages(p, 'bn') }))];
