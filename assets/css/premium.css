@@ -160,3 +160,23 @@ article img{height:auto;background:#fffdf7}
 .author-box-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--line,#ddd5c3);border-radius:999px;background:var(--bg,#f7f4ec);color:var(--ink,#1c2430);font-weight:700;text-decoration:none}
 .author-box-links a:hover{border-color:var(--accent,#0e6b62);color:var(--accent,#0e6b62)}
 @media(max-width:620px){.author-box{flex-direction:column;gap:14px;padding:22px}}
+
+/* Subscribe (RSS-first, no spam) */
+.subscribe-box{width:min(1120px,94vw);margin:28px 0 0 50%;transform:translateX(-50%);background:var(--accent-soft,#e3efe9);border:1px solid var(--line,#ddd5c3);border-radius:18px;padding:26px 28px;box-sizing:border-box;text-align:left}
+.subscribe-kicker{margin:0;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-weight:700;color:var(--accent,#0e6b62)}
+.subscribe-box h2{margin:2px 0 0;font-family:var(--serif,serif);font-size:1.45rem;line-height:1.25;color:var(--ink,#1c2430)}
+.subscribe-promise{margin:8px 0 0;color:var(--ink-soft,#3d4756);line-height:1.7;max-width:72ch}
+.subscribe-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.subscribe-feed-label{font-weight:700;color:var(--ink,#1c2430)}
+.subscribe-feed-url{flex:1 1 280px;min-height:48px;padding:10px 14px;border:1px solid var(--line,#ddd5c3);border-radius:999px;background:#fffdf7;color:var(--ink,#1c2430);font:400 .95rem 'IBM Plex Mono',monospace}
+.subscribe-copy,.subscribe-email button{min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:var(--accent,#0e6b62);color:#fff;font-weight:700;cursor:pointer}
+.subscribe-copy:hover,.subscribe-email button:hover{filter:brightness(1.08)}
+.subscribe-status{margin:8px 0 0;min-height:1.2em;color:var(--accent,#0e6b62);font-weight:700}
+.subscribe-readers{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0;padding:0}
+.subscribe-readers a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--line,#ddd5c3);border-radius:999px;background:#fffdf7;color:var(--ink,#1c2430);font-weight:700;text-decoration:none}
+.subscribe-readers a:hover{border-color:var(--accent,#0e6b62);color:var(--accent,#0e6b62)}
+.subscribe-email{margin-top:18px;border-top:1px solid var(--line,#ddd5c3);padding-top:16px}
+.subscribe-email label{font-weight:700;color:var(--ink,#1c2430)}
+.subscribe-email input{flex:1 1 240px;min-height:48px;padding:10px 14px;border:1px solid var(--line,#ddd5c3);border-radius:999px;background:#fffdf7;font-size:16px}
+.subscribe-note{margin:8px 0 0;color:var(--muted,#626e7e)}
+@media(max-width:620px){.subscribe-box{padding:22px}.subscribe-copy{flex:1 1 auto}}

@@ -4,7 +4,7 @@ const { articleSeo } = require('../lib/seo');
 const { markdown } = require('../lib/markdown');
 const { breadcrumbs, tagList } = require('../molecules/breadcrumbs');
 const { adSlot, adsEnabled } = require('../molecules/ad-slot');
-const { header, footer, articleHero, relatedPosts, authorBox } = require('../organisms/site-chrome');
+const { header, footer, articleHero, relatedPosts, authorBox, subscribeBox } = require('../organisms/site-chrome');
 /** THE one article template — every post, English primary + Bangla variant. */
 function insertInContentAd(html) {
   const slot = adSlot('articleInContent');
@@ -47,6 +47,7 @@ ${body}
 </article><nav class="article-toc" data-toc aria-label="${bn ? 'সূচিপত্র' : 'Table of contents'}">${tocHtml}</nav></div>
 ${tagList(view)}
 ${authorBox(view)}
+${subscribeBox(view.language)}
 ${adSlot('articleBottom')}
 ${relatedPosts(view, posts)}
 </main>
@@ -54,6 +55,7 @@ ${footer()}
 ${bn ? '' : '<script src="/assets/js/translations.js" defer></script>\n'}
 <script src="/assets/js/i18n.js" defer></script>
 <script src="/assets/js/premium.js" defer></script>
+<script src="/assets/js/subscribe.js" defer></script>
 ${/\{\{sim:/.test(view.body) ? '<script src="/assets/js/simulations.js?v=2" defer></script>\n' : ''}
 ${adsEnabled() ? '<script src="/assets/js/ads.js" defer></script>' : ''}
 </body>

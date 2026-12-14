@@ -27,6 +27,14 @@ module.exports = {
     bio: 'I explain machine learning, neural networks, federated learning and web development with code, diagrams and interactive simulations — the way I wish someone had explained them to me.',
     bioBn: 'আমি মেশিন লার্নিং, নিউরাল নেটওয়ার্ক, ফেডারেটেড লার্নিং আর ওয়েব ডেভেলপমেন্ট কোড, ডায়াগ্রাম ও ইন্টারঅ্যাক্টিভ সিমুলেশন দিয়ে বোঝাই — যেভাবে আমি নিজে বুঝতে চেয়েছিলাম।',
   },
+  // NEWSLETTER / RSS (no spam): RSS is the default subscribe path — no
+  // account, no email collected, no tracking. Email stays OFF until Allu
+  // creates a provider account (e.g. Buttondown) and pastes its public
+  // form action URL here; never invent one. Empty = no email form shown.
+  newsletter: {
+    feedUrl: 'https://learnwithabid.tech/feed.xml',
+    providerFormAction: '',
+  },
   ads: {
     enabled: false,
     publisherId: '',

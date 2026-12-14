@@ -246,3 +246,11 @@ img,video,iframe{max-width:100%}
 .badge{color:var(--ink-soft,#3d4756)!important}
 .footer-bottom{color:#d8efe9!important}
 @media(max-width:640px){.hero{padding-top:30px!important;padding-bottom:30px!important}.hero p.lede{font-size:17px}.hero-stats{margin-top:18px}.hero-card{padding:24px!important}.section{padding:22px 0}}
+
+/* Subscribe strip in footer (RSS-first, no spam) */
+.subscribe-strip{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;max-width:1120px;margin:0 auto;padding:22px 20px 6px}
+.subscribe-strip p{margin:0}
+.subscribe-strip-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.subscribe-strip-btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:999px;background:#0e6b62;color:#fff!important;font-weight:700;text-decoration:none}
+.subscribe-strip-copy{min-height:44px;padding:8px 18px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.subscribe-strip .subscribe-status{flex-basis:100%;min-height:1.2em;color:#0e6b62;font-weight:700}
