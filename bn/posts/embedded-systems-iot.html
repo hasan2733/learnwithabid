@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>এমবেডেড সিস্টেম ও IoT ব্যাখ্যা: মাইক্রোকন্ট্রোলার, সেন্সর, প্রোটোকল ও রিয়েল-টাইম নকশা — LearnWithAbid</title>
+<!-- SEO:START -->
+<meta name="description" content="কোন সিস্টেমকে এমবেডেড বলা হয়, মাইক্রোকন্ট্রোলার কীভাবে সেন্সর পড়ে ও অ্যাকচুয়েটর চালায়, আর IoT ডিভাইস কীভাবে সংযুক্ত, যোগাযোগক্ষম ও নির্ভরযোগ্য থাকে।">
+<meta name="author" content="Abid Hasan">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="keywords" content="Embedded Systems, IoT, Microcontroller, Arduino, ESP32, MQTT, Sensors, Real-Time Systems">
+<link rel="canonical" href="https://learnwithabid.tech/bn/posts/embedded-systems-iot.html">
+<link rel="alternate" hreflang="en" href="https://learnwithabid.tech/posts/embedded-systems-iot.html">
+<link rel="alternate" hreflang="bn" href="https://learnwithabid.tech/bn/posts/embedded-systems-iot.html">
+<link rel="alternate" hreflang="x-default" href="https://learnwithabid.tech/posts/embedded-systems-iot.html">
+
+<link rel="alternate" type="application/rss+xml" title="LearnWithAbid RSS" href="https://learnwithabid.tech/feed.xml">
+<meta name="theme-color" content="#0e6b62">
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/assets/icons/manifest.webmanifest">
+<meta name="application-name" content="LearnWithAbid">
+<meta name="apple-mobile-web-app-title" content="LearnWithAbid">
+<meta property="og:site_name" content="LearnWithAbid">
+<meta property="og:title" content="এমবেডেড সিস্টেম ও IoT ব্যাখ্যা: মাইক্রোকন্ট্রোলার, সেন্সর, প্রোটোকল ও রিয়েল-টাইম নকশা — LearnWithAbid">
+<meta property="og:description" content="কোন সিস্টেমকে এমবেডেড বলা হয়, মাইক্রোকন্ট্রোলার কীভাবে সেন্সর পড়ে ও অ্যাকচুয়েটর চালায়, আর IoT ডিভাইস কীভাবে সংযুক্ত, যোগাযোগক্ষম ও নির্ভরযোগ্য থাকে।">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://learnwithabid.tech/bn/posts/embedded-systems-iot.html">
+<meta property="og:locale" content="bn_BD">
+<meta property="og:image" content="https://learnwithabid.tech/assets/images/embedded-iot-cover.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ESP32-C3 microcontroller board on a breadboard wired to an LED traffic light module">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:modified_time" content="2026-12-15">
+<meta property="article:author" content="https://abidhasan27.me">
+<meta property="article:section" content="Embedded Systems">
+<meta property="article:tag" content="Embedded Systems">
+<meta property="article:tag" content="IoT">
+<meta property="article:tag" content="Microcontroller">
+<meta property="article:tag" content="Arduino">
+<meta property="article:tag" content="ESP32">
+<meta property="article:tag" content="MQTT">
+<meta property="article:tag" content="Sensors">
+<meta property="article:tag" content="Real-Time Systems">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="এমবেডেড সিস্টেম ও IoT ব্যাখ্যা: মাইক্রোকন্ট্রোলার, সেন্সর, প্রোটোকল ও রিয়েল-টাইম নকশা — LearnWithAbid">
+<meta name="twitter:description" content="কোন সিস্টেমকে এমবেডেড বলা হয়, মাইক্রোকন্ট্রোলার কীভাবে সেন্সর পড়ে ও অ্যাকচুয়েটর চালায়, আর IoT ডিভাইস কীভাবে সংযুক্ত, যোগাযোগক্ষম ও নির্ভরযোগ্য থাকে।">
+<meta name="twitter:image" content="https://learnwithabid.tech/assets/images/embedded-iot-cover.webp">
+<meta name="twitter:image:alt" content="ESP32-C3 microcontroller board on a breadboard wired to an LED traffic light module">
+<link rel="stylesheet" href="/assets/css/site-polish.css?v=9">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://learnwithabid.tech/#website","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://learnwithabid.tech/blogs.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://learnwithabid.tech/#author","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://abidhasan27.me","https://github.com/hasan2733","https://www.linkedin.com/in/abidhasan720"]},{"@type":"Blog","@id":"https://learnwithabid.tech/blogs.html#blog","name":"LearnWithAbid","url":"https://learnwithabid.tech/blogs.html","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"isPartOf":{"@id":"https://learnwithabid.tech/#website"},"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"}},{"@type":"BlogPosting","@id":"https://learnwithabid.tech/bn/posts/embedded-systems-iot.html#article","headline":"এমবেডেড সিস্টেম ও IoT ব্যাখ্যা: মাইক্রোকন্ট্রোলার, সেন্সর, প্রোটোকল ও রিয়েল-টাইম নকশা","description":"কোন সিস্টেমকে এমবেডেড বলা হয়, মাইক্রোকন্ট্রোলার কীভাবে সেন্সর পড়ে ও অ্যাকচুয়েটর চালায়, আর IoT ডিভাইস কীভাবে সংযুক্ত, যোগাযোগক্ষম ও নির্ভরযোগ্য থাকে।","url":"https://learnwithabid.tech/bn/posts/embedded-systems-iot.html","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"bn","keywords":"Embedded Systems, IoT, Microcontroller, Arduino, ESP32, MQTT, Sensors, Real-Time Systems","articleSection":"Embedded Systems","author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"isPartOf":{"@id":"https://learnwithabid.tech/blogs.html#blog"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://learnwithabid.tech/bn/posts/embedded-systems-iot.html"},"wordCount":1599,"timeRequired":"PT8M","thumbnailUrl":"https://learnwithabid.tech/assets/images/embedded-iot-cover.webp","image":{"@type":"ImageObject","@id":"https://learnwithabid.tech/bn/posts/embedded-systems-iot.html#primaryimage","url":"https://learnwithabid.tech/assets/images/embedded-iot-cover.webp","contentUrl":"https://learnwithabid.tech/assets/images/embedded-iot-cover.webp","width":1200,"height":630,"caption":"ESP32-C3 microcontroller board on a breadboard wired to an LED traffic light module"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"এমবেডেড সিস্টেম ও IoT ব্যাখ্যা: মাইক্রোকন্ট্রোলার, সেন্সর, প্রোটোকল ও রিয়েল-টাইম নকশা","item":"https://learnwithabid.tech/bn/posts/embedded-systems-iot.html"}]}]}</script>
+<!-- SEO:END -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/images/embedded-iot-cover.webp" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/article.css">
+<link rel="stylesheet" href="/assets/css/premium.css?v=6">
+</head>
+<body data-page-lang="bn">
+<a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>
+<header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
+<nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/#about">About</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a><a class="lang-toggle" href="/posts/embedded-systems-iot.html" hreflang="en" lang="en" data-alt-url="/posts/embedded-systems-iot.html" aria-label="Read in English">English</a></nav></div></header>
+<main class="article-main" id="main-content" tabindex="-1">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+  <li><a href="/">Home</a></li><li><a href="/blogs.html">Blog</a></li>
+  <li aria-current="page">এমবেডেড সিস্টেমস</li></ol></nav>
+<div class="article-hero"><span class="badge">এমবেডেড সিস্টেমস</span>
+<h1>এমবেডেড সিস্টেম ও IoT ব্যাখ্যা: মাইক্রোকন্ট্রোলার, সেন্সর, প্রোটোকল ও রিয়েল-টাইম নকশা</h1>
+<p class="meta">By <a href="https://abidhasan27.me" rel="author">Abid Hasan</a> · <time datetime="2026-12-15">15 Dec 2026</time> · 8 min read</p>
+<figure class="cover-figure"><img class="cover" src="/assets/images/embedded-iot-cover.webp" alt="ESP32-C3 microcontroller board on a breadboard wired to an LED traffic light module" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption class="cover-credit"><a href="https://commons.wikimedia.org/wiki/File:ESP32-C3_with_Traffic_Light_Module_from_Above.jpg" target="_blank" rel="noopener noreferrer">Photo: DavesCodeMusings, CC0, via Wikimedia Commons (cropped and resized).</a></figcaption></figure></div>
+<!-- ad-slot:articleTop disabled (add AdSense IDs in src/config/site.config.js) -->
+<div class="article-layout"><article>
+<p>আপনার ওয়াশিং মেশিন জানে ড্রাম কখন ভারসাম্যহীন হয়ে পড়ে। কেউ না দেখলেও ট্রাফিক লাইট সময়মতো বদলায়। মাঠের একটি মাটির সেন্সর সিদ্ধান্ত নিতে পারে ফসলের পানি দরকার, আর কৃষক ঘুম থেকে ওঠার আগেই পাম্প চালু করে দিতে পারে। এসব ডিভাইসের কোনোটিই দেখতে কম্পিউটারের মতো নয়, তবু প্রতিটিই নীরবে সফটওয়্যার চালাচ্ছে। এটাই <strong>এমবেডেড সিস্টেমের</strong> জগৎ: অন্য যন্ত্রের ভেতরে বসানো কম্পিউটার, যার কাজ একটি নির্দিষ্ট দায়িত্ব পালন করা। সেই যন্ত্রগুলো যাতে রিপোর্ট করতে, নির্দেশ পেতে ও একসঙ্গে কাজ করতে পারে সেজন্য নেটওয়ার্ক সংযোগ যোগ করলেই পাওয়া যায় <strong>ইন্টারনেট অব থিংস (IoT)</strong>।</p>
+<p>ল্যাপটপের সঙ্গে পার্থক্য আকারে নয়, উদ্দেশ্যে। ল্যাপটপ সাধারণ কাজের জন্য, এতে গিগাবাইট মেমোরি থাকে, আর আটকে গেলে আপনি রিস্টার্ট করেন। এমবেডেড সিস্টেম বিশেষ কাজের জন্য: এর প্রোগ্রাম, যাকে ফার্মওয়্যার বলা হয়, আগেই নির্দিষ্ট করা থাকে, মেমোরি হতে পারে মাত্র কিলোবাইট, আর ব্যর্থতা মানে হতে পারে প্লাবিত মাঠ বা নষ্ট হয়ে যাওয়া টিকার ফ্রিজ। এজন্যই এখানে এত গুরুত্ব পায় সময়সীমা, বৈদ্যুতিক সংকেত, বিদ্যুৎ খরচের হিসাব আর নেটওয়ার্ক ব্যর্থ হলে কী হবে — এসব বিষয়।</p>
+<h2 id="একট-এমব-ড-ড-স-স-ট-ম-র-গঠন">একটি এমবেডেড সিস্টেমের গঠন</h2>
+<p>বেশির ভাগ এমবেডেড সিস্টেমের কাঠামো একই রকম। কেন্দ্রে থাকে একটি <strong>মাইক্রোকন্ট্রোলার (MCU)</strong>: একটিমাত্র চিপ, যার ভেতরে থাকে প্রসেসর, প্রোগ্রামের জন্য ফ্ল্যাশ মেমোরি, কাজের ডেটার জন্য RAM, আর ইনপুট/আউটপুট পেরিফেরাল। পরিচিত উদাহরণ হলো ক্লাসিক Arduino Uno-র ATmega328P, বিল্ট-ইন Wi-Fi ও Bluetooth সহ ESP32, আর শিল্পে বহুল ব্যবহৃত STM32 পরিবার। MCU-র চারপাশে থাকে <strong>সেন্সর</strong>, যা ভৌত পরিমাণকে বৈদ্যুতিক সংকেতে বদলে দেয় — তাপমাত্রা, আর্দ্রতা, আলো, দূরত্ব, গতি, মাটির আর্দ্রতা — আর <strong>অ্যাকচুয়েটর</strong>, যা উল্টোটা করে: মোটর, রিলে, পাম্প, বাজার, LED ও ডিসপ্লে, যেগুলো বাস্তব জগতে কাজ করে।</p>
+<!-- ad-slot:articleInContent disabled (add AdSense IDs in src/config/site.config.js) -->
+<p>চিপ আর বাইরের জগতের মাঝখানে থাকে সংকেত প্রস্তুত করার ব্যবস্থা, যা সংকেতকে নিরাপদ ও পাঠযোগ্য করে। ৫ ভোল্ট আউটপুট দেওয়া সেন্সর ৩.৩ ভোল্টের ESP32 পিন নষ্ট করে দেবে, আর এক অ্যাম্পিয়ার টানা মোটর বিশ মিলিঅ্যাম্পিয়ারের জন্য তৈরি পিন ধ্বংস করে দেবে — এজন্যই রিলে ও ট্রানজিস্টর ড্রাইভার দরকার। প্রায়ই কোড ঠিক থাকে, কিন্তু হার্ডওয়্যার কোডের চাহিদা পূরণ করতে পারে না।</p>
+<p><img src="/assets/images/embedded-iot-diagram.svg" alt="এমবেডেড IoT সিস্টেমের চিত্র: সেন্সর মাইক্রোকন্ট্রোলারে তথ্য দেয়, যা স্থানীয়ভাবে অ্যাকচুয়েটর চালায় এবং গেটওয়ে, ক্লাউড সেবা ও ব্যবহারকারীর অ্যাপের সঙ্গে ডেটা বিনিময় করে" width="1200" height="560" loading="lazy" decoding="async"></p>
+<p><em>চিত্র: ডিভাইসের ভেতরে অনুভব–সিদ্ধান্ত–কাজের চক্র, তার ওপর রিপোর্টিং ও দূর থেকে নিয়ন্ত্রণের জন্য IoT সংযোগ।</em></p>
+<p><em>উৎস: LearnWithAbid-এর জন্য তৈরি করা মূল চিত্র।</em></p>
+<h2 id="হ-র-ডওয-য-র-র-সঙ-গ-কথ-বল-gpio-adc-pwm-ও-ব-স">হার্ডওয়্যারের সঙ্গে কথা বলা: GPIO, ADC, PWM ও বাস</h2>
+<p>একটি MCU তার চারপাশের সঙ্গে অল্প কয়েকটি উপায়ে যোগাযোগ করে, আর সঠিকটি বেছে নেওয়াই এমবেডেড নকশার অর্ধেক কাজ।</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">উপায়</th><th scope="col">কী করে</th><th scope="col">সাধারণ ব্যবহার</th></tr></thead><tbody><tr><td>GPIO</td><td>ডিজিটাল পিন ০/১ হিসেবে পড়া বা হাই/লো করা</td><td>বোতাম, LED, রিলে নিয়ন্ত্রণ</td></tr><tr><td>ADC</td><td>অ্যানালগ ভোল্টেজকে সংখ্যায় বদলে দেয়</td><td>মাটির আর্দ্রতা, আলো, পটেনশিওমিটার</td></tr><tr><td>PWM</td><td>দ্রুত অন/অফ; ডিউটি সাইকেল গড় শক্তি ঠিক করে</td><td>মোটরের গতি, LED-র উজ্জ্বলতা, সার্ভোর অবস্থান</td></tr><tr><td>UART</td><td>সহজ দুই-তারের সিরিয়াল সংযোগ</td><td>GPS মডিউল, ডিবাগ কনসোল</td></tr><tr><td>I2C</td><td>দুই-তারের বাস, অনেক ঠিকানাযুক্ত ডিভাইস</td><td>তাপমাত্রা, চাপ ও ডিসপ্লে মডিউল</td></tr><tr><td>SPI</td><td>দ্রুত চার-তারের বাস, প্রতি ডিভাইসে একটি সিলেক্ট লাইন</td><td>SD কার্ড, দ্রুত ডিসপ্লে, ফ্ল্যাশ মেমোরি</td></tr></tbody></table></div>
+<p>ডিজিটাল পিন শুধু &quot;হাই&quot; বা &quot;লো&quot; জানে, তাই অবিচ্ছিন্ন পরিমাণের জন্য রূপান্তর দরকার। একটি <strong>অ্যানালগ-টু-ডিজিটাল কনভার্টার (ADC)</strong> ভোল্টেজ মেপে সংখ্যা ফেরত দেয় — ১০-বিটে ০ থেকে ১০২৩, ১২-বিটে ০ থেকে ৪০৯৫। কোনো সেন্সরের কাজের পরিসর সেই পরিসরের ছোট একটি অংশ মাত্র হলে আসল পরিবর্তন নয়েজে হারিয়ে যায়। উল্টো দিকে, <strong>পালস-উইডথ মডুলেশন (PWM)</strong> প্রতি সেকেন্ডে হাজার হাজার বার পিন অন-অফ করে অ্যানালগ আউটপুটের ভান করে; ডিউটি সাইকেল, অর্থাৎ অন থাকার সময়ের অনুপাত, গড় শক্তি ঠিক করে দেয়।</p>
+<p>বুদ্ধিমান পেরিফেরালের জন্য আলাদা তারের চেয়ে বাস ভালো। <strong>I2C</strong>-তে অনেক ঠিকানাযুক্ত সেন্সর মাঝারি গতিতে দুটি তার ভাগ করে নেয়; <strong>SPI</strong> বেশি তারের বিনিময়ে অনেক বেশি গতি দেয়; <strong>UART</strong>, শুধু ট্রান্সমিট ও রিসিভ লাইন, GPS ও ডিবাগিংয়ের জন্য এখনো প্রধান ভরসা। I2C-র প্রয়োজনীয় পুল-আপ রেজিস্টর ভুলে যাওয়া নতুনদের ক্লাসিক ফাঁদ: কোড ঘণ্টার পর ঘণ্টা &quot;কিছুই খুঁজে পায় না&quot;।</p>
+<h2 id="র-য-ল-ট-ইম-প-ল-ইন-ট-র-প-ট-ও-সময-স-ম">রিয়েল টাইম: পোলিং, ইন্টারাপ্ট ও সময়সীমা</h2>
+<p>এমবেডেড সফটওয়্যার সময়সীমার অধীনে বাঁচে। হার্ট মনিটর, মোটর কন্ট্রোলার বা অ্যান্টি-লক ব্রেককে গড়ে দ্রুত হলেই চলবে না, নিশ্চিত সময়ের মধ্যে সাড়া দিতেই হবে। যেসব সিস্টেমে সময়সীমা মিস করা মানেই ব্যর্থতা, সেগুলোকে <strong>রিয়েল-টাইম সিস্টেম</strong> বলে; &quot;হার্ড&quot; রিয়েল-টাইমে সময়সীমা একেবারে অনড়, &quot;সফট&quot; হলে মাঝে মাঝে দেরি হলে মান কমে কিন্তু সিস্টেম টিকে থাকে।</p>
+<p>সবচেয়ে সহজ কাঠামো হলো <strong>পোলিং</strong>: অনন্ত লুপে ইনপুট পরীক্ষা করা, কাজ করা, আবার শুরু করা। প্রতি সেকেন্ডে তাপমাত্রা পড়ার মতো ধীর কাজে এটি উপযুক্ত, কিন্তু লুপ যখন ডিসপ্লে হালনাগাদে ব্যস্ত, তখন একটি বোতাম চাপ পুরোপুরি মিস হয়ে যেতে পারে।</p>
+<p><strong>ইন্টারাপ্ট</strong> হার্ডওয়্যারকে ঘটনা ঘটার মুহূর্তেই মূল প্রোগ্রাম থামিয়ে দেওয়ার সুযোগ দেয় — বোতাম চাপ, কিংবা প্রতি মিলিসেকেন্ডে টাইমার টিক। হ্যান্ডলার অবশ্যই ছোট হতে হবে: একটি ফ্ল্যাগ সেট করুন, মানটি লিখে রাখুন, ফিরে যান, আর ধীর কাজ মূল লুপে করুন। লম্বা হ্যান্ডলার অন্য ইন্টারাপ্ট আটকে দেয় এবং ঠিক সেই সময়সীমা মিস করায় যা ঠেকানোর জন্য এগুলো আনা হয়েছিল। কয়েকটির বেশি কাজ হলে FreeRTOS-এর মতো <strong>রিয়েল-টাইম অপারেটিং সিস্টেম (RTOS)</strong> অগ্রাধিকার অনুযায়ী কাজ সাজায়, যাতে জরুরি মোটর নিয়ন্ত্রণ স্ক্রিন রিফ্রেশকে থামিয়ে আগে চলতে পারে।</p>
+<h2 id="এমব-ড-ড-থ-ক-iot-স-তর-ও-প-র-ট-কল">এমবেডেড থেকে IoT: স্তর ও প্রোটোকল</h2>
+<p>চারটি স্তর কল্পনা করুন। <strong>ডিভাইস স্তর</strong> অনুভব করে ও কাজ করে। <strong>সংযোগ স্তর</strong> ডেটা পাঠায় — Wi-Fi, Bluetooth Low Energy, দূরপাল্লার কম-শক্তির LoRa, কিংবা সেলুলার। ক্লাউডের <strong>প্ল্যাটফর্ম স্তর</strong> ডেটা সংরক্ষণ করে ও নিয়ম চালায়। <strong>অ্যাপ্লিকেশন স্তর</strong> হলো ড্যাশবোর্ড বা ফোনের সতর্কবার্তা। ভালো নকশা উপরের স্তর ব্যর্থ হলেও ডিভাইসকে কাজের রাখে: Wi-Fi বন্ধ হলেও সেচ নিয়ন্ত্রক পানি দেওয়া চালিয়ে যাবে, পরে লগ মিলিয়ে নেবে।</p>
+<p>প্রোটোকল বাছাই নির্ভর করে সীমাবদ্ধতার ওপর। <strong>HTTP</strong> সব জায়গায় চলে কিন্তু প্রতি দশ মিনিটে জেগে ওঠা ব্যাটারিচালিত সেন্সরের জন্য ভারী। <strong>MQTT</strong>, IoT-র প্রধান প্রোটোকল, হালকা পাবলিশ–সাবস্ক্রাইব বার্তা ব্যবহার করে: ডিভাইস <code>farm/field1/moisture</code>-এর মতো টপিকে প্রকাশ করে, সাবস্ক্রাইবাররা ব্রোকারের মাধ্যমে তা পায়, আর লাস্ট-উইল বিজ্ঞপ্তি জানিয়ে দেয় ডিভাইস কখন অফলাইন হলো। <strong>CoAP</strong> UDP-র ওপর একই রকম হালকা সুবিধা দেয়। IoT ট্র্যাফিক মানে বেশির ভাগ সময় ঘুমিয়ে থাকা ডিভাইস থেকে আসা ছোট ছোট বার্তা — ওয়েব ব্রাউজিংয়ের ঠিক উল্টো।</p>
+<p>সেন্সরের মান, থ্রেশহোল্ড আর রিপোর্ট পাঠানোর ব্যবধান বদলে দেখুন একটি IoT নিয়ন্ত্রক কীভাবে সিদ্ধান্ত নেয় ও যোগাযোগ করে:</p>
+<div data-sim="embedded-iot"></div>
+<h2 id="একট-ব-স-তব-উদ-হরণ-স-ম-র-ট-স-চ">একটি বাস্তব উদাহরণ: স্মার্ট সেচ</h2>
+<p>ধরুন একটি নিয়ন্ত্রক মাটি শুকনো হলেই পানি দেয়। একটি ক্যাপাসিটিভ আর্দ্রতা সেন্সর ESP32-র ADC পিনে সংযুক্ত। প্রতি মিনিটে ফার্মওয়্যার নয়েজ দূর করতে কয়েকটি মানের গড় নেয়, শুকনো/ভেজা ক্যালিব্রেশন বিন্দু ব্যবহার করে শতকরায় বদলে নেয়, আর থ্রেশহোল্ডের সঙ্গে তুলনা করে। শুকনো হলে এবং পাম্প সম্প্রতি না চললে, এটি একটি রিলে চালায় — ট্রানজিস্টরের মাধ্যমে, কখনোই সরাসরি নয় — নির্দিষ্ট সময়ের জন্য, তারপর আবার মাপে। মানগুলো MQTT দিয়ে ড্যাশবোর্ডে যায়, ট্যাংক খালি হলে ফোনে সতর্কবার্তা আসে।</p>
+<pre><code class="language-cpp">const int MOISTURE_PIN = 34;
+const int RELAY_PIN = 26;
+const int DRY_THRESHOLD = 35;      // percent
+unsigned long lastWatered = 0;
+
+void loop() {
+  int raw = averageAnalogRead(MOISTURE_PIN, 16);
+  int moisture = map(raw, 3200, 1400, 0, 100);  // dry..wet calibration
+  publishReading(&quot;farm/field1/moisture&quot;, moisture);
+
+  bool cooldownOver = millis() - lastWatered &gt; 3600000UL;  // 1 hour
+  if (moisture &lt; DRY_THRESHOLD &amp;&amp; cooldownOver) {
+    digitalWrite(RELAY_PIN, HIGH);
+    delay(60000);                    // water for one minute
+    digitalWrite(RELAY_PIN, LOW);
+    lastWatered = millis();
+  }
+  delay(60000);                      // check again in a minute
+}</code></pre>
+<p>এই ছোট স্কেচের ভেতরেও আসল প্রকৌশল লুকিয়ে আছে: ক্যালিব্রেশন, নয়েজের গড়, ত্রুটিপূর্ণ সেন্সর যাতে মাঠ প্লাবিত করতে না পারে সেজন্য বিরতি, আর পাম্প চলার সর্বোচ্চ সময়। এটি কখনোই ক্লাউডের নির্দেশে পাম্প অনির্দিষ্টকাল চালু রাখে না — স্থানীয় নিরাপত্তা সীমা সবসময় দূরের নির্দেশের ওপরে থাকে। ডেটার কাছেই সিদ্ধান্ত নেওয়ার এই চিন্তা <a href="/posts/federated-learning-guide.html">ফেডারেটেড লার্নিং</a>-এও দেখা যায়, আর <a href="/bn/posts/logistic-regression.html">লজিস্টিক রিগ্রেশন</a>-এর মতো ছোট মডেল ডিভাইসেই চলতে পারে।</p>
+<h2 id="ব-দ-য-ৎ-ন-র-ভরয-গ-যত-ও-ন-র-পত-ত">বিদ্যুৎ, নির্ভরযোগ্যতা ও নিরাপত্তা</h2>
+<p>ব্যাটারি বা ছোট সোলার প্যানেলে চললে বিদ্যুৎ নকশারই একটি ইনপুট। ডিউটি সাইক্লিং — জাগা, মাপা, পাঠানো, গভীর ঘুম — জীবনের ৯৯ শতাংশ সময় মাইক্রোঅ্যাম্পিয়ার খরচে কাটায়। রেডিওতে পাঠানোই সবচেয়ে ব্যয়বহুল, তাই দশটি ছোট বার্তার চেয়ে একটি গোছানো বার্তা ভালো, আর LoRa-র মাঝে মাঝে পাঠানো প্যাকেট ব্যাটারিকে বছর পর্যন্ত টিকিয়ে রাখতে পারে।</p>
+<p>নির্ভরযোগ্যতা মানে ব্যর্থতা ধরে নেওয়া। একটি <strong>ওয়াচডগ টাইমার</strong> আটকে যাওয়া চিপ রিসেট করে; ব্রাউন-আউট শনাক্তকরণ ভোল্টেজ কমে গেলে নষ্ট লেখা ঠেকায়; ফার্মওয়্যার হালনাগাদ হতে হবে অ্যাটমিক, যাতে মাঝপথে বিদ্যুৎ গেলে পুরোনো সংস্করণই বুট হয়; আর নেটওয়ার্ক বন্ধ থাকলে ডেটা ফেলে না দিয়ে সময়সহ জমিয়ে রাখতে হয়।</p>
+<p>নিরাপত্তার ক্ষেত্রেই IoT তার বদনাম কুড়িয়েছে: ডিফল্ট পাসওয়ার্ড আর হালনাগাদ না পাওয়া ডিভাইস বটনেটের খোরাক হয়েছে। সমাধান জানা আছে — প্রতিটি ডিভাইসে আলাদা পরিচয়, TLS-এনক্রিপ্ট করা MQTT, স্বাক্ষরিত হালনাগাদ, অব্যবহৃত সেবা বন্ধ রাখা। একটি ডিভাইস এক দশক মাঠে থাকতে পারে; আক্রমণ হবে ধরে নিয়েই নকশা করুন।</p>
+<h2 id="স-ধ-রণ-ভ-ল">সাধারণ ভুল</h2>
+<p><strong>লম্বা ডিলে দিয়ে সবকিছু আটকে রাখা।</strong> <code>delay(60000)</code> বোতাম, নেটওয়ার্ক কিপ-অ্যালাইভ ও নিরাপত্তা পরীক্ষা সব জমিয়ে দেয়। টাইমার-ভিত্তিক সময়সূচি বা RTOS ব্যবহার করুন, যাতে ডিভাইস সাড়া দিতে পারে।</p>
+<p><strong>একটি মাত্র সেন্সর মানকে বিশ্বাস করা।</strong> নয়েজ, ঢিলে তার আর মৃতপ্রায় সেন্সর উদ্ভট মান দেয়। গড় নিন, পরিসর যাচাই করুন, আর অসম্ভব মানকে তথ্য নয়, ত্রুটি হিসেবে ধরুন।</p>
+<p><strong>পিন থেকে সরাসরি লোড চালানো।</strong> মোটর ও রিলের জন্য ড্রাইভার, ফ্লাইব্যাক ডায়োড আর তাদের কারেন্ট অনুযায়ী বিদ্যুৎ সরবরাহ দরকার, সম্ভব হলে লজিক সরবরাহ থেকে আলাদা।</p>
+<p><strong>প্রদর্শনীর জন্য নকশা, বাস্তব ব্যবহারের জন্য নয়।</strong> ল্যাবের Wi-Fi শক্তিশালী ও বিদ্যুৎ স্থিতিশীল; মাঠ বা ছাদে তা নয়। দুর্বল সংকেত, বিদ্যুৎ বিভ্রাট ও বিচ্ছিন্ন ব্রোকার দিয়ে পরীক্ষা করুন।</p>
+<p><strong>ক্যালিব্রেশন বাদ দেওয়া।</strong> ক্যালিব্রেশন ছাড়া সেন্সর সংখ্যা দেয়, পরিমাপ নয়। দুটি জানা প্রসঙ্গবিন্দু কাঁচা সংখ্যাকে অর্থে বদলে দেয়।</p>
+<h2 id="স-রস-ক-ষ-প">সারসংক্ষেপ</h2>
+<p>এমবেডেড সিস্টেম হলো যন্ত্রের ভেতরে থাকা একটি নির্দিষ্ট কাজের কম্পিউটার, যার কেন্দ্রে মাইক্রোকন্ট্রোলার GPIO, ADC ও সিরিয়াল বাস দিয়ে সেন্সর পড়ে, ডিজিটাল আউটপুট ও PWM দিয়ে অ্যাকচুয়েটর চালায়, আর ইন্টারাপ্ট বা RTOS দিয়ে সময়সীমা রক্ষা করে। IoT এর ওপর সংযোগ, ক্লাউড প্ল্যাটফর্ম ও অ্যাপ্লিকেশন যোগ করে, যেখানে MQTT-র মতো হালকা প্রোটোকল ছোট, ঘুমন্ত, ব্যাটারিচালিত ডিভাইসের বাস্তবতার সঙ্গে মেলে। এই কাজের শিল্প লুকিয়ে আছে সীমাবদ্ধতায়: কম মেমোরি, কম বিদ্যুৎ, প্রতিকূল পরিবেশ, আর ব্যর্থতা হতে হবে নিরাপদ। অনুভব–সিদ্ধান্ত–কাজের চক্র আয়ত্ত করুন, কোড ও হার্ডওয়্যারের বৈদ্যুতিক সীমানাকে সম্মান করুন, সংযোগহীনতা ও আক্রমণের কথা ভেবে নকশা করুন — তাহলেই এমন ডিভাইস বানাতে পারবেন যা বছরের পর বছর নীরবে তার একটিমাত্র কাজ করে যাবে। আপনার প্রকল্পের ড্যাশবোর্ড স্থির সাইট হিসেবে প্রকাশ করলে <a href="/bn/posts/github-pages.html">GitHub Pages</a> তা ভাগ করে নেওয়ার সহজ উপায়।</p>
+</article><nav class="article-toc" data-toc aria-label="সূচিপত্র"><p class="toc-title">এই পেজে</p><ol><li><a href="#একট-এমব-ড-ড-স-স-ট-ম-র-গঠন" data-depth="2" data-toc-link="একট-এমব-ড-ড-স-স-ট-ম-র-গঠন">একটি এমবেডেড সিস্টেমের গঠন</a></li><li><a href="#হ-র-ডওয-য-র-র-সঙ-গ-কথ-বল-gpio-adc-pwm-ও-ব-স" data-depth="2" data-toc-link="হ-র-ডওয-য-র-র-সঙ-গ-কথ-বল-gpio-adc-pwm-ও-ব-স">হার্ডওয়্যারের সঙ্গে কথা বলা: GPIO, ADC, PWM ও বাস</a></li><li><a href="#র-য-ল-ট-ইম-প-ল-ইন-ট-র-প-ট-ও-সময-স-ম" data-depth="2" data-toc-link="র-য-ল-ট-ইম-প-ল-ইন-ট-র-প-ট-ও-সময-স-ম">রিয়েল টাইম: পোলিং, ইন্টারাপ্ট ও সময়সীমা</a></li><li><a href="#এমব-ড-ড-থ-ক-iot-স-তর-ও-প-র-ট-কল" data-depth="2" data-toc-link="এমব-ড-ড-থ-ক-iot-স-তর-ও-প-র-ট-কল">এমবেডেড থেকে IoT: স্তর ও প্রোটোকল</a></li><li><a href="#একট-ব-স-তব-উদ-হরণ-স-ম-র-ট-স-চ" data-depth="2" data-toc-link="একট-ব-স-তব-উদ-হরণ-স-ম-র-ট-স-চ">একটি বাস্তব উদাহরণ: স্মার্ট সেচ</a></li><li><a href="#ব-দ-য-ৎ-ন-র-ভরয-গ-যত-ও-ন-র-পত-ত" data-depth="2" data-toc-link="ব-দ-য-ৎ-ন-র-ভরয-গ-যত-ও-ন-র-পত-ত">বিদ্যুৎ, নির্ভরযোগ্যতা ও নিরাপত্তা</a></li><li><a href="#স-ধ-রণ-ভ-ল" data-depth="2" data-toc-link="স-ধ-রণ-ভ-ল">সাধারণ ভুল</a></li><li><a href="#স-রস-ক-ষ-প" data-depth="2" data-toc-link="স-রস-ক-ষ-প">সারসংক্ষেপ</a></li></ol></nav></div>
+<div class="tags" aria-label="Tags"><span>Embedded Systems</span><span>IoT</span><span>Microcontroller</span><span>Arduino</span><span>ESP32</span><span>MQTT</span><span>Sensors</span><span>Real-Time Systems</span></div>
+<section class="author-box" aria-labelledby="author-box-title">
+  <img class="author-box-avatar" src="https://avatars.githubusercontent.com/u/155909255?v=4&amp;s=160" alt="Abid Hasan" width="72" height="72" loading="lazy" decoding="async">
+  <div class="author-box-body">
+    <p class="author-box-kicker">লিখেছেন</p>
+    <h2 id="author-box-title"><a href="https://abidhasan27.me" rel="author">Abid Hasan</a></h2>
+    <p class="author-box-role">সাউথইস্ট ইউনিভার্সিটির CSE শিক্ষার্থী · ML ও ওয়েব ডেভেলপার</p>
+    <p class="author-box-bio">আমি মেশিন লার্নিং, নিউরাল নেটওয়ার্ক, ফেডারেটেড লার্নিং আর ওয়েব ডেভেলপমেন্ট কোড, ডায়াগ্রাম ও ইন্টারঅ্যাক্টিভ সিমুলেশন দিয়ে বোঝাই — যেভাবে আমি নিজে বুঝতে চেয়েছিলাম।</p>
+    <ul class="author-box-links"><li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li><li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/abidhasan720" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/blogs.html">সব আর্টিকেল</a></li></ul>
+  </div>
+</section>
+<!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
+<section class="related" aria-labelledby="related-title"><h2 id="related-title">সম্পর্কিত আর্টিকেল</h2>
+  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="লজিস্টিক রিগ্রেশন: সম্ভাবনা, সিগময়েড আর সিদ্ধান্তের সীমানা" data-category="Machine Learning" data-tags="Logistic Regression,Classification,Machine Learning,Sigmoid,Python" data-series="Machine Learning" data-date="2026-12-15" data-reading="10">
+  <a class="blog-card-media" href="/bn/posts/logistic-regression.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: লজিস্টিক রিগ্রেশন: সম্ভাবনা, সিগময়েড আর সিদ্ধান্তের সীমানা"><img class="card-cover" src="/assets/images/logistic-regression-cover.webp" srcset="/assets/images/logistic-regression-cover-640.webp 640w, /assets/images/logistic-regression-cover-800.webp 800w, /assets/images/logistic-regression-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Logistic Regression</span><span class="tag">Classification</span><span class="tag">Machine Learning</span></div>
+    <h3 class="post-title"><a href="/bn/posts/logistic-regression.html" data-bn="লজিস্টিক রিগ্রেশন: সম্ভাবনা, সিগময়েড আর সিদ্ধান্তের সীমানা">লজিস্টিক রিগ্রেশন: সম্ভাবনা, সিগময়েড আর সিদ্ধান্তের সীমানা</a></h3>
+    <p class="post-excerpt" data-bn="সিগময়েড ফাংশন, লগ লস, হাতে-কলমে উদাহরণ আর Python কোডসহ লজিস্টিক রিগ্রেশন শুরু থেকে।">সিগময়েড ফাংশন, লগ লস, হাতে-কলমে উদাহরণ আর Python কোডসহ লজিস্টিক রিগ্রেশন শুরু থেকে।</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/bn/posts/logistic-regression.html" aria-label="আর্টিকেল পড়ুন: লজিস্টিক রিগ্রেশন: সম্ভাবনা, সিগময়েড আর সিদ্ধান্তের সীমানা">আর্টিকেল পড়ুন<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="ফেডারেটেড লার্নিং — হাসপাতালের জন্য উন্নত নির্দেশিকা" data-category="Machine Learning" data-tags="Federated Learning,Privacy,Hospitals,Differential Privacy,Blockchain,Cryptography" data-series="" data-date="2026-11-17" data-reading="2">
+  <a class="blog-card-media" href="/blogs/Federated%20Learning%20Book.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: ফেডারেটেড লার্নিং — হাসপাতালের জন্য উন্নত নির্দেশিকা"><img class="card-cover" src="/assets/covers/federated-learning-guide.svg" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-11-17">17 Nov 2026</time></div>
+    <div class="tag-row"><span class="tag">Federated Learning</span><span class="tag">Privacy</span><span class="tag">Hospitals</span></div>
+    <h3 class="post-title"><a href="/blogs/Federated%20Learning%20Book.html" data-bn="ফেডারেটেড লার্নিং — হাসপাতালের জন্য উন্নত নির্দেশিকা">ফেডারেটেড লার্নিং — হাসপাতালের জন্য উন্নত নির্দেশিকা</a></h3>
+    <p class="post-excerpt" data-bn="FedAvg থেকে FedOpt, গ্র্যাডিয়েন্ট-লিকেজ প্রতিরোধ, ডিফারেনশিয়াল প্রাইভেসি, Secure Aggregation, ব্লকচেইন FL, হোমোমরফিক এনক্রিপশন, পোস্ট-কোয়ান্টাম ক্রিপ্টোগ্রাফি ও মডেল কমপ্রেশন পর্যন্ত।">FedAvg থেকে FedOpt, গ্র্যাডিয়েন্ট-লিকেজ প্রতিরোধ, ডিফারেনশিয়াল প্রাইভেসি, Secure Aggregation, ব্লকচেইন FL, হোমোমরফিক এনক্রিপশন, পোস্ট-কোয়ান্টাম ক্রিপ্টোগ্রাফি ও মডেল কমপ্রেশন পর্যন্ত।</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/blogs/Federated%20Learning%20Book.html" aria-label="আর্টিকেল পড়ুন: ফেডারেটেড লার্নিং — হাসপাতালের জন্য উন্নত নির্দেশিকা">আর্টিকেল পড়ুন<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="GitHub Pages দিয়ে শুরু করা" data-category="Web Development" data-tags="GitHub Pages,GitHub,Portfolio Website,Web Development,Custom Domain" data-series="" data-date="2024-11-15" data-reading="2">
+  <a class="blog-card-media" href="/bn/posts/github-pages.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: GitHub Pages দিয়ে শুরু করা"><img class="card-cover" src="/assets/covers/github-pages.svg" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Web Development</span><time datetime="2024-11-15">15 Nov 2024</time></div>
+    <div class="tag-row"><span class="tag">GitHub Pages</span><span class="tag">GitHub</span><span class="tag">Portfolio Website</span></div>
+    <h3 class="post-title"><a href="/bn/posts/github-pages.html" data-bn="GitHub Pages দিয়ে শুরু করা">GitHub Pages দিয়ে শুরু করা</a></h3>
+    <p class="post-excerpt" data-bn="GitHub Pages ব্যবহার করে ফ্রি পোর্টফোলিও ওয়েবসাইট তৈরি করুন এবং কাস্টম ডোমেইনসহ প্রজেক্ট অনলাইনে হোস্ট করুন।">GitHub Pages ব্যবহার করে ফ্রি পোর্টফোলিও ওয়েবসাইট তৈরি করুন এবং কাস্টম ডোমেইনসহ প্রজেক্ট অনলাইনে হোস্ট করুন।</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/bn/posts/github-pages.html" aria-label="আর্টিকেল পড়ুন: GitHub Pages দিয়ে শুরু করা">আর্টিকেল পড়ুন<span class="arrow"></span></a></div>
+  </div>
+</article></div>
+  <p class="all-posts"><a class="all-posts-btn" href="/blogs.html">← সব পোস্ট</a></p></section>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+  <div class="footer-col footer-about">
+    <a class="footer-brand" href="/"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="38" height="38"><span>LearnWithAbid</span></a>
+    <p>Tech blog for developers — federated learning, AI security, privacy, blockchain, cryptography and machine learning, explained with code and experiments.</p>
+  </div>
+  <nav class="footer-col" aria-label="Explore"><h2>Explore</h2><ul>
+    <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li>
+    <li><a href="/#about">About</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
+  <nav class="footer-col" aria-label="Elsewhere"><h2>Elsewhere</h2><ul>
+    <li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
+    <li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    <li><a href="https://hasan2733.github.io/artificial-intelligence" target="_blank" rel="noopener noreferrer">AI Learning Path</a></li></ul></nav>
+</div><div class="footer-bottom"><span>© 2026 LearnWithAbid. Tech blog for developers.</span><span>learnwithabid.tech</span></div></footer>
+
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/premium.js" defer></script>
+<script src="/assets/js/simulations.js?v=2" defer></script>
+
+
+</body>
+</html>

@@ -206,3 +206,34 @@ reviewed and deliberately not reused.
   via NASA Image Library API (images-api.nasa.gov), downloaded 2026-12-15.
 - Changes: centre-cropped to 1200×630 (cover) / 1200×900 (article), converted to WebP.
   The zoom simulation crops the same article image in-canvas; no pixels are altered.
+Embedded / IoT images — sources and licences
+============================================
+
+1) embedded-iot-cover.webp (1200 × 630)
+---------------------------------------
+Title: ESP32-C3 with Traffic Light Module from Above
+Description: An ESP32-C3 microcontroller plugged into a breadboard alongside
+             an LED module that looks like a traffic light, viewed from above.
+Creator / credit: DavesCodeMusings (own work)
+Licence: CC0 1.0 Universal Public Domain Dedication
+Licence URL: https://creativecommons.org/publicdomain/zero/1.0/
+Source page: https://commons.wikimedia.org/wiki/File:ESP32-C3_with_Traffic_Light_Module_from_Above.jpg
+Original file: https://upload.wikimedia.org/wikipedia/commons/3/3d/ESP32-C3_with_Traffic_Light_Module_from_Above.jpg
+Original size: 5208 × 3476 px
+
+Licence verified via the Wikimedia Commons API (imageinfo / extmetadata):
+LicenseShortName = CC0; AttributionRequired = false.
+Credit is given here voluntarily even though CC0 does not require it.
+
+Changes made: downloaded locally (not hotlinked), cropped to a 1200 × 630
+cover ratio, resized, given mild contrast/colour/sharpening adjustments, and
+converted to WebP. No AI-generated imagery was used.
+
+Suggested credit line if shown with the cover:
+Photo: DavesCodeMusings, CC0, via Wikimedia Commons.
+
+2) embedded-iot-diagram.svg
+---------------------------
+Original diagram created for this project (sensor → microcontroller →
+gateway → cloud → app). It contains no third-party or AI-generated imagery
+and no external fonts or linked assets, so no external credit is required.

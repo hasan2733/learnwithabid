@@ -1,5 +1,5 @@
 /* LearnWithAbid interactive simulations — standalone Canvas 2D, zero dependencies.
-   Usage: <div data-sim="backprop|vit|diffusion|sql|logistic|pale-blue-dot"
+   Usage: <div data-sim="backprop|vit|diffusion|sql|logistic|pale-blue-dot|embedded-iot"
                data-title="…" data-autoplay></div>
    Every sim: play/pause, step, reset, labelled sliders, live status text,
    keyboard (Space play · → step · ← back · R reset), pointer/touch drag,
@@ -540,7 +540,252 @@
     }
   };
 
-  var SIMS = { backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, "pale-blue-dot":pale };
+  /* ================= Embedded IoT: sensor → app packet journey ================= */
+  var embeddedIot = {
+    title: "From sensor to phone: one IoT packet's journey", kicker: "Embedded systems & IoT",
+    tickMs: 120, /* 0.2 of a hop per tick ≈ 2.4 s per packet, incl. dwell on the app */
+    desc: "A temperature reading is sampled, decided on, forwarded, stored and finally shown " +
+      "on a phone. Raise the temperature past the threshold and watch the packet turn into an alert.",
+    fallback: "An IoT system is a relay race with five runners. (1) Sensor — a temperature sensor " +
+      "(for example a DHT22) turns the physical world into a number, say 33.0 °C. That number is " +
+      "sampled once: if the room cools while the packet travels, the packet still carries the old " +
+      "reading. (2) Microcontroller — a small computer on a chip (for example an ESP32) reads the " +
+      "sensor over wires (GPIO/I2C), applies the alert rule locally (alert if temperature is above " +
+      "the threshold) and can light an LED or sound a buzzer instantly, with no internet needed. " +
+      "(3) Gateway — the reading leaves the device over Wi-Fi, usually as a small MQTT message; a " +
+      "gateway forwards traffic from devices that cannot reach the internet themselves. " +
+      "(4) Cloud — a server stores every reading with a timestamp and can run the same threshold " +
+      "rule again, keep history, and decide who to notify. (5) App — your phone shows the latest " +
+      "value, or an alert if the threshold was crossed. Try it: drag on the canvas (or use the " +
+      "slider) to change the room temperature, move the alert threshold, then press Play or step " +
+      "with the Next button / arrow keys and follow one packet from sensor to app.",
+    sliders: [
+      { id:"temp", label:"Room temperature", min:15, max:40, step:0.5, value:33,
+        fmt:function(v){ return v.toFixed(1) + " °C"; } },
+      { id:"threshold", label:"Alert if temp above", min:20, max:38, step:0.5, value:30,
+        fmt:function(v){ return "> " + v.toFixed(1) + " °C"; } }],
+    NODES: [
+      { name:"Sensor",          sub:"e.g. DHT22",      link:"" },
+      { name:"Microcontroller", sub:"e.g. ESP32",      link:"GPIO/I²C" },
+      { name:"Gateway",         sub:"Wi-Fi router",    link:"Wi-Fi·MQTT" },
+      { name:"Cloud",           sub:"store + rule",    link:"MQTT/HTTPS" },
+      { name:"App",             sub:"your phone",      link:"push" }],
+    CX: [95, 267, 440, 612, 785], /* node centre x positions, canvas is 880×520 */
+    init: function (s) {
+      s.pos = 0;            /* 0..4 node index, fractional while travelling; >4 = dwell on app */
+      s.packetId = 1;
+      s.reading = 33;       /* sampled °C carried by the packet; matches temp slider default.
+                               While pos===0 it re-syncs to the live slider (see draw). */
+      s.delivered = false;  /* has this packet reached the app yet? */
+      s.history = [];       /* delivered readings {id, temp, alert}, last 12 kept */
+      s.alerts = 0;
+    },
+    alert: function (s, p) { return s.reading > p.threshold; },
+    deliver: function (s, p) {
+      if (s.delivered) return;
+      s.delivered = true;
+      var a = embeddedIot.alert(s, p);
+      s.history.push({ id:s.packetId, temp:s.reading, alert:a });
+      if (s.history.length > 12) s.history.shift();
+      if (a) s.alerts++;
+    },
+    undeliver: function (s) { /* stepping back off the app un-delivers the packet */
+      if (!s.delivered) return;
+      s.delivered = false;
+      var last = s.history[s.history.length - 1];
+      if (last && last.id === s.packetId) { s.history.pop(); if (last.alert) s.alerts--; }
+    },
+    step: function (s, p) {
+      if (s.pos === 0) s.reading = p.temp; /* sample at the moment the packet leaves */
+      s.pos = Math.round((s.pos + 0.2) * 10) / 10;
+      if (s.pos >= 4) embeddedIot.deliver(s, p);
+      if (s.pos > 4.8) { /* dwell finished: next packet starts at the sensor */
+        s.pos = 0; s.packetId++; s.delivered = false; s.reading = p.temp;
+      }
+    },
+    back: function (s) {
+      s.pos = Math.max(0, Math.round((s.pos - 0.2) * 10) / 10);
+      if (s.pos < 4) embeddedIot.undeliver(s);
+    },
+    pointer: function (s, p, x, y, setParam) { /* drag / touch-scrub = room temperature */
+      setParam("temp", 15 + x * 25);
+    },
+    draw: function (ctx, W, H, s, p, C) {
+      if (s.pos === 0) s.reading = p.temp; /* not sampled yet: packet shows live temperature */
+      var alert = embeddedIot.alert(s, p), cy = 205, cw = 140, ch = 168;
+      var leg = clamp(Math.floor(s.pos), 0, 3), frac = clamp(s.pos - leg, 0, 1);
+      var atNode = s.pos >= 4 ? 4 : (frac === 0 ? leg : -1);
+
+      /* stage banner */
+      var stages = ["1 · Sensor samples the room", "2 · Microcontroller decides",
+        "3 · Gateway forwards the packet", "4 · Cloud stores & checks the rule",
+        "5 · App shows the result"];
+      text(ctx, stages[s.pos >= 4 ? 4 : Math.round(s.pos)], 30, 36, 17, C.deep, "left", 750);
+      text(ctx, "packet #" + s.packetId, 850, 36, 14, C.faint, "right", 700);
+
+      /* links + protocol labels (behind the cards) */
+      for (var i = 0; i < 4; i++) {
+        var x1 = embeddedIot.CX[i], x2 = embeddedIot.CX[i + 1];
+        var hot = s.pos > i && s.pos < i + 1;
+        ctx.strokeStyle = hot ? (alert ? C.coral : C.teal) : C.line;
+        ctx.lineWidth = hot ? 3.5 : 2; ctx.setLineDash(hot ? [] : [5, 5]);
+        ctx.beginPath(); ctx.moveTo(x1, cy); ctx.lineTo(x2, cy); ctx.stroke(); ctx.setLineDash([]);
+        text(ctx, embeddedIot.NODES[i + 1].link, (x1 + x2) / 2, cy + 104, 11, C.faint, "center", 650);
+        text(ctx, "›", (x1 + x2) / 2, cy - 104, 20, hot ? C.teal : C.faint, "center", 700);
+      }
+
+      /* node cards */
+      embeddedIot.NODES.forEach(function (node, i) {
+        var x = embeddedIot.CX[i] - cw / 2, y = cy - ch / 2;
+        var active = i === atNode || (atNode < 0 && (i === leg || i === leg + 1));
+        ctx.fillStyle = C.card; roundRect(ctx, x, y, cw, ch, 14); ctx.fill();
+        ctx.strokeStyle = i === atNode ? C.gold : active ? C.teal : C.line;
+        ctx.lineWidth = i === atNode ? 3.5 : active ? 2.5 : 1.5;
+        roundRect(ctx, x, y, cw, ch, 14); ctx.stroke();
+        embeddedIot.icon(ctx, i, embeddedIot.CX[i], cy - 38, C, s, p, alert);
+        text(ctx, node.name, embeddedIot.CX[i], cy + 22, 14.5, C.ink, "center", 750);
+        text(ctx, node.sub, embeddedIot.CX[i], cy + 44, 11.5, C.faint, "center", 600);
+        var foot = embeddedIot.foot(s, p, i, alert);
+        text(ctx, foot[0], embeddedIot.CX[i], cy + 68, 13, foot[1] ? C.coral : C.teal, "center", 700);
+      });
+
+      /* the packet: hops in a shallow arc between node centres */
+      var px = s.pos >= 4 ? embeddedIot.CX[4]
+        : embeddedIot.CX[leg] + (embeddedIot.CX[leg + 1] - embeddedIot.CX[leg]) * frac;
+      var py = cy - 104 - Math.sin(frac * Math.PI) * 18; /* clears banner above, cards below */
+      ctx.fillStyle = C.soft; roundRect(ctx, px - 52, py - 34, 104, 24, 12); ctx.fill();
+      text(ctx, "#" + s.packetId + " · " + s.reading.toFixed(1) + " °C", px, py - 22, 12.5, C.ink, "center", 700);
+      ctx.beginPath(); ctx.arc(px, py, 17, 0, 6.283);
+      ctx.fillStyle = alert ? C.coral : C.teal; ctx.fill();
+      ctx.strokeStyle = C.card; ctx.lineWidth = 2.5; ctx.stroke();
+      text(ctx, Math.round(s.reading) + "°", px, py, 13, "#ffffff", "center", 800);
+      ctx.strokeStyle = alert ? C.coral : C.teal; ctx.lineWidth = 1.5; ctx.setLineDash([3, 4]);
+      ctx.beginPath(); ctx.moveTo(px, py + 19); ctx.lineTo(px, cy - ch / 2 - 4); ctx.stroke(); ctx.setLineDash([]);
+
+      embeddedIot.panels(ctx, s, p, C, alert);
+    },
+    foot: function (s, p, i, alert) { /* [label, isAlertColoured] under each node name */
+      var last = s.history[s.history.length - 1];
+      switch (i) {
+        case 0: return [p.temp.toFixed(1) + " °C now", p.temp > p.threshold];
+        case 1: return s.pos < 1 ? ["waiting…", false]
+          : alert ? ["LED on · ALERT", true] : ["LED off · normal", false];
+        case 2: return s.pos < 2 ? ["waiting…", false] : ["forwarded ✓", false];
+        case 3: return s.pos < 3 ? ["waiting…", false]
+          : alert ? ["rule fired", true] : ["stored ✓", false];
+        default: return s.pos >= 4 ? (alert ? ["⚠ ALERT", true] : ["✓ all normal", false])
+          : last ? ["last: " + last.temp.toFixed(1) + " °C", last.alert] : ["no data yet", false];
+      }
+    },
+    icon: function (ctx, i, x, y, C, s, p, alert) {
+      ctx.strokeStyle = C.teal; ctx.fillStyle = C.teal; ctx.lineWidth = 2.5;
+      if (i === 0) { /* thermometer */
+        ctx.beginPath(); ctx.arc(x, y + 16, 10, 0, 6.283); ctx.stroke();
+        roundRect(ctx, x - 5, y - 26, 10, 38, 5); ctx.stroke();
+        var h = 8 + (p.temp - 15) / 25 * 30;
+        ctx.fillStyle = p.temp > p.threshold ? C.coral : C.teal;
+        ctx.beginPath(); ctx.arc(x, y + 16, 6, 0, 6.283); ctx.fill();
+        ctx.fillRect(x - 2.5, y + 14 - h, 5, h);
+      } else if (i === 1) { /* chip + LED */
+        roundRect(ctx, x - 24, y - 24, 48, 48, 7); ctx.stroke();
+        for (var k = -1; k <= 1; k++) {
+          ctx.beginPath();
+          ctx.moveTo(x + k * 14, y - 24); ctx.lineTo(x + k * 14, y - 34);
+          ctx.moveTo(x + k * 14, y + 24); ctx.lineTo(x + k * 14, y + 34);
+          ctx.moveTo(x - 24, y + k * 14); ctx.lineTo(x - 34, y + k * 14);
+          ctx.moveTo(x + 24, y + k * 14); ctx.lineTo(x + 34, y + k * 14); ctx.stroke();
+        }
+        ctx.beginPath(); ctx.arc(x, y, 8, 0, 6.283);
+        ctx.fillStyle = s.pos >= 1 && alert ? C.coral : C.soft; ctx.fill();
+        ctx.strokeStyle = s.pos >= 1 && alert ? C.coral : C.teal; ctx.stroke();
+      } else if (i === 2) { /* gateway: wifi arcs over a box */
+        roundRect(ctx, x - 26, y + 8, 52, 20, 6); ctx.stroke();
+        [12, 22, 32].forEach(function (r) {
+          ctx.beginPath(); ctx.arc(x, y + 6, r, -2.35, -0.79); ctx.stroke(); });
+        ctx.beginPath(); ctx.arc(x, y + 6, 3.5, 0, 6.283); ctx.fill();
+      } else if (i === 3) { /* cloud */
+        ctx.beginPath();
+        ctx.arc(x - 18, y + 8, 15, 0, 6.283); ctx.arc(x + 2, y - 6, 20, 0, 6.283);
+        ctx.arc(x + 20, y + 8, 14, 0, 6.283); ctx.fillStyle = C.soft; ctx.fill(); ctx.stroke();
+      } else { /* phone */
+        roundRect(ctx, x - 17, y - 30, 34, 60, 8); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x - 7, y + 21); ctx.lineTo(x + 7, y + 21); ctx.stroke();
+        if (s.pos >= 4) {
+          ctx.fillStyle = alert ? C.coral : C.teal;
+          roundRect(ctx, x - 12, y - 22, 24, 15, 4); ctx.fill();
+          text(ctx, alert ? "!" : "✓", x, y - 14, 12, "#ffffff", "center", 800);
+        }
+      }
+    },
+    panels: function (ctx, s, p, C, alert) {
+      /* left: sampled temperature vs threshold, 15–40 °C scale */
+      var bx = 30, bw = 400, by = 392;
+      text(ctx, "Packet temperature vs alert threshold", bx, by - 34, 13, C.faint);
+      ctx.fillStyle = C.soft; roundRect(ctx, bx, by - 12, bw, 18, 9); ctx.fill();
+      ctx.fillStyle = alert ? C.coral : C.teal;
+      roundRect(ctx, bx, by - 12, bw * (s.reading - 15) / 25, 18, 9); ctx.fill();
+      var tx = bx + bw * (p.threshold - 15) / 25;
+      ctx.strokeStyle = C.gold; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(tx, by - 20); ctx.lineTo(tx, by + 14); ctx.stroke();
+      text(ctx, "threshold " + p.threshold.toFixed(1) + " °C", tx, by + 30, 12, C.gold, "center", 700);
+      text(ctx, "15°", bx, by + 30, 11.5, C.faint);
+      text(ctx, "40°", bx + bw, by + 30, 11.5, C.faint, "right");
+      text(ctx, s.pos === 0 ? "live — drag canvas or slider, then Play"
+             : "sampled at the sensor; room is now " + p.temp.toFixed(1) + " °C",
+           bx, by + 58, 12.5, C.faint);
+
+      /* right: delivered-reading history with threshold line */
+      var hx = 470, hw = 380, hy = 358, hh = 84;
+      text(ctx, "Delivered readings (" + s.history.length + " shown · " + s.alerts + " alerts)",
+           hx, hy - 14, 13, C.faint);
+      ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.strokeRect(hx, hy, hw, hh);
+      var ty = hy + hh - (p.threshold - 15) / 25 * hh;
+      ctx.strokeStyle = C.gold; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.moveTo(hx, ty); ctx.lineTo(hx + hw, ty); ctx.stroke(); ctx.setLineDash([]);
+      if (!s.history.length) {
+        text(ctx, "Nothing delivered yet — press Play and follow the packet.",
+             hx + hw / 2, hy + hh / 2, 13, C.faint, "center", 600);
+      } else {
+        s.history.forEach(function (r, i) {
+          var x = hx + 24 + i * (hw - 48) / 11, y = hy + hh - (r.temp - 15) / 25 * hh;
+          if (i) { var q = s.history[i - 1];
+            ctx.strokeStyle = C.teal; ctx.lineWidth = 2; ctx.beginPath();
+            ctx.moveTo(hx + 24 + (i - 1) * (hw - 48) / 11, hy + hh - (q.temp - 15) / 25 * hh);
+            ctx.lineTo(x, y); ctx.stroke(); }
+          ctx.beginPath(); ctx.arc(x, y, 5, 0, 6.283);
+          ctx.fillStyle = r.alert ? C.coral : C.teal; ctx.fill();
+        });
+      }
+      text(ctx, "gold dashed line = threshold · red dot = alert sent", hx, hy + hh + 24, 12, C.faint);
+    },
+    status: function (s, p) {
+      if (s.pos === 0) s.reading = p.temp;
+      var alert = embeddedIot.alert(s, p), t = s.reading.toFixed(1), th = p.threshold.toFixed(1);
+      var verdict = alert
+        ? "<strong>" + t + " °C is above the " + th + " °C threshold — this packet is an alert.</strong>"
+        : "<strong>" + t + " °C is at or below the " + th + " °C threshold — a normal reading.</strong>";
+      if (s.pos === 0)
+        return "<strong>Sensor.</strong> The room is " + t + " °C. Press <strong>Play</strong> (or Next) " +
+          "to sample it and send packet #" + s.packetId + " on its way. Drag on the canvas to change the temperature.";
+      if (s.pos < 1)
+        return "<strong>Sensor → microcontroller</strong> over wires (GPIO/I²C). The packet now carries a " +
+          "fixed snapshot: " + t + " °C, whatever the room does next.";
+      if (s.pos < 2)
+        return "<strong>Microcontroller.</strong> It applies the rule locally — no internet needed. " + verdict +
+          (alert ? " The LED lights immediately." : "");
+      if (s.pos < 3)
+        return "<strong>Gateway.</strong> The reading leaves over Wi-Fi as a small MQTT message, " +
+          "forwarded towards the internet.";
+      if (s.pos < 4)
+        return "<strong>Cloud.</strong> The server stores " + t + " °C with a timestamp and re-checks the rule. " +
+          verdict;
+      return "<strong>App.</strong> Packet #" + s.packetId + " delivered: " +
+        (alert ? "the phone shows an <strong>ALERT</strong>." : "the phone shows <strong>all normal</strong>.") +
+        " Next packet samples the room again — change the temperature or threshold and compare.";
+    }
+  };
+
+  var SIMS = { backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, "pale-blue-dot":pale, "embedded-iot":embeddedIot };
 
   /* ================= shell: controls, a11y, lifecycle ================= */
   /* Map a blog post to its simulation, so every article gets an animated sim:
@@ -551,7 +796,8 @@
     if (/vision|vit|image|attention|convolution|cnn/.test(t)) return "vit";
     if (/diffusion|generative|gan|denois|stable/.test(t)) return "diffusion";
     if (/sql|database|query|index|join/.test(t)) return "sql";
-    return "logistic"; /* regression / classification / ML basics */
+    if (/embedded|iot|sensor|microcontroller|esp32|arduino|mqtt|gateway/.test(t)) return "embedded-iot";
+      return "logistic"; /* regression / classification / ML basics */
   }
   function mount(el) {
     var type = el.dataset.sim ||

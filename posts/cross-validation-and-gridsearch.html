@@ -120,6 +120,16 @@ print(&#39;Test accuracy:&#39;, accuracy_score(y_test, grid.predict(X_test)))</c
 <p>A grid with 4 learning rates, 3 depths and 2 leaf sizes contains <code>4<em>3</em>2 = 24</code> combinations. With 5-fold cross-validation that is <code>120</code> fits before the final refit. If each fit takes 2 seconds, the search takes about 4 minutes — estimate this before launching a grid, and shrink the grid or switch to randomized search if the estimate is too large.</p>
 </article><nav class="article-toc" data-toc aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li><a href="#how-k-fold-works" data-depth="2" data-toc-link="how-k-fold-works">How K-fold works</a></li><li><a href="#gridsearchcv-tuning-inside-the-folds" data-depth="2" data-toc-link="gridsearchcv-tuning-inside-the-folds">GridSearchCV: tuning inside the folds</a></li><li><a href="#the-golden-rules" data-depth="2" data-toc-link="the-golden-rules">The golden rules</a></li><li><a href="#worked-example-counting-the-fits" data-depth="2" data-toc-link="worked-example-counting-the-fits">Worked example: counting the fits</a></li></ol></nav></div>
 <div class="tags" aria-label="Tags"><span>Cross-Validation</span><span>GridSearchCV</span><span>Hyperparameter Tuning</span><span>scikit-learn</span><span>Model Evaluation</span></div>
+<section class="author-box" aria-labelledby="author-box-title">
+  <img class="author-box-avatar" src="https://avatars.githubusercontent.com/u/155909255?v=4&amp;s=160" alt="Abid Hasan" width="72" height="72" loading="lazy" decoding="async">
+  <div class="author-box-body">
+    <p class="author-box-kicker">Written by</p>
+    <h2 id="author-box-title"><a href="https://abidhasan27.me" rel="author">Abid Hasan</a></h2>
+    <p class="author-box-role">CSE undergraduate at Southeast University · ML &amp; web developer</p>
+    <p class="author-box-bio">I explain machine learning, neural networks, federated learning and web development with code, diagrams and interactive simulations — the way I wish someone had explained them to me.</p>
+    <ul class="author-box-links"><li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li><li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/abidhasan720" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/blogs.html">All articles</a></li></ul>
+  </div>
+</section>
 <!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
 <section class="related" aria-labelledby="related-title"><h2 id="related-title">Related articles</h2>
   <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="DBSCAN vs K-Means: Clustering Shapes, Not Just Centers" data-category="Machine Learning" data-tags="DBSCAN,K-Means,Clustering,Unsupervised Learning,scikit-learn" data-series="" data-date="2026-12-10" data-reading="3">
@@ -140,14 +150,14 @@ print(&#39;Test accuracy:&#39;, accuracy_score(y_test, grid.predict(X_test)))</c
     <p class="post-excerpt" data-bn="Ridge (L2) ও Lasso (L1) পেনাল্টি কীভাবে কোএফিসিয়েন্ট ছোট করে এবং কোনটি কখন ব্যবহার করবেন — scikit-learn কোডসহ।">Plain linear regression memorizes noise. Ridge (L2) and Lasso (L1) penalties shrink coefficients in different ways — here is how to choose, with scikit-learn code.</p>
     <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/ridge-vs-lasso-regularization.html" aria-label="Read article: Ridge vs Lasso: Regularization That Stops Overfitting">Read article<span class="arrow"></span></a></div>
   </div>
-</article><article class="blog-card post-card" data-blog-card data-title="Backpropagation Explained: How Neural Networks Learn from Mistakes" data-category="Neural Networks" data-tags="Backpropagation,Neural Networks,Deep Learning,Chain Rule,NumPy" data-series="Neural Networks" data-date="2026-12-15" data-reading="9">
-  <a class="blog-card-media" href="/posts/backpropagation.html" tabindex="-1" aria-label="Read article: Backpropagation Explained: How Neural Networks Learn from Mistakes"><img class="card-cover" src="/assets/images/backpropagation-cover.webp" srcset="/assets/images/backpropagation-cover-640.webp 640w, /assets/images/backpropagation-cover-800.webp 800w, /assets/images/backpropagation-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+</article><article class="blog-card post-card" data-blog-card data-title="Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries" data-category="Machine Learning" data-tags="Logistic Regression,Classification,Machine Learning,Sigmoid,Python" data-series="Machine Learning" data-date="2026-12-15" data-reading="10">
+  <a class="blog-card-media" href="/posts/logistic-regression.html" tabindex="-1" aria-label="Read article: Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries"><img class="card-cover" src="/assets/images/logistic-regression-cover.webp" srcset="/assets/images/logistic-regression-cover-640.webp 640w, /assets/images/logistic-regression-cover-800.webp 800w, /assets/images/logistic-regression-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
   <div class="blog-card-body post-cover">
-    <div class="blog-card-meta post-meta"><span class="post-tag">Neural Networks</span><time datetime="2026-12-15">15 Dec 2026</time></div>
-    <div class="tag-row"><span class="tag">Backpropagation</span><span class="tag">Neural Networks</span><span class="tag">Deep Learning</span></div>
-    <h3 class="post-title"><a href="/posts/backpropagation.html" data-bn="ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে">Backpropagation Explained: How Neural Networks Learn from Mistakes</a></h3>
-    <p class="post-excerpt" data-bn="ফরোয়ার্ড পাস, চেইন রুল, হাতে-কলমে সংখ্যার উদাহরণ আর NumPy কোডসহ ব্যাকপ্রোপাগেশন ধাপে ধাপে।">Backpropagation step by step: the forward pass, the chain rule, a fully worked numeric example, and NumPy code for a tiny neural network.</p>
-    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/backpropagation.html" aria-label="Read article: Backpropagation Explained: How Neural Networks Learn from Mistakes">Read article<span class="arrow"></span></a></div>
+    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Logistic Regression</span><span class="tag">Classification</span><span class="tag">Machine Learning</span></div>
+    <h3 class="post-title"><a href="/posts/logistic-regression.html" data-bn="লজিস্টিক রিগ্রেশন: সম্ভাবনা, সিগময়েড আর সিদ্ধান্তের সীমানা">Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries</a></h3>
+    <p class="post-excerpt" data-bn="সিগময়েড ফাংশন, লগ লস, হাতে-কলমে উদাহরণ আর Python কোডসহ লজিস্টিক রিগ্রেশন শুরু থেকে।">Logistic regression from scratch: the sigmoid function, log loss, a worked numeric example, and NumPy plus scikit-learn code for binary classification.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/logistic-regression.html" aria-label="Read article: Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries">Read article<span class="arrow"></span></a></div>
   </div>
 </article></div>
   <p class="all-posts"><a class="all-posts-btn" href="/blogs.html">← All posts</a></p></section>
