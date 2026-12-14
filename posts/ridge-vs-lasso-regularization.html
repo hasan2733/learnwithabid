@@ -55,7 +55,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/covers/ridge-vs-lasso-regularization.svg" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=3">
+<link rel="stylesheet" href="/assets/css/premium.css?v=4">
 </head>
 <body data-page-lang="en">
 <header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
@@ -110,7 +110,7 @@ for name, model in models.items():
 <li>Choose <strong>Ridge</strong> when many features each carry a little signal, or features are correlated.</li>
 <li>Choose <strong>Lasso</strong> when you suspect only a few features matter and you want an interpretable, sparse model.</li>
 </ul>
-<p><img src="/assets/figures/ridge-lasso.svg" alt="Diagram comparing Ridge circular L2 constraint shrinking coefficients and Lasso diamond L1 constraint pushing coefficients to zero" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/figures/ridge-lasso.svg" alt="Diagram comparing Ridge circular L2 constraint shrinking coefficients and Lasso diamond L1 constraint pushing coefficients to zero" width="960" height="540" loading="lazy" decoding="async"></p>
 <p><em>Figure: Ridge (L2) shrinks coefficients toward zero without removing them, while Lasso (L1) can push coefficients exactly to zero and perform feature selection.</em></p>
 <ul>
 <li><strong>ElasticNet</strong> mixes both penalties when you want sparsity without Lasso&#39;s habit of arbitrarily dropping one of two correlated features.</li>

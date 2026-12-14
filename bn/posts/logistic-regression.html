@@ -54,7 +54,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/images/logistic-regression-cover.webp" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=3">
+<link rel="stylesheet" href="/assets/css/premium.css?v=4">
 </head>
 <body data-page-lang="bn">
 <header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
@@ -79,7 +79,7 @@
 <pre><code class="language-text">p = sigmoid(z) = 1 / (1 + exp(-z))</code></pre>
 <p><code>z</code> বড় ও ধনাত্মক হলে <code>exp(-z)</code> শূন্যের কাছাকাছি থাকে এবং <code>p</code> ১-এর কাছে যায়। <code>z</code> বড় ও ঋণাত্মক হলে <code>p</code> ০-এর কাছে যায়। <code>z = 0</code> হলে ঠিক <code>p = 0.5</code> — মডেল পুরোপুরি দ্বিধায় আছে। বক্ররেখাটি মসৃণ ও ইংরেজি এস অক্ষরের আকৃতির, <code>z = 0</code>-এর আশেপাশে সবচেয়ে খাড়াভাবে ওঠে আর দুই প্রান্তে চ্যাপ্টা হয়ে যায়, যা একটি স্বাভাবিক ছবির সঙ্গে মেলে: সীমানার কাছে ফিচারের ছোট বদল অনেক কিছু বদলে দেয়; সীমানা থেকে দূরে মডেল ইতিমধ্যেই আত্মবিশ্বাসী, অতিরিক্ত প্রমাণে তেমন কিছু বদলায় না।</p>
 <p><strong>অডস</strong> বা সম্ভাবনার অনুপাত দিয়েও একটি সুন্দর ব্যাখ্যা আছে। ধনাত্মক ক্লাসের অডস হলো <code>p / (1 - p)</code>, আর লজিস্টিক রিগ্রেশনের ক্ষেত্রে অডসের লগ ঠিক স্কোরটির সমান: <code>log(p / (1 - p)) = z</code>। এজন্যই মডেলটির নাম <em>লজিস্টিক</em>, আর এজন্যই এর সহগগুলো ব্যাখ্যাযোগ্য। অন্য ফিচার স্থির রেখে <code>x1</code> এক একক বাড়ালে লগ-অডসে <code>w1</code> যোগ হয়, অর্থাৎ অডস <code>exp(w1)</code> গুণ হয়। <code>0.7</code> ওজন অডসকে মোটামুটি দ্বিগুণ করে, কারণ <code>exp(0.7)</code> প্রায় <code>2.01</code>। খুব কম মডেলই প্রেডিকশনকে এত সরাসরি ব্যাখ্যা করতে দেয়, আর এটাই একটি কারণ কেন চিকিৎসা বা অর্থনীতির মতো ক্ষেত্রে লজিস্টিক রিগ্রেশনকে বিশ্বাস করা হয়, যেখানে &quot;মডেল বলেছে&quot; কোনো গ্রহণযোগ্য ব্যাখ্যা নয়।</p>
-<p><img src="/assets/images/logistic-regression-diagram.webp" alt="Logistic curve showing the probability of passing an exam rising with hours of studying, with pass and fail points at 1 and 0" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/images/logistic-regression-diagram.webp" alt="Logistic curve showing the probability of passing an exam rising with hours of studying, with pass and fail points at 1 and 0" width="1100" height="761" loading="lazy" decoding="async"></p>
 <p><em>Figure: A real logistic curve: more hours of study, higher probability of passing — smoothly, never above 1.</em></p>
 <p><em>Source: Image: Canley, CC BY-SA 4.0, via Wikimedia Commons (resized).</em></p>
 <p><em>চিত্র: সিগময়েড ফাংশন যেকোনো স্কোরকে সম্ভাবনায় চেপে দেয়। স্কোর শূন্য মানে মডেল দ্বিধায় আছে।</em></p>
@@ -130,7 +130,7 @@ scores = cross_val_score(model, X, y, cv=3)
 model.fit(X, y)
 print(&quot;class probabilities:&quot;, model.predict_proba([[0.85, 0.75]]))</code></pre>
 <p>দুটি সম্প্রসারণ নামে চেনা ভালো। দুইয়ের বেশি ক্রমহীন ক্লাসের জন্য <strong>মাল্টিনোমিয়াল লজিস্টিক রিগ্রেশন</strong> সিগময়েডের বদলে সফটম্যাক্স ফাংশন ব্যবহার করে এবং প্রতিটি ক্লাসের সম্ভাবনা দেয়। নিম্ন, মাঝারি, উচ্চ — এমন ক্রমযুক্ত ক্লাসের জন্য <strong>অর্ডিনাল লজিস্টিক রিগ্রেশন</strong> ক্রমটিকে সম্মান করে। এই পোস্টের বাইনারি সংস্করণটিই দুটির ভিত্তি।</p>
-<p><img src="/assets/images/logistic-regression-flow.svg" alt="Logistic regression flow: weighted inputs plus bias are summed, passed through a sigmoid, and produce a prediction" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/images/logistic-regression-flow.svg" alt="Logistic regression flow: weighted inputs plus bias are summed, passed through a sigmoid, and produce a prediction" width="1200" height="560" loading="lazy" decoding="async"></p>
 <p><em>Figure: Inputs, weights, bias, sigmoid, prediction — the whole model in one line. Source: Original diagram for LearnWithAbid.</em></p>
 <p><em>চিত্র: লজিস্টিক রিগ্রেশন একটি সরল সিদ্ধান্তের সীমানা আঁকে; সীমানা থেকে দূরত্ব আত্মবিশ্বাস প্রকাশ করে।</em></p>
 <p><em>উৎস: LearnWithAbid-এর জন্য তৈরি করা মূল চিত্র — জায়গাটি পরে পূরণ করা হবে।</em></p>

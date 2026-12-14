@@ -54,7 +54,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/covers/cross-validation-and-gridsearch.svg" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=3">
+<link rel="stylesheet" href="/assets/css/premium.css?v=4">
 </head>
 <body data-page-lang="en">
 <header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
@@ -106,7 +106,7 @@ print(&#39;Best parameters:&#39;, grid.best_params_)
 print(&#39;Best CV score:&#39;, grid.best_score_)
 print(&#39;Test accuracy:&#39;, accuracy_score(y_test, grid.predict(X_test)))</code></pre>
 <p>That grid is 3 × 3 × 2 = 18 combinations × 5 folds = <strong>90 model fits</strong>. Grids explode combinatorially, so keep them small and focused; for wide searches, <code>RandomizedSearchCV</code> samples combinations and usually finds near-best settings far faster.</p>
-<p><img src="/assets/figures/cross-validation.svg" alt="Diagram of five-fold cross-validation rotating which fold is used for validation while the others train" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/figures/cross-validation.svg" alt="Diagram of five-fold cross-validation rotating which fold is used for validation while the others train" width="960" height="540" loading="lazy" decoding="async"></p>
 <p><em>Figure: In 5-fold cross-validation each fold takes a turn as the validation set. Averaging the five scores gives a steadier estimate, and GridSearchCV uses that mean to choose hyperparameters.</em></p>
 <h2 id="the-golden-rules">The golden rules</h2>
 <ul>

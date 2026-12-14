@@ -114,7 +114,7 @@ article figure img{width:100%;height:auto;display:block;border-radius:12px;borde
 /* CLS reserves: layout is final before JS/images/simulations load */
 .article-toc{min-height:320px}
 .topic-nav{min-height:58px}.blog-tools{min-height:46px}
-article img{aspect-ratio:16/9;object-fit:contain;background:#fffdf7}
+article img{height:auto;background:#fffdf7}
 .cover{aspect-ratio:1200/630;object-fit:cover}
 [data-sim]{min-height:580px}
 .code-wrap{margin:1em 0}.code-wrap pre{margin:0}

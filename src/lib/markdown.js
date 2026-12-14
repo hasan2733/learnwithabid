@@ -1,11 +1,21 @@
 'use strict';
 const { esc, slugify } = require('../atoms/html');
+/* Intrinsic sizes so width/height reserve the true ratio (no CLS, no letterbox). */
+const IMG_SIZE = {
+  '/assets/images/backpropagation-diagram.webp': [1200, 700],
+  '/assets/images/latent-diffusion-explained-diagram.webp': [870, 426],
+  '/assets/images/logistic-regression-diagram.webp': [1100, 761],
+  '/assets/images/sql-joins-diagram.webp': [1200, 700],
+  '/assets/images/vision-transformer-explained-diagram.webp': [1000, 949],
+};
+const imgTag = (alt, src) => { const [w, h] = IMG_SIZE[src] || (src.includes('/assets/figures/') ? [960, 540] : [1200, 560]);
+  return `<img src="${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async">`; };
 /** Safe Markdown subset: HTML is escaped first, then formatting applied.
  *  Supports headings (with ids), tables, lists, quotes, code, images, links.
  *  The first H1 is dropped because the article template renders the title. */
 function inline(s) {
   return esc(s)
-    .replace(/!\[([^\]]*)\]\((https?:[^)\s]+|\/[^)\s]+)\)/g, '<img src="$2" alt="$1" width="1200" height="675" loading="lazy" decoding="async">')
+    .replace(/!\[([^\]]*)\]\((https?:[^)\s]+|\/[^)\s]+)\)/g, (m, alt, src) => imgTag(alt, src))
     .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
     .replace(/\[([^\]]+)\]\((\/[^)\s]+|#[^)\s]+|[^)\s]+\.html(?:#[^)\s]+)?)\)/g, '<a href="$2">$1</a>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')

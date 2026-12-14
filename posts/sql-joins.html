@@ -54,7 +54,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/images/sql-joins-cover.webp" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=3">
+<link rel="stylesheet" href="/assets/css/premium.css?v=4">
 </head>
 <body data-page-lang="en">
 <header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
@@ -77,7 +77,7 @@
 <div class="table-wrap"><table><thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td>1</td><td>Amina</td></tr><tr><td>2</td><td>Rahim</td></tr><tr><td>3</td><td>Sara</td></tr></tbody></table></div>
 <div class="table-wrap"><table><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th></tr></thead><tbody><tr><td>101</td><td>1</td><td>500</td></tr><tr><td>102</td><td>1</td><td>750</td></tr><tr><td>103</td><td>2</td><td>300</td></tr><tr><td>104</td><td>4</td><td>999</td></tr></tbody></table></div>
 <p>Keep these seven rows in mind. Every join below is just a different answer to one question: when a row on one side has no match on the other side, do we keep it, and if so, what do we put in the missing columns? The answer to the second part is always the same word: <code>NULL</code>, SQL&#39;s marker for &quot;no value here&quot;.</p>
-<p><img src="/assets/images/sql-joins-diagram.webp" alt="LEFT JOIN example: students and enrollments tables joined on student id, keeping unmatched students with NULL course values" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/images/sql-joins-diagram.webp" alt="LEFT JOIN example: students and enrollments tables joined on student id, keeping unmatched students with NULL course values" width="1200" height="700" loading="lazy" decoding="async"></p>
 <p><em>Figure: Each join type keeps a different region of the overlap between two tables, filling gaps with NULL.</em></p>
 <p><em>Source: Original diagram for LearnWithAbid.</em></p>
 <h2 id="inner-join-only-the-matches">INNER JOIN: only the matches</h2>
@@ -125,7 +125,7 @@ LEFT JOIN employees m ON e.manager_id = m.employee_id;</code></pre>
 <p>The left join matters here: the person at the top has no manager, and an inner join would silently drop them from the list. Aliases <code>e</code> and <code>m</code> are what let SQL treat one physical table as two logical ones.</p>
 <h2 id="joining-three-or-more-tables">Joining three or more tables</h2>
 <p>Real questions often span several tables: order, customer, product, category. The pattern simply chains: each new <code>JOIN ... ON</code> adds one table and states how it connects. Build such queries one join at a time, checking the row count after each addition. If the count jumps unexpectedly, the newest condition is probably matching more rows than you intended — often because the column you joined on is not unique in one of the tables, so each row matches several partners and duplicates multiply through the result.</p>
-<p><img src="/assets/images/sql-join-types.svg" alt="Table of SQL join types — inner, natural, left, right and full — with what each returns and which rows are included" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/images/sql-join-types.svg" alt="Table of SQL join types — inner, natural, left, right and full — with what each returns and which rows are included" width="1200" height="560" loading="lazy" decoding="async"></p>
 <p><em>Figure: Matching customers to orders: three matched pairs, one customer without orders, one order without a customer.</em></p>
 <p><em>Source: Original diagram for LearnWithAbid.</em></p>
 <h2 id="common-mistakes">Common mistakes</h2>

@@ -54,7 +54,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/images/backpropagation-cover.webp" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=3">
+<link rel="stylesheet" href="/assets/css/premium.css?v=4">
 </head>
 <body data-page-lang="en">
 <header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
@@ -76,7 +76,7 @@
 <!-- ad-slot:articleInContent disabled (add AdSense IDs in src/config/site.config.js) -->
 <p>In the <strong>backward pass</strong>, we ask a more useful question than &quot;how wrong were we?&quot; We ask, for every weight in the network: &quot;if I increase this weight by a tiny amount, how much does the loss change?&quot; That rate of change is the gradient of the loss with respect to that weight. Weights with a large positive gradient should decrease; weights with a large negative gradient should increase. Gradient descent then applies the update <code>w = w - learning_rate * gradient</code> to every weight at once.</p>
 <p>The difficulty is that a weight deep inside the network does not touch the loss directly. It affects a hidden neuron, which affects the next layer, which eventually affects the output and only then the loss. The chain rule is exactly the tool that connects these indirect effects: multiply the local rates of change along the path from the weight to the loss.</p>
-<p><img src="/assets/images/backpropagation-diagram.webp" alt="Diagram of backpropagation: forward pass through input, hidden and output layers to a loss, backward pass carrying gradients, and the weight update rule" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/images/backpropagation-diagram.webp" alt="Diagram of backpropagation: forward pass through input, hidden and output layers to a loss, backward pass carrying gradients, and the weight update rule" width="1200" height="700" loading="lazy" decoding="async"></p>
 <p><em>Figure: The forward pass produces a prediction and a loss. The backward pass carries gradient information from the loss back to every weight.</em></p>
 <p><em>Source: Original diagram for LearnWithAbid.</em></p>
 <h2 id="the-chain-rule-in-one-line">The chain rule in one line</h2>
@@ -133,7 +133,7 @@ for epoch in range(2000):
     W1 -= lr * grad_W1; b1 -= lr * grad_b1
 
 print(&quot;predictions:&quot;, np.round(sigmoid(sigmoid(X @ W1 + b1) @ W2 + b2).ravel(), 3))</code></pre>
-<p><img src="/assets/images/backpropagation-chain-rule.svg" alt="Clean chain-rule diagram showing how the cost depends on a weight through the activation and weighted sum" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/images/backpropagation-chain-rule.svg" alt="Clean chain-rule diagram showing how the cost depends on a weight through the activation and weighted sum" width="1200" height="560" loading="lazy" decoding="async"></p>
 <p><em>Figure: The sigmoid derivative never exceeds 0.25, so error signals shrink as they travel back through many sigmoid layers.</em></p>
 <p><em>Source: Original diagram for LearnWithAbid.</em></p>
 <h2 id="common-mistakes">Common mistakes</h2>

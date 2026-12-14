@@ -55,7 +55,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/images/latent-diffusion-explained-cover.webp" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=3">
+<link rel="stylesheet" href="/assets/css/premium.css?v=4">
 </head>
 <body data-page-lang="bn">
 <header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
@@ -91,7 +91,7 @@
 <pre><code class="language-text">Loss = ‖ ε − ε_θ(zₜ, t, condition) ‖²</code></pre>
 <p>Noise অনুমান করা গাণিতিকভাবে সুবিধাজনক: অনুমান করা noise ও schedule থেকে পরিষ্কার latent-এর ধারণা পাওয়া যায়, তারপর sampler এক ধাপ এগিয়ে সামান্য কম noisy latent <code>zₜ₋₁</code>-তে যেতে পারে। এই ধাপ বারবার চালালে — প্রায়ই ২০ থেকে ৫০ বার, দ্রুত sampler-এ আরও কম — বিশুদ্ধ Gaussian noise ধীরে ধীরে সুসংগত latent-এ পরিণত হয়, যাকে decoder শেষে pixel-এ রূপান্তর করে। প্রতিটি ধাপে শুধু সামান্য noise সরাতে হয়, যা একবারে সম্পূর্ণ ছবি বানানোর চেয়ে অনেক সহজ শেখার সমস্যা।</p>
 <p>Timestep input-টিও গুরুত্বপূর্ণ, কারণ noise-এর মাত্রা অনুযায়ী সঠিক আচরণ বদলায়: প্রথম দিকের ধাপে সামগ্রিক বিন্যাস ঠিক হয়, শেষের ধাপে texture ও edge পরিশোধিত হয়।</p>
-<p><img src="/assets/images/latent-diffusion-explained-diagram.webp" alt="Stable Diffusion architecture: pixel space encoder and decoder, latent-space diffusion process with a denoising U-Net, and conditioning inputs" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/images/latent-diffusion-explained-diagram.webp" alt="Stable Diffusion architecture: pixel space encoder and decoder, latent-space diffusion process with a denoising U-Net, and conditioning inputs" width="870" height="426" loading="lazy" decoding="async"></p>
 <p><em>Figure: The original latent-diffusion architecture: diffusion in latent space, conditioning through cross-attention. Source: Image: Machine Vision and Learning Group, LMU Munich, MIT licence, via Wikimedia Commons (upscaled 2× from a small original, converted to WebP).</em></p>
 <h2 id="conditioning-prompt-য-ভ-ব-generation-চ-ল-য">Conditioning: prompt যেভাবে generation চালায়</h2>
 <p>Text-to-image model-এ একটি text encoder prompt-কে embedding-এ রূপান্তর করে। U-Net-এর ভেতরে <strong>cross-attention</strong> latent অবস্থানগুলোকে সেই text embedding-এর দিকে query করতে দেয়, ফলে গড়ে ওঠা ছবির বিভিন্ন অঞ্চল &quot;cat&quot;, &quot;chair&quot; বা &quot;sunset&quot;-এর মতো শব্দের সঙ্গে মিলতে পারে। একই ব্যবস্থা অন্য conditioning-ও সমর্থন করে — depth map, sketch বা অন্য ছবি — শুধু conditioning signal বদলে বা যোগ করে।</p>
@@ -126,7 +126,7 @@ assert zt.shape == z0.shape == (1, 4, 64, 64)</code></pre>
 </ul>
 <h2 id="স-রস-ক-ষ-প">সারসংক্ষেপ</h2>
 <p>Latent diffusion ছবিকে ছোট latent tensor-এ সংকুচিত করে, text বা অন্য conditioning-এর অধীনে সেই space-এর ভেতরে schedule অনুযায়ী Gaussian noise সরাতে শেখে, এবং পরিষ্কার latent-কে আবার pixel-এ decode করে। Forward সূত্র signal ও noise-কে সরাসরি মেশায়, network noise অনুমান করতে শেখে, আর guidance sampling-কে prompt-এর দিকে চালায়। সংকোচনই পুরো পদ্ধতিটিকে সাশ্রয়ী করে — আবার সেটাই সূক্ষ্মতম detail-এর সীমা বেঁধে দেয়। এই বিনিময় বুঝলেই আধুনিক text-to-image tool-এর গতি এবং তাদের চেনা ব্যর্থতা, দুটোই ব্যাখ্যা করা যায়।</p>
-<p><img src="/assets/images/latent-diffusion-pipeline.svg" alt="Flowchart of latent diffusion: latent seed and user prompt feed a text-conditioned latent U-Net, repeated scheduler steps, then a variational autoencoder decoder produces the output image" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/images/latent-diffusion-pipeline.svg" alt="Flowchart of latent diffusion: latent seed and user prompt feed a text-conditioned latent U-Net, repeated scheduler steps, then a variational autoencoder decoder produces the output image" width="1200" height="560" loading="lazy" decoding="async"></p>
 <p><em>Figure: The same pipeline as a flowchart, from latent seed and prompt to decoded image. Source: Original diagram for LearnWithAbid.</em></p>
 <h2 id="আরও-পড-ন">আরও পড়ুন</h2>
 <ul>

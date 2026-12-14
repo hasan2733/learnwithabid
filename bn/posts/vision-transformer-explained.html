@@ -55,7 +55,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/images/vision-transformer-explained-cover.webp" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=3">
+<link rel="stylesheet" href="/assets/css/premium.css?v=4">
 </head>
 <body data-page-lang="bn">
 <header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
@@ -88,7 +88,7 @@
 <p>শুধু attention জানলে patch কোথা থেকে এসেছে তা বোঝা যায় না। Patch-গুলোর ক্রম এলোমেলো করে দিলেও তুলনার সেট একই থাকবে, অথচ ছবির ক্ষেত্রে তা ভুল: গাড়ির নিচে থাকা চাকা আর আকাশে ভাসা চাকার অর্থ এক নয়। তাই ViT প্রতিটি token-এর সঙ্গে একটি শেখা <strong>positional embedding</strong> যোগ করে — grid-এর প্রতিটি অবস্থানের জন্য একটি করে vector। এতে model শিখতে পারে কোন অবস্থানগুলো প্রতিবেশী, classification-এর জন্য মাঝখান কেন প্রায়ই গুরুত্বপূর্ণ, ইত্যাদি।</p>
 <p>Sequence-এর একেবারে শুরুতে বসে আরও একটি শেখা vector: <strong>class token</strong> বা <code>[CLS]</code> token। এর সঙ্গে কোনো pixel-এর সরাসরি সম্পর্ক নেই। Encoder-এর layer-গুলোতে এটি সব patch token-এর দিকে attention দেয় এবং ধীরে ধীরে পুরো ছবির সারসংক্ষেপ সংগ্রহ করে। শেষে শুধু এই token-টিকেই ছোট classification head-এ পাঠানো হয় — সাধারণত layer normalisation, linear layer ও softmax — যেখান থেকে প্রতিটি class-এর probability বের হয়।</p>
 <p>আমাদের উদাহরণে token এখন <code>196 + 1 = 197</code>টি, তাই encoder-এর input shape <code>197 × 768</code>, এবং positional embedding table-এও ১৯৭টি row থাকতে হবে। এই <code>+1</code> ভুলে যাওয়া নতুনদের খুব পরিচিত shape bug।</p>
-<p><img src="/assets/images/vision-transformer-explained-diagram.webp" alt="Vision Transformer architecture with patch embedding, positional embedding, multi-head attention, norm and MLP blocks in the Transformer encoder" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/images/vision-transformer-explained-diagram.webp" alt="Vision Transformer architecture with patch embedding, positional embedding, multi-head attention, norm and MLP blocks in the Transformer encoder" width="1000" height="949" loading="lazy" decoding="async"></p>
 <p><em>Figure: Inside the encoder: multi-head attention lets every patch look at every other patch. Source: Image: Aston Zhang, Zachary C. Lipton, Mu Li and Alexander J. Smola (Dive into Deep Learning), CC BY-SA 4.0, via Wikimedia Commons (resized).</em></p>
 <h2 id="ধ-প-৩-self-attention-এ-patch-দ-র-কথ-পকথন">ধাপ ৩: self-attention-এ patch-দের কথোপকথন</h2>
 <p>প্রতিটি encoder block-এর ভেতরে প্রতিটি token শেখা projection দিয়ে তিনটি vector তৈরি করে: <strong>query</strong> <code>Q</code> (আমি কী খুঁজছি?), <strong>key</strong> <code>K</code> (আমার কাছে কী আছে?) এবং <strong>value</strong> <code>V</code> (নির্বাচিত হলে আমি কোন তথ্য পাঠাব?)। Attention query-র সঙ্গে key-গুলোর তুলনা করে, softmax দিয়ে score-কে weight-এ বদলায়, তারপর value-গুলোর weighted মিশ্রণ ফেরত দেয়:</p>
@@ -127,7 +127,7 @@ assert tokens.shape == (2, 196, 768)</code></pre>
 </ul>
 <h2 id="স-রস-ক-ষ-প">সারসংক্ষেপ</h2>
 <p>Vision Transformer ছবিকে sequence-এ বদলে দেয়: patch-এ কাটে, প্রতিটি patch embed করে, অবস্থানের তথ্য ও class token যোগ করে, স্তরে স্তরে self-attention দিয়ে global তথ্য বিনিময় করে, এবং class token থেকে classification করে। এর দুর্বলতা ও শক্তি একই বৈশিষ্ট্য থেকে আসে — ছবির গঠন সম্পর্কে খুব কম কিছুই hard-code করা। Data কম থাকলে CNN-এর অনুমান সাহায্য করে; data ও compute প্রচুর থাকলে ViT নিজের visual ব্যাকরণ শিখে চমৎকারভাবে scale করে। একই token-ভিত্তিক নকশা detection, segmentation, video এবং image–text model-এও স্বাভাবিকভাবে বিস্তৃত হয়।</p>
-<p><img src="/assets/images/vision-transformer-pipeline.svg" alt="Annotated pre-training diagram of a Vision Transformer, from image patches to cross-entropy loss" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/images/vision-transformer-pipeline.svg" alt="Annotated pre-training diagram of a Vision Transformer, from image patches to cross-entropy loss" width="1200" height="560" loading="lazy" decoding="async"></p>
 <p><em>Figure: Pre-training a ViT end to end, with annotations. Source: Original diagram for LearnWithAbid.</em></p>
 <h2 id="আরও-পড-ন">আরও পড়ুন</h2>
 <ul>

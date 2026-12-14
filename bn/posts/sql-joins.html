@@ -54,7 +54,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/images/sql-joins-cover.webp" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=3">
+<link rel="stylesheet" href="/assets/css/premium.css?v=4">
 </head>
 <body data-page-lang="bn">
 <header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
@@ -77,7 +77,7 @@
 <div class="table-wrap"><table><thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td>1</td><td>Amina</td></tr><tr><td>2</td><td>Rahim</td></tr><tr><td>3</td><td>Sara</td></tr></tbody></table></div>
 <div class="table-wrap"><table><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th></tr></thead><tbody><tr><td>101</td><td>1</td><td>500</td></tr><tr><td>102</td><td>1</td><td>750</td></tr><tr><td>103</td><td>2</td><td>300</td></tr><tr><td>104</td><td>4</td><td>999</td></tr></tbody></table></div>
 <p>এই সাতটি সারি মনে রাখুন। নিচের প্রতিটি জয়েন আসলে একটি প্রশ্নেরই আলাদা আলাদা উত্তর: এক পাশের কোনো সারির অন্য পাশে মিল না থাকলে আমরা কি সেটিকে রাখব, আর রাখলে অনুপস্থিত কলামগুলোতে কী বসাব? দ্বিতীয় অংশের উত্তর সবসময় একই শব্দ: <code>NULL</code>, SQL-এর চিহ্ন যার অর্থ &quot;এখানে কোনো মান নেই&quot;।</p>
-<p><img src="/assets/images/sql-joins-diagram.webp" alt="LEFT JOIN example: students and enrollments tables joined on student id, keeping unmatched students with NULL course values" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/images/sql-joins-diagram.webp" alt="LEFT JOIN example: students and enrollments tables joined on student id, keeping unmatched students with NULL course values" width="1200" height="700" loading="lazy" decoding="async"></p>
 <p><em>Figure: A LEFT JOIN keeps every student; students with no enrollment get NULL instead of disappearing.</em></p>
 <p><em>Source: Original diagram for LearnWithAbid.</em></p>
 <p><em>চিত্র: প্রতিটি জয়েনের ধরন দুটি টেবিলের অধিক্রমণের আলাদা অংশ রাখে, আর ফাঁকগুলো NULL দিয়ে ভরে।</em></p>
@@ -128,7 +128,7 @@ LEFT JOIN employees m ON e.manager_id = m.employee_id;</code></pre>
 <p>এখানে লেফট জয়েন গুরুত্বপূর্ণ: সবচেয়ে ওপরের ব্যক্তির কোনো ব্যবস্থাপক নেই, আর ইনার জয়েন তাকে নীরবে তালিকা থেকে বাদ দিয়ে দিত। <code>e</code> আর <code>m</code> উপনাম দুটিই SQL-কে একটি ভৌত টেবিলকে দুটি যৌক্তিক টেবিল হিসেবে দেখতে দেয়।</p>
 <h2 id="ত-ন-ব-ত-র-ব-শ-ট-ব-ল-জয-ন-কর">তিন বা তার বেশি টেবিল জয়েন করা</h2>
 <p>আসল প্রশ্ন প্রায়ই কয়েকটি টেবিল জুড়ে থাকে: অর্ডার, গ্রাহক, পণ্য, বিভাগ। ধরনটি শুধু শৃঙ্খলিত হয়: প্রতিটি নতুন <code>JOIN ... ON</code> একটি টেবিল যোগ করে আর বলে দেয় সেটি কীভাবে যুক্ত। এমন কোয়েরি একবারে একটি করে জয়েন দিয়ে গড়ুন, প্রতিটি যোগের পর সারির সংখ্যা যাচাই করে। সংখ্যা অপ্রত্যাশিতভাবে লাফ দিলে নতুন শর্তটি সম্ভবত আপনার ইচ্ছার চেয়ে বেশি সারি মেলাচ্ছে — প্রায়ই কারণ আপনি যে কলামে জয়েন করেছেন তা একটি টেবিলে অনন্য নয়, তাই প্রতিটি সারি কয়েকজন সঙ্গীর সঙ্গে মেলে আর ফলাফল জুড়ে পুনরাবৃত্তি গুণ হতে থাকে।</p>
-<p><img src="/assets/images/sql-join-types.svg" alt="Table of SQL join types — inner, natural, left, right and full — with what each returns and which rows are included" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/images/sql-join-types.svg" alt="Table of SQL join types — inner, natural, left, right and full — with what each returns and which rows are included" width="1200" height="560" loading="lazy" decoding="async"></p>
 <p><em>Figure: Join types at a glance: what each one returns and which rows survive. Source: Original diagram for LearnWithAbid.</em></p>
 <p><em>চিত্র: গ্রাহকের সঙ্গে অর্ডার মেলানো: তিনটি মিলে যাওয়া জুটি, অর্ডারহীন একজন গ্রাহক, গ্রাহকহীন একটি অর্ডার।</em></p>
 <p><em>উৎস: LearnWithAbid-এর জন্য তৈরি করা মূল চিত্র — জায়গাটি পরে পূরণ করা হবে।</em></p>

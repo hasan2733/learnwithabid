@@ -54,7 +54,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/images/backpropagation-cover.webp" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=3">
+<link rel="stylesheet" href="/assets/css/premium.css?v=4">
 </head>
 <body data-page-lang="bn">
 <header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
@@ -76,7 +76,7 @@
 <!-- ad-slot:articleInContent disabled (add AdSense IDs in src/config/site.config.js) -->
 <p><strong>ব্যাকওয়ার্ড পাসে</strong> আমরা &quot;কতটা ভুল করলাম?&quot;-এর চেয়ে বেশি কাজের একটি প্রশ্ন করি। নেটওয়ার্কের প্রতিটি ওজনের জন্য প্রশ্নটি হলো: &quot;এই ওজনটা খুব সামান্য বাড়ালে লস কতটা বদলাবে?&quot; এই পরিবর্তনের হারই ওই ওজনের সাপেক্ষে লসের গ্র্যাডিয়েন্ট। যেসব ওজনের গ্র্যাডিয়েন্ট বড় ও ধনাত্মক, সেগুলো কমানো উচিত; যাদের গ্র্যাডিয়েন্ট বড় ও ঋণাত্মক, সেগুলো বাড়ানো উচিত। তারপর গ্র্যাডিয়েন্ট ডিসেন্ট প্রতিটি ওজনে একসঙ্গে <code>w = w - learning_rate * gradient</code> আপডেটটি প্রয়োগ করে।</p>
 <p>ঝামেলাটা হলো, নেটওয়ার্কের গভীরে থাকা একটি ওজন লসকে সরাসরি স্পর্শ করে না। সেটি একটি হিডেন নিউরনকে প্রভাবিত করে, সেই নিউরন পরের লেয়ারকে প্রভাবিত করে, সেটি শেষ পর্যন্ত আউটপুটকে প্রভাবিত করে, আর তখনই লস বদলায়। এই পরোক্ষ প্রভাবগুলোকে জোড়া দেওয়ার হাতিয়ারই চেইন রুল: ওজন থেকে লস পর্যন্ত পথের প্রতিটি স্থানীয় পরিবর্তনের হার গুণ করে দিলেই হয়।</p>
-<p><img src="/assets/images/backpropagation-diagram.webp" alt="Diagram of backpropagation: forward pass through input, hidden and output layers to a loss, backward pass carrying gradients, and the weight update rule" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/images/backpropagation-diagram.webp" alt="Diagram of backpropagation: forward pass through input, hidden and output layers to a loss, backward pass carrying gradients, and the weight update rule" width="1200" height="700" loading="lazy" decoding="async"></p>
 <p><em>Figure: Backpropagation in three steps: predict, measure the loss, then send gradients backwards to update every weight.</em></p>
 <p><em>Source: Original diagram for LearnWithAbid.</em></p>
 <p><em>চিত্র: ফরোয়ার্ড পাস প্রেডিকশন ও লস তৈরি করে। ব্যাকওয়ার্ড পাস লস থেকে প্রতিটি ওজনের কাছে গ্র্যাডিয়েন্টের তথ্য পৌঁছে দেয়।</em></p>
@@ -137,7 +137,7 @@ for epoch in range(2000):
 
 print(&quot;predictions:&quot;, np.round(sigmoid(sigmoid(X @ W1 + b1) @ W2 + b2).ravel(), 3))</code></pre>
 <p>ব্যাকওয়ার্ড পাসটি ওপর থেকে নিচে পড়ুন আর হাতে করা হিসাবের সঙ্গে মেলান। <code>delta2</code> সেই একই <code>y_hat - y</code> সংকেত। <code>grad_W2 = h.T @ delta2</code> হলো &quot;ভুল-সংকেত গুণ ওই ওজন যে ইনপুট দেখেছিল&quot; — এই কথাটির ম্যাট্রিক্স রূপ। <code>delta1</code> আগত দায়কে সিগময়েডের ডেরিভেটিভ <code>h * (1 - h)</code> দিয়ে গুণ করে, ঠিক যেমন আমরা হাতে করেছিলাম। পাইটর্চ আর টেনসরফ্লোর মতো ফ্রেমওয়ার্ক অটোমেটিক ডিফারেনশিয়েশন দিয়ে এই হিসাবরক্ষা স্বয়ংক্রিয় করে দেয়, কিন্তু তারা ঠিক এই রাশিগুলোই হিসাব করে। ওপরের মতো একবার হাতে লিখে ফেললে <code>loss.backward()</code> কী করে, তার রহস্যের বেশির ভাগই কেটে যায়।</p>
-<p><img src="/assets/images/backpropagation-chain-rule.svg" alt="Clean chain-rule diagram showing how the cost depends on a weight through the activation and weighted sum" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/images/backpropagation-chain-rule.svg" alt="Clean chain-rule diagram showing how the cost depends on a weight through the activation and weighted sum" width="1200" height="560" loading="lazy" decoding="async"></p>
 <p><em>Figure: The chain rule as a dependency tree: cost depends on the activation, which depends on the weighted sum, which depends on the weight. Source: Original diagram for LearnWithAbid.</em></p>
 <p><em>চিত্র: সিগময়েডের ডেরিভেটিভ কখনোই ০.২৫-এর বেশি হয় না, তাই অনেক সিগময়েড লেয়ার পেরিয়ে পেছনে যাওয়ার পথে ভুল-সংকেত ছোট হতে থাকে।</em></p>
 <p><em>উৎস: LearnWithAbid-এর জন্য তৈরি করা মূল চিত্র — জায়গাটি পরে পূরণ করা হবে।</em></p>

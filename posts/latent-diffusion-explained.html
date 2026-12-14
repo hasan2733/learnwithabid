@@ -55,7 +55,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/images/latent-diffusion-explained-cover.webp" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=3">
+<link rel="stylesheet" href="/assets/css/premium.css?v=4">
 </head>
 <body data-page-lang="en">
 <header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
@@ -88,7 +88,7 @@
 <p>The denoising network — typically a U-Net with attention layers — receives the noisy latent <code>zₜ</code>, the timestep <code>t</code>, and any conditioning such as a text prompt. Instead of directly outputting a clean image, it is usually trained to predict the noise that was added. The training objective is a plain squared error:</p>
 <pre><code class="language-text">Loss = ‖ ε − ε_θ(zₜ, t, condition) ‖²</code></pre>
 <p>Predicting noise is mathematically convenient: from the predicted noise and the schedule, the clean latent can be estimated, and a sampler can then step to a slightly less noisy latent <code>zₜ₋₁</code>. Repeating this step — often 20 to 50 times, sometimes far fewer with faster samplers — walks pure Gaussian noise back to a coherent latent, which the decoder finally turns into pixels. Each step only needs to remove a little noise, which is a much easier learning problem than generating a finished image in one shot. The timestep input matters because the right behaviour changes with noise level: early steps decide global layout, late steps refine texture and edges.</p>
-<p><img src="/assets/images/latent-diffusion-explained-diagram.webp" alt="Stable Diffusion architecture: pixel space encoder and decoder, latent-space diffusion process with a denoising U-Net, and conditioning inputs" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/images/latent-diffusion-explained-diagram.webp" alt="Stable Diffusion architecture: pixel space encoder and decoder, latent-space diffusion process with a denoising U-Net, and conditioning inputs" width="870" height="426" loading="lazy" decoding="async"></p>
 <p><em>Figure: The original latent-diffusion architecture: diffusion in latent space, conditioning through cross-attention. Source: Image: Machine Vision and Learning Group, LMU Munich, MIT licence, via Wikimedia Commons (upscaled 2× from a small original, converted to WebP).</em></p>
 <h2 id="conditioning-how-a-prompt-steers-generation">Conditioning: how a prompt steers generation</h2>
 <p>Text-to-image models add a text encoder that converts a prompt into embeddings. Inside the U-Net, <strong>cross-attention</strong> lets latent positions query those text embeddings, so regions of the forming image can align with words like &quot;cat&quot;, &quot;chair&quot;, or &quot;sunset&quot;.</p>
@@ -123,7 +123,7 @@ assert zt.shape == z0.shape == (1, 4, 64, 64)</code></pre>
 </ul>
 <h2 id="summary">Summary</h2>
 <p>Latent diffusion compresses an image into a small latent tensor, learns to remove scheduled Gaussian noise inside that space under text or other conditioning, and decodes the cleaned latent back to pixels. The forward formula mixes signal and noise in closed form, the network learns to predict the noise, and guidance steers sampling toward the prompt. Compression is what makes the whole approach affordable — and also what limits its finest detail. Understanding that trade-off explains both the speed of modern text-to-image tools and their characteristic failures.</p>
-<p><img src="/assets/images/latent-diffusion-pipeline.svg" alt="Flowchart of latent diffusion: latent seed and user prompt feed a text-conditioned latent U-Net, repeated scheduler steps, then a variational autoencoder decoder produces the output image" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/images/latent-diffusion-pipeline.svg" alt="Flowchart of latent diffusion: latent seed and user prompt feed a text-conditioned latent U-Net, repeated scheduler steps, then a variational autoencoder decoder produces the output image" width="1200" height="560" loading="lazy" decoding="async"></p>
 <p><em>Figure: The same pipeline as a flowchart, from latent seed and prompt to decoded image. Source: Original diagram for LearnWithAbid.</em></p>
 <h2 id="further-reading">Further reading</h2>
 <ul>

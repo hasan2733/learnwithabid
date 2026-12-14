@@ -54,7 +54,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/covers/q-learning-to-dqn.svg" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=3">
+<link rel="stylesheet" href="/assets/css/premium.css?v=4">
 </head>
 <body data-page-lang="en">
 <header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
@@ -108,7 +108,7 @@ model = Sequential([
 ])
 model.compile(optimizer=&quot;adam&quot;, loss=&quot;mse&quot;)</code></pre>
 <p>Training follows the same Bellman update as the table version — target = reward + γ · max Q(next state) — with epsilon decaying from 1.0 toward 0.01 so the agent explores early and exploits late. Production DQN adds two stabilizers worth knowing by name: <strong>experience replay</strong> (train on shuffled past transitions to break correlation) and a <strong>target network</strong> (a slowly-updated copy for computing targets). The notebook version is deliberately minimal; adding those two pieces is the natural next experiment.</p>
-<p><img src="/assets/figures/q-learning-dqn.svg" alt="Diagram showing a Q-table grid-world path scaling up to a DQN neural network that approximates Q-values" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="/assets/figures/q-learning-dqn.svg" alt="Diagram showing a Q-table grid-world path scaling up to a DQN neural network that approximates Q-values" width="960" height="540" loading="lazy" decoding="async"></p>
 <p><em>Figure: A Q-table stores exact values for a small grid, but it cannot scale to large state spaces. DQN replaces the table with a neural network that approximates Q-values.</em></p>
 <h2 id="the-thread-through-this-series">The thread through this series</h2>
 <p>Notice the pattern across these posts: <a href="/posts/gradient-descent-batch-sgd-mini-batch.html">gradient descent</a> optimizes, <a href="/posts/ridge-vs-lasso-regularization.html">regularization</a> restrains, <a href="/posts/cross-validation-and-gridsearch.html">cross-validation</a> keeps evaluation honest, <a href="/posts/dbscan-vs-kmeans-clustering.html">DBSCAN</a> finds structure without labels — and reinforcement learning closes the loop by learning from consequences. That is the arc of the <a href="https://github.com/hasan2733/artificial-intelligence" target="_blank" rel="noopener noreferrer">Artificial Intelligence learning path</a>, and of this blog.</p>
