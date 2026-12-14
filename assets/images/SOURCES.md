@@ -276,3 +276,9 @@ and no external fonts or linked assets, so no external credit is required.
 - Changes: converted PNG → WebP (quality 82), no crop, no text changes.
 - Provenance: Wikimedia Commons, verified via Commons API (extmetadata: CC BY-SA 4.0,
   attribution required) 2026-12-15.
+
+## Convolutional Neural Network (2026-12-15)
+
+- `convolutional-neural-network-cover.svg` — Original diagram for LearnWithAbid (1200x630).
+- `convolutional-neural-network-diagram.svg` — Original diagram for LearnWithAbid (1200x675).
+- References: LeCun et al. 1998 (doi:10.1109/5.726791), Stanford CS231n, Krizhevsky et al. 2012 (NeurIPS).
