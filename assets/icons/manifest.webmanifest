@@ -1,14 +1,1 @@
-{
-  "name": "LearnWithAbid",
-  "short_name": "LearnWithAbid",
-  "description": "Tech blog by Abid Hasan",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#f7f4ec",
-  "theme_color": "#0e6b62",
-  "icons": [
-    {"src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "/assets/icons/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
-  ]
-}
+{"background_color":"#f7f4ec","categories":["education","technology","science"],"description":"Machine learning, neural networks, databases and web development explained visually with diagrams, simulations and Bangla translations.","dir":"ltr","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"/assets/icons/icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"/assets/icons/icon-512.png","type":"image/png"},{"purpose":"any","sizes":"any","src":"/assets/icons/logo.svg","type":"image/svg+xml"}],"id":"/","lang":"en","name":"LearnWithAbid — Tech Blog by Abid Hasan","orientation":"portrait-primary","scope":"/","short_name":"LearnWithAbid","shortcuts":[{"description":"Browse every LearnWithAbid article by topic","icons":[{"sizes":"192x192","src":"/assets/icons/icon-192.png","type":"image/png"}],"name":"All blogs","short_name":"Blogs","url":"/blogs.html"},{"description":"Step-by-step backpropagation with an interactive simulation","icons":[{"sizes":"192x192","src":"/assets/icons/icon-192.png","type":"image/png"}],"name":"Backpropagation explained","short_name":"Backprop","url":"/posts/backpropagation.html"}],"start_url":"/?source=pwa","theme_color":"#0e6b62"}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0e6b62">
+<meta name="robots" content="noindex">
+<title>Offline — LearnWithAbid</title>
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/assets/icons/manifest.webmanifest">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;
+    background:#f7f4ec;color:#1d2a2e;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .card{max-width:520px;width:100%;background:#fffdf7;border:1px solid #e3dcc9;border-radius:20px;
+    padding:40px 36px;text-align:center;box-shadow:0 18px 44px rgba(29,42,46,.10)}
+  img{width:72px;height:72px}
+  h1{font-size:1.9rem;margin:18px 0 8px;line-height:1.2}
+  p{color:#4c5a5e;line-height:1.65;margin:0 0 14px}
+  .bn{font-size:1.02rem}
+  .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+  a,button{font:inherit;font-weight:700;border-radius:999px;padding:12px 22px;min-height:48px;
+    display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+  .primary{background:#0e6b62;color:#fff;border:2px solid #0e6b62}
+  .ghost{background:transparent;color:#0e6b62;border:2px solid #0e6b62}
+  a:focus-visible,button:focus-visible{outline:3px solid #d9a441;outline-offset:2px}
+</style>
+</head>
+<body>
+  <main class="card">
+    <img src="/assets/icons/logo.svg" alt="" width="72" height="72">
+    <h1>You are offline</h1>
+    <p>This page has not been saved on your device yet. Pages you already opened on LearnWithAbid still work offline — go back, or open the home page or blog list below.</p>
+    <p class="bn" lang="bn">আপনি এখন অফলাইনে আছেন। আগে খোলা পেজগুলো অফলাইনেও পড়া যাবে।</p>
+    <div class="row">
+      <button class="primary" type="button" onclick="location.reload()">Try again</button>
+      <a class="ghost" href="/">Home</a>
+      <a class="ghost" href="/blogs.html">All blogs</a>
+    </div>
+  </main>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+      });
+    }
+    window.addEventListener('online', function () { location.reload(); });
+  </script>
+</body>
+</html>

@@ -46,3 +46,13 @@
     });
   })();
 })();
+/* PWA: register the offline service worker (this script loads on every page).
+   Skipped on localhost file previews and inside the Decap CMS admin. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+  if (location.pathname.indexOf('/admin/') === 0) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+  });
+})();
