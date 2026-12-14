@@ -20,6 +20,7 @@ module.exports = {
     name: 'Abid Hasan',
     url: 'https://abidhasan27.me',
     github: 'https://github.com/hasan2733',
+    linkedin: 'https://www.linkedin.com/in/abidhasan720',
   },
   ads: {
     enabled: false,

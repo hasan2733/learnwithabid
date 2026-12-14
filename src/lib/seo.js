@@ -4,9 +4,10 @@ const { esc } = require('../atoms/html');
 const { adsEnabled } = require('../molecules/ad-slot');
 const abs = u => /^https?:\/\//.test(u || '') ? u : `${site.url}${String(u || '').startsWith('/') ? '' : '/'}${u || ''}`;
 const jsonLd = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
-const person = { '@type': 'Person', '@id': `${site.url}/#author`, name: site.author.name, url: site.author.url, sameAs: [site.author.url, site.author.github] };
+const person = { '@type': 'Person', '@id': `${site.url}/#author`, name: site.author.name, url: site.author.url, sameAs: [site.author.url, site.author.github, site.author.linkedin].filter(Boolean) };
 const website = { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: `${site.url}/`, description: site.description, inLanguage: ['en', 'bn'], author: { '@id': person['@id'] }, publisher: { '@id': person['@id'] },
   potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${site.url}/blogs.html?q={search_term_string}` }, 'query-input': 'required name=search_term_string' } };
+const blog = { '@type': 'Blog', '@id': `${site.url}/blogs.html#blog`, name: site.name, url: `${site.url}/blogs.html`, description: site.description, inLanguage: ['en', 'bn'], isPartOf: { '@id': website['@id'] }, author: { '@id': person['@id'] }, publisher: { '@id': person['@id'] } };
 /** Social crawlers ignore SVG og:images, so SVG covers map to a PNG card. */
 const ogImageFor = p => !p.cover ? site.ogImage : (/\.svg$/i.test(p.cover) ? `/assets/images/og/${p.slug}.png` : p.cover);
 const clip = (t, n = 160) => { t = String(t || '').trim(); if (t.length <= n) return t; const cut = t.slice(0, n - 1); return `${cut.slice(0, cut.lastIndexOf(' '))}…`; };
@@ -45,13 +46,15 @@ ${jsonLd({ '@context': 'https://schema.org', '@graph': graph })}
 function homeSeo() {
   return seoHead({ title: `${site.name} — Tech Blog by ${site.author.name}`, description: site.description, canonical: `${site.url}/`,
     keywords: ['federated learning', 'AI security', 'privacy', 'blockchain', 'cryptography', 'web development'],
-    graph: [website, person, { '@type': 'Blog', '@id': `${site.url}/blogs.html#blog`, name: site.name, url: `${site.url}/blogs.html`, author: { '@id': person['@id'] }, publisher: { '@id': person['@id'] } }] });
+    graph: [website, person, blog] });
 }
 function blogIndexSeo(posts) {
   return seoHead({ title: `All Blogs — ${site.name}`, description: `Every article on ${site.name}: ${posts.map(p => p.badge).filter((v, i, a) => a.indexOf(v) === i).join(', ')}.`,
     canonical: `${site.url}/blogs.html`, keywords: [...new Set(posts.flatMap(p => p.tags))].slice(0, 12),
-    graph: [website, crumbs([{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs.html' }]),
-      { '@type': 'ItemList', itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(p.url), name: p.title })) }] });
+    graph: [website, person, blog,
+      { '@type': 'CollectionPage', '@id': `${site.url}/blogs.html#webpage`, url: `${site.url}/blogs.html`, name: `All Blogs — ${site.name}`, isPartOf: { '@id': website['@id'] }, about: { '@id': blog['@id'] }, inLanguage: 'en', mainEntity: { '@id': `${site.url}/blogs.html#itemlist` } },
+      crumbs([{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs.html' }]),
+      { '@type': 'ItemList', '@id': `${site.url}/blogs.html#itemlist`, name: `All articles on ${site.name}`, numberOfItems: posts.length, itemListOrder: 'https://schema.org/ItemListOrderDescending', itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, item: abs(p.url) })) }] });
 }
 function articleSeo(p, alternates = []) {
   const og = ogImageFor(p);
@@ -59,13 +62,13 @@ function articleSeo(p, alternates = []) {
   const article = { '@type': 'BlogPosting', '@id': `${p.canonical}#article`, headline: p.title, description: p.seoDescription, url: p.canonical,
     datePublished: p.date, dateModified: p.updated || p.date, inLanguage: p.language, keywords: p.tags.join(', '),
     articleSection: p.category || p.badge, author: { '@id': person['@id'] }, publisher: { '@id': person['@id'] },
-    isPartOf: { '@id': website['@id'] }, mainEntityOfPage: { '@type': 'WebPage', '@id': p.canonical },
+    isPartOf: { '@id': blog['@id'] }, mainEntityOfPage: { '@type': 'WebPage', '@id': p.canonical },
     ...(words ? { wordCount: words, timeRequired: `PT${p.readingMinutes || Math.max(1, Math.round(words / 200))}M` } : {}),
-    image: { '@type': 'ImageObject', url: abs(og), width: 1200, height: 630, caption: p.coverAlt || p.title } };
+    thumbnailUrl: abs(og), image: { '@type': 'ImageObject', '@id': `${p.canonical}#primaryimage`, url: abs(og), contentUrl: abs(og), width: 1200, height: 630, caption: p.coverAlt || p.title } };
   return seoHead({ title: p.seoTitle, description: p.seoDescription, canonical: p.canonical, type: 'article',
     image: og, imageAlt: p.coverAlt, keywords: p.tags, published: p.date, updated: p.updated, lang: p.language,
     section: p.category || p.badge, tags: p.tags,
-    alternates, graph: [website, person, article, crumbs([{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs.html' }, { name: p.title, url: p.url }])] });
+    alternates, graph: [website, person, blog, article, crumbs([{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs.html' }, { name: p.title, url: p.url }])] });
 }
 /** Replace/insert the SEO block in an existing static page, de-duplicating tags. */
 function injectSeo(html, block, title) {
