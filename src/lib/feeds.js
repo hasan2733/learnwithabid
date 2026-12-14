@@ -28,6 +28,7 @@ function sitemap(posts) {
   const covers = posts.map(p => postImages(p)[0]).filter(Boolean);
   const rows = [{ loc: `${site.url}/`, lastmod: posts[0]?.updated, images: covers },
     { loc: `${site.url}/blogs.html`, lastmod: posts[0]?.updated, images: covers },
+    { loc: `${site.url}/glossary.html`, lastmod: posts[0]?.updated },
     ...posts.map(p => ({ loc: p.canonical, lastmod: p.updated || p.date, alt: alt(p), images: postImages(p) })),
     ...posts.filter(p => p.bnUrl).map(p => ({ loc: abs(p.bnUrl), lastmod: p.updated || p.date, alt: alt(p), images: postImages(p, 'bn') }))];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
