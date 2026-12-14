@@ -131,3 +131,7 @@ It is a learnable extra token prepended to the patch sequence. After the transfo
 
 ### ViT or CNN — which should I choose?
 CNNs are safer for small datasets and edge devices. ViTs shine with large pretraining, when global context matters, and when you want one architecture across image and text.
+
+## Keep exploring
+
+This article is part of the [Computer Vision and Generative AI hub](/computer-vision.html) — the full learning path from CNNs to diffusion models. Next, see how generation works in [Latent Diffusion Explained](/posts/latent-diffusion-explained.html).

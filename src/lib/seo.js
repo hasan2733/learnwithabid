@@ -70,6 +70,19 @@ function articleSeo(p, alternates = []) {
     section: p.category || p.badge, tags: p.tags,
     alternates, graph: [website, person, blog, article, crumbs([{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs.html' }, { name: p.title, url: p.url }])] });
 }
+
+function pillarSeo(posts) {
+  const url = `${site.url}/computer-vision.html`;
+  return seoHead({ title: `Computer Vision and Generative AI Explained — ${site.name}`,
+    description: 'Computer vision and generative AI explained visually: CNNs, Vision Transformers, segmentation, YOLO, CLIP and latent diffusion — with diagrams, code, simulations and Bangla versions.',
+    canonical: url, image: '/assets/images/vision-transformer-explained-cover.webp',
+    imageAlt: 'Vision Transformer cover illustration showing an image divided into patches connected by attention lines',
+    keywords: ['computer vision', 'generative AI', 'Vision Transformer', 'CNN', 'image segmentation', 'YOLO', 'latent diffusion', 'CLIP'],
+    graph: [website, person, blog,
+      { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, name: `Computer Vision and Generative AI Explained — ${site.name}`, isPartOf: { '@id': website['@id'] }, about: { '@id': blog['@id'] }, inLanguage: ['en', 'bn'], mainEntity: { '@id': `${url}#itemlist` } },
+      crumbs([{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs.html' }, { name: 'Computer Vision', url: '/computer-vision.html' }]),
+      { '@type': 'ItemList', '@id': `${url}#itemlist`, name: 'Computer vision and generative AI articles', numberOfItems: posts.length, itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, item: abs(p.url) })) }] });
+}
 /** Replace/insert the SEO block in an existing static page, de-duplicating tags. */
 function injectSeo(html, block, title) {
   let s = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`);
@@ -78,4 +91,4 @@ function injectSeo(html, block, title) {
   s = s.replace(/<link[^>]+rel="(?:canonical|alternate|icon|apple-touch-icon|manifest)"[^>]*>\n?/gi, '');
   return s.replace(/<\/head>/i, `${block}\n</head>`);
 }
-module.exports = { seoHead, homeSeo, blogIndexSeo, articleSeo, injectSeo, abs };
+module.exports = { seoHead, homeSeo, blogIndexSeo, articleSeo, pillarSeo, injectSeo, abs };

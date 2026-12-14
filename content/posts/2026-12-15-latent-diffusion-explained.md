@@ -140,3 +140,7 @@ The model learns statistical patterns, not anatomy or spelling rules. Rare confi
 
 ### Is the noise added during training the same as at generation?
 Training adds known amounts of noise and teaches the model to predict it. Generation starts from pure random noise and removes it step by step, which is why the same prompt with a different seed gives a different image.
+
+## Keep exploring
+
+This article is part of the [Computer Vision and Generative AI hub](/computer-vision.html) — the full learning path from CNNs to diffusion models. For the recognition side, read [Vision Transformer Explained](/posts/vision-transformer-explained.html).

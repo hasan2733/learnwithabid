@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Graph Convolutional Networks Explained — LearnWithAbid</title>
+<!-- SEO:START -->
+<meta name="description" content="Graph Convolutional Networks explained simply: message passing, self-loops, normalisation, a worked neighbour-average example and PyTorch Geometric code.">
+<meta name="author" content="Abid Hasan">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="keywords" content="Graph Convolutional Networks, GCN, Graph Neural Networks, Machine Learning, PyTorch Geometric">
+<link rel="canonical" href="https://learnwithabid.tech/posts/graph-convolutional-networks.html">
+<link rel="alternate" hreflang="en" href="https://learnwithabid.tech/posts/graph-convolutional-networks.html">
+<link rel="alternate" hreflang="bn" href="https://learnwithabid.tech/bn/posts/graph-convolutional-networks.html">
+<link rel="alternate" hreflang="x-default" href="https://learnwithabid.tech/posts/graph-convolutional-networks.html">
+
+<link rel="alternate" type="application/rss+xml" title="LearnWithAbid RSS" href="https://learnwithabid.tech/feed.xml">
+<meta name="theme-color" content="#0e6b62">
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/assets/icons/manifest.webmanifest">
+<meta name="application-name" content="LearnWithAbid">
+<meta name="apple-mobile-web-app-title" content="LearnWithAbid">
+<meta property="og:site_name" content="LearnWithAbid">
+<meta property="og:title" content="Graph Convolutional Networks Explained — LearnWithAbid">
+<meta property="og:description" content="Graph Convolutional Networks explained simply: message passing, self-loops, normalisation, a worked neighbour-average example and PyTorch Geometric code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://learnwithabid.tech/posts/graph-convolutional-networks.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://learnwithabid.tech/assets/images/og/graph-convolutional-networks.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Diagram of a graph where a central node gathers feature messages from its connected neighbours to update its own representation">
+<meta property="og:locale:alternate" content="bn_BD">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:modified_time" content="2026-12-15">
+<meta property="article:author" content="https://abidhasan27.me">
+<meta property="article:section" content="Machine Learning">
+<meta property="article:tag" content="Graph Convolutional Networks">
+<meta property="article:tag" content="GCN">
+<meta property="article:tag" content="Graph Neural Networks">
+<meta property="article:tag" content="Machine Learning">
+<meta property="article:tag" content="PyTorch Geometric">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Graph Convolutional Networks Explained — LearnWithAbid">
+<meta name="twitter:description" content="Graph Convolutional Networks explained simply: message passing, self-loops, normalisation, a worked neighbour-average example and PyTorch Geometric code.">
+<meta name="twitter:image" content="https://learnwithabid.tech/assets/images/og/graph-convolutional-networks.png">
+<meta name="twitter:image:alt" content="Diagram of a graph where a central node gathers feature messages from its connected neighbours to update its own representation">
+<link rel="stylesheet" href="/assets/css/site-polish.css?v=9">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://learnwithabid.tech/#website","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://learnwithabid.tech/blogs.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://learnwithabid.tech/#author","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://abidhasan27.me","https://github.com/hasan2733","https://www.linkedin.com/in/abidhasan720"]},{"@type":"Blog","@id":"https://learnwithabid.tech/blogs.html#blog","name":"LearnWithAbid","url":"https://learnwithabid.tech/blogs.html","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"isPartOf":{"@id":"https://learnwithabid.tech/#website"},"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"}},{"@type":"BlogPosting","@id":"https://learnwithabid.tech/posts/graph-convolutional-networks.html#article","headline":"Graph Convolutional Networks Explained: Learning from Neighbours","description":"Graph Convolutional Networks explained simply: message passing, self-loops, normalisation, a worked neighbour-average example and PyTorch Geometric code.","url":"https://learnwithabid.tech/posts/graph-convolutional-networks.html","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"en","keywords":"Graph Convolutional Networks, GCN, Graph Neural Networks, Machine Learning, PyTorch Geometric","articleSection":"Machine Learning","author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"isPartOf":{"@id":"https://learnwithabid.tech/blogs.html#blog"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://learnwithabid.tech/posts/graph-convolutional-networks.html"},"wordCount":1580,"timeRequired":"PT8M","thumbnailUrl":"https://learnwithabid.tech/assets/images/og/graph-convolutional-networks.png","image":{"@type":"ImageObject","@id":"https://learnwithabid.tech/posts/graph-convolutional-networks.html#primaryimage","url":"https://learnwithabid.tech/assets/images/og/graph-convolutional-networks.png","contentUrl":"https://learnwithabid.tech/assets/images/og/graph-convolutional-networks.png","width":1200,"height":630,"caption":"Diagram of a graph where a central node gathers feature messages from its connected neighbours to update its own representation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"Graph Convolutional Networks Explained: Learning from Neighbours","item":"https://learnwithabid.tech/posts/graph-convolutional-networks.html"}]}]}</script>
+<!-- SEO:END -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/images/gcn-cover.svg" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/article.css">
+<link rel="stylesheet" href="/assets/css/premium.css?v=6">
+</head>
+<body data-page-lang="en">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
+<nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/#about">About</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a><a class="lang-toggle" href="/bn/posts/graph-convolutional-networks.html" hreflang="bn" lang="bn" data-alt-url="/bn/posts/graph-convolutional-networks.html" aria-label="বাংলায় পড়ুন">বাংলা</a></nav></div></header>
+<main class="article-main" id="main-content" tabindex="-1">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+  <li><a href="/">Home</a></li><li><a href="/blogs.html">Blog</a></li>
+  <li aria-current="page">Machine Learning</li></ol></nav>
+<div class="article-hero"><span class="badge">Machine Learning</span>
+<h1>Graph Convolutional Networks Explained: Learning from Neighbours</h1>
+<p class="meta">By <a href="https://abidhasan27.me" rel="author">Abid Hasan</a> · <time datetime="2026-12-15">15 Dec 2026</time> · 8 min read</p>
+<figure class="cover-figure"><img class="cover" src="/assets/images/gcn-cover.svg" alt="Diagram of a graph where a central node gathers feature messages from its connected neighbours to update its own representation" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption class="cover-credit">Original diagram for LearnWithAbid</figcaption></figure></div>
+<!-- ad-slot:articleTop disabled (add AdSense IDs in src/config/site.config.js) -->
+<div class="article-layout"><article>
+<p>Most machine learning data arrives as a neat table: one row per person, one column per feature. But much of the real world is not a table. People connect to friends, papers cite other papers, and atoms bond inside a molecule. <em>Who is connected to whom</em> carries information isolated rows throw away. A <strong>Graph Convolutional Network (GCN)</strong> is built for exactly this. Its core idea is simple: to understand a node, look at its neighbours, average what they tell you, and repeat. This post builds that idea with the formula, a hand-worked example, and PyTorch Geometric code.</p>
+<h2 id="why-graphs-need-their-own-networks">Why graphs need their own networks</h2>
+<p>A conventional network expects fixed-size input in a fixed order. An image fits: pixels sit on a regular grid, and a convolution slides the same filter everywhere. A graph breaks both assumptions. Nodes have different numbers of neighbours, neighbours have no natural ordering, and the structure varies between graphs. Flatten a social network into a table and you lose the friendships — often the most predictive part.</p>
+<p>GCNs make the neighbourhood the unit of computation. Each node collects information from the nodes directly connected to it, using weights shared across all nodes. It works on graphs of any size, ignores neighbour ordering, and is the graph analogue of convolution — hence the name.</p>
+<!-- ad-slot:articleInContent disabled (add AdSense IDs in src/config/site.config.js) -->
+<h2 id="nodes-edges-and-features">Nodes, edges and features</h2>
+<p>A graph has three ingredients. <strong>Nodes</strong> are the things we care about: users, papers, atoms. <strong>Edges</strong> are their connections: friendships, citations, bonds. Each node also has a <strong>feature vector</strong> — for a paper, perhaps words from its abstract; for an atom, its element type.</p>
+<p>Stack all node features into a matrix <code>H</code>, one row per node. Connections form the <strong>adjacency matrix</strong> <code>A</code>, where <code>A[i, j] = 1</code> if nodes <code>i</code> and <code>j</code> are connected. A GCN layer produces a new matrix <code>H&#39;</code> where each node&#39;s row is enriched by its neighbours. Think of disciplined gossip: listen to immediate neighbours, update, repeat.</p>
+<p><img src="/assets/images/gcn-diagram.svg" alt="Diagram of a graph convolutional network layer: a central node receives messages from its neighbours, averages them with its own features, and produces an updated representation" width="1200" height="560" loading="lazy" decoding="async"></p>
+<p><em>Figure: One GCN layer. Each node gathers messages from its neighbours, combines them with its own features, and produces a new representation.</em></p>
+<p><em>Source: Original diagram for LearnWithAbid.</em></p>
+<h2 id="message-passing-the-heart-of-a-gcn">Message passing: the heart of a GCN</h2>
+<p>One round of <strong>message passing</strong> has three steps. Every node sends its feature vector along each edge to its neighbours. Each node then aggregates the messages it receives, typically by averaging, so nodes with many or few neighbours both get a vector of the same size. Finally, a learned weight matrix and a non-linear activation such as ReLU transform the result into the node&#39;s new representation.</p>
+<p>Two details matter. A node should not forget itself, so we add a <strong>self-loop</strong> — an edge from each node to itself — so its own features join the average. And raw averaging lets high-degree nodes dominate, so we <strong>normalise</strong> by degree, scaling messages down when either endpoint has many connections. Self-loops and normalisation keep numbers stable as layers stack.</p>
+<h2 id="the-gcn-formula">The GCN formula</h2>
+<p>Kipf and Welling (2017) compressed all of this into one equation:</p>
+<pre><code class="language-text">H&#39; = sigma(D^-1/2 Ahat D^-1/2 H W)</code></pre>
+<p>Read it inside out. <code>Ahat</code> is the adjacency matrix with self-loops added (<code>A + I</code>). <code>D</code> is its diagonal degree matrix, and <code>D^-1/2</code> on both sides performs symmetric normalisation: each message is scaled by one over the square root of both endpoints&#39; degrees, so popular nodes neither shout nor get shouted over. Multiplying by <code>H</code> mixes each node&#39;s features with its neighbours&#39;. Then <code>W</code>, the learned weight matrix, transforms the result — this is where learning happens, trained by <a href="/posts/backpropagation.html">backpropagation</a>. Finally, <code>sigma</code> is an activation such as ReLU.</p>
+<p>Keep the intuition: <em>average your neighbours, including yourself, with fair weights, then apply a learned transformation.</em> Compare a <a href="/posts/vision-transformer-explained.html">vision transformer</a>, where attention learns how much each patch listens to every other patch. A GCN instead fixes listening to the graph&#39;s edges with simple degree-based weights — cheaper, and often exactly the right prior.</p>
+<h2 id="worked-example-averaging-neighbours-by-hand">Worked example: averaging neighbours by hand</h2>
+<p>Node A has features <code>[1, 0]</code> and two neighbours: B with <code>[0, 1]</code> and C with <code>[1, 1]</code>. With a self-loop, A aggregates all three vectors:</p>
+<pre><code class="language-text">aggregate(A) = ([1, 0] + [0, 1] + [1, 1]) / 3 = [2/3, 2/3] ≈ [0.67, 0.67]</code></pre>
+<p>A started purely &quot;type one&quot; (<code>[1, 0]</code>); after one layer it blends its neighbourhood. If B and C belong to a known class, A&#39;s representation now resembles theirs, so a classifier will tend to label A the same way. Labels and features <em>diffuse</em> along edges — that is the whole trick. The real formula replaces division by 3 with degree-based weights and then applies <code>W</code>, but the averaging heart is exactly what you just did. Try changing a feature yourself:</p>
+<div data-sim="gcn"></div>
+<h2 id="layers-receptive-field-and-oversmoothing">Layers, receptive field and oversmoothing</h2>
+<p>Stacking layers widens the <strong>receptive field</strong>. One layer sees immediate neighbours; two layers see neighbours of neighbours, because those neighbours already absorbed their surroundings. In general, <code>k</code> layers reach <code>k</code> hops away. Two layers are often the sweet spot: enough context, without blurring everything together.</p>
+<p>That blurring is <strong>oversmoothing</strong>. With too many layers, every node averages almost the whole graph, representations become nearly identical, and classification collapses. Deep GCNs therefore need residual connections or normalisation — or simply to stay shallow. More layers is a dial for how far information travels, not a guarantee of quality.</p>
+<h2 id="node-classification-semi-supervised-style">Node classification, semi-supervised style</h2>
+<p>The classic task is <strong>node classification</strong>: label every node given labels for only a few. In a citation network, papers are nodes, citations are edges, and features come from abstracts. We might know the topic of 5% of papers and want the rest. This is <strong>semi-supervised learning</strong>: a small labelled set plus a large unlabelled graph.</p>
+<p>A two-layer GCN outputs class scores for every node, but the loss is computed only on labelled nodes — the same cross-entropy used in <a href="/posts/logistic-regression.html">logistic regression</a>, which acts as the classifier head on graph-smoothed features. Gradients flow back through the aggregation, so the model learns transformations that help predict known labels, and diffusion along edges transfers that learning to unlabelled nodes.</p>
+<h2 id="code-a-two-layer-gcn-in-pytorch-geometric">Code: a two-layer GCN in PyTorch Geometric</h2>
+<p><code>GCNConv</code> implements the formula, self-loops and normalisation included:</p>
+<pre><code class="language-python">import torch
+import torch.nn.functional as F
+from torch_geometric.datasets import Planetoid
+from torch_geometric.nn import GCNConv
+
+dataset = Planetoid(root=&quot;/tmp/Cora&quot;, name=&quot;Cora&quot;)
+data = dataset[0]
+
+class GCN(torch.nn.Module):
+    def __init__(self, in_dim, hidden, out_dim):
+        super().__init__()
+        self.conv1 = GCNConv(in_dim, hidden)
+        self.conv2 = GCNConv(hidden, out_dim)
+    def forward(self, x, edge_index):
+        x = F.relu(self.conv1(x, edge_index))
+        x = F.dropout(x, p=0.5, training=self.training)
+        return self.conv2(x, edge_index)
+
+model = GCN(dataset.num_features, 16, dataset.num_classes)
+optimizer = torch.optim.Adam(model.parameters(), lr=0.01, weight_decay=5e-4)
+
+for epoch in range(200):
+    model.train(); optimizer.zero_grad()
+    out = model(data.x, data.edge_index)
+    loss = F.cross_entropy(out[data.train_mask], data.y[data.train_mask])
+    loss.backward(); optimizer.step()
+
+model.eval()
+pred = model(data.x, data.edge_index).argmax(dim=1)
+acc = (pred[data.test_mask] == data.y[data.test_mask]).float().mean()
+print(f&quot;Test accuracy: {acc:.3f}&quot;)</code></pre>
+<p>Little is graph-specific: <code>edge_index</code> lists connections, <code>GCNConv</code> passes messages, training is ordinary PyTorch.</p>
+<h2 id="applications">Applications</h2>
+<p>GCNs appear wherever connections matter. <strong>Recommendation</strong> models users and items as a graph, so products inherit signal from similar users. <strong>Chemistry</strong> treats molecules as atoms and bonds to predict properties. <strong>Fraud detection</strong> exploits fraudulent accounts linking to each other. Traffic, knowledge graphs, and social networks follow the same pattern: context is part of meaning.</p>
+<h2 id="limitations">Limitations</h2>
+<p>The classic GCN assumes an undirected, unweighted graph where neighbours are usually similar — called homophily. When connected nodes tend to differ, plain averaging can hurt. GCNs also struggle with graphs too large for memory, edges carrying rich information, and graphs changing over time. Attention-based, sampling-based, and edge-aware architectures relax these assumptions at the cost of complexity. Knowing the plain GCN lets you judge when you need them.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<p><strong>Forgetting self-loops.</strong> Without them, a node&#39;s own features vanish and isolated nodes get all-zero representations. <code>GCNConv</code> adds them by default; hand-rolled versions often forget.</p>
+<p><strong>Stacking too many layers.</strong> Ten layers usually means oversmoothed, identical embeddings. Start with two and justify each extra layer.</p>
+<p><strong>Leaking labels.</strong> Unlabelled nodes may be present during training, but their labels must never enter the loss or features. Keep masks honest.</p>
+<p><strong>Ignoring feature scale.</strong> As with <a href="/posts/logistic-regression.html">logistic regression</a>, wildly different scales distort the average. Normalise node features first.</p>
+<p><strong>Assuming neighbours are similar.</strong> Check homophily first; if edges connect dissimilar nodes, a GCN may lose to a model ignoring the graph.</p>
+<h2 id="summary">Summary</h2>
+<p>A GCN learns from neighbours by message passing: average neighbours and yourself with degree-based normalisation, then apply a learned transformation. One layer sees one hop, two see two, and too many oversmooth. Trained semi-supervised on a handful of labels, it classifies the rest of the graph by letting information diffuse along edges. Master the hand-worked average and the one-line formula, and graph deep learning becomes variations on a theme you understand.</p>
+<h2 id="faq">FAQ</h2>
+<p><strong>How is a GCN different from a normal convolution?</strong> Normal convolution slides over a regular grid. A GCN aggregates over irregular neighbourhoods of varying size, using edges to decide who contributes.</p>
+<p><strong>Why average instead of summing?</strong> Normalised averaging keeps scale stable however many neighbours a node has, so popular nodes do not dominate.</p>
+<p><strong>How many layers should I use?</strong> Start with two; add more only with a reason, watching for oversmoothing.</p>
+<p><strong>Do I need labels for every node?</strong> No. Semi-supervised classification from a small labelled subset is the classic setting.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Kipf, T. N., &amp; Welling, M. (2017). <em>Semi-Supervised Classification with Graph Convolutional Networks.</em> <a href="https://arxiv.org/abs/1609.02907" target="_blank" rel="noopener noreferrer">arXiv:1609.02907</a></li>
+<li>PyTorch Geometric documentation: <a href="https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.nn.conv.GCNConv.html" target="_blank" rel="noopener noreferrer">GCNConv</a> and the <a href="https://pytorch-geometric.readthedocs.io/" target="_blank" rel="noopener noreferrer">documentation home</a>.</li>
+</ul>
+</article><nav class="article-toc" data-toc aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li><a href="#why-graphs-need-their-own-networks" data-depth="2" data-toc-link="why-graphs-need-their-own-networks">Why graphs need their own networks</a></li><li><a href="#nodes-edges-and-features" data-depth="2" data-toc-link="nodes-edges-and-features">Nodes, edges and features</a></li><li><a href="#message-passing-the-heart-of-a-gcn" data-depth="2" data-toc-link="message-passing-the-heart-of-a-gcn">Message passing: the heart of a GCN</a></li><li><a href="#the-gcn-formula" data-depth="2" data-toc-link="the-gcn-formula">The GCN formula</a></li><li><a href="#worked-example-averaging-neighbours-by-hand" data-depth="2" data-toc-link="worked-example-averaging-neighbours-by-hand">Worked example: averaging neighbours by hand</a></li><li><a href="#layers-receptive-field-and-oversmoothing" data-depth="2" data-toc-link="layers-receptive-field-and-oversmoothing">Layers, receptive field and oversmoothing</a></li><li><a href="#node-classification-semi-supervised-style" data-depth="2" data-toc-link="node-classification-semi-supervised-style">Node classification, semi-supervised style</a></li><li><a href="#code-a-two-layer-gcn-in-pytorch-geometric" data-depth="2" data-toc-link="code-a-two-layer-gcn-in-pytorch-geometric">Code: a two-layer GCN in PyTorch Geometric</a></li><li><a href="#applications" data-depth="2" data-toc-link="applications">Applications</a></li><li><a href="#limitations" data-depth="2" data-toc-link="limitations">Limitations</a></li><li><a href="#common-mistakes" data-depth="2" data-toc-link="common-mistakes">Common mistakes</a></li><li><a href="#summary" data-depth="2" data-toc-link="summary">Summary</a></li><li><a href="#faq" data-depth="2" data-toc-link="faq">FAQ</a></li><li><a href="#references" data-depth="2" data-toc-link="references">References</a></li></ol></nav></div>
+<div class="tags" aria-label="Tags"><span>Graph Convolutional Networks</span><span>GCN</span><span>Graph Neural Networks</span><span>Machine Learning</span><span>PyTorch Geometric</span></div>
+<section class="author-box" aria-labelledby="author-box-title">
+  <img class="author-box-avatar" src="https://avatars.githubusercontent.com/u/155909255?v=4&amp;s=160" alt="Abid Hasan" width="72" height="72" loading="lazy" decoding="async">
+  <div class="author-box-body">
+    <p class="author-box-kicker">Written by</p>
+    <h2 id="author-box-title"><a href="https://abidhasan27.me" rel="author">Abid Hasan</a></h2>
+    <p class="author-box-role">CSE undergraduate at Southeast University · ML &amp; web developer</p>
+    <p class="author-box-bio">I explain machine learning, neural networks, federated learning and web development with code, diagrams and interactive simulations — the way I wish someone had explained them to me.</p>
+    <ul class="author-box-links"><li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li><li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/abidhasan720" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/blogs.html">All articles</a></li></ul>
+  </div>
+</section>
+<!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
+<section class="related" aria-labelledby="related-title"><h2 id="related-title">Related articles</h2>
+  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries" data-category="Machine Learning" data-tags="Logistic Regression,Classification,Machine Learning,Sigmoid,Python" data-series="Machine Learning" data-date="2026-12-15" data-reading="10">
+  <a class="blog-card-media" href="/posts/logistic-regression.html" tabindex="-1" aria-label="Read article: Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries"><img class="card-cover" src="/assets/images/logistic-regression-cover.webp" srcset="/assets/images/logistic-regression-cover-640.webp 640w, /assets/images/logistic-regression-cover-800.webp 800w, /assets/images/logistic-regression-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Logistic Regression</span><span class="tag">Classification</span><span class="tag">Machine Learning</span></div>
+    <h3 class="post-title"><a href="/posts/logistic-regression.html" data-bn="লজিস্টিক রিগ্রেশন: সম্ভাবনা, সিগময়েড আর সিদ্ধান্তের সীমানা">Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries</a></h3>
+    <p class="post-excerpt" data-bn="সিগময়েড ফাংশন, লগ লস, হাতে-কলমে উদাহরণ আর Python কোডসহ লজিস্টিক রিগ্রেশন শুরু থেকে।">Logistic regression from scratch: the sigmoid function, log loss, a worked numeric example, and NumPy plus scikit-learn code for binary classification.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/logistic-regression.html" aria-label="Read article: Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries">Read article<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="Explainable AI (XAI) Explained: Why Models Must Show Their Reasoning" data-category="Machine Learning" data-tags="Explainable AI,XAI,SHAP,LIME,Grad-CAM,Interpretable Machine Learning" data-series="Machine Learning" data-date="2026-12-15" data-reading="7">
+  <a class="blog-card-media" href="/posts/explainable-ai-xai.html" tabindex="-1" aria-label="Read article: Explainable AI (XAI) Explained: Why Models Must Show Their Reasoning"><img class="card-cover" src="/assets/images/explainable-ai-black-box-vs-glass-box.svg" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Explainable AI</span><span class="tag">XAI</span><span class="tag">SHAP</span></div>
+    <h3 class="post-title"><a href="/posts/explainable-ai-xai.html" data-bn="এক্সপ্লেইনেবল এআই (XAI): মডেলকে কেন তার যুক্তি দেখাতে হবে">Explainable AI (XAI) Explained: Why Models Must Show Their Reasoning</a></h3>
+    <p class="post-excerpt" data-bn="একটি মডেল নির্ভুল হলেও বিশ্বাসযোগ্য নাও হতে পারে। লোকাল ও গ্লোবাল ব্যাখ্যা এবং SHAP, LIME ও Grad-CAM দিয়ে কীভাবে ব্ল্যাক বক্স খোলা যায়, তা শিখুন।">A model can be accurate and still be untrustworthy. Learn how explainable AI opens the black box with local and global explanations, SHAP, LIME, and Grad-CAM.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/explainable-ai-xai.html" aria-label="Read article: Explainable AI (XAI) Explained: Why Models Must Show Their Reasoning">Read article<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="Gradient Descent Explained: Batch vs SGD vs Mini-Batch" data-category="Machine Learning" data-tags="Gradient Descent,Machine Learning,NumPy,Optimization,SGD" data-series="" data-date="2026-12-07" data-reading="4">
+  <a class="blog-card-media" href="/posts/gradient-descent-batch-sgd-mini-batch.html" tabindex="-1" aria-label="Read article: Gradient Descent Explained: Batch vs SGD vs Mini-Batch"><img class="card-cover" src="/assets/covers/gradient-descent-batch-sgd-mini-batch.svg" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-07">7 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Gradient Descent</span><span class="tag">Machine Learning</span><span class="tag">NumPy</span></div>
+    <h3 class="post-title"><a href="/posts/gradient-descent-batch-sgd-mini-batch.html" data-bn="গ্র্যাডিয়েন্ট ডিসেন্ট: Batch vs SGD vs Mini-Batch">Gradient Descent Explained: Batch vs SGD vs Mini-Batch</a></h3>
+    <p class="post-excerpt" data-bn="গ্র্যাডিয়েন্ট ডিসেন্ট কীভাবে ওজন আপডেট করে এবং batch, stochastic ও mini-batch ধরনের পার্থক্য — NumPy কোডসহ।">How gradient descent actually updates weights, and how batch, stochastic and mini-batch variants differ in speed, stability and noise — with runnable NumPy code.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/gradient-descent-batch-sgd-mini-batch.html" aria-label="Read article: Gradient Descent Explained: Batch vs SGD vs Mini-Batch">Read article<span class="arrow"></span></a></div>
+  </div>
+</article></div>
+  <p class="all-posts"><a class="all-posts-btn" href="/blogs.html">← All posts</a></p></section>
+</main>
+<footer class="site-footer"><div class="subscribe-strip">
+  <p><strong>New articles, no spam.</strong> Subscribe via RSS — no account or email needed.</p>
+  <p class="subscribe-strip-actions"><a class="subscribe-strip-btn" href="/feed.html">Subscribe</a>
+  <button type="button" class="subscribe-strip-copy" data-copy-feed="https://learnwithabid.tech/feed.xml">Copy feed URL</button></p>
+  <p class="subscribe-status" role="status" aria-live="polite" data-copy-status></p>
+</div><div class="footer-inner">
+  <div class="footer-col footer-about">
+    <a class="footer-brand" href="/"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="38" height="38"><span>LearnWithAbid</span></a>
+    <p>Tech blog for developers — federated learning, AI security, privacy, blockchain, cryptography and machine learning, explained with code and experiments.</p>
+  </div>
+  <nav class="footer-col" aria-label="Explore"><h2>Explore</h2><ul>
+    <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li><li><a href="/computer-vision.html">Computer Vision</a></li>
+    <li><a href="/#about">About</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
+  <nav class="footer-col" aria-label="Elsewhere"><h2>Elsewhere</h2><ul>
+    <li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
+    <li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    <li><a href="https://hasan2733.github.io/artificial-intelligence" target="_blank" rel="noopener noreferrer">AI Learning Path</a></li></ul></nav>
+</div><div class="footer-bottom"><span>© 2026 LearnWithAbid. Tech blog for developers.</span><span>learnwithabid.tech</span></div></footer>
+<script src="/assets/js/translations.js" defer></script>
+
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/premium.js" defer></script>
+<script src="/assets/js/simulations.js?v=3" defer></script>
+
+
+</body>
+</html>
