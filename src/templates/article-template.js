@@ -51,7 +51,7 @@ ${footer()}
 <script src="/assets/js/translations.js" defer></script>
 <script src="/assets/js/i18n.js" defer></script>
 <script src="/assets/js/premium.js" defer></script>
-<script src="/assets/js/simulations.js" defer></script>
+<script src="/assets/js/simulations.js?v=2" defer></script>
 ${adsEnabled() ? '<script src="/assets/js/ads.js" defer></script>' : ''}
 </body>
 </html>

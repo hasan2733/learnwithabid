@@ -26,11 +26,7 @@ On 14 February 1990, NASA's Voyager 1 spacecraft was already leaving the solar s
 
 That speck is the Pale Blue Dot. Astronomer Carl Sagan, who had pushed for the photograph, later wrote in his 1994 book of the same name: "Look again at that dot. That's here. That's home. That's us." The image above is the real photograph — the 2020 "Pale Blue Dot Revisited" version, reprocessed with modern tools from Voyager's original data for the picture's 30th anniversary.
 
-![The Pale Blue Dot: Earth as a tiny pale speck in a sunbeam, photographed by Voyager 1 from about 6 billion kilometres away](/assets/images/pale-blue-dot-nasa.webp)
-
-*Figure: Earth is the faint speck inside the bright sunbeam, just right of centre. The beam is sunlight scattered inside Voyager's camera optics — a happy accident that made our planet visible at all.*
-
-*Source: NASA/JPL-Caltech, Pale Blue Dot Revisited (PIA23645), via [NASA Science](https://science.nasa.gov/photojournal/pale-blue-dot-revisited/). NASA media is generally not copyrighted; credit NASA/JPL-Caltech. Cropped and resized for this article.*
+In the hero photograph above, Earth is the faint speck inside the bright sunbeam, just right of centre. The beam is sunlight scattered inside Voyager's camera optics — a happy accident that made our planet visible at all.
 
 ## Try it: zoom into the dot
 

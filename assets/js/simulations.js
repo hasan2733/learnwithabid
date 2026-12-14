@@ -474,13 +474,13 @@
   /* ================= Pale Blue Dot zoom (real NASA image) ================= */
   var paleImg = null;
   var pale = {
-    title: "Zoom into the Pale Blue Dot", kicker: "Voyager 1 · 1990",
+    title: "Interactive zoom: find Earth", kicker: "Close-up · Voyager 1 · 1990",
     fallback: "Voyager 1 photographed Earth on 14 February 1990 from about 6 billion " +
       "kilometres away. Earth occupies less than one pixel, visible as a pale speck " +
       "inside a scattered ray of sunlight. Zooming in does not reveal continents or " +
       "cities — only that one faint point of light, which contains everyone we know.",
     sliders: [
-      { id:"zoom", label:"Zoom", min:1, max:10, step:0.1, value:1,
+      { id:"zoom", label:"Zoom", min:1, max:10, step:0.1, value:3,
         fmt:function(v){return v.toFixed(1)+"×";} }],
     init: function (s) {
       s.dir = 1;
@@ -504,10 +504,24 @@
         var sy = clamp(dy * ih - sh / 2, 0, ih - sh);
         ctx.drawImage(paleImg, sx, sy, sw, sh, 0, 0, W, H);
         var ex = (dx * iw - sx) / sw * W, ey = (dy * ih - sy) / sh * H;
-        ctx.strokeStyle = "rgba(147,197,253,.9)"; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(ex, ey, 26, 0, 6.283); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(ex + 26, ey); ctx.lineTo(ex + 90, ey - 34); ctx.stroke();
-        text(ctx, "Earth — less than one pixel", ex + 96, ey - 38, 16, "#dbeafe", "left", 700);
+        /* Distinct interactive close-up treatment: finder frame + marker,
+           so this never reads as a second copy of the hero photograph. */
+        ctx.fillStyle = "rgba(4,12,24,.72)";
+        ctx.fillRect(18, 18, 238, 42);
+        ctx.strokeStyle = "rgba(147,197,253,.85)"; ctx.lineWidth = 1.5;
+        ctx.strokeRect(18, 18, 238, 42);
+        text(ctx, "INTERACTIVE CLOSE-UP", 34, 45, 15, "#dbeafe", "left", 800);
+        ctx.strokeStyle = "rgba(147,197,253,.28)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(ex, 0); ctx.lineTo(ex, H);
+        ctx.moveTo(0, ey); ctx.lineTo(W, ey); ctx.stroke();
+        ctx.strokeStyle = "rgba(147,197,253,.95)"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(ex, ey, 30, 0, 6.283); ctx.stroke();
+        ctx.beginPath(); ctx.arc(ex, ey, 42, 0, 6.283);
+        ctx.strokeStyle = "rgba(147,197,253,.35)"; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ex + 30, ey); ctx.lineTo(ex + 94, ey - 38); ctx.stroke();
+        ctx.fillStyle = "rgba(4,12,24,.78)";
+        ctx.fillRect(ex + 100, ey - 68, 252, 42);
+        text(ctx, "Earth — less than one pixel", ex + 114, ey - 41, 16, "#dbeafe", "left", 700);
       } else {
         text(ctx, "Loading the NASA photograph…", W / 2, H / 2, 17, "#dbeafe", "center", 600);
         if (paleImg) paleImg.onload = function () {
@@ -520,7 +534,7 @@
     },
     status: function (s, p) {
       return p.zoom < 2
-        ? "The whole frame: Earth is the pale speck inside the sunbeam. Press <strong>Play</strong> to zoom in."
+        ? "This is a cropped close-up of the hero photograph. Drag back to <strong>1×</strong> for the whole frame, or press <strong>Play</strong> to zoom further."
         : "<strong>" + p.zoom.toFixed(1) + "× zoom.</strong> Still just one faint point of light — " +
           "everyone you know lives on it. Image: NASA/JPL-Caltech (PIA23645).";
     }
