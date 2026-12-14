@@ -29,6 +29,17 @@ CSS অ্যানিমেশন প্রপার্টির মানে�
 | `animation-delay` | শুরু হওয়ার আগে অপেক্ষা |
 | `animation-iteration-count` | কতবার চলবে |
 
+## নিজে দেখুন: ইজিং রেস
+
+চারটি বল, একই duration, চারটি timing function। **Play** চাপুন: সবাই `0%` keyframe থেকে শুরু করে একসাথে `100%`-এ শেষ হয় — easing শুধু মাঝখানের গতি বদলায়। Progress slider টেনে একই মুহূর্তে কোন বল কোথায় আছে তুলনা করুন।
+
+{{sim:css}}
+
+![একই duration-এ linear, ease, ease-in-out ও bounce timing function-এর easing curve ডায়াগ্রাম](/assets/images/css-animations-easing.svg)
+
+*Figure: একই duration, আলাদা easing। Curve-এর উচ্চতা মানে মানের পরিবর্তন কতটা হয়েছে; ঢাল মানে ওই মুহূর্তের গতি।*
+*Source: Original diagram for LearnWithAbid.*
+
 ## ব্যবহারিক টিপস
 
 - মসৃণ পারফরম্যান্সের জন্য `transform` ও `opacity` অ্যানিমেট করুন; layout প্রপার্টি এড়িয়ে চলুন।

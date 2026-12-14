@@ -252,3 +252,12 @@ and no external fonts or linked assets, so no external credit is required.
 - Licence: CC BY 4.0.
 - Source page: https://commons.wikimedia.org/wiki/File:CAM_and_Grad-CAM_example.png
 - Changes: resized, converted to WebP.
+
+## css-animations
+
+### figure: `assets/images/css-animations-easing.svg` (1200×675)
+
+- Original diagram for LearnWithAbid (not AI-generated, not a photograph): easing curves for
+  linear, ease, ease-in-out and easeOutBounce plotted from the CSS timing-function definitions.
+- Credit line: Source: Original diagram for LearnWithAbid.
+- Licence: original work for this site.

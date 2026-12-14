@@ -97,6 +97,12 @@
 <h2 id="shorthand-syntax">Shorthand Syntax</h2>
 <pre><code class="language-css">/* shorthand: name duration timing-function delay iteration-count direction fill-mode play-state */
 animation: fadeIn 0.6s ease-out 0.2s 1 forwards;</code></pre>
+<h2 id="try-it-the-easing-race">Try it: the easing race</h2>
+<p>Four balls, one duration, four timing functions. Press <strong>Play</strong> and watch: they all start at the <code>0%</code> keyframe and finish at <code>100%</code> together — easing only changes the speed in between. Scrub the progress slider to compare where each ball is at the same instant, then change the duration and feel how <code>linear</code> turns mechanical while <code>ease-in-out</code> feels natural.</p>
+<div data-sim="css"></div>
+<p><img src="/assets/images/css-animations-easing.svg" alt="Easing curve diagram comparing linear, ease, ease-in-out and bounce timing functions over the same duration" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><em>Figure: Same duration, different easing. The curve's height is how much of the value change is done; its slope is the speed at that moment.</em></p>
+<p><em>Source: Original diagram for LearnWithAbid.</em></p>
 <h2 id="practical-examples">Practical Examples</h2>
 <h3 id="1-hover-effects">1. Hover Effects</h3>
 <pre><code class="language-css">.card {
@@ -173,7 +179,7 @@ document.querySelectorAll(&#39;.reveal&#39;).forEach(el =&gt; observer.observe(e
 <p><em>Building intelligent systems with a focus on Deep Learning and clean software engineering.</em></p>
 <h2 id="keep-exploring">Keep exploring</h2>
 <p>Publishing your animated page? Read <a href="/posts/github-pages.html">Getting Started with GitHub Pages</a> to put it online for free.</p>
-</article><nav class="article-toc" data-toc aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li><a href="#understanding-css-animations" data-depth="2" data-toc-link="understanding-css-animations">Understanding CSS Animations</a></li><li><a href="#basic-animation-syntax" data-depth="2" data-toc-link="basic-animation-syntax">Basic Animation Syntax</a></li><li><a href="#key-animation-properties" data-depth="2" data-toc-link="key-animation-properties">Key Animation Properties</a></li><li><a href="#shorthand-syntax" data-depth="2" data-toc-link="shorthand-syntax">Shorthand Syntax</a></li><li><a href="#practical-examples" data-depth="2" data-toc-link="practical-examples">Practical Examples</a></li><li><a href="#1-hover-effects" data-depth="3" data-toc-link="1-hover-effects">1. Hover Effects</a></li><li><a href="#2-loading-spinner" data-depth="3" data-toc-link="2-loading-spinner">2. Loading Spinner</a></li><li><a href="#3-scroll-triggered-animations" data-depth="3" data-toc-link="3-scroll-triggered-animations">3. Scroll-triggered Animations</a></li><li><a href="#performance-tips" data-depth="2" data-toc-link="performance-tips">Performance Tips</a></li><li><a href="#advanced-keyframe-choreography" data-depth="2" data-toc-link="advanced-keyframe-choreography">Advanced: Keyframe Choreography</a></li><li><a href="#conclusion" data-depth="2" data-toc-link="conclusion">Conclusion</a></li><li><a href="#keep-exploring" data-depth="2" data-toc-link="keep-exploring">Keep exploring</a></li></ol></nav></div>
+</article><nav class="article-toc" data-toc aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li><a href="#understanding-css-animations" data-depth="2" data-toc-link="understanding-css-animations">Understanding CSS Animations</a></li><li><a href="#basic-animation-syntax" data-depth="2" data-toc-link="basic-animation-syntax">Basic Animation Syntax</a></li><li><a href="#key-animation-properties" data-depth="2" data-toc-link="key-animation-properties">Key Animation Properties</a></li><li><a href="#shorthand-syntax" data-depth="2" data-toc-link="shorthand-syntax">Shorthand Syntax</a></li><li><a href="#try-it-the-easing-race" data-depth="2" data-toc-link="try-it-the-easing-race">Try it: the easing race</a></li><li><a href="#practical-examples" data-depth="2" data-toc-link="practical-examples">Practical Examples</a></li><li><a href="#1-hover-effects" data-depth="3" data-toc-link="1-hover-effects">1. Hover Effects</a></li><li><a href="#2-loading-spinner" data-depth="3" data-toc-link="2-loading-spinner">2. Loading Spinner</a></li><li><a href="#3-scroll-triggered-animations" data-depth="3" data-toc-link="3-scroll-triggered-animations">3. Scroll-triggered Animations</a></li><li><a href="#performance-tips" data-depth="2" data-toc-link="performance-tips">Performance Tips</a></li><li><a href="#advanced-keyframe-choreography" data-depth="2" data-toc-link="advanced-keyframe-choreography">Advanced: Keyframe Choreography</a></li><li><a href="#conclusion" data-depth="2" data-toc-link="conclusion">Conclusion</a></li><li><a href="#keep-exploring" data-depth="2" data-toc-link="keep-exploring">Keep exploring</a></li></ol></nav></div>
 <div class="tags" aria-label="Tags"><span>CSS</span><span>CSS Animation</span><span>CSS Keyframes</span><span>Web Design</span><span>UI Animation</span></div>
 <section class="author-box" aria-labelledby="author-box-title">
   <img class="author-box-avatar" src="https://avatars.githubusercontent.com/u/155909255?v=4&amp;s=160" alt="Abid Hasan" width="72" height="72" loading="lazy" decoding="async">
@@ -234,6 +240,7 @@ document.querySelectorAll(&#39;.reveal&#39;).forEach(el =&gt; observer.observe(e
 
 <script src="/assets/js/i18n.js" defer></script>
 <script src="/assets/js/premium.js" defer></script>
+<script src="/assets/js/simulations.js?v=3" defer></script>
 
 
 </body>

@@ -1,7 +1,7 @@
 ---
 title: "CSS Animations: Making Web Pages Alive"
 date: 2024-11-08
-updated: 2024-11-08
+updated: 2026-12-15
 author: "Abid Hasan"
 badge: "CSS"
 excerpt: "Explore how to create stunning CSS animations without JavaScript. Perfect for adding visual appeal to your portfolio."
@@ -66,6 +66,17 @@ CSS animations allow you to animate transitions between CSS property values. The
 /* shorthand: name duration timing-function delay iteration-count direction fill-mode play-state */
 animation: fadeIn 0.6s ease-out 0.2s 1 forwards;
 ```
+
+## Try it: the easing race
+
+Four balls, one duration, four timing functions. Press **Play** and watch: they all start at the `0%` keyframe and finish at `100%` together — easing only changes the speed in between. Scrub the progress slider to compare where each ball is at the same instant, then change the duration and feel how `linear` turns mechanical while `ease-in-out` feels natural.
+
+{{sim:css}}
+
+![Easing curve diagram comparing linear, ease, ease-in-out and bounce timing functions over the same duration](/assets/images/css-animations-easing.svg)
+
+*Figure: Same duration, different easing. The curve's height is how much of the value change is done; its slope is the speed at that moment.*
+*Source: Original diagram for LearnWithAbid.*
 
 ## Practical Examples
 

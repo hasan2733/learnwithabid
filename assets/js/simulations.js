@@ -1,5 +1,5 @@
 /* LearnWithAbid interactive simulations — standalone Canvas 2D, zero dependencies.
-   Usage: <div data-sim="backprop|vit|diffusion|sql|logistic|pale-blue-dot|xai|embedded-iot"
+   Usage: <div data-sim="css|backprop|vit|diffusion|sql|logistic|pale-blue-dot|xai|embedded-iot"
                data-title="…" data-autoplay></div>
    Every sim: play/pause, step, reset, labelled sliders, live status text,
    keyboard (Space play · → step · ← back · R reset), pointer/touch drag,
@@ -859,13 +859,115 @@
     }
   };
 
-  var SIMS = { backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, "pale-blue-dot":pale, "embedded-iot":embeddedIot, xai:xai };
+
+  /* ================= CSS Animations (easing race) ================= */
+  function cubicBezier(x1, y1, x2, y2) {
+    return function (t) {
+      var u = t, i, x, dx;
+      for (i = 0; i < 8; i++) {
+        x = 3*(1-u)*(1-u)*u*x1 + 3*(1-u)*u*u*x2 + u*u*u;
+        dx = 3*(1-u)*(1-u)*x1 + 6*(1-u)*u*(x2-x1) + 3*u*u*(1-x2);
+        u = clamp(u - (x - t) / Math.max(dx, 1e-6), 0, 1);
+      }
+      return 3*(1-u)*(1-u)*u*y1 + 3*(1-u)*u*u*y2 + u*u*u;
+    };
+  }
+  function easeOutBounce(t) {
+    var n1 = 7.5625, d1 = 2.75;
+    if (t < 1/d1) return n1*t*t;
+    if (t < 2/d1) { t -= 1.5/d1; return n1*t*t + .75; }
+    if (t < 2.5/d1) { t -= 2.25/d1; return n1*t*t + .9375; }
+    t -= 2.625/d1; return n1*t*t + .984375;
+  }
+  var EASINGS = [
+    { name:"linear", css:"linear", fn:function(t){return t;} },
+    { name:"ease", css:"ease", fn:cubicBezier(.25,.1,.25,1) },
+    { name:"ease-in-out", css:"ease-in-out", fn:cubicBezier(.42,0,.58,1) },
+    { name:"bounce", css:"cubic-bezier(.34,1.56,.64,1)", fn:easeOutBounce }
+  ];
+  var cssSim = {
+    title: "The easing race: same duration, different speed", kicker: "CSS animations",
+    tickMs: 40,
+    desc: "Four balls, one duration. Press Play and watch how animation-timing-function changes the speed between the same 0% and 100% keyframes.",
+    fallback: "A CSS animation interpolates between keyframes over its duration. The timing " +
+      "function (easing) decides how fast the value moves at each moment: linear moves at a " +
+      "constant speed; ease starts fast and settles gently; ease-in-out is slow at both ends " +
+      "and fast in the middle; a bounce curve overshoots and settles. All four finish at the " +
+      "same time — easing changes the journey, not the destination. In code: " +
+      "animation: slide 1.6s ease-in-out infinite alternate; — try changing ease-in-out to " +
+      "linear and feel how mechanical it becomes. Scrub the progress slider to compare where " +
+      "each ball is at the same instant.",
+    sliders: [
+      { id:"progress", label:"Keyframe progress", min:0, max:1, step:0.005, value:0,
+        fmt:function(v){return Math.round(v*100)+"%";} },
+      { id:"duration", label:"Duration (s)", min:0.6, max:4, step:0.2, value:1.6,
+        fmt:function(v){return v.toFixed(1)+"s";} }],
+    init: function (s) { s.dir = 1; },
+    step: function (s, p, setParam) {
+      var next = p.progress + s.dir * (0.04 / p.duration);
+      if (next >= 1) { next = 1; s.dir = -1; }
+      if (next <= 0) { next = 0; s.dir = 1; }
+      setParam("progress", next);
+    },
+    back: function (s, p, setParam) {
+      setParam("progress", clamp(p.progress - 0.04 / p.duration, 0, 1));
+    },
+    draw: function (ctx, W, H, s, p, C) {
+      var colors = [C.faint, C.teal, C.gold, C.coral];
+      var x0 = 210, x1 = 800;
+      text(ctx, "0% keyframe", x0, 52, 15, C.faint, "center", 700);
+      text(ctx, "100% keyframe", x1, 52, 15, C.faint, "center", 700);
+      EASINGS.forEach(function (e, i) {
+        var y = 105 + i * 92, v = e.fn(p.progress), bx = lerp(x0, x1, v);
+        text(ctx, e.name, 24, y, 19, C.ink, "left", 800);
+        ctx.strokeStyle = C.line; ctx.lineWidth = 3; ctx.setLineDash([7,7]);
+        ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = colors[i]; ctx.lineWidth = 5; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(bx, y); ctx.stroke();
+        ctx.fillStyle = colors[i];
+        ctx.beginPath(); ctx.arc(bx, y, 19, 0, 6.283); ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,.85)";
+        ctx.beginPath(); ctx.arc(bx - 6, y - 6, 6, 0, 6.283); ctx.fill();
+        text(ctx, Math.round(v*100) + "%", x1 + 34, y, 17, colors[i], "left", 800);
+      });
+      /* mini easing-curve graph */
+      var gx = 210, gy = 452, gw = 590, gh = 44;
+      ctx.strokeStyle = C.line; ctx.lineWidth = 1.5;
+      ctx.strokeRect(gx, gy - gh, gw, gh);
+      EASINGS.forEach(function (e, i) {
+        ctx.strokeStyle = colors[i]; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (var k = 0; k <= 40; k++) {
+          var t = k / 40, px = gx + t * gw, py = gy - e.fn(t) * gh;
+          if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      });
+      var mx = gx + p.progress * gw;
+      ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(mx, gy - gh); ctx.lineTo(mx, gy); ctx.stroke();
+      text(ctx, "easing curves — the marker is 'now'", gx, gy + 24, 14, C.faint, "left", 600);
+      text(ctx, "animation: slide " + p.duration.toFixed(1) + "s ease-in-out infinite alternate;",
+        W/2, 496, 16, C.deep, "center", 700);
+    },
+    status: function (s, p) {
+      var vals = EASINGS.map(function (e) {
+        return e.name + " <strong>" + Math.round(e.fn(p.progress)*100) + "%</strong>";
+      }).join(" · ");
+      return "At <strong>" + Math.round(p.progress*100) + "%</strong> of the " +
+        p.duration.toFixed(1) + "s duration: " + vals +
+        ". Same start, same finish — only the speed in between differs.";
+    }
+  };
+
+  var SIMS = { css:cssSim, backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, "pale-blue-dot":pale, "embedded-iot":embeddedIot, xai:xai };
 
   /* ================= shell: controls, a11y, lifecycle ================= */
   /* Map a blog post to its simulation, so every article gets an animated sim:
      <div data-sim-auto data-category="Databases" data-title="SQL joins"></div> */
   function suggestSim(title, category) {
     var t = ((title || "") + " " + (category || "")).toLowerCase();
+    if (/css|animation|keyframe|easing/.test(t)) return "css";
     if (/backprop|gradient|neural|perceptron|deep learning/.test(t)) return "backprop";
     if (/vision|vit|image|attention|convolution|cnn/.test(t)) return "vit";
     if (/diffusion|generative|gan|denois|stable/.test(t)) return "diffusion";
