@@ -107,3 +107,13 @@ article figure img{width:100%;height:auto;display:block;border-radius:12px;borde
 @media(max-width:640px){.lwa-sim__slider{max-width:none}}
 @media print{.topic-nav,.blog-tools,.article-toc,.code-copy,.lwa-sim__controls{display:none!important}
   .article-layout{display:block}}
+
+/* CLS reserves: layout is final before JS/images/simulations load */
+.article-toc{min-height:320px}
+.topic-nav{min-height:58px}.blog-tools{min-height:46px}
+article img{aspect-ratio:16/9;object-fit:contain;background:#fffdf7}
+.cover{aspect-ratio:1200/630;object-fit:cover}
+[data-sim]{min-height:580px}
+.code-wrap{margin:1em 0}.code-wrap pre{margin:0}
+@media(max-width:1020px){.article-toc{min-height:0}}
+@media(max-width:640px){[data-sim]{min-height:540px}.topic-nav{min-height:58px}}

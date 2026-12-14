@@ -18,7 +18,7 @@
     var heads = $$("h2, h3", article).filter(function (h) { return h.textContent.trim(); });
     if (heads.length < 2) { host.hidden = true; return; }
     var seen = {};
-    host.innerHTML = '<p class="toc-title">On this page</p><ol>' + heads.map(function (h) {
+    if (!host.querySelector("[data-toc-link]")) host.innerHTML = '<p class="toc-title">On this page</p><ol>' + heads.map(function (h) {
       if (!h.id) { var base = slug(h.textContent), id = base, n = 2;
         while (seen[id] || document.getElementById(id)) id = base + "-" + n++;
         h.id = id; }
@@ -227,7 +227,7 @@
       deb = setTimeout(function () { state.q = search.value; apply(true); }, 120);
     });
     if (sort) sort.addEventListener("change", function () { state.sort = sort.value; apply(false); });
-    apply(false);
+    if (state.q || state.cat !== "all") apply(false); else { if (count) count.textContent = cards.length + " articles"; if (nav) $$("[data-topic]", nav).forEach(function(b){b.setAttribute("aria-pressed", String(b.dataset.topic===state.cat));}); }
   }
 
   function init() { toc(); renderMath(); codeCopy(); blogFilter(); }

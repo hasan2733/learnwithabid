@@ -100,7 +100,7 @@ for name, model in models.items():
 <li>Choose <strong>Ridge</strong> when many features each carry a little signal, or features are correlated.</li>
 <li>Choose <strong>Lasso</strong> when you suspect only a few features matter and you want an interpretable, sparse model.</li>
 </ul>
-<p><img src="/assets/figures/ridge-lasso.svg" alt="Diagram comparing Ridge circular L2 constraint shrinking coefficients and Lasso diamond L1 constraint pushing coefficients to zero" loading="lazy" decoding="async"></p>
+<p><img src="/assets/figures/ridge-lasso.svg" alt="Diagram comparing Ridge circular L2 constraint shrinking coefficients and Lasso diamond L1 constraint pushing coefficients to zero" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p><em>Figure: Ridge (L2) shrinks coefficients toward zero without removing them, while Lasso (L1) can push coefficients exactly to zero and perform feature selection.</em></p>
 <ul>
 <li><strong>ElasticNet</strong> mixes both penalties when you want sparsity without Lasso&#39;s habit of arbitrarily dropping one of two correlated features.</li>
@@ -108,7 +108,7 @@ for name, model in models.items():
 <p>Regularization is one half of honest modeling; the other half is honest evaluation. It also connects back to <a href="/posts/gradient-descent-batch-sgd-mini-batch.html">gradient descent</a>: the penalty simply adds its own gradient term to every update.</p>
 <h2 id="worked-example-reading-alpha">Worked example: reading alpha</h2>
 <p>Try <code>alpha</code> values <code>0.01, 0.1, 1, 10, 100</code> with cross-validation and plot validation RMSE. Typically the curve falls as mild regularization removes noise-fitting, reaches a minimum, then rises when the penalty is so strong the model underfits. Choose the alpha at the validation minimum — never the one with the best test score.</p>
-</article><nav class="article-toc" data-toc aria-label="Table of contents"></nav></div>
+</article><nav class="article-toc" data-toc aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li><a href="#two-penalties-two-personalities" data-depth="2" data-toc-link="two-penalties-two-personalities">Two penalties, two personalities</a></li><li><a href="#code-compare-all-three-fairly" data-depth="2" data-toc-link="code-compare-all-three-fairly">Code: compare all three fairly</a></li><li><a href="#choosing-alpha-and-choosing-the-penalty" data-depth="2" data-toc-link="choosing-alpha-and-choosing-the-penalty">Choosing alpha and choosing the penalty</a></li><li><a href="#worked-example-reading-alpha" data-depth="2" data-toc-link="worked-example-reading-alpha">Worked example: reading alpha</a></li></ol></nav></div>
 <div class="tags" aria-label="Tags"><span>Ridge</span><span>Lasso</span><span>Regularization</span><span>Regression</span><span>scikit-learn</span><span>Overfitting</span></div>
 <!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
 <section class="related" aria-labelledby="related-title"><h2 id="related-title">Related articles</h2>

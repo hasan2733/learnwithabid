@@ -5,7 +5,7 @@ const { esc, slugify } = require('../atoms/html');
  *  The first H1 is dropped because the article template renders the title. */
 function inline(s) {
   return esc(s)
-    .replace(/!\[([^\]]*)\]\((https?:[^)\s]+|\/[^)\s]+)\)/g, '<img src="$2" alt="$1" loading="lazy" decoding="async">')
+    .replace(/!\[([^\]]*)\]\((https?:[^)\s]+|\/[^)\s]+)\)/g, '<img src="$2" alt="$1" width="1200" height="675" loading="lazy" decoding="async">')
     .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
     .replace(/\[([^\]]+)\]\((\/[^)\s]+|#[^)\s]+|[^)\s]+\.html(?:#[^)\s]+)?)\)/g, '<a href="$2">$1</a>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')

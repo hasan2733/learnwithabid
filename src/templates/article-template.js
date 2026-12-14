@@ -1,5 +1,5 @@
 'use strict';
-const { esc } = require('../atoms/html');
+const { esc, slugify } = require('../atoms/html');
 const { articleSeo } = require('../lib/seo');
 const { markdown } = require('../lib/markdown');
 const { breadcrumbs, tagList } = require('../molecules/breadcrumbs');
@@ -20,6 +20,8 @@ function articlePage(p, posts, lang = 'en') {
   const alternates = p.bnUrl ? [{ lang: 'en', url: p.enUrl || p.url }, { lang: 'bn', url: p.bnUrl }, { lang: 'x-default', url: p.enUrl || p.url }] : [];
   const altUrl = bn ? (p.enUrl || p.url) : p.bnUrl;
   const body = insertInContentAd(markdown(view.body));
+  const tocItems = [...String(view.body).matchAll(/^(#{2,3})\s+(.+)$/gm)].map(m => ({ depth: m[1].length, text: m[2].replace(/\*\*/g, '').trim() }));
+  const tocHtml = tocItems.length > 1 ? `<p class="toc-title">On this page</p><ol>${tocItems.map(h => `<li><a href="#${slugify(h.text)}" data-depth="${h.depth}" data-toc-link="${slugify(h.text)}">${esc(h.text)}</a></li>`).join('')}</ol>` : '';
   return `<!DOCTYPE html>
 <html lang="${esc(view.language)}">
 <head>
@@ -40,7 +42,7 @@ ${articleHero(view)}
 ${adSlot('articleTop')}
 <div class="article-layout"><article>
 ${body}
-</article><nav class="article-toc" data-toc aria-label="Table of contents"></nav></div>
+</article><nav class="article-toc" data-toc aria-label="Table of contents">${tocHtml}</nav></div>
 ${tagList(view)}
 ${adSlot('articleBottom')}
 ${relatedPosts(view, posts)}

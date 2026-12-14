@@ -97,7 +97,7 @@ print(&#39;Best parameters:&#39;, grid.best_params_)
 print(&#39;Best CV score:&#39;, grid.best_score_)
 print(&#39;Test accuracy:&#39;, accuracy_score(y_test, grid.predict(X_test)))</code></pre>
 <p>That grid is 3 × 3 × 2 = 18 combinations × 5 folds = <strong>90 model fits</strong>. Grids explode combinatorially, so keep them small and focused; for wide searches, <code>RandomizedSearchCV</code> samples combinations and usually finds near-best settings far faster.</p>
-<p><img src="/assets/figures/cross-validation.svg" alt="Diagram of five-fold cross-validation rotating which fold is used for validation while the others train" loading="lazy" decoding="async"></p>
+<p><img src="/assets/figures/cross-validation.svg" alt="Diagram of five-fold cross-validation rotating which fold is used for validation while the others train" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p><em>Figure: In 5-fold cross-validation each fold takes a turn as the validation set. Averaging the five scores gives a steadier estimate, and GridSearchCV uses that mean to choose hyperparameters.</em></p>
 <h2 id="the-golden-rules">The golden rules</h2>
 <ul>
@@ -108,7 +108,7 @@ print(&#39;Test accuracy:&#39;, accuracy_score(y_test, grid.predict(X_test)))</c
 <p>Honest evaluation is what separates a model that demos well from one that works. Next, see an algorithm that needs no labels at all: <a href="/posts/dbscan-vs-kmeans-clustering.html">DBSCAN clustering</a>.</p>
 <h2 id="worked-example-counting-the-fits">Worked example: counting the fits</h2>
 <p>A grid with 4 learning rates, 3 depths and 2 leaf sizes contains <code>4<em>3</em>2 = 24</code> combinations. With 5-fold cross-validation that is <code>120</code> fits before the final refit. If each fit takes 2 seconds, the search takes about 4 minutes — estimate this before launching a grid, and shrink the grid or switch to randomized search if the estimate is too large.</p>
-</article><nav class="article-toc" data-toc aria-label="Table of contents"></nav></div>
+</article><nav class="article-toc" data-toc aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li><a href="#how-k-fold-works" data-depth="2" data-toc-link="how-k-fold-works">How K-fold works</a></li><li><a href="#gridsearchcv-tuning-inside-the-folds" data-depth="2" data-toc-link="gridsearchcv-tuning-inside-the-folds">GridSearchCV: tuning inside the folds</a></li><li><a href="#the-golden-rules" data-depth="2" data-toc-link="the-golden-rules">The golden rules</a></li><li><a href="#worked-example-counting-the-fits" data-depth="2" data-toc-link="worked-example-counting-the-fits">Worked example: counting the fits</a></li></ol></nav></div>
 <div class="tags" aria-label="Tags"><span>Cross-Validation</span><span>GridSearchCV</span><span>Hyperparameter Tuning</span><span>scikit-learn</span><span>Model Evaluation</span></div>
 <!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
 <section class="related" aria-labelledby="related-title"><h2 id="related-title">Related articles</h2>
