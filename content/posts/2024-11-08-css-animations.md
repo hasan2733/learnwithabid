@@ -10,6 +10,7 @@ seo_description: "Learn CSS animations without JavaScript: @keyframes, timing, h
 tags: "CSS, CSS Animation, CSS Keyframes, Web Design, UI Animation"
 cover: "/assets/covers/css-animations.svg"
 cover_alt: "CSS Animations cover illustration with flowing motion curves"
+cover_alt_bn: "CSS Animations-এর কভার ছবি: প্রবাহিত গতির বক্ররেখা"
 language: "en"
 featured: false
 draft: false

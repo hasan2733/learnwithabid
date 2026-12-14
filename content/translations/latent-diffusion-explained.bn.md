@@ -51,7 +51,7 @@ Noise অনুমান করা গাণিতিকভাবে সুব�
 
 Timestep input-টিও গুরুত্বপূর্ণ, কারণ noise-এর মাত্রা অনুযায়ী সঠিক আচরণ বদলায়: প্রথম দিকের ধাপে সামগ্রিক বিন্যাস ঠিক হয়, শেষের ধাপে texture ও edge পরিশোধিত হয়।
 
-![Stable Diffusion architecture: pixel space encoder and decoder, latent-space diffusion process with a denoising U-Net, and conditioning inputs](/assets/images/latent-diffusion-explained-diagram.webp)
+![Stable Diffusion-এর আর্কিটেকচার: পিক্সেল স্পেস এনকোডার ও ডিকোডার, ডিনয়েজিং U-Netসহ ল্যাটেন্ট-স্পেস ডিফিউশন প্রক্রিয়া এবং কন্ডিশনিং ইনপুট](/assets/images/latent-diffusion-explained-diagram.webp)
 
 *Figure: The original latent-diffusion architecture: diffusion in latent space, conditioning through cross-attention. Source: Image: Machine Vision and Learning Group, LMU Munich, MIT licence, via Wikimedia Commons (upscaled 2× from a small original, converted to WebP).*
 
@@ -106,7 +106,7 @@ Latent diffusion সফল কারণ এটি দায়িত্ব ভ�
 
 Latent diffusion ছবিকে ছোট latent tensor-এ সংকুচিত করে, text বা অন্য conditioning-এর অধীনে সেই space-এর ভেতরে schedule অনুযায়ী Gaussian noise সরাতে শেখে, এবং পরিষ্কার latent-কে আবার pixel-এ decode করে। Forward সূত্র signal ও noise-কে সরাসরি মেশায়, network noise অনুমান করতে শেখে, আর guidance sampling-কে prompt-এর দিকে চালায়। সংকোচনই পুরো পদ্ধতিটিকে সাশ্রয়ী করে — আবার সেটাই সূক্ষ্মতম detail-এর সীমা বেঁধে দেয়। এই বিনিময় বুঝলেই আধুনিক text-to-image tool-এর গতি এবং তাদের চেনা ব্যর্থতা, দুটোই ব্যাখ্যা করা যায়।
 
-![Flowchart of latent diffusion: latent seed and user prompt feed a text-conditioned latent U-Net, repeated scheduler steps, then a variational autoencoder decoder produces the output image](/assets/images/latent-diffusion-pipeline.svg)
+![ল্যাটেন্ট ডিফিউশনের ফ্লোচার্ট: ল্যাটেন্ট সিড ও ব্যবহারকারীর প্রম্পট টেক্সট-কন্ডিশনড ল্যাটেন্ট U-Net-এ যায়, বারবার শিডিউলার ধাপের পর ভ্যারিয়েশনাল অটোএনকোডার ডিকোডার আউটপুট ছবি তৈরি করে](/assets/images/latent-diffusion-pipeline.svg)
 
 *Figure: The same pipeline as a flowchart, from latent seed and prompt to decoded image. Source: Original diagram for LearnWithAbid.*
 

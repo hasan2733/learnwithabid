@@ -3,8 +3,15 @@ const site = require('../config/site.config');
 const { esc, badge, dateTime, coverSrcset } = require('../atoms/html');
 const { blogCard } = require('../molecules/post-card');
 /** Organisms: header, footer, article hero, related posts. */
-const header = (altUrl = '') => `<header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
-<nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/#about">About</a><a href="${site.author.url}" target="_blank" rel="noopener noreferrer">Portfolio</a><button type="button" class="lang-toggle" data-alt-url="${esc(altUrl)}" aria-pressed="false">বাংলা</button></nav></div></header>`;
+const header = (altUrl = '', lang = 'en') => {
+  // Article pages get a real crawlable language anchor (hreflang) to the
+  // translated URL; pages without one keep the JS toggle button.
+  const toggle = altUrl
+    ? `<a class="lang-toggle" href="${esc(altUrl)}" hreflang="${lang === 'bn' ? 'en' : 'bn'}" lang="${lang === 'bn' ? 'en' : 'bn'}" data-alt-url="${esc(altUrl)}" aria-label="${lang === 'bn' ? 'Read in English' : 'বাংলায় পড়ুন'}">${lang === 'bn' ? 'English' : 'বাংলা'}</a>`
+    : `<button type="button" class="lang-toggle" data-alt-url="" aria-pressed="false">বাংলা</button>`;
+  return `<header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
+<nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/#about">About</a><a href="${site.author.url}" target="_blank" rel="noopener noreferrer">Portfolio</a>${toggle}</nav></div></header>`;
+};
 const footer = () => `<footer class="site-footer"><div class="footer-inner">
   <div class="footer-col footer-about">
     <a class="footer-brand" href="/"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="38" height="38"><span>LearnWithAbid</span></a>

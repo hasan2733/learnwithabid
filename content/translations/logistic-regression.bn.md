@@ -27,7 +27,7 @@ p = sigmoid(z) = 1 / (1 + exp(-z))
 
 **অডস** বা সম্ভাবনার অনুপাত দিয়েও একটি সুন্দর ব্যাখ্যা আছে। ধনাত্মক ক্লাসের অডস হলো `p / (1 - p)`, আর লজিস্টিক রিগ্রেশনের ক্ষেত্রে অডসের লগ ঠিক স্কোরটির সমান: `log(p / (1 - p)) = z`। এজন্যই মডেলটির নাম *লজিস্টিক*, আর এজন্যই এর সহগগুলো ব্যাখ্যাযোগ্য। অন্য ফিচার স্থির রেখে `x1` এক একক বাড়ালে লগ-অডসে `w1` যোগ হয়, অর্থাৎ অডস `exp(w1)` গুণ হয়। `0.7` ওজন অডসকে মোটামুটি দ্বিগুণ করে, কারণ `exp(0.7)` প্রায় `2.01`। খুব কম মডেলই প্রেডিকশনকে এত সরাসরি ব্যাখ্যা করতে দেয়, আর এটাই একটি কারণ কেন চিকিৎসা বা অর্থনীতির মতো ক্ষেত্রে লজিস্টিক রিগ্রেশনকে বিশ্বাস করা হয়, যেখানে "মডেল বলেছে" কোনো গ্রহণযোগ্য ব্যাখ্যা নয়।
 
-![Logistic curve showing the probability of passing an exam rising with hours of studying, with pass and fail points at 1 and 0](/assets/images/logistic-regression-diagram.webp)
+![লজিস্টিক বক্ররেখা: পড়ার ঘণ্টা বাড়ার সঙ্গে পরীক্ষায় পাসের সম্ভাবনা বাড়ছে, পাস ও ফেল পয়েন্ট 1 ও 0-তে](/assets/images/logistic-regression-diagram.webp)
 
 *Figure: A real logistic curve: more hours of study, higher probability of passing — smoothly, never above 1.*
 *Source: Image: Canley, CC BY-SA 4.0, via Wikimedia Commons (resized).*
@@ -107,7 +107,7 @@ print("class probabilities:", model.predict_proba([[0.85, 0.75]]))
 
 দুটি সম্প্রসারণ নামে চেনা ভালো। দুইয়ের বেশি ক্রমহীন ক্লাসের জন্য **মাল্টিনোমিয়াল লজিস্টিক রিগ্রেশন** সিগময়েডের বদলে সফটম্যাক্স ফাংশন ব্যবহার করে এবং প্রতিটি ক্লাসের সম্ভাবনা দেয়। নিম্ন, মাঝারি, উচ্চ — এমন ক্রমযুক্ত ক্লাসের জন্য **অর্ডিনাল লজিস্টিক রিগ্রেশন** ক্রমটিকে সম্মান করে। এই পোস্টের বাইনারি সংস্করণটিই দুটির ভিত্তি।
 
-![Logistic regression flow: weighted inputs plus bias are summed, passed through a sigmoid, and produce a prediction](/assets/images/logistic-regression-flow.svg)
+![লজিস্টিক রিগ্রেশনের প্রবাহ: ওজনসহ ইনপুট ও বায়াস যোগ হয়ে সিগময়েডের মধ্য দিয়ে প্রেডিকশন তৈরি করে](/assets/images/logistic-regression-flow.svg)
 
 *Figure: Inputs, weights, bias, sigmoid, prediction — the whole model in one line. Source: Original diagram for LearnWithAbid.*
 

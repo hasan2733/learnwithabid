@@ -17,7 +17,7 @@ series: "Neural Networks"
 
 ঝামেলাটা হলো, নেটওয়ার্কের গভীরে থাকা একটি ওজন লসকে সরাসরি স্পর্শ করে না। সেটি একটি হিডেন নিউরনকে প্রভাবিত করে, সেই নিউরন পরের লেয়ারকে প্রভাবিত করে, সেটি শেষ পর্যন্ত আউটপুটকে প্রভাবিত করে, আর তখনই লস বদলায়। এই পরোক্ষ প্রভাবগুলোকে জোড়া দেওয়ার হাতিয়ারই চেইন রুল: ওজন থেকে লস পর্যন্ত পথের প্রতিটি স্থানীয় পরিবর্তনের হার গুণ করে দিলেই হয়।
 
-![Diagram of backpropagation: forward pass through input, hidden and output layers to a loss, backward pass carrying gradients, and the weight update rule](/assets/images/backpropagation-diagram.webp)
+![ব্যাকপ্রোপাগেশনের ডায়াগ্রাম: ইনপুট, হিডেন ও আউটপুট লেয়ার হয়ে লস পর্যন্ত ফরোয়ার্ড পাস, গ্র্যাডিয়েন্ট বহনকারী ব্যাকওয়ার্ড পাস এবং ওজন আপডেটের নিয়ম](/assets/images/backpropagation-diagram.webp)
 
 *Figure: Backpropagation in three steps: predict, measure the loss, then send gradients backwards to update every weight.*
 *Source: Original diagram for LearnWithAbid.*
@@ -102,7 +102,7 @@ print("predictions:", np.round(sigmoid(sigmoid(X @ W1 + b1) @ W2 + b2).ravel(), 
 
 ব্যাকওয়ার্ড পাসটি ওপর থেকে নিচে পড়ুন আর হাতে করা হিসাবের সঙ্গে মেলান। `delta2` সেই একই `y_hat - y` সংকেত। `grad_W2 = h.T @ delta2` হলো "ভুল-সংকেত গুণ ওই ওজন যে ইনপুট দেখেছিল" — এই কথাটির ম্যাট্রিক্স রূপ। `delta1` আগত দায়কে সিগময়েডের ডেরিভেটিভ `h * (1 - h)` দিয়ে গুণ করে, ঠিক যেমন আমরা হাতে করেছিলাম। পাইটর্চ আর টেনসরফ্লোর মতো ফ্রেমওয়ার্ক অটোমেটিক ডিফারেনশিয়েশন দিয়ে এই হিসাবরক্ষা স্বয়ংক্রিয় করে দেয়, কিন্তু তারা ঠিক এই রাশিগুলোই হিসাব করে। ওপরের মতো একবার হাতে লিখে ফেললে `loss.backward()` কী করে, তার রহস্যের বেশির ভাগই কেটে যায়।
 
-![Clean chain-rule diagram showing how the cost depends on a weight through the activation and weighted sum](/assets/images/backpropagation-chain-rule.svg)
+![পরিষ্কার চেইন-রুল ডায়াগ্রাম: অ্যাক্টিভেশন ও ওজনসহ যোগফলের মধ্য দিয়ে খরচ কীভাবে একটি ওজনের ওপর নির্ভর করে](/assets/images/backpropagation-chain-rule.svg)
 
 *Figure: The chain rule as a dependency tree: cost depends on the activation, which depends on the weighted sum, which depends on the weight. Source: Original diagram for LearnWithAbid.*
 

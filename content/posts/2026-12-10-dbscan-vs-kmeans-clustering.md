@@ -10,6 +10,7 @@ seo_description: "DBSCAN density-based clustering vs K-means: eps and min_sample
 tags: "DBSCAN, K-Means, Clustering, Unsupervised Learning, scikit-learn"
 cover: "/assets/covers/dbscan-vs-kmeans-clustering.svg"
 cover_alt: "DBSCAN versus K-Means cover illustration showing curved density clusters"
+cover_alt_bn: "DBSCAN বনাম K-Means-এর কভার ছবি: বাঁকানো ঘনত্বভিত্তিক ক্লাস্টার"
 language: "en"
 featured: false
 draft: false

@@ -10,6 +10,7 @@ seo_description: "Create a free portfolio website with GitHub Pages: publish you
 tags: "GitHub Pages, GitHub, Portfolio Website, Web Development, Custom Domain"
 cover: "/assets/covers/github-pages.svg"
 cover_alt: "GitHub Pages cover illustration showing a website publishing path"
+cover_alt_bn: "GitHub Pages-এর কভার ছবি: ওয়েবসাইট প্রকাশের পথ"
 language: "en"
 featured: false
 draft: false

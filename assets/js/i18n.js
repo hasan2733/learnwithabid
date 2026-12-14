@@ -23,6 +23,7 @@
       el.textContent = lang === 'bn' ? el.dataset.bn : el.dataset.en;
     });
     document.querySelectorAll('.lang-toggle').forEach(function (b) {
+      if (b.tagName === 'A') return; /* language anchor: label/href are fixed */
       b.textContent = lang === 'bn' ? 'English' : 'বাংলা';
       b.setAttribute('aria-label', lang === 'bn' ? 'Switch to English' : 'বাংলায় অনুবাদ করুন');
       b.setAttribute('aria-pressed', lang === 'bn' ? 'true' : 'false');
@@ -32,6 +33,10 @@
     apply(current());
     document.querySelectorAll('.lang-toggle').forEach(function (b) {
       b.addEventListener('click', function () {
+        if (b.tagName === 'A') { /* persist choice, then follow the anchor */
+          try { localStorage.setItem(KEY, b.getAttribute('hreflang') === 'bn' ? 'bn' : 'en'); } catch (e) {}
+          return;
+        }
         var next = current() === 'bn' ? 'en' : 'bn';
         try { localStorage.setItem(KEY, next); } catch (e) {}
         var alt = b.dataset.altUrl;

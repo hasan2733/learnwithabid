@@ -10,6 +10,7 @@ seo_description: "Federated learning for hospitals explained: FedAvg, FedOpt, di
 tags: "Federated Learning, Privacy, Hospitals, Differential Privacy, Blockchain, Cryptography"
 cover: "/assets/covers/federated-learning-guide.svg"
 cover_alt: "Federated Learning cover illustration showing hospitals connected to a shared model"
+cover_alt_bn: "ফেডারেটেড লার্নিংয়ের কভার ছবি: হাসপাতালগুলো একটি যৌথ মডেলের সঙ্গে যুক্ত"
 language: "en"
 featured: true
 draft: false

@@ -15,6 +15,7 @@ cover_credit: "Image: Shazam7734, CC0, via Wikimedia Commons (resized on a white
 cover_source_url: "https://commons.wikimedia.org/wiki/File:Logistic_Regression.png"
 cover_license: "CC0"
 cover_alt: "Illustration of an S-shaped sigmoid curve separating two classes of points"
+cover_alt_bn: "S-আকৃতির সিগময়েড বক্ররেখার ছবি, যা দুই শ্রেণির পয়েন্টকে আলাদা করেছে"
 language: "en"
 featured: false
 draft: false

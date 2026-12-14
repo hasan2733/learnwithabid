@@ -15,6 +15,7 @@ cover_credit: "Image: Daniel Voigt Godoy, CC BY 4.0, via Wikimedia Commons (resi
 cover_source_url: "https://commons.wikimedia.org/wiki/File:Vision_Transformer.png"
 cover_license: "CC BY 4.0"
 cover_alt: "Vision Transformer cover illustration showing an image divided into patches connected by attention lines"
+cover_alt_bn: "Vision Transformer-এর কভার ছবি: একটি ছবিকে প্যাচে ভাগ করে অ্যাটেনশন লাইন দিয়ে যুক্ত করা হয়েছে"
 language: "en"
 featured: false
 draft: false

@@ -16,7 +16,8 @@ function articlePage(p, posts, lang = 'en') {
   const view = bn && p.translation ? { ...p, title: p.translation.title || p.titleBn || p.title,
     excerpt: p.translation.excerpt || p.excerptBn || p.excerpt, badge: p.translation.badge || p.badge,
     seoTitle: `${p.translation.title || p.title} — LearnWithAbid`, seoDescription: p.translation.excerpt || p.excerpt,
-    language: 'bn', url: p.bnUrl, canonical: `https://learnwithabid.tech${p.bnUrl}`, body: p.translation.body } : p;
+    language: 'bn', url: p.bnUrl, canonical: `https://learnwithabid.tech${p.bnUrl}`, body: p.translation.body,
+    coverAlt: p.translation.coverAlt || p.coverAltBn || p.coverAlt } : p;
   const alternates = p.bnUrl ? [{ lang: 'en', url: p.enUrl || p.url }, { lang: 'bn', url: p.bnUrl }, { lang: 'x-default', url: p.enUrl || p.url }] : [];
   const altUrl = bn ? (p.enUrl || p.url) : p.bnUrl;
   const body = insertInContentAd(markdown(view.body));
@@ -36,7 +37,7 @@ ${view.cover ? `<link rel="preload" as="image" href="${esc(view.cover)}" fetchpr
 </head>
 <body data-page-lang="${esc(view.language)}">
 <a class="skip-link" href="#main-content">${bn ? 'মূল কনটেন্টে যান' : 'Skip to content'}</a>
-${header(altUrl)}
+${header(altUrl, bn ? 'bn' : 'en')}
 <main class="article-main" id="main-content" tabindex="-1">
 ${breadcrumbs(view)}
 ${articleHero(view)}

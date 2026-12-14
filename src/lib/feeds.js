@@ -16,7 +16,7 @@ function postImages(p, lang = 'en') {
     const caption = String(alt || '').trim() || humanizeFile(src);
     images.push({ loc, title: caption, caption });
   };
-  add(p.cover, p.coverAlt || p.title);
+  add(p.cover, (lang === 'bn' && p.coverAltBn) || p.coverAlt || p.title);
   const body = lang === 'bn' && p.translation ? p.translation.body : p.body;
   for (const m of String(body || '').matchAll(/!\[([^\]]*)\]\((https?:[^)\s]+|\/[^)\s]+)\)/g)) add(m[2], m[1]);
   return images;

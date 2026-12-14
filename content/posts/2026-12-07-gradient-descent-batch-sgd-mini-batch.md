@@ -10,6 +10,7 @@ seo_description: "Batch, stochastic and mini-batch gradient descent explained wi
 tags: "Gradient Descent, Machine Learning, NumPy, Optimization, SGD"
 cover: "/assets/covers/gradient-descent-batch-sgd-mini-batch.svg"
 cover_alt: "Gradient descent cover illustration showing a cost curve descending toward a minimum"
+cover_alt_bn: "গ্র্যাডিয়েন্ট ডিসেন্টের কভার ছবি: খরচের বক্ররেখা সর্বনিম্নের দিকে নামছে"
 language: "en"
 featured: false
 draft: false

@@ -10,6 +10,7 @@ seo_description: "Why a single train/test split misleads, how K-fold cross-valid
 tags: "Cross-Validation, GridSearchCV, Hyperparameter Tuning, scikit-learn, Model Evaluation"
 cover: "/assets/covers/cross-validation-and-gridsearch.svg"
 cover_alt: "Cross-validation cover illustration showing data folds and hyperparameter search"
+cover_alt_bn: "Cross-validation-এর কভার ছবি: ডেটা ফোল্ড ও হাইপারপ্যারামিটার সার্চ"
 language: "en"
 featured: false
 draft: false

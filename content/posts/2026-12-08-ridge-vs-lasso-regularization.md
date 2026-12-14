@@ -10,6 +10,7 @@ seo_description: "Ridge (L2) vs Lasso (L1) regularization: how each penalty work
 tags: "Ridge, Lasso, Regularization, Regression, scikit-learn, Overfitting"
 cover: "/assets/covers/ridge-vs-lasso-regularization.svg"
 cover_alt: "Ridge versus Lasso cover illustration comparing coefficient shrinkage paths"
+cover_alt_bn: "Ridge বনাম Lasso-র কভার ছবি: কোএফিশিয়েন্ট সংকোচনের পথের তুলনা"
 language: "en"
 featured: false
 draft: false

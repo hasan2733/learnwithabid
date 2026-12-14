@@ -10,6 +10,7 @@ seo_description: "Reinforcement learning from tabular Q-learning on a grid to De
 tags: "Reinforcement Learning, Q-Learning, DQN, Deep Learning, CartPole"
 cover: "/assets/covers/q-learning-to-dqn.svg"
 cover_alt: "Q-learning to DQN cover illustration showing an agent path through a grid"
+cover_alt_bn: "Q-learning থেকে DQN-এর কভার ছবি: গ্রিডের মধ্য দিয়ে এজেন্টের পথ"
 language: "en"
 featured: false
 draft: false

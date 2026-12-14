@@ -43,10 +43,13 @@ function fixAbout(html) {
   s = s.replace(/<a href="#about">About<\/a>/, '<a href="#about" aria-label="About Abid Hasan">About</a>');
   return s;
 }
-function injectI18n(html, altUrl = '') {
+function injectI18n(html, altUrl = '', altLang = 'bn') {
   let s = html.replace(/<span class="logo">A<\/span>/g, '<img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="42" height="42">');
   s = s.replace(/<button type="button" class="lang-toggle"[^>]*>[\s\S]*?<\/button>/g, '');
-  const btn = `<button type="button" class="lang-toggle" data-alt-url="${altUrl}" aria-pressed="false" style="font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--line,#ddd5c3);background:transparent;color:inherit;border-radius:999px;padding:6px 14px">বাংলা</button>`;
+  s = s.replace(/<a class="lang-toggle"[^>]*>[\s\S]*?<\/a>/g, '');
+  const btn = altUrl
+    ? `<a class="lang-toggle" href="${altUrl}" hreflang="${altLang}" lang="${altLang}" data-alt-url="${altUrl}" aria-label="${altLang === 'en' ? 'Read in English' : 'বাংলায় পড়ুন'}" style="font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--line,#ddd5c3);background:transparent;color:inherit;border-radius:999px;padding:6px 14px;text-decoration:none">${altLang === 'en' ? 'English' : 'বাংলা'}</a>`
+    : `<button type="button" class="lang-toggle" data-alt-url="" aria-pressed="false" style="font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--line,#ddd5c3);background:transparent;color:inherit;border-radius:999px;padding:6px 14px">বাংলা</button>`;
   s = s.replace(/(<nav class="nav-links"[^>]*>[\s\S]*?)(<\/nav>)/, `$1${btn}$2`);
   s = s.replace(/<script src="\/assets\/js\/(?:translations|i18n)\.js" defer><\/script>\n?/g, '');
   return s.replace(/<\/body>/i, '<script src="/assets/js/translations.js" defer></script>\n<script src="/assets/js/i18n.js" defer></script>\n</body>');
@@ -91,14 +94,14 @@ function patchLegacy(base, post) {
   const fp = path.join(base, rel);
   if (!fs.existsSync(fp)) return;
   let s = fs.readFileSync(fp, 'utf8');
-  const bnView = { ...post, title: post.titleBn || post.title, seoTitle: `${post.titleBn || post.title} — LearnWithAbid`, seoDescription: post.excerptBn || post.excerpt, language: 'bn', url: post.bnUrl, canonical: `${site.url}${post.bnUrl}` };
+  const bnView = { ...post, coverAlt: post.coverAltBn || post.coverAlt, title: post.titleBn || post.title, seoTitle: `${post.titleBn || post.title} — LearnWithAbid`, seoDescription: post.excerptBn || post.excerpt, language: 'bn', url: post.bnUrl, canonical: `${site.url}${post.bnUrl}` };
   s = injectSeo(s, articleSeo(bnView, [{ lang: 'en', url: post.enUrl }, { lang: 'bn', url: post.bnUrl }, { lang: 'x-default', url: post.enUrl }]), bnView.seoTitle);
   if (!/brand-logo/.test(s)) s = s.replace(/<body[^>]*>/i, m => `${m}<header class="header"><div class="nav"><a class="brand" href="/"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="38" height="38"><span>LearnWithAbid</span></a><nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/#about">About</a></nav></div></header>`);
   s = s.replace(/<footer[\s\S]*?<\/footer>/i, footer());
   if (!/site-footer/.test(s)) s = s.replace(/<\/body>/i, `${footer()}\n</body>`);
   s = injectAd(s, 'legacyArticle');
-  s = injectI18n(s, post.enUrl);
-  if (!/class="lang-toggle"/.test(s)) s = s.replace(/<body[^>]*>/i, m => `${m}<p style="text-align:right;padding:12px 20px;margin:0"><button type="button" class="lang-toggle" data-alt-url="${post.enUrl}" aria-pressed="true">English</button></p>`);
+  s = injectI18n(s, post.enUrl, 'en');
+  if (!/class="lang-toggle"/.test(s)) s = s.replace(/<body[^>]*>/i, m => `${m}<p style="text-align:right;padding:12px 20px;margin:0"><a class="lang-toggle" href="${post.enUrl}" hreflang="en" lang="en" data-alt-url="${post.enUrl}" aria-label="Read in English">English</a></p>`);
   s = ensureAdsScript(s);
   if (!/class="skip-link"/.test(s)) s = s.replace(/<body[^>]*>/i, m => `${m}<a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>`);
   if (!/id="main-content"/.test(s)) s = s.replace(/<main\b/i, '<main id="main-content" tabindex="-1"');

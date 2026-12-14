@@ -15,6 +15,7 @@ cover_credit: "Original diagram for LearnWithAbid."
 cover_source_url: ""
 cover_license: "Original work — site owner's own diagram"
 cover_alt: "Latent diffusion cover illustration showing noise gradually resolving into an image through a compressed latent grid"
+cover_alt_bn: "ল্যাটেন্ট ডিফিউশনের কভার ছবি: নয়েজ ধীরে ধীরে সংকুচিত ল্যাটেন্ট গ্রিডের মধ্য দিয়ে ছবিতে রূপ নিচ্ছে"
 language: "en"
 featured: false
 draft: false

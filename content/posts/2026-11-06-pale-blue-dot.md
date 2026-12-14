@@ -11,6 +11,7 @@ seo_description: "Earth as a single pale pixel in a sunbeam: what Voyager 1's 19
 tags: "Pale Blue Dot, Voyager 1, Carl Sagan, Astronomy, NASA, Philosophy"
 cover: "/assets/images/pale-blue-dot-cover.webp"
 cover_alt: "The real Pale Blue Dot photograph: Earth as a tiny pale speck inside a scattered ray of sunlight, taken by Voyager 1"
+cover_alt_bn: "আসল Pale Blue Dot ছবি: ছড়িয়ে পড়া সূর্যের রশ্মির ভেতর পৃথিবী একটি ক্ষুদ্র ফ্যাকাশে বিন্দু, Voyager 1 থেকে তোলা"
 cover_credit: "Image: NASA/JPL-Caltech (Pale Blue Dot Revisited, PIA23645), cropped and resized"
 cover_source_url: "https://science.nasa.gov/photojournal/pale-blue-dot-revisited/"
 cover_license: "NASA media — generally not copyrighted; credit NASA/JPL-Caltech"

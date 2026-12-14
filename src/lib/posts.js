@@ -19,7 +19,7 @@ function normalize(data, slug, body) {
     seoTitle: data.seo_title || `${title} — ${site.name}`,
     seoDescription: data.seo_description || excerpt,
     tags: String(data.tags || '').split(',').map(t => t.trim()).filter(Boolean),
-    cover: data.cover || '', coverAlt: data.cover_alt || title,
+    cover: data.cover || '', coverAlt: data.cover_alt || title, coverAltBn: data.cover_alt_bn || '',
     language, featured: data.featured === 'true', draft: data.draft === 'true',
     externalUrl: data.external_url || '', bnUrl: data.bn_url || '', titleBn: data.title_bn || '', excerptBn: data.excerpt_bn || '',
     canonical: data.canonical_url || `${site.url}${url}`,

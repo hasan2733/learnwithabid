@@ -15,6 +15,7 @@ cover_credit: "Image: mikemacmarketing, CC BY 2.0, via Wikimedia Commons (croppe
 cover_source_url: "https://commons.wikimedia.org/wiki/File:Artificial_Neural_Network_with_Chip.jpg"
 cover_license: "CC BY 2.0"
 cover_alt: "Illustration of a small neural network with arrows flowing forward for prediction and backward for learning"
+cover_alt_bn: "ছোট নিউরাল নেটওয়ার্কের ছবি, যেখানে প্রেডিকশনের জন্য তীর সামনে ও শেখার জন্য পেছনে প্রবাহিত হচ্ছে"
 language: "en"
 featured: false
 draft: false

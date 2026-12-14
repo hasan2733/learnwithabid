@@ -41,7 +41,7 @@ Sequence-এর একেবারে শুরুতে বসে আরও এ
 
 আমাদের উদাহরণে token এখন `196 + 1 = 197`টি, তাই encoder-এর input shape `197 × 768`, এবং positional embedding table-এও ১৯৭টি row থাকতে হবে। এই `+1` ভুলে যাওয়া নতুনদের খুব পরিচিত shape bug।
 
-![Vision Transformer architecture with patch embedding, positional embedding, multi-head attention, norm and MLP blocks in the Transformer encoder](/assets/images/vision-transformer-explained-diagram.webp)
+![Vision Transformer-এর আর্কিটেকচার: প্যাচ এমবেডিং, পজিশনাল এমবেডিং, মাল্টি-হেড অ্যাটেনশন, নর্ম ও MLP ব্লকসহ Transformer এনকোডার](/assets/images/vision-transformer-explained-diagram.webp)
 
 *Figure: Inside the encoder: multi-head attention lets every patch look at every other patch. Source: Image: Aston Zhang, Zachary C. Lipton, Mu Li and Alexander J. Smola (Dive into Deep Learning), CC BY-SA 4.0, via Wikimedia Commons (resized).*
 
@@ -101,7 +101,7 @@ ViT সাধারণত বড় image collection-এ pre-train করে ত
 
 Vision Transformer ছবিকে sequence-এ বদলে দেয়: patch-এ কাটে, প্রতিটি patch embed করে, অবস্থানের তথ্য ও class token যোগ করে, স্তরে স্তরে self-attention দিয়ে global তথ্য বিনিময় করে, এবং class token থেকে classification করে। এর দুর্বলতা ও শক্তি একই বৈশিষ্ট্য থেকে আসে — ছবির গঠন সম্পর্কে খুব কম কিছুই hard-code করা। Data কম থাকলে CNN-এর অনুমান সাহায্য করে; data ও compute প্রচুর থাকলে ViT নিজের visual ব্যাকরণ শিখে চমৎকারভাবে scale করে। একই token-ভিত্তিক নকশা detection, segmentation, video এবং image–text model-এও স্বাভাবিকভাবে বিস্তৃত হয়।
 
-![Annotated pre-training diagram of a Vision Transformer, from image patches to cross-entropy loss](/assets/images/vision-transformer-pipeline.svg)
+![Vision Transformer-এর প্রি-ট্রেনিং ডায়াগ্রাম: ছবির প্যাচ থেকে ক্রস-এনট্রপি লস পর্যন্ত](/assets/images/vision-transformer-pipeline.svg)
 
 *Figure: Pre-training a ViT end to end, with annotations. Source: Original diagram for LearnWithAbid.*
 
