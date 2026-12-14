@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<title>Embedded Systems &amp; IoT for Beginners — LearnWithAbid</title>
+<meta name="description" content="Learn embedded systems and IoT step by step: microcontrollers, sensors, ESP32, gateways and cloud — visual guides with simulations, in English and Bangla." />
+<link rel="canonical" href="https://learnwithabid.tech/embedded-iot.html" />
+<link rel="alternate" hreflang="en" href="https://learnwithabid.tech/embedded-iot.html" />
+<link rel="alternate" hreflang="bn" href="https://learnwithabid.tech/bn/embedded-iot.html" />
+<link rel="alternate" hreflang="x-default" href="https://learnwithabid.tech/embedded-iot.html" />
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="LearnWithAbid" />
+<meta property="og:title" content="Embedded Systems &amp; IoT for Beginners — LearnWithAbid" />
+<meta property="og:description" content="Microcontrollers, sensors, ESP32 and the IoT stack — explained visually, step by step, with Bangla versions." />
+<meta property="og:url" content="https://learnwithabid.tech/embedded-iot.html" />
+<meta property="og:image" content="https://learnwithabid.tech/assets/images/embedded-iot-cover.webp" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"CollectionPage","@id":"https://learnwithabid.tech/embedded-iot.html#page","url":"https://learnwithabid.tech/embedded-iot.html","name":"Embedded Systems & IoT for Beginners","description":"A learning path for embedded systems and IoT: microcontrollers, sensors, ESP32, gateways and cloud.","inLanguage":["en","bn"],"isPartOf":{"@id":"https://learnwithabid.tech/#website"},"about":[{"@type":"Thing","name":"Embedded systems"},{"@type":"Thing","name":"Internet of Things"},{"@type":"Thing","name":"Microcontroller"}]},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blogs","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"Embedded Systems & IoT","item":"https://learnwithabid.tech/embedded-iot.html"}]}
+]}
+</script>
+<style>
+:root{--bg:#f7f4ec;--paper:#fffdf7;--ink:#1c2430;--ink-soft:#3d4756;--muted:#626e7e;--accent:#0e6b62;--accent-soft:#e3efe9;--accent-ink:#0a4f47;--amber:#b97a1c;--amber-soft:#f7ecd4;--line:#ddd5c3;--line-soft:#e9e3d3;--shadow:0 1px 3px rgba(28,36,48,.08),0 8px 24px rgba(28,36,48,.06);--serif:"Noto Serif Bengali",serif;--sans:"Hind Siliguri",sans-serif;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.85}
+a{color:var(--accent-ink);text-decoration:none}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--paper);padding:8px 14px;z-index:99;border-radius:8px}
+.header{position:sticky;top:0;z-index:50;padding:14px 0;background:rgba(247,244,236,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.nav{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:800;font-size:clamp(22px,4vw,32px);color:var(--ink);display:flex;align-items:center;gap:12px}
+.brand .logo{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:var(--accent);color:#fff;font-family:var(--sans);font-weight:800;font-size:21px;box-shadow:var(--shadow)}
+.nav-links{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nav-links a{font-size:15px;font-weight:600;color:var(--ink-soft);padding:10px 12px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
+.nav-links a:hover{background:var(--accent-soft);color:var(--accent-ink)}
+.nav-links a.active{background:var(--accent);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{padding:56px 0 34px}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+h1{font-family:var(--serif);font-size:clamp(32px,5vw,54px);line-height:1.25;margin:0;font-weight:800;max-width:820px}
+.lede{font-size:19px;color:var(--ink-soft);max-width:720px;margin:16px 0 0}
+.crumbs{font-size:14px;color:var(--muted);margin:0 0 18px}
+.section{padding:28px 0}
+h2{font-family:var(--serif);font-size:clamp(24px,3.4vw,32px);margin:0 0 14px;font-weight:800}
+.stack{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:18px 0}
+.layer{flex:1 1 160px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.layer b{display:block;font-family:var(--serif);font-size:18px}
+.layer span{font-size:14.5px;color:var(--ink-soft);line-height:1.6;display:block;margin-top:4px}
+.arrow{align-self:center;color:var(--accent);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow);color:var(--ink);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card .tag{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-family:var(--serif);margin:8px 0 6px;font-size:21px;line-height:1.4}
+.card p{margin:0;color:var(--ink-soft);font-size:15.5px;line-height:1.7}
+.path{counter-reset:step;display:grid;gap:14px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);display:flex;gap:16px}
+.step::before{counter-increment:step;content:counter(step);flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step h3{margin:2px 0 4px;font-family:var(--serif);font-size:19px}
+.step p{margin:0;color:var(--ink-soft);font-size:15.5px}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line-soft);font-size:15.5px}
+th{background:var(--accent-soft);color:var(--accent-ink)}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+.faq summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.faq p{margin:8px 0 4px;color:var(--ink-soft)}
+.cta{background:var(--accent-soft);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center}
+.btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;padding:12px 24px;border-radius:999px;min-height:48px}
+footer{border-top:1px solid var(--line-soft);margin-top:40px;padding:28px 0;color:var(--muted);font-size:14.5px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><nav class="nav" aria-label="Main">
+<a class="brand" href="/"><span class="logo" aria-hidden="true">L</span>LearnWithAbid</a>
+<div class="nav-links">
+<a href="/">Home</a><a href="/blogs.html">Blogs</a><a class="active" href="/embedded-iot.html" aria-current="page">Embedded &amp; IoT</a>
+<a href="/bn/embedded-iot.html" hreflang="bn" lang="bn">বাংলা</a>
+</div></nav></header>
+
+<main id="main" class="wrap" tabindex="-1">
+<section class="hero">
+<p class="crumbs"><a href="/">Home</a> › <a href="/blogs.html">Blogs</a> › Embedded Systems &amp; IoT</p>
+<p class="eyebrow">Topic hub · Embedded &amp; IoT</p>
+<h1>Embedded Systems &amp; IoT, explained for beginners</h1>
+<p class="lede">Most computers are not laptops. They hide inside washing machines, lifts, thermometers and factory sensors — small chips doing one job reliably for years. This hub collects every LearnWithAbid guide on embedded systems and the Internet of Things, in a sensible learning order, with visual explanations, simulations and Bangla versions.</p>
+</section>
+
+<section class="section" aria-labelledby="stack-h">
+<h2 id="stack-h">The IoT stack in one picture</h2>
+<p style="color:var(--ink-soft);max-width:760px">Almost every IoT product is the same five layers. Learn what each layer does and the whole field becomes much less mysterious.</p>
+<div class="stack" role="img" aria-label="IoT stack: sensor, microcontroller, gateway, cloud, app">
+<div class="layer"><b>1 · Sensor</b><span>Measures the real world — temperature, motion, light, distance.</span></div><div class="arrow" aria-hidden="true">→</div>
+<div class="layer"><b>2 · Microcontroller</b><span>The brain on the device. Reads sensors, decides, switches things on and off.</span></div><div class="arrow" aria-hidden="true">→</div>
+<div class="layer"><b>3 · Gateway</b><span>Connects the device to a network — Wi-Fi, Bluetooth, LoRa or mobile data.</span></div><div class="arrow" aria-hidden="true">→</div>
+<div class="layer"><b>4 · Cloud</b><span>Stores readings, runs dashboards and alerts, keeps history.</span></div><div class="arrow" aria-hidden="true">→</div>
+<div class="layer"><b>5 · App</b><span>What the human sees — phone app, web dashboard, notification.</span></div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="path-h">
+<h2 id="path-h">Learning path</h2>
+<div class="path">
+<div class="step"><div><h3>Start with the chip: microprocessor vs microcontroller</h3><p>Why a laptop CPU and an Arduino chip are different families, and how to choose. <a href="/blogs.html?cat=embedded+systems">Read the embedded guides →</a></p></div></div>
+<div class="step"><div><h3>Then the system: embedded systems &amp; IoT</h3><p>How sensors, controllers, gateways and cloud fit together in a real product.</p></div></div>
+<div class="step"><div><h3>Pick a board: Arduino vs ESP32</h3><p>Cost, Wi-Fi, power and ecosystem — which board for which project.</p></div></div>
+<div class="step"><div><h3>Connect it: APIs for devices</h3><p>How a device talks to a server. Pairs well with our <a href="/blogs.html?cat=web+development">web development guides</a>.</p></div></div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="articles-h">
+<h2 id="articles-h">Embedded &amp; IoT articles</h2>
+<div class="grid" id="hub-articles">
+<a class="card" href="/posts/embedded-systems-iot.html"><span class="tag">Embedded &amp; IoT</span><h3>Embedded Systems &amp; IoT: Computers Hidden in Everyday Things</h3><p>The full IoT stack from sensor to cloud, with an interactive simulation.</p></a>
+<a class="card" href="/blogs.html?cat=embedded+systems"><span class="tag">Embedded Systems</span><h3>All embedded guides</h3><p>Browse every embedded-systems article on LearnWithAbid, newest first.</p></a>
+</div>
+<p id="hub-note" style="color:var(--muted);font-size:14.5px">New embedded articles appear here automatically as they are published.</p>
+</section>
+
+<section class="section" aria-labelledby="glossary-h">
+<h2 id="glossary-h">Glossary — বাংলায় বুঝো</h2>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th>বাংলায়</th></tr></thead>
+<tbody>
+<tr><td>Microcontroller</td><td>CPU + memory + I/O on one chip</td><td>এক চিপেই পুরো ছোট কম্পিউটার</td></tr>
+<tr><td>Sensor</td><td>Measures a physical quantity</td><td>তাপমাত্রা/আলো মাপার যন্ত্র</td></tr>
+<tr><td>Actuator</td><td>Does a physical action (motor, relay)</td><td>কাজ করে — মোটর ঘোরায়, সুইচ দেয়</td></tr>
+<tr><td>Firmware</td><td>The program stored on the device</td><td>ডিভাইসের ভেতরের প্রোগ্রাম</td></tr>
+<tr><td>Gateway</td><td>Bridge from device to network</td><td>ডিভাইস থেকে ইন্টারনেটের সেতু</td></tr>
+<tr><td>GPIO</td><td>General-purpose input/output pins</td><td>সেন্সর/LED লাগানোর পিন</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section faq" aria-labelledby="faq-h">
+<h2 id="faq-h">Common questions</h2>
+<details><summary>What is an embedded system in simple words?</summary><p>A computer built inside a device to control it — like the chip in a washing machine that runs wash cycles. It does one dedicated job, reliably, for years, usually with very little memory and power.</p></details>
+<details><summary>Arduino or ESP32 — which should a beginner buy?</summary><p>Arduino is gentler for pure electronics basics. ESP32 adds built-in Wi-Fi and Bluetooth at a similar price, so if your goal is IoT projects that connect to the internet, ESP32 usually gives more room to grow.</p></details>
+<details><summary>Do I need cloud knowledge for IoT?</summary><p>Only a little at first: sending a reading to a server and viewing it on a dashboard. The device side — sensors, wiring, firmware — is where most beginner learning happens.</p></details>
+</section>
+
+<section class="section"><div class="cta">
+<h2 style="margin-bottom:8px">Start learning</h2>
+<p style="color:var(--ink-soft)">Visual guides, simulations, English + Bangla.</p>
+<a class="btn" href="/blogs.html?cat=embedded+systems">Browse embedded articles</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">LearnWithAbid — tech explained visually, in English and Bangla. · <a href="/blogs.html">All blogs</a> · <a href="/feed.html">RSS</a></div></footer>
+
+<script>
+(function(){
+  var grid=document.getElementById('hub-articles'); if(!grid||!window.fetch) return;
+  var keys=['microprocessor','microcontroller','embedded','iot','esp32','arduino'];
+  fetch('/sitemap.xml').then(function(r){return r.text()}).then(function(xml){
+    var urls=[].slice.call(new DOMParser().parseFromString(xml,'text/xml').querySelectorAll('url > loc')).map(function(n){return n.textContent.trim()});
+    var seen={},hits=[];
+    urls.forEach(function(u){
+      var m=u.match(/\/posts\/([a-z0-9-]+)\.html$/); if(!m) return;
+      var slug=m[1]; if(seen[slug]) return;
+      if(keys.some(function(k){return slug.indexOf(k)>-1})){seen[slug]=1;hits.push(slug)}
+    });
+    hits.slice(0,9).forEach(function(slug){
+      var title=slug.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase()});
+      var a=document.createElement('a');a.className='card';a.href='/posts/'+slug+'.html';
+      a.innerHTML='<span class="tag">Embedded &amp; IoT</span><h3></h3><p>Read the full guide with diagrams and simulation.</p>';
+      a.querySelector('h3').textContent=title; grid.appendChild(a);
+    });
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
