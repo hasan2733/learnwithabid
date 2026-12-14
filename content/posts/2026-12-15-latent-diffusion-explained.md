@@ -115,10 +115,9 @@ The limitations follow from the same design. The decoder caps fine detail, so sm
 
 Latent diffusion compresses an image into a small latent tensor, learns to remove scheduled Gaussian noise inside that space under text or other conditioning, and decodes the cleaned latent back to pixels. The forward formula mixes signal and noise in closed form, the network learns to predict the noise, and guidance steers sampling toward the prompt. Compression is what makes the whole approach affordable — and also what limits its finest detail. Understanding that trade-off explains both the speed of modern text-to-image tools and their characteristic failures.
 
-![Flowchart of latent diffusion: latent seed and user prompt feed a text-conditioned latent U-Net, repeated scheduler steps, then a variational autoencoder decoder produces the output image](/assets/images/latent-diffusion-explained-pdf-figure.webp)
+![Flowchart of latent diffusion: latent seed and user prompt feed a text-conditioned latent U-Net, repeated scheduler steps, then a variational autoencoder decoder produces the output image](/assets/images/latent-diffusion-pipeline.svg)
 
-*Figure: The same pipeline as a flowchart, from latent seed and prompt to decoded image. Source: provided PDF material (concept figure, redrawn/cropped).*
-*Source: provided PDF material (concept figure, redrawn/cropped).*
+*Figure: The same pipeline as a flowchart, from latent seed and prompt to decoded image. Source: Original diagram for LearnWithAbid.*
 
 ## Further reading
 

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Gradient Descent: Batch vs SGD vs Mini-Batch — LearnWithAbid</title>
+<!-- SEO:START -->
+<meta name="description" content="Batch, stochastic and mini-batch gradient descent explained with NumPy code: update rules, learning rate, scaling, and when to use each variant.">
+<meta name="author" content="Abid Hasan">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="keywords" content="Gradient Descent, Machine Learning, NumPy, Optimization, SGD">
+<link rel="canonical" href="https://learnwithabid.tech/posts/gradient-descent-batch-sgd-mini-batch.html">
+<link rel="alternate" hreflang="en" href="https://learnwithabid.tech/posts/gradient-descent-batch-sgd-mini-batch.html">
+<link rel="alternate" hreflang="bn" href="https://learnwithabid.tech/bn/posts/gradient-descent-batch-sgd-mini-batch.html">
+<link rel="alternate" hreflang="x-default" href="https://learnwithabid.tech/posts/gradient-descent-batch-sgd-mini-batch.html">
+
+<link rel="alternate" type="application/rss+xml" title="LearnWithAbid RSS" href="https://learnwithabid.tech/feed.xml">
+<meta name="theme-color" content="#0e6b62">
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/assets/icons/manifest.webmanifest">
+<meta name="application-name" content="LearnWithAbid">
+<meta name="apple-mobile-web-app-title" content="LearnWithAbid">
+<meta property="og:site_name" content="LearnWithAbid">
+<meta property="og:title" content="Gradient Descent: Batch vs SGD vs Mini-Batch — LearnWithAbid">
+<meta property="og:description" content="Batch, stochastic and mini-batch gradient descent explained with NumPy code: update rules, learning rate, scaling, and when to use each variant.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://learnwithabid.tech/posts/gradient-descent-batch-sgd-mini-batch.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://learnwithabid.tech/assets/covers/gradient-descent-batch-sgd-mini-batch.svg">
+<meta property="og:image:alt" content="Gradient descent cover illustration showing a cost curve descending toward a minimum">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-11">
+<meta property="article:author" content="https://abidhasan27.me">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gradient Descent: Batch vs SGD vs Mini-Batch — LearnWithAbid">
+<meta name="twitter:description" content="Batch, stochastic and mini-batch gradient descent explained with NumPy code: update rules, learning rate, scaling, and when to use each variant.">
+<meta name="twitter:image" content="https://learnwithabid.tech/assets/covers/gradient-descent-batch-sgd-mini-batch.svg">
+<meta name="twitter:image:alt" content="Gradient descent cover illustration showing a cost curve descending toward a minimum">
+<link rel="stylesheet" href="/assets/css/ads.css">
+<link rel="stylesheet" href="/assets/css/site-polish.css?v=5">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Tech blog by Abid Hasan on federated learning, AI security, privacy, blockchain, cryptography and web development — explained with code, diagrams and experiments.","inLanguage":["en","bn"],"author":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]},"publisher":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]}},{"@type":"BlogPosting","headline":"Gradient Descent Explained: Batch vs SGD vs Mini-Batch","description":"Batch, stochastic and mini-batch gradient descent explained with NumPy code: update rules, learning rate, scaling, and when to use each variant.","url":"https://learnwithabid.tech/posts/gradient-descent-batch-sgd-mini-batch.html","datePublished":"2026-12-07","dateModified":"2026-12-11","inLanguage":"en","keywords":"Gradient Descent, Machine Learning, NumPy, Optimization, SGD","articleSection":"Machine Learning","author":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]},"publisher":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]},"mainEntityOfPage":"https://learnwithabid.tech/posts/gradient-descent-batch-sgd-mini-batch.html","image":"https://learnwithabid.tech/assets/covers/gradient-descent-batch-sgd-mini-batch.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"Gradient Descent Explained: Batch vs SGD vs Mini-Batch","item":"https://learnwithabid.tech/posts/gradient-descent-batch-sgd-mini-batch.html"}]}]}</script>
+<!-- SEO:END -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/article.css">
+<link rel="stylesheet" href="/assets/css/premium.css?v=2">
+</head>
+<body data-page-lang="en">
+<header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
+<nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/#about">About</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a><button type="button" class="lang-toggle" data-alt-url="/bn/posts/gradient-descent-batch-sgd-mini-batch.html" aria-pressed="false">বাংলা</button></nav></div></header>
+<main class="article-main">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+  <li><a href="/">Home</a></li><li><a href="/blogs.html">Blog</a></li>
+  <li aria-current="page">Machine Learning</li></ol></nav>
+<div class="article-hero"><span class="badge">Machine Learning</span>
+<h1>Gradient Descent Explained: Batch vs SGD vs Mini-Batch</h1>
+<p class="meta">By <a href="https://abidhasan27.me" rel="author">Abid Hasan</a> · <time datetime="2026-12-07">7 Dec 2026</time> · Updated <time datetime="2026-12-11">11 Dec 2026</time> · 4 min read</p>
+<figure class="cover-figure"><img class="cover" src="/assets/covers/gradient-descent-batch-sgd-mini-batch.svg" alt="Gradient descent cover illustration showing a cost curve descending toward a minimum" width="1200" height="630" fetchpriority="high" decoding="async"></figure></div>
+<!-- ad-slot:articleTop disabled (add AdSense IDs in src/config/site.config.js) -->
+<div class="article-layout"><article>
+<p>Almost every machine-learning model you will ever train learns the same way: make a prediction, measure how wrong it is, then nudge the weights in the direction that reduces the error. That nudge is <strong>gradient descent</strong>. This post builds it from scratch in NumPy — the same experiment as the <a href="https://github.com/hasan2733/artificial-intelligence/blob/main/Notebooks/Basic/gd_VS_sdg_VS_miniBatch%20.ipynb" target="_blank" rel="noopener noreferrer">gradient descent notebook</a> in my Artificial Intelligence repo — and compares its three classic variants.</p>
+<h2 id="the-update-rule">The update rule</h2>
+<p>For linear regression with mean squared error, the gradient with respect to the weights is:</p>
+<pre><code class="language-python"># X: (n_samples, n_features), y: (n_samples,), w: (n_features,), b: scalar
+y_pred = X @ w + b
+error = y - y_pred
+w_grad = (-2 / len(X)) * (X.T @ error)
+b_grad = (-2 / len(X)) * error.sum()
+w -= learning_rate * w_grad
+b -= learning_rate * b_grad</code></pre>
+<p>Two things decide whether this converges: the <strong>learning rate</strong> (too large and the cost explodes, too small and training crawls) and <strong>feature scaling</strong>. In the notebook, area and bedrooms are scaled with <code>MinMaxScaler</code> before training, because a feature measured in thousands would otherwise dominate the gradient. Scaling is not optional decoration — it is what makes one learning rate work for every feature.</p>
+<!-- ad-slot:articleInContent disabled (add AdSense IDs in src/config/site.config.js) -->
+<h2 id="batch-gradient-descent">Batch gradient descent</h2>
+<p>Batch GD computes the gradient over <strong>all</strong> training samples before every update. The cost curve is smooth and each step is guaranteed to head downhill (with a sane learning rate), but on a large dataset each step is expensive, and you may need many epochs.</p>
+<h2 id="stochastic-gradient-descent-sgd">Stochastic gradient descent (SGD)</h2>
+<p>SGD updates after <strong>one</strong> sample at a time, shuffling the data each epoch:</p>
+<pre><code class="language-python">rng = np.random.default_rng(42)
+for epoch in range(epochs):
+    for i in rng.permutation(len(X)):
+        error = y[i] - (X[i] @ w + b)
+        w -= learning_rate * (-2 * X[i] * error)
+        b -= learning_rate * (-2 * error)</code></pre>
+<p>Updates are cheap and frequent, so SGD often makes fast early progress. The price is noise: the cost jumps around, and it may never settle exactly at the minimum. That noise is sometimes useful — it can help escape shallow local minima in deep networks. One detail worth copying correctly: a true SGD epoch visits <strong>every</strong> sample once in random order. Picking one random sample per epoch, as quick demos sometimes do, trains far more slowly.</p>
+<h2 id="mini-batch-gradient-descent">Mini-batch gradient descent</h2>
+<p>Mini-batch GD is the compromise used by virtually all deep-learning frameworks: split the data into small batches (32, 64, 128…) and update once per batch.</p>
+<pre><code class="language-python">for epoch in range(epochs):
+    idx = rng.permutation(len(X))
+    for start in range(0, len(X), batch_size):
+        batch = idx[start:start + batch_size]
+        error = y[batch] - (X[batch] @ w + b)
+        w -= learning_rate * (-2 / len(batch)) * (X[batch].T @ error)
+        b -= learning_rate * (-2 / len(batch)) * error.sum()</code></pre>
+<p>Batches are large enough to use vectorized math and GPUs efficiently, yet small enough to update often and keep some helpful noise.</p>
+<h2 id="which-one-should-you-use">Which one should you use?</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Variant</th><th scope="col">Update per</th><th scope="col">Cost curve</th><th scope="col">Best for</th></tr></thead><tbody><tr><td>Batch</td><td>full dataset</td><td>smooth</td><td>small data, convex problems</td></tr><tr><td>SGD</td><td>1 sample</td><td>noisy</td><td>online/streaming data</td></tr><tr><td>Mini-batch</td><td>32–256 samples</td><td>mostly smooth</td><td>deep learning, large data</td></tr></tbody></table></div>
+<p>In practice: use mini-batches, scale your features, and tune the learning rate first — it matters more than the variant. Next, see how <a href="/posts/ridge-vs-lasso-regularization.html">regularization keeps regression honest</a>, and how to <a href="/posts/cross-validation-and-gridsearch.html">evaluate models without fooling yourself</a>.</p>
+<h2 id="worked-example-one-update-by-hand">Worked example: one update by hand</h2>
+<p>Suppose one scaled sample has <code>x = [0.5, 0.25]</code>, target <code>y = 0.8</code>, weights <code>w = [0.4, 0.2]</code>, bias <code>b = 0.1</code>, learning rate <code>0.1</code>. Prediction is <code>0.5<em>0.4 + 0.25</em>0.2 + 0.1 = 0.35</code>, error <code>0.45</code>. SGD gradients are <code>-2<em>x</em>error = [-0.45, -0.225]</code>, so weights become <code>[0.445, 0.2225]</code> and bias <code>0.19</code>. The next prediction moves toward the target — that small, repeated correction is all of training.</p>
+<p><img src="/assets/figures/gradient-descent.svg" alt="Diagram of gradient descent steps moving down a loss curve toward the minimum, comparing batch, SGD and mini-batch" loading="lazy" decoding="async"></p>
+<p><em>Figure: Gradient descent repeatedly steps downhill on the loss curve. Batch steps are smooth, SGD steps are noisy, and mini-batch balances the two.</em></p>
+</article><nav class="article-toc" data-toc aria-label="Table of contents"></nav></div>
+<div class="tags" aria-label="Tags"><span>Gradient Descent</span><span>Machine Learning</span><span>NumPy</span><span>Optimization</span><span>SGD</span></div>
+<!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
+<section class="related" aria-labelledby="related-title"><h2 id="related-title">Related articles</h2>
+  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="Backpropagation Explained: How Neural Networks Learn from Mistakes" data-category="Neural Networks" data-tags="Backpropagation,Neural Networks,Deep Learning,Chain Rule,NumPy" data-series="Neural Networks" data-date="2026-12-15" data-reading="9">
+  <a class="blog-card-media" href="/posts/backpropagation.html" tabindex="-1" aria-hidden="true"><img class="card-cover" src="/assets/images/backpropagation-cover.webp" alt="Illustration of a small neural network with arrows flowing forward for prediction and backward for learning" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Deep Learning</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Backpropagation</span><span class="tag">Neural Networks</span><span class="tag">Deep Learning</span></div>
+    <h3 class="post-title"><a href="/posts/backpropagation.html" data-bn="ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে">Backpropagation Explained: How Neural Networks Learn from Mistakes</a></h3>
+    <p class="post-excerpt" data-bn="ফরোয়ার্ড পাস, চেইন রুল, হাতে-কলমে সংখ্যার উদাহরণ আর NumPy কোডসহ ব্যাকপ্রোপাগেশন ধাপে ধাপে।">Backpropagation step by step: the forward pass, the chain rule, a fully worked numeric example, and NumPy code for a tiny neural network.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/backpropagation.html" aria-label="Read article: Backpropagation Explained: How Neural Networks Learn from Mistakes">Read article<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries" data-category="Machine Learning" data-tags="Logistic Regression,Classification,Machine Learning,Sigmoid,Python" data-series="Machine Learning" data-date="2026-12-15" data-reading="9">
+  <a class="blog-card-media" href="/posts/logistic-regression.html" tabindex="-1" aria-hidden="true"><img class="card-cover" src="/assets/images/logistic-regression-cover.webp" alt="Illustration of an S-shaped sigmoid curve separating two classes of points" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Logistic Regression</span><span class="tag">Classification</span><span class="tag">Machine Learning</span></div>
+    <h3 class="post-title"><a href="/posts/logistic-regression.html" data-bn="লজিস্টিক রিগ্রেশন: সম্ভাবনা, সিগময়েড আর সিদ্ধান্তের সীমানা">Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries</a></h3>
+    <p class="post-excerpt" data-bn="সিগময়েড ফাংশন, লগ লস, হাতে-কলমে উদাহরণ আর Python কোডসহ লজিস্টিক রিগ্রেশন শুরু থেকে।">Logistic regression from scratch: the sigmoid function, log loss, a worked numeric example, and NumPy plus scikit-learn code for binary classification.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/logistic-regression.html" aria-label="Read article: Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries">Read article<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="Latent Diffusion Explained: Generating Images in a Compressed Space" data-category="Generative AI" data-tags="Latent Diffusion,Diffusion Models,Generative AI,Text-to-Image,VAE,Deep Learning" data-series="Generative AI" data-date="2026-12-15" data-reading="9">
+  <a class="blog-card-media" href="/posts/latent-diffusion-explained.html" tabindex="-1" aria-hidden="true"><img class="card-cover" src="/assets/images/latent-diffusion-explained-cover.webp" alt="Latent diffusion cover illustration showing noise gradually resolving into an image through a compressed latent grid" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Generative AI</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Latent Diffusion</span><span class="tag">Diffusion Models</span><span class="tag">Generative AI</span></div>
+    <h3 class="post-title"><a href="/posts/latent-diffusion-explained.html" data-bn="Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি">Latent Diffusion Explained: Generating Images in a Compressed Space</a></h3>
+    <p class="post-excerpt" data-bn="Latent diffusion ব্যয়বহুল denoising প্রক্রিয়াটি লক্ষ লক্ষ pixel থেকে ছোট সংকুচিত representation-এ নিয়ে যায়, তারপর ফলাফল decode করে ছবি বানায়।">Latent diffusion moves the expensive denoising process from millions of pixels into a small compressed representation, then decodes the result back into an image.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/latent-diffusion-explained.html" aria-label="Read article: Latent Diffusion Explained: Generating Images in a Compressed Space">Read article<span class="arrow"></span></a></div>
+  </div>
+</article></div>
+  <p class="all-posts"><a class="all-posts-btn" href="/blogs.html">← All posts</a></p></section>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+  <div class="footer-col footer-about">
+    <a class="footer-brand" href="/"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="38" height="38"><span>LearnWithAbid</span></a>
+    <p>Tech blog for developers — federated learning, AI security, privacy, blockchain, cryptography and machine learning, explained with code and experiments.</p>
+  </div>
+  <nav class="footer-col" aria-label="Explore"><h4>Explore</h4><ul>
+    <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li>
+    <li><a href="/#about">About</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
+  <nav class="footer-col" aria-label="Elsewhere"><h4>Elsewhere</h4><ul>
+    <li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
+    <li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    <li><a href="https://hasan2733.github.io/artificial-intelligence" target="_blank" rel="noopener noreferrer">AI Learning Path</a></li></ul></nav>
+</div><div class="footer-bottom"><span>© 2026 LearnWithAbid. Tech blog for developers.</span><span>learnwithabid.tech</span></div></footer>
+<script src="/assets/js/translations.js" defer></script>
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/premium.js" defer></script>
+<script src="/assets/js/simulations.js" defer></script>
+
+</body>
+</html>

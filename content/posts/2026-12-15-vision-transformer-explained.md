@@ -105,10 +105,9 @@ Data scale decides whether ViT or a CNN is the sensible first choice. On roughly
 ## Summary
 
 A Vision Transformer turns an image into a sequence: cut it into patches, embed each patch, add position information and a class token, let stacked self-attention blocks exchange information globally, and classify from the class token. Its weakness and strength are the same property — very little image structure is hard-coded. Given little data, a CNN's assumptions help; given abundant data and compute, ViT learns its own visual grammar and scales beautifully.
-![Annotated pre-training diagram of a Vision Transformer, from image patches to cross-entropy loss](/assets/images/vision-transformer-explained-pdf-figure.webp)
+![Annotated pre-training diagram of a Vision Transformer, from image patches to cross-entropy loss](/assets/images/vision-transformer-pipeline.svg)
 
-*Figure: Pre-training a ViT end to end, with annotations. Source: provided PDF material (concept figure, redrawn/cropped).*
-*Source: provided PDF material (concept figure, redrawn/cropped).*
+*Figure: Pre-training a ViT end to end, with annotations. Source: Original diagram for LearnWithAbid.*
 
 ## Further reading
 

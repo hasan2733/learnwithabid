@@ -44,7 +44,6 @@ When `z` is large and positive, `exp(-z)` is near zero and `p` is close to 1. Wh
 
 Through **odds**, `p/(1-p)`, the interpretation is neat: `log(p/(1-p)) = z`, so increasing a feature by one unit multiplies the odds by `exp(w)` for its weight `w`. A weight of `0.7` roughly doubles the odds.
 
-<!-- FIGURE: sigmoid curve with z on x-axis, p on y-axis, marking p=0.5 at z=0 -->
 ![Logistic curve showing the probability of passing an exam rising with hours of studying, with pass and fail points at 1 and 0](/assets/images/logistic-regression-diagram.webp)
 
 *Figure: The sigmoid function squashes any score into a probability. A score of zero means the model is undecided.*
@@ -120,11 +119,10 @@ model.fit(X, y)
 print("class probabilities:", model.predict_proba([[0.85, 0.75]]))
 ```
 
-<!-- FIGURE: two classes of points separated by a straight decision boundary with probability shading -->
-![Logistic regression flow: weighted inputs plus bias are summed, passed through a sigmoid, and produce a prediction](/assets/images/logistic-regression-pdf-figure.webp)
+![Logistic regression flow: weighted inputs plus bias are summed, passed through a sigmoid, and produce a prediction](/assets/images/logistic-regression-flow.svg)
 
 *Figure: Logistic regression draws a straight decision boundary; distance from the boundary reflects confidence.*
-*Source: provided PDF material (concept figure, redrawn/cropped).*
+*Source: Original diagram for LearnWithAbid.*
 
 ## Common mistakes
 

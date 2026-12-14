@@ -17,7 +17,7 @@
   function palette() {
     var dark = document.documentElement.dataset.theme === "dark" ||
       (!document.documentElement.dataset.theme &&
-       window.matchMedia("(prefers-color-scheme: dark)").matches);
+       false);
     return dark
       ? { ink:"#edf3ef", faint:"#8ba098", line:"#2a443f", teal:"#2dd4bf", deep:"#99f6e4",
           gold:"#e3b45c", coral:"#fb923c", card:"#152824", soft:"rgba(45,212,191,.16)" }

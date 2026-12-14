@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>K-Fold Cross-Validation and GridSearchCV — LearnWithAbid</title>
+<!-- SEO:START -->
+<meta name="description" content="Why a single train/test split misleads, how K-fold cross-validation works, and how GridSearchCV tunes hyperparameters honestly with scikit-learn code.">
+<meta name="author" content="Abid Hasan">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="keywords" content="Cross-Validation, GridSearchCV, Hyperparameter Tuning, scikit-learn, Model Evaluation">
+<link rel="canonical" href="https://learnwithabid.tech/posts/cross-validation-and-gridsearch.html">
+<link rel="alternate" hreflang="en" href="https://learnwithabid.tech/posts/cross-validation-and-gridsearch.html">
+<link rel="alternate" hreflang="bn" href="https://learnwithabid.tech/bn/posts/cross-validation-and-gridsearch.html">
+<link rel="alternate" hreflang="x-default" href="https://learnwithabid.tech/posts/cross-validation-and-gridsearch.html">
+
+<link rel="alternate" type="application/rss+xml" title="LearnWithAbid RSS" href="https://learnwithabid.tech/feed.xml">
+<meta name="theme-color" content="#0e6b62">
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/assets/icons/manifest.webmanifest">
+<meta name="application-name" content="LearnWithAbid">
+<meta name="apple-mobile-web-app-title" content="LearnWithAbid">
+<meta property="og:site_name" content="LearnWithAbid">
+<meta property="og:title" content="K-Fold Cross-Validation and GridSearchCV — LearnWithAbid">
+<meta property="og:description" content="Why a single train/test split misleads, how K-fold cross-validation works, and how GridSearchCV tunes hyperparameters honestly with scikit-learn code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://learnwithabid.tech/posts/cross-validation-and-gridsearch.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://learnwithabid.tech/assets/covers/cross-validation-and-gridsearch.svg">
+<meta property="og:image:alt" content="Cross-validation cover illustration showing data folds and hyperparameter search">
+<meta property="article:published_time" content="2026-12-09">
+<meta property="article:modified_time" content="2026-12-11">
+<meta property="article:author" content="https://abidhasan27.me">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="K-Fold Cross-Validation and GridSearchCV — LearnWithAbid">
+<meta name="twitter:description" content="Why a single train/test split misleads, how K-fold cross-validation works, and how GridSearchCV tunes hyperparameters honestly with scikit-learn code.">
+<meta name="twitter:image" content="https://learnwithabid.tech/assets/covers/cross-validation-and-gridsearch.svg">
+<meta name="twitter:image:alt" content="Cross-validation cover illustration showing data folds and hyperparameter search">
+<link rel="stylesheet" href="/assets/css/ads.css">
+<link rel="stylesheet" href="/assets/css/site-polish.css?v=5">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Tech blog by Abid Hasan on federated learning, AI security, privacy, blockchain, cryptography and web development — explained with code, diagrams and experiments.","inLanguage":["en","bn"],"author":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]},"publisher":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]}},{"@type":"BlogPosting","headline":"Cross-Validation and GridSearchCV: Evaluate Without Fooling Yourself","description":"Why a single train/test split misleads, how K-fold cross-validation works, and how GridSearchCV tunes hyperparameters honestly with scikit-learn code.","url":"https://learnwithabid.tech/posts/cross-validation-and-gridsearch.html","datePublished":"2026-12-09","dateModified":"2026-12-11","inLanguage":"en","keywords":"Cross-Validation, GridSearchCV, Hyperparameter Tuning, scikit-learn, Model Evaluation","articleSection":"Machine Learning","author":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]},"publisher":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]},"mainEntityOfPage":"https://learnwithabid.tech/posts/cross-validation-and-gridsearch.html","image":"https://learnwithabid.tech/assets/covers/cross-validation-and-gridsearch.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"Cross-Validation and GridSearchCV: Evaluate Without Fooling Yourself","item":"https://learnwithabid.tech/posts/cross-validation-and-gridsearch.html"}]}]}</script>
+<!-- SEO:END -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/article.css">
+<link rel="stylesheet" href="/assets/css/premium.css?v=2">
+</head>
+<body data-page-lang="en">
+<header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
+<nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/#about">About</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a><button type="button" class="lang-toggle" data-alt-url="/bn/posts/cross-validation-and-gridsearch.html" aria-pressed="false">বাংলা</button></nav></div></header>
+<main class="article-main">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+  <li><a href="/">Home</a></li><li><a href="/blogs.html">Blog</a></li>
+  <li aria-current="page">Machine Learning</li></ol></nav>
+<div class="article-hero"><span class="badge">Machine Learning</span>
+<h1>Cross-Validation and GridSearchCV: Evaluate Without Fooling Yourself</h1>
+<p class="meta">By <a href="https://abidhasan27.me" rel="author">Abid Hasan</a> · <time datetime="2026-12-09">9 Dec 2026</time> · Updated <time datetime="2026-12-11">11 Dec 2026</time> · 3 min read</p>
+<figure class="cover-figure"><img class="cover" src="/assets/covers/cross-validation-and-gridsearch.svg" alt="Cross-validation cover illustration showing data folds and hyperparameter search" width="1200" height="630" fetchpriority="high" decoding="async"></figure></div>
+<!-- ad-slot:articleTop disabled (add AdSense IDs in src/config/site.config.js) -->
+<div class="article-layout"><article>
+<p>Train a model, split off 20% as a test set, get 94% accuracy, celebrate. Then a different random split gives 89%. Which number is true? Neither — a single split is a noisy estimate, and if you keep tweaking until that split looks good, you are quietly overfitting to it. Two tools fix this: <strong>K-fold cross-validation</strong> for honest scores, and <strong>GridSearchCV</strong> for honest tuning. Both appear in my Artificial Intelligence repo (<a href="https://github.com/hasan2733/artificial-intelligence/blob/main/Notebooks/ML/K_Fold_Cross_validation.ipynb" target="_blank" rel="noopener noreferrer">K-fold notebook</a>, <a href="https://github.com/hasan2733/artificial-intelligence/blob/main/Notebooks/ML/GridSearchCV.ipynb" target="_blank" rel="noopener noreferrer">GridSearchCV notebook</a>).</p>
+<h2 id="how-k-fold-works">How K-fold works</h2>
+<p>Split the training data into K equal folds. Train on K−1 folds, validate on the remaining one, rotate until every fold has been the validation set, then average the K scores. Every sample is validated exactly once, and the spread of scores tells you how stable the model is.</p>
+<pre><code class="language-python">from sklearn.datasets import load_digits
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import cross_val_score, StratifiedKFold
+
+digits = load_digits()
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+scores = cross_val_score(LogisticRegression(max_iter=1000),
+                         digits.data, digits.target, cv=cv)
+print(scores, scores.mean(), scores.std())</code></pre>
+<p>Use <strong>StratifiedKFold</strong> for classification so each fold keeps the class proportions. Report mean ± standard deviation, not just the mean — a model averaging 0.94 ± 0.01 is a different promise from 0.94 ± 0.08.</p>
+<!-- ad-slot:articleInContent disabled (add AdSense IDs in src/config/site.config.js) -->
+<h2 id="gridsearchcv-tuning-inside-the-folds">GridSearchCV: tuning inside the folds</h2>
+<p>Hyperparameters — tree depth, learning rate, regularization strength — are chosen before training. GridSearchCV tries every combination in a grid, scores each with cross-validation on the training data only, and refits the winner:</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import GridSearchCV, train_test_split
+from sklearn.metrics import accuracy_score
+
+data = load_iris()
+X_train, X_test, y_train, y_test = train_test_split(
+    data.data, data.target, test_size=0.2, random_state=42)
+
+param_grid = {
+    &#39;n_estimators&#39;: [50, 100, 200],
+    &#39;max_depth&#39;: [None, 3, 5],
+    &#39;min_samples_leaf&#39;: [1, 2],
+}
+grid = GridSearchCV(RandomForestClassifier(random_state=42),
+                    param_grid, cv=5)
+grid.fit(X_train, y_train)
+print(&#39;Best parameters:&#39;, grid.best_params_)
+print(&#39;Best CV score:&#39;, grid.best_score_)
+print(&#39;Test accuracy:&#39;, accuracy_score(y_test, grid.predict(X_test)))</code></pre>
+<p>That grid is 3 × 3 × 2 = 18 combinations × 5 folds = <strong>90 model fits</strong>. Grids explode combinatorially, so keep them small and focused; for wide searches, <code>RandomizedSearchCV</code> samples combinations and usually finds near-best settings far faster.</p>
+<p><img src="/assets/figures/cross-validation.svg" alt="Diagram of five-fold cross-validation rotating which fold is used for validation while the others train" loading="lazy" decoding="async"></p>
+<p><em>Figure: In 5-fold cross-validation each fold takes a turn as the validation set. Averaging the five scores gives a steadier estimate, and GridSearchCV uses that mean to choose hyperparameters.</em></p>
+<h2 id="the-golden-rules">The golden rules</h2>
+<ul>
+<li>The <strong>test set is touched once</strong>, at the very end. Tuning decisions come from cross-validation on training data.</li>
+<li>Put preprocessing (scaling, imputation) <strong>inside a Pipeline</strong> so it is refit within each fold; otherwise information leaks across folds. This matters for <a href="/posts/ridge-vs-lasso-regularization.html">Ridge and Lasso</a>, where alpha should be chosen by cross-validation, not by test score.</li>
+<li>More folds means less bias but more compute and more correlated training sets; 5 or 10 is the usual sweet spot.</li>
+</ul>
+<p>Honest evaluation is what separates a model that demos well from one that works. Next, see an algorithm that needs no labels at all: <a href="/posts/dbscan-vs-kmeans-clustering.html">DBSCAN clustering</a>.</p>
+<h2 id="worked-example-counting-the-fits">Worked example: counting the fits</h2>
+<p>A grid with 4 learning rates, 3 depths and 2 leaf sizes contains <code>4<em>3</em>2 = 24</code> combinations. With 5-fold cross-validation that is <code>120</code> fits before the final refit. If each fit takes 2 seconds, the search takes about 4 minutes — estimate this before launching a grid, and shrink the grid or switch to randomized search if the estimate is too large.</p>
+</article><nav class="article-toc" data-toc aria-label="Table of contents"></nav></div>
+<div class="tags" aria-label="Tags"><span>Cross-Validation</span><span>GridSearchCV</span><span>Hyperparameter Tuning</span><span>scikit-learn</span><span>Model Evaluation</span></div>
+<!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
+<section class="related" aria-labelledby="related-title"><h2 id="related-title">Related articles</h2>
+  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="DBSCAN vs K-Means: Clustering Shapes, Not Just Centers" data-category="Machine Learning" data-tags="DBSCAN,K-Means,Clustering,Unsupervised Learning,scikit-learn" data-series="" data-date="2026-12-10" data-reading="3">
+  <a class="blog-card-media" href="/posts/dbscan-vs-kmeans-clustering.html" tabindex="-1" aria-hidden="true"><img class="card-cover" src="/assets/covers/dbscan-vs-kmeans-clustering.svg" alt="DBSCAN versus K-Means cover illustration showing curved density clusters" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-10">10 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">DBSCAN</span><span class="tag">K-Means</span><span class="tag">Clustering</span></div>
+    <h3 class="post-title"><a href="/posts/dbscan-vs-kmeans-clustering.html" data-bn="DBSCAN বনাম K-Means: আকার অনুযায়ী ক্লাস্টারিং">DBSCAN vs K-Means: Clustering Shapes, Not Just Centers</a></h3>
+    <p class="post-excerpt" data-bn="K-means গোল ক্লাস্টার ধরে নেয় এবং আগে থেকে k লাগে। DBSCAN ঘনত্ব অনুসরণ করে, যেকোনো আকার খুঁজে পায়, আউটলায়ারকে নয়েজ বলে।">K-means assumes round clusters and needs k in advance. DBSCAN follows density, finds any shape, and labels outliers as noise — a side-by-side experiment.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/dbscan-vs-kmeans-clustering.html" aria-label="Read article: DBSCAN vs K-Means: Clustering Shapes, Not Just Centers">Read article<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="Ridge vs Lasso: Regularization That Stops Overfitting" data-category="Machine Learning" data-tags="Ridge,Lasso,Regularization,Regression,scikit-learn,Overfitting" data-series="" data-date="2026-12-08" data-reading="3">
+  <a class="blog-card-media" href="/posts/ridge-vs-lasso-regularization.html" tabindex="-1" aria-hidden="true"><img class="card-cover" src="/assets/covers/ridge-vs-lasso-regularization.svg" alt="Ridge versus Lasso cover illustration comparing coefficient shrinkage paths" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-08">8 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Ridge</span><span class="tag">Lasso</span><span class="tag">Regularization</span></div>
+    <h3 class="post-title"><a href="/posts/ridge-vs-lasso-regularization.html" data-bn="Ridge বনাম Lasso: ওভারফিটিং থামানোর রেগুলারাইজেশন">Ridge vs Lasso: Regularization That Stops Overfitting</a></h3>
+    <p class="post-excerpt" data-bn="Ridge (L2) ও Lasso (L1) পেনাল্টি কীভাবে কোএফিসিয়েন্ট ছোট করে এবং কোনটি কখন ব্যবহার করবেন — scikit-learn কোডসহ।">Plain linear regression memorizes noise. Ridge (L2) and Lasso (L1) penalties shrink coefficients in different ways — here is how to choose, with scikit-learn code.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/ridge-vs-lasso-regularization.html" aria-label="Read article: Ridge vs Lasso: Regularization That Stops Overfitting">Read article<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="Backpropagation Explained: How Neural Networks Learn from Mistakes" data-category="Neural Networks" data-tags="Backpropagation,Neural Networks,Deep Learning,Chain Rule,NumPy" data-series="Neural Networks" data-date="2026-12-15" data-reading="9">
+  <a class="blog-card-media" href="/posts/backpropagation.html" tabindex="-1" aria-hidden="true"><img class="card-cover" src="/assets/images/backpropagation-cover.webp" alt="Illustration of a small neural network with arrows flowing forward for prediction and backward for learning" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Deep Learning</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Backpropagation</span><span class="tag">Neural Networks</span><span class="tag">Deep Learning</span></div>
+    <h3 class="post-title"><a href="/posts/backpropagation.html" data-bn="ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে">Backpropagation Explained: How Neural Networks Learn from Mistakes</a></h3>
+    <p class="post-excerpt" data-bn="ফরোয়ার্ড পাস, চেইন রুল, হাতে-কলমে সংখ্যার উদাহরণ আর NumPy কোডসহ ব্যাকপ্রোপাগেশন ধাপে ধাপে।">Backpropagation step by step: the forward pass, the chain rule, a fully worked numeric example, and NumPy code for a tiny neural network.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/backpropagation.html" aria-label="Read article: Backpropagation Explained: How Neural Networks Learn from Mistakes">Read article<span class="arrow"></span></a></div>
+  </div>
+</article></div>
+  <p class="all-posts"><a class="all-posts-btn" href="/blogs.html">← All posts</a></p></section>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+  <div class="footer-col footer-about">
+    <a class="footer-brand" href="/"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="38" height="38"><span>LearnWithAbid</span></a>
+    <p>Tech blog for developers — federated learning, AI security, privacy, blockchain, cryptography and machine learning, explained with code and experiments.</p>
+  </div>
+  <nav class="footer-col" aria-label="Explore"><h4>Explore</h4><ul>
+    <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li>
+    <li><a href="/#about">About</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
+  <nav class="footer-col" aria-label="Elsewhere"><h4>Elsewhere</h4><ul>
+    <li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
+    <li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    <li><a href="https://hasan2733.github.io/artificial-intelligence" target="_blank" rel="noopener noreferrer">AI Learning Path</a></li></ul></nav>
+</div><div class="footer-bottom"><span>© 2026 LearnWithAbid. Tech blog for developers.</span><span>learnwithabid.tech</span></div></footer>
+<script src="/assets/js/translations.js" defer></script>
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/premium.js" defer></script>
+<script src="/assets/js/simulations.js" defer></script>
+
+</body>
+</html>

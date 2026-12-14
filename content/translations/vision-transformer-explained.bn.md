@@ -101,10 +101,9 @@ ViT সাধারণত বড় image collection-এ pre-train করে ত
 
 Vision Transformer ছবিকে sequence-এ বদলে দেয়: patch-এ কাটে, প্রতিটি patch embed করে, অবস্থানের তথ্য ও class token যোগ করে, স্তরে স্তরে self-attention দিয়ে global তথ্য বিনিময় করে, এবং class token থেকে classification করে। এর দুর্বলতা ও শক্তি একই বৈশিষ্ট্য থেকে আসে — ছবির গঠন সম্পর্কে খুব কম কিছুই hard-code করা। Data কম থাকলে CNN-এর অনুমান সাহায্য করে; data ও compute প্রচুর থাকলে ViT নিজের visual ব্যাকরণ শিখে চমৎকারভাবে scale করে। একই token-ভিত্তিক নকশা detection, segmentation, video এবং image–text model-এও স্বাভাবিকভাবে বিস্তৃত হয়।
 
-![Annotated pre-training diagram of a Vision Transformer, from image patches to cross-entropy loss](/assets/images/vision-transformer-explained-pdf-figure.webp)
+![Annotated pre-training diagram of a Vision Transformer, from image patches to cross-entropy loss](/assets/images/vision-transformer-pipeline.svg)
 
-*Figure: Pre-training a ViT end to end, with annotations. Source: provided PDF material (concept figure, redrawn/cropped).*
-*Source: provided PDF material (concept figure, redrawn/cropped).*
+*Figure: Pre-training a ViT end to end, with annotations. Source: Original diagram for LearnWithAbid.*
 
 ## আরও পড়ুন
 

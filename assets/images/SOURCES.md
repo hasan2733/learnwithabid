@@ -7,7 +7,7 @@ the Commons API (`imageinfo`/`extmetadata`) on 2026-12-15. Changes made to each 
 are stated below and must stay with the credit line in the article. ShareAlike images (CC BY-SA)
 must keep their licence notice; adaptations of them are under the same licence.
 
-PDF figures (`*-pdf-figure.webp`) are optional in-article extras cropped from PDF material the
+PDF-figure WebPs were replaced in articles by clean original SVG diagrams; legacy files are not referenced.
 site owner provided. They are **not licence-verified**: keep them small, keep the caption
 `Source: provided PDF material (concept figure, redrawn/cropped).`, never use them as covers,
 and replace them with the licensed/redrawn diagram if a rights holder objects. Cover pages and

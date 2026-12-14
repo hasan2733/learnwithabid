@@ -34,7 +34,6 @@ In the **backward pass**, we ask a more useful question than "how wrong were we?
 
 The difficulty is that a weight deep inside the network does not touch the loss directly. It affects a hidden neuron, which affects the next layer, which eventually affects the output and only then the loss. The chain rule is exactly the tool that connects these indirect effects: multiply the local rates of change along the path from the weight to the loss.
 
-<!-- FIGURE: small network, forward arrows left-to-right, backward gradient arrows right-to-left -->
 ![Diagram of backpropagation: forward pass through input, hidden and output layers to a loss, backward pass carrying gradients, and the weight update rule](/assets/images/backpropagation-diagram.webp)
 
 *Figure: The forward pass produces a prediction and a loss. The backward pass carries gradient information from the loss back to every weight.*
@@ -113,11 +112,10 @@ for epoch in range(2000):
 print("predictions:", np.round(sigmoid(sigmoid(X @ W1 + b1) @ W2 + b2).ravel(), 3))
 ```
 
-<!-- FIGURE: sigmoid derivative curve peaking at 0.25, showing shrinking gradients -->
-![Handwritten chain-rule tree showing how the cost depends on a weight through the activation and weighted sum](/assets/images/backpropagation-pdf-figure.webp)
+![Clean chain-rule diagram showing how the cost depends on a weight through the activation and weighted sum](/assets/images/backpropagation-chain-rule.svg)
 
 *Figure: The sigmoid derivative never exceeds 0.25, so error signals shrink as they travel back through many sigmoid layers.*
-*Source: provided PDF material (concept figure, redrawn/cropped).*
+*Source: Original diagram for LearnWithAbid.*
 
 ## Common mistakes
 

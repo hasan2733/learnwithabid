@@ -24,22 +24,23 @@ function articlePage(p, posts, lang = 'en') {
 <html lang="${esc(view.language)}">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>${esc(view.seoTitle)}</title>
 ${articleSeo(view, alternates)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/article.css">
+<link rel="stylesheet" href="/assets/css/premium.css?v=2">
 </head>
 <body data-page-lang="${esc(view.language)}">
 ${header(altUrl)}
-<main>
+<main class="article-main">
 ${breadcrumbs(view)}
 ${articleHero(view)}
 ${adSlot('articleTop')}
-<div class="lwa-layout"><article class="lwa-article" data-reading-progress>
+<div class="article-layout"><article>
 ${body}
-</article><nav data-toc aria-label="Table of contents"></nav></div>
+</article><nav class="article-toc" data-toc aria-label="Table of contents"></nav></div>
 ${tagList(view)}
 ${adSlot('articleBottom')}
 ${relatedPosts(view, posts)}

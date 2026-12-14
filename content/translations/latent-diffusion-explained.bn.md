@@ -106,10 +106,9 @@ Latent diffusion সফল কারণ এটি দায়িত্ব ভ�
 
 Latent diffusion ছবিকে ছোট latent tensor-এ সংকুচিত করে, text বা অন্য conditioning-এর অধীনে সেই space-এর ভেতরে schedule অনুযায়ী Gaussian noise সরাতে শেখে, এবং পরিষ্কার latent-কে আবার pixel-এ decode করে। Forward সূত্র signal ও noise-কে সরাসরি মেশায়, network noise অনুমান করতে শেখে, আর guidance sampling-কে prompt-এর দিকে চালায়। সংকোচনই পুরো পদ্ধতিটিকে সাশ্রয়ী করে — আবার সেটাই সূক্ষ্মতম detail-এর সীমা বেঁধে দেয়। এই বিনিময় বুঝলেই আধুনিক text-to-image tool-এর গতি এবং তাদের চেনা ব্যর্থতা, দুটোই ব্যাখ্যা করা যায়।
 
-![Flowchart of latent diffusion: latent seed and user prompt feed a text-conditioned latent U-Net, repeated scheduler steps, then a variational autoencoder decoder produces the output image](/assets/images/latent-diffusion-explained-pdf-figure.webp)
+![Flowchart of latent diffusion: latent seed and user prompt feed a text-conditioned latent U-Net, repeated scheduler steps, then a variational autoencoder decoder produces the output image](/assets/images/latent-diffusion-pipeline.svg)
 
-*Figure: The same pipeline as a flowchart, from latent seed and prompt to decoded image. Source: provided PDF material (concept figure, redrawn/cropped).*
-*Source: provided PDF material (concept figure, redrawn/cropped).*
+*Figure: The same pipeline as a flowchart, from latent seed and prompt to decoded image. Source: Original diagram for LearnWithAbid.*
 
 ## আরও পড়ুন
 

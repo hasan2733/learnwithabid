@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence — LearnWithAbid</title>
+<!-- SEO:START -->
+<meta name="description" content="Vision Transformer ছবিকে patch-এ কেটে প্রতিটিকে token বানায়, তারপর self-attention দিয়ে ছবির প্রতিটি অংশের সঙ্গে বাকি অংশের সম্পর্ক শেখে।">
+<meta name="author" content="Abid Hasan">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="keywords" content="Vision Transformer, ViT, Computer Vision, Self-Attention, Deep Learning, PyTorch">
+<link rel="canonical" href="https://learnwithabid.tech/bn/posts/vision-transformer-explained.html">
+<link rel="alternate" hreflang="en" href="https://learnwithabid.tech/posts/vision-transformer-explained.html">
+<link rel="alternate" hreflang="bn" href="https://learnwithabid.tech/bn/posts/vision-transformer-explained.html">
+<link rel="alternate" hreflang="x-default" href="https://learnwithabid.tech/posts/vision-transformer-explained.html">
+
+<link rel="alternate" type="application/rss+xml" title="LearnWithAbid RSS" href="https://learnwithabid.tech/feed.xml">
+<meta name="theme-color" content="#0e6b62">
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/assets/icons/manifest.webmanifest">
+<meta name="application-name" content="LearnWithAbid">
+<meta name="apple-mobile-web-app-title" content="LearnWithAbid">
+<meta property="og:site_name" content="LearnWithAbid">
+<meta property="og:title" content="Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence — LearnWithAbid">
+<meta property="og:description" content="Vision Transformer ছবিকে patch-এ কেটে প্রতিটিকে token বানায়, তারপর self-attention দিয়ে ছবির প্রতিটি অংশের সঙ্গে বাকি অংশের সম্পর্ক শেখে।">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://learnwithabid.tech/bn/posts/vision-transformer-explained.html">
+<meta property="og:locale" content="bn_BD">
+<meta property="og:image" content="https://learnwithabid.tech/assets/images/vision-transformer-explained-cover.webp">
+<meta property="og:image:alt" content="Vision Transformer cover illustration showing an image divided into patches connected by attention lines">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:modified_time" content="2026-12-15">
+<meta property="article:author" content="https://abidhasan27.me">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence — LearnWithAbid">
+<meta name="twitter:description" content="Vision Transformer ছবিকে patch-এ কেটে প্রতিটিকে token বানায়, তারপর self-attention দিয়ে ছবির প্রতিটি অংশের সঙ্গে বাকি অংশের সম্পর্ক শেখে।">
+<meta name="twitter:image" content="https://learnwithabid.tech/assets/images/vision-transformer-explained-cover.webp">
+<meta name="twitter:image:alt" content="Vision Transformer cover illustration showing an image divided into patches connected by attention lines">
+<link rel="stylesheet" href="/assets/css/ads.css">
+<link rel="stylesheet" href="/assets/css/site-polish.css?v=5">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Tech blog by Abid Hasan on federated learning, AI security, privacy, blockchain, cryptography and web development — explained with code, diagrams and experiments.","inLanguage":["en","bn"],"author":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]},"publisher":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]}},{"@type":"BlogPosting","headline":"Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence","description":"Vision Transformer ছবিকে patch-এ কেটে প্রতিটিকে token বানায়, তারপর self-attention দিয়ে ছবির প্রতিটি অংশের সঙ্গে বাকি অংশের সম্পর্ক শেখে।","url":"https://learnwithabid.tech/bn/posts/vision-transformer-explained.html","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"bn","keywords":"Vision Transformer, ViT, Computer Vision, Self-Attention, Deep Learning, PyTorch","articleSection":"Computer Vision","author":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]},"publisher":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]},"mainEntityOfPage":"https://learnwithabid.tech/bn/posts/vision-transformer-explained.html","image":"https://learnwithabid.tech/assets/images/vision-transformer-explained-cover.webp"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence","item":"https://learnwithabid.tech/bn/posts/vision-transformer-explained.html"}]}]}</script>
+<!-- SEO:END -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/article.css">
+<link rel="stylesheet" href="/assets/css/premium.css?v=2">
+</head>
+<body data-page-lang="bn">
+<header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
+<nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/#about">About</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a><button type="button" class="lang-toggle" data-alt-url="/posts/vision-transformer-explained.html" aria-pressed="false">বাংলা</button></nav></div></header>
+<main class="article-main">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+  <li><a href="/">Home</a></li><li><a href="/blogs.html">Blog</a></li>
+  <li aria-current="page">Computer Vision</li></ol></nav>
+<div class="article-hero"><span class="badge">Computer Vision</span>
+<h1>Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence</h1>
+<p class="meta">By <a href="https://abidhasan27.me" rel="author">Abid Hasan</a> · <time datetime="2026-12-15">15 Dec 2026</time> · 9 min read</p>
+<figure class="cover-figure"><img class="cover" src="/assets/images/vision-transformer-explained-cover.webp" alt="Vision Transformer cover illustration showing an image divided into patches connected by attention lines" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption class="cover-credit"><a href="https://commons.wikimedia.org/wiki/File:Vision_Transformer.png" target="_blank" rel="noopener noreferrer">Image: Daniel Voigt Godoy, CC BY 4.0, via Wikimedia Commons (resized, placed on a dark background).</a></figcaption></figure></div>
+<!-- ad-slot:articleTop disabled (add AdSense IDs in src/config/site.config.js) -->
+<div class="article-layout"><article>
+<p>Convolutional neural network বা CNN ছবি পড়ে ছোট ছোট filter দিয়ে। Filter-গুলো পাশাপাশি থাকা pixel-এর ওপর দিয়ে সরে যায়, প্রথম layer-গুলো edge আর texture খুঁজে পায়, আর অনেক গভীরে গিয়ে সেই ছোট ছোট সূত্র মিলে object তৈরি হয়। <strong>Vision Transformer (ViT)</strong> প্রায় উল্টো পথে হাঁটে। এটি ছবিকে সমান মাপের patch-এর grid-এ কেটে ফেলে, প্রতিটি patch-কে বাক্যের শব্দের মতো একটি token হিসেবে ধরে, এবং Transformer encoder দিয়ে প্রথম layer থেকেই প্রতিটি patch-কে বাকি সব patch-এর সঙ্গে তুলনা করে। এই একটি নকশাগত সিদ্ধান্ত থেকেই ViT-এর শক্তি এবং তার বিপুল data-র চাহিদা — দুটোই বোঝা যায়।</p>
+<h2 id="ভ-ষ-র-ধ-রণ-ছব-ত-ক-ন">ভাষার ধারণা ছবিতে কেন?</h2>
+<p>Transformer তৈরি হয়েছিল sequence নিয়ে কাজ করার জন্য, যেখানে self-attention প্রতিটি token-কে শুধু প্রতিবেশীর কাছ থেকে নয়, পুরো sequence থেকে তথ্য সংগ্রহ করতে দেয়। ছবি স্বভাবত sequence নয়, কিন্তু তাকে sequence বানানো যায়। একটি ছবিকে নির্দিষ্ট মাপের বর্গক্ষেত্রে ভাগ করলে সেই টুকরোগুলোকে বাঁ থেকে ডানে ও ওপর থেকে নিচে সাজানো যায়, প্রতিটিকে vector-এ রূপান্তর করা যায়, এবং text-এর জন্য সফল encoder দিয়েই চালানো যায়।</p>
+<p>এখানে মূল বিনিময়টি হলো built-in ধারণা বা <strong>inductive bias</strong>। CNN শুরু থেকেই কিছু কার্যকর অনুমান নিয়ে আসে: কাছাকাছি pixel পরস্পর সম্পর্কিত, একই pattern ছবির যেকোনো জায়গায় থাকতে পারে, এবং feature ধাপে ধাপে edge থেকে object-এর দিকে গড়ে ওঠে। এই অনুমানগুলো CNN-কে কম data-তেও কার্যকর করে। ViT প্রায় শুধু এটুকুই ধরে নেয় যে ছবিকে patch-এর দ্বিমাত্রিক grid-এ কাটা যায়। কোন patch কার প্রতিবেশী, চোখ কেন নাকের ওপরে থাকে, পুনরাবৃত্ত texture কেন অর্থবহ — এসব তাকে <em>শিখতে</em> হয়। ছোট dataset-এ এই স্বাধীনতা বোঝা হয়ে দাঁড়ায়। বিশাল dataset-এ সেটাই শক্তি, কারণ model মানুষের বানানো নির্দিষ্ট ধারণায় আটকে থাকে না।</p>
+<!-- ad-slot:articleInContent disabled (add AdSense IDs in src/config/site.config.js) -->
+<h2 id="ধ-প-১-ছব-ক-patch-এ-ক-ট">ধাপ ১: ছবিকে patch-এ কাটা</h2>
+<p>ধরা যাক ছবির height <code>H</code>, width <code>W</code>, colour channel তিনটি, এবং প্রতিটি বর্গ patch-এর বাহু <code>P</code>। তাহলে patch-এর সংখ্যা:</p>
+<pre><code class="language-text">N = (H × W) / P²</code></pre>
+<p>প্রতিটি patch-এ থাকে <code>P × P × 3</code>টি সংখ্যা। সেটিকে flatten করে একটি vector বানিয়ে একটি shared linear projection-এর মধ্য দিয়ে পাঠানো হয়। এই projection-এর নাম <strong>patch embedding</strong>, আর এটি patch-কে Transformer-এর কাজের প্রস্থ <code>D</code>-তে রূপান্তর করে। বাস্তবে এটি প্রায়ই এমন convolution দিয়ে করা হয় যার kernel size ও stride দুটোই <code>P</code>; ফলে patch কাটা আর embedding তৈরি একসঙ্গেই হয়ে যায়।</p>
+<h3 id="হ-ত-কলম-উদ-হরণ-vit-b-16-এর-shape">হাতে-কলমে উদাহরণ: ViT-B/16-এর shape</h3>
+<p><code>224 × 224 × 3</code> মাপের ছবি আর <code>16 × 16</code> patch নেওয়া যাক। প্রতি দিকে <code>224 / 16 = 14</code>টি patch পাওয়া যায়, তাই মোট <code>N = 14 × 14 = 196</code>টি patch। একটি flattened patch-এ থাকে <code>16 × 16 × 3 = 768</code>টি মান। Base configuration-এ embedding-এর প্রস্থও <code>D = 768</code>, ফলে patch embedding-গুলো মিলে হয় <code>196 × 768</code> matrix: ১৯৬টি token, প্রতিটির বর্ণনায় ৭৬৮টি শেখা feature।</p>
+<p>Patch-এর মাপ 32 করলে token কমে দাঁড়ায় ৪৯টিতে। হিসাব সস্তা হয়, কিন্তু প্রতিটি token এখন বড় এলাকার সারসংক্ষেপ, তাই attention শুরু হওয়ার আগেই সূক্ষ্ম detail হারিয়ে যেতে পারে। অর্থাৎ patch size শুধু একটি সংখ্যা নয়; এটি resolution আর খরচের মধ্যে ভারসাম্যের নিয়ন্ত্রক।</p>
+<div data-sim="vit"></div>
+<p>ওপরের simulation-এ patch size বদলে দেখুন: encoder-কে কতগুলো token তুলনা করতে হচ্ছে, আর প্রতিটি token-এর ভেতরে কতটা detail টিকে থাকছে।</p>
+<h2 id="ধ-প-২-class-token-ও-অবস-থ-ন-র-তথ-য">ধাপ ২: class token ও অবস্থানের তথ্য</h2>
+<p>শুধু attention জানলে patch কোথা থেকে এসেছে তা বোঝা যায় না। Patch-গুলোর ক্রম এলোমেলো করে দিলেও তুলনার সেট একই থাকবে, অথচ ছবির ক্ষেত্রে তা ভুল: গাড়ির নিচে থাকা চাকা আর আকাশে ভাসা চাকার অর্থ এক নয়। তাই ViT প্রতিটি token-এর সঙ্গে একটি শেখা <strong>positional embedding</strong> যোগ করে — grid-এর প্রতিটি অবস্থানের জন্য একটি করে vector। এতে model শিখতে পারে কোন অবস্থানগুলো প্রতিবেশী, classification-এর জন্য মাঝখান কেন প্রায়ই গুরুত্বপূর্ণ, ইত্যাদি।</p>
+<p>Sequence-এর একেবারে শুরুতে বসে আরও একটি শেখা vector: <strong>class token</strong> বা <code>[CLS]</code> token। এর সঙ্গে কোনো pixel-এর সরাসরি সম্পর্ক নেই। Encoder-এর layer-গুলোতে এটি সব patch token-এর দিকে attention দেয় এবং ধীরে ধীরে পুরো ছবির সারসংক্ষেপ সংগ্রহ করে। শেষে শুধু এই token-টিকেই ছোট classification head-এ পাঠানো হয় — সাধারণত layer normalisation, linear layer ও softmax — যেখান থেকে প্রতিটি class-এর probability বের হয়।</p>
+<p>আমাদের উদাহরণে token এখন <code>196 + 1 = 197</code>টি, তাই encoder-এর input shape <code>197 × 768</code>, এবং positional embedding table-এও ১৯৭টি row থাকতে হবে। এই <code>+1</code> ভুলে যাওয়া নতুনদের খুব পরিচিত shape bug।</p>
+<p><img src="/assets/images/vision-transformer-explained-diagram.webp" alt="Vision Transformer architecture with patch embedding, positional embedding, multi-head attention, norm and MLP blocks in the Transformer encoder" loading="lazy" decoding="async"></p>
+<p><em>Figure: Inside the encoder: multi-head attention lets every patch look at every other patch. Source: Image: Aston Zhang, Zachary C. Lipton, Mu Li and Alexander J. Smola (Dive into Deep Learning), CC BY-SA 4.0, via Wikimedia Commons (resized).</em></p>
+<h2 id="ধ-প-৩-self-attention-এ-patch-দ-র-কথ-পকথন">ধাপ ৩: self-attention-এ patch-দের কথোপকথন</h2>
+<p>প্রতিটি encoder block-এর ভেতরে প্রতিটি token শেখা projection দিয়ে তিনটি vector তৈরি করে: <strong>query</strong> <code>Q</code> (আমি কী খুঁজছি?), <strong>key</strong> <code>K</code> (আমার কাছে কী আছে?) এবং <strong>value</strong> <code>V</code> (নির্বাচিত হলে আমি কোন তথ্য পাঠাব?)। Attention query-র সঙ্গে key-গুলোর তুলনা করে, softmax দিয়ে score-কে weight-এ বদলায়, তারপর value-গুলোর weighted মিশ্রণ ফেরত দেয়:</p>
+<pre><code class="language-text">Attention(Q, K, V) = softmax(QKᵀ / √dₖ) V</code></pre>
+<p><code>√dₖ</code> দিয়ে ভাগ করা হয় যাতে dot product অতিরিক্ত বড় হয়ে softmax প্রায় একটিমাত্র উত্তরে আটকে না যায় এবং gradient ছোট হয়ে না পড়ে। ছোট একটি সংখ্যার উদাহরণে বিষয়টি পরিষ্কার হয়। ধরা যাক একটি patch অন্য দুটি patch-এর জন্য score পেল <code>[2, 0]</code>। Softmax এগুলোকে প্রায় <code>[0.88, 0.12]</code> weight-এ বদলে দেয়, কারণ <code>e² / (e² + e⁰) ≈ 0.88</code>। ওই patch দুটির value যদি হয় <code>10</code> ও <code>0</code>, তাহলে ফলাফল <code>0.88 × 10 + 0.12 × 0 = 8.8</code>। আসল model-এ value একক সংখ্যা নয়, vector; কিন্তু যুক্তি একই — প্রাসঙ্গিক patch জোরালোভাবে অবদান রাখে, অপ্রাসঙ্গিক patch মিলিয়ে যায়।</p>
+<p><strong>Multi-head attention</strong> এমন কয়েকটি তুলনা সমান্তরালে চালায়, প্রতিটির নিজস্ব projection থাকে। একটি head দূরবর্তী আকৃতি দেখতে পারে, আরেকটি রঙের মিল, আরেকটি পুনরাবৃত্ত texture। সব head-এর output জোড়া দিয়ে আবার <code>D</code> প্রস্থে project করা হয়। এরপর প্রতিটি token আলাদাভাবে feed-forward network বা MLP-র মধ্য দিয়ে যায়, যেখানে GELU activation থাকে। দুটি অংশের চারপাশেই residual connection থাকে এবং স্থিতিশীল training-এর জন্য layer normalisation ব্যবহৃত হয়।</p>
+<p>এমন বারোটি block পরপর বসালে patch-এর representation বারবার পরিশোধিত হয়: প্রথম দিকের layer স্থানীয় texture গুছিয়ে নিতে পারে, পরের layer পুরো object ও দৃশ্যের বিন্যাস নিয়ে ভাবতে পারে। প্রতিটি token প্রথম থেকেই সব token-এর দিকে তাকাতে পারে বলে global context প্রথম layer থেকেই পাওয়া যায়। CNN-তে receptive field ধীরে ধীরে বড় হয়; এখানে তা নয়।</p>
+<p>তবে এই global নাগালের দাম আছে। Attention সব token-জোড়া তুলনা করে, তাই খরচ মোটামুটি <code>N²</code> হারে বাড়ে। Patch-এর মাপ অর্ধেক করলে token চার গুণ হয় এবং attention-জোড়া প্রায় ষোলো গুণ বেড়ে যায়। তাই high-resolution ViT-তে সতর্ক engineering লাগে, আর ছোট patch মানেই সবসময় ভালো নয়।</p>
+<h2 id="pytorch-এ-ছ-ট-patch-embedding">PyTorch-এ ছোট patch embedding</h2>
+<pre><code class="language-python">import torch
+from torch import nn
+
+class PatchEmbed(nn.Module):
+    def __init__(self, patch=16, dim=768):
+        super().__init__()
+        self.proj = nn.Conv2d(3, dim, kernel_size=patch, stride=patch)
+
+    def forward(self, x):                 # x: (B, 3, 224, 224)
+        x = self.proj(x)                  # (B, 768, 14, 14)
+        return x.flatten(2).transpose(1, 2)  # (B, 196, 768)
+
+tokens = PatchEmbed()(torch.randn(2, 3, 224, 224))
+assert tokens.shape == (2, 196, 768)</code></pre>
+<p>এই assertion সাজসজ্জা নয়। নতুনদের বেশিরভাগ ViT bug-ই shape bug, আর embedding-এর ঠিক পরেই token সংখ্যা ও প্রস্থ যাচাই করলে সেগুলো encoder-এর গভীরে গিয়ে বিভ্রান্তিকর error হওয়ার আগেই ধরা পড়ে। পূর্ণ model-এ এরপর learnable class token যোগ হয়, positional embedding মেশে, <code>nn.TransformerEncoder</code> চলে, এবং শূন্য নম্বর token থেকে classification হয়।</p>
+<h2 id="training-fine-tuning-ও-resolution-বদল">Training, fine-tuning ও resolution বদল</h2>
+<p>ViT সাধারণত বড় image collection-এ pre-train করে তারপর নতুন classification head দিয়ে নির্দিষ্ট কাজে fine-tune করা হয়। Fine-tuning-এ প্রায়ই pre-training-এর চেয়ে বড় input resolution ব্যবহার করা হয়, ফলে patch বেড়ে যায়। যেমন patch size 16 রেখে <code>224 × 224</code> থেকে <code>384 × 384</code>-এ গেলে grid <code>14 × 14</code> থেকে <code>24 × 24</code> হয়ে যায়। তখন শেখা positional embedding নতুন grid-এর সঙ্গে মেলে না। সমাধান হলো সেগুলোকে আবার দ্বিমাত্রিক আকারে সাজিয়ে bilinear interpolation দিয়ে resize করা, আর class token-এর position আলাদা রাখা। এই ধাপ বাদ দিলে হয় model crash করবে, নয়তো স্থানিক তথ্য নীরবে এলোমেলো হয়ে যাবে।</p>
+<p>কোনটি আগে বেছে নেওয়া উচিত — ViT না CNN — তা অনেকটাই data-র পরিমাণের ওপর নির্ভর করে। প্রায় দশ লাখ ছবিতে ভালোভাবে tune করা CNN সাধারণত এগিয়ে থাকে, কারণ তার built-in অনুমান data-র ঘাটতি পূরণ করে। Pre-training data কোটি কোটি ছবিতে পৌঁছালে ViT ধরে ফেলে এবং এগিয়েও যেতে পারে, কারণ attention নির্দিষ্ট local filter-এর চেয়ে সমৃদ্ধ সম্পর্ক শিখতে পারে। শক্তিশালী augmentation, regularisation ও distillation ছোট data-র ব্যবধান অনেক কমিয়েছে, তবু মূল শিক্ষা একই: কম অনুমান মানে বেশি প্রমাণের প্রয়োজন।</p>
+<h2 id="স-ধ-রণ-ভ-ল">সাধারণ ভুল</h2>
+<ul>
+<li><strong>ছোট dataset-এ scratch থেকে training</strong> করে সিদ্ধান্ত নেওয়া যে vision-এ Transformer কাজ করে না। Pre-trained model ব্যবহার করুন, distillation বা hybrid model দেখুন, অথবা CNN বেছে নিন।</li>
+<li>Positional embedding-এর মাপ ঠিক করার সময় <strong>class token ভুলে যাওয়া</strong>, ফলে off-by-one shape error।</li>
+<li>Detail-এর আশায় <strong>অতিরিক্ত ছোট patch</strong> বেছে নেওয়া, কিন্তু quadratic attention খরচ ও memory-র হিসাব না করা।</li>
+<li>Positional embedding interpolate না করে <strong>input resolution বদলে ফেলা</strong>, অথবা class token-এর row-কেও patch grid-এর সঙ্গে interpolate করা।</li>
+<li><strong>Attention map-কে যুক্তির প্রমাণ</strong> ধরে নেওয়া। এটি দেখায় তথ্য কোথা দিয়ে গেছে, সিদ্ধান্তের নিশ্চিত ব্যাখ্যা নয়।</li>
+<li>Pre-training ও fine-tuning-এর মধ্যে <strong>preprocessing-এর অমিল</strong> — আলাদা normalisation বা channel order নীরবে accuracy কমিয়ে দেয়।</li>
+</ul>
+<h2 id="স-রস-ক-ষ-প">সারসংক্ষেপ</h2>
+<p>Vision Transformer ছবিকে sequence-এ বদলে দেয়: patch-এ কাটে, প্রতিটি patch embed করে, অবস্থানের তথ্য ও class token যোগ করে, স্তরে স্তরে self-attention দিয়ে global তথ্য বিনিময় করে, এবং class token থেকে classification করে। এর দুর্বলতা ও শক্তি একই বৈশিষ্ট্য থেকে আসে — ছবির গঠন সম্পর্কে খুব কম কিছুই hard-code করা। Data কম থাকলে CNN-এর অনুমান সাহায্য করে; data ও compute প্রচুর থাকলে ViT নিজের visual ব্যাকরণ শিখে চমৎকারভাবে scale করে। একই token-ভিত্তিক নকশা detection, segmentation, video এবং image–text model-এও স্বাভাবিকভাবে বিস্তৃত হয়।</p>
+<p><img src="/assets/images/vision-transformer-pipeline.svg" alt="Annotated pre-training diagram of a Vision Transformer, from image patches to cross-entropy loss" loading="lazy" decoding="async"></p>
+<p><em>Figure: Pre-training a ViT end to end, with annotations. Source: Original diagram for LearnWithAbid.</em></p>
+<h2 id="আরও-পড-ন">আরও পড়ুন</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2010.11929" target="_blank" rel="noopener noreferrer">An Image is Worth 16×16 Words: Transformers for Image Recognition at Scale</a> — মূল ViT paper।</li>
+<li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need</a> — ViT যে Transformer architecture ধার করেছে।</li>
+<li><a href="https://arxiv.org/abs/2012.12877" target="_blank" rel="noopener noreferrer">Training data-efficient image transformers &amp; distillation through attention</a> — ছোট dataset-এ distillation কীভাবে সাহায্য করে।</li>
+<li>এই ব্লগে সম্পর্কিত: weight optimise করা নিয়ে <a href="/bn/posts/gradient-descent-batch-sgd-mini-batch.html">gradient descent</a> এবং সৎ মূল্যায়ন নিয়ে <a href="/bn/posts/cross-validation-and-gridsearch.html">cross-validation</a>।</li>
+</ul>
+</article><nav class="article-toc" data-toc aria-label="Table of contents"></nav></div>
+<div class="tags" aria-label="Tags"><span>Vision Transformer</span><span>ViT</span><span>Computer Vision</span><span>Self-Attention</span><span>Deep Learning</span><span>PyTorch</span></div>
+<!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
+<section class="related" aria-labelledby="related-title"><h2 id="related-title">সম্পর্কিত আর্টিকেল</h2>
+  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="Backpropagation Explained: How Neural Networks Learn from Mistakes" data-category="Neural Networks" data-tags="Backpropagation,Neural Networks,Deep Learning,Chain Rule,NumPy" data-series="Neural Networks" data-date="2026-12-15" data-reading="9">
+  <a class="blog-card-media" href="/posts/backpropagation.html" tabindex="-1" aria-hidden="true"><img class="card-cover" src="/assets/images/backpropagation-cover.webp" alt="Illustration of a small neural network with arrows flowing forward for prediction and backward for learning" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Deep Learning</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Backpropagation</span><span class="tag">Neural Networks</span><span class="tag">Deep Learning</span></div>
+    <h3 class="post-title"><a href="/posts/backpropagation.html" data-bn="ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে">Backpropagation Explained: How Neural Networks Learn from Mistakes</a></h3>
+    <p class="post-excerpt" data-bn="ফরোয়ার্ড পাস, চেইন রুল, হাতে-কলমে সংখ্যার উদাহরণ আর NumPy কোডসহ ব্যাকপ্রোপাগেশন ধাপে ধাপে।">Backpropagation step by step: the forward pass, the chain rule, a fully worked numeric example, and NumPy code for a tiny neural network.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/backpropagation.html" aria-label="Read article: Backpropagation Explained: How Neural Networks Learn from Mistakes">Read article<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="Latent Diffusion Explained: Generating Images in a Compressed Space" data-category="Generative AI" data-tags="Latent Diffusion,Diffusion Models,Generative AI,Text-to-Image,VAE,Deep Learning" data-series="Generative AI" data-date="2026-12-15" data-reading="9">
+  <a class="blog-card-media" href="/posts/latent-diffusion-explained.html" tabindex="-1" aria-hidden="true"><img class="card-cover" src="/assets/images/latent-diffusion-explained-cover.webp" alt="Latent diffusion cover illustration showing noise gradually resolving into an image through a compressed latent grid" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Generative AI</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Latent Diffusion</span><span class="tag">Diffusion Models</span><span class="tag">Generative AI</span></div>
+    <h3 class="post-title"><a href="/posts/latent-diffusion-explained.html" data-bn="Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি">Latent Diffusion Explained: Generating Images in a Compressed Space</a></h3>
+    <p class="post-excerpt" data-bn="Latent diffusion ব্যয়বহুল denoising প্রক্রিয়াটি লক্ষ লক্ষ pixel থেকে ছোট সংকুচিত representation-এ নিয়ে যায়, তারপর ফলাফল decode করে ছবি বানায়।">Latent diffusion moves the expensive denoising process from millions of pixels into a small compressed representation, then decodes the result back into an image.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/latent-diffusion-explained.html" aria-label="Read article: Latent Diffusion Explained: Generating Images in a Compressed Space">Read article<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="From Q-Learning to DQN: How Agents Learn by Trial and Error" data-category="Machine Learning" data-tags="Reinforcement Learning,Q-Learning,DQN,Deep Learning,CartPole" data-series="" data-date="2026-12-11" data-reading="3">
+  <a class="blog-card-media" href="/posts/q-learning-to-dqn.html" tabindex="-1" aria-hidden="true"><img class="card-cover" src="/assets/covers/q-learning-to-dqn.svg" alt="Q-learning to DQN cover illustration showing an agent path through a grid" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Reinforcement Learning</span><time datetime="2026-12-11">11 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Reinforcement Learning</span><span class="tag">Q-Learning</span><span class="tag">DQN</span></div>
+    <h3 class="post-title"><a href="/posts/q-learning-to-dqn.html" data-bn="Q-Learning থেকে DQN: ট্রায়াল-অ্যান্ড-এররে এজেন্টের শেখা">From Q-Learning to DQN: How Agents Learn by Trial and Error</a></h3>
+    <p class="post-excerpt" data-bn="4x4 গ্রিডে Q-table দিয়ে reinforcement learning-এর মূল লুপ, তারপর বড় state space-এর জন্য neural network দিয়ে DQN।">A Q-table on a 4x4 grid teaches the core reinforcement-learning loop; DQN replaces the table with a neural network for states too large to enumerate.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/q-learning-to-dqn.html" aria-label="Read article: From Q-Learning to DQN: How Agents Learn by Trial and Error">Read article<span class="arrow"></span></a></div>
+  </div>
+</article></div>
+  <p class="all-posts"><a class="all-posts-btn" href="/blogs.html">← সব পোস্ট</a></p></section>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+  <div class="footer-col footer-about">
+    <a class="footer-brand" href="/"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="38" height="38"><span>LearnWithAbid</span></a>
+    <p>Tech blog for developers — federated learning, AI security, privacy, blockchain, cryptography and machine learning, explained with code and experiments.</p>
+  </div>
+  <nav class="footer-col" aria-label="Explore"><h4>Explore</h4><ul>
+    <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li>
+    <li><a href="/#about">About</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
+  <nav class="footer-col" aria-label="Elsewhere"><h4>Elsewhere</h4><ul>
+    <li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
+    <li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    <li><a href="https://hasan2733.github.io/artificial-intelligence" target="_blank" rel="noopener noreferrer">AI Learning Path</a></li></ul></nav>
+</div><div class="footer-bottom"><span>© 2026 LearnWithAbid. Tech blog for developers.</span><span>learnwithabid.tech</span></div></footer>
+<script src="/assets/js/translations.js" defer></script>
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/premium.js" defer></script>
+<script src="/assets/js/simulations.js" defer></script>
+
+</body>
+</html>

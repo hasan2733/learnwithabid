@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Ridge vs Lasso Regression Explained — LearnWithAbid</title>
+<!-- SEO:START -->
+<meta name="description" content="Ridge (L2) vs Lasso (L1) regularization: how each penalty works, why scaling matters, how alpha controls strength, and runnable scikit-learn code.">
+<meta name="author" content="Abid Hasan">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="keywords" content="Ridge, Lasso, Regularization, Regression, scikit-learn, Overfitting">
+<link rel="canonical" href="https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html">
+<link rel="alternate" hreflang="en" href="https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html">
+<link rel="alternate" hreflang="bn" href="https://learnwithabid.tech/bn/posts/ridge-vs-lasso-regularization.html">
+<link rel="alternate" hreflang="x-default" href="https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html">
+
+<link rel="alternate" type="application/rss+xml" title="LearnWithAbid RSS" href="https://learnwithabid.tech/feed.xml">
+<meta name="theme-color" content="#0e6b62">
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/assets/icons/manifest.webmanifest">
+<meta name="application-name" content="LearnWithAbid">
+<meta name="apple-mobile-web-app-title" content="LearnWithAbid">
+<meta property="og:site_name" content="LearnWithAbid">
+<meta property="og:title" content="Ridge vs Lasso Regression Explained — LearnWithAbid">
+<meta property="og:description" content="Ridge (L2) vs Lasso (L1) regularization: how each penalty works, why scaling matters, how alpha controls strength, and runnable scikit-learn code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://learnwithabid.tech/assets/covers/ridge-vs-lasso-regularization.svg">
+<meta property="og:image:alt" content="Ridge versus Lasso cover illustration comparing coefficient shrinkage paths">
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:modified_time" content="2026-12-11">
+<meta property="article:author" content="https://abidhasan27.me">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ridge vs Lasso Regression Explained — LearnWithAbid">
+<meta name="twitter:description" content="Ridge (L2) vs Lasso (L1) regularization: how each penalty works, why scaling matters, how alpha controls strength, and runnable scikit-learn code.">
+<meta name="twitter:image" content="https://learnwithabid.tech/assets/covers/ridge-vs-lasso-regularization.svg">
+<meta name="twitter:image:alt" content="Ridge versus Lasso cover illustration comparing coefficient shrinkage paths">
+<link rel="stylesheet" href="/assets/css/ads.css">
+<link rel="stylesheet" href="/assets/css/site-polish.css?v=5">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Tech blog by Abid Hasan on federated learning, AI security, privacy, blockchain, cryptography and web development — explained with code, diagrams and experiments.","inLanguage":["en","bn"],"author":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]},"publisher":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]}},{"@type":"BlogPosting","headline":"Ridge vs Lasso: Regularization That Stops Overfitting","description":"Ridge (L2) vs Lasso (L1) regularization: how each penalty works, why scaling matters, how alpha controls strength, and runnable scikit-learn code.","url":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html","datePublished":"2026-12-08","dateModified":"2026-12-11","inLanguage":"en","keywords":"Ridge, Lasso, Regularization, Regression, scikit-learn, Overfitting","articleSection":"Machine Learning","author":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]},"publisher":{"@type":"Person","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://github.com/hasan2733"]},"mainEntityOfPage":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html","image":"https://learnwithabid.tech/assets/covers/ridge-vs-lasso-regularization.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"Ridge vs Lasso: Regularization That Stops Overfitting","item":"https://learnwithabid.tech/posts/ridge-vs-lasso-regularization.html"}]}]}</script>
+<!-- SEO:END -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/article.css">
+<link rel="stylesheet" href="/assets/css/premium.css?v=2">
+</head>
+<body data-page-lang="en">
+<header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
+<nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/#about">About</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a><button type="button" class="lang-toggle" data-alt-url="/bn/posts/ridge-vs-lasso-regularization.html" aria-pressed="false">বাংলা</button></nav></div></header>
+<main class="article-main">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+  <li><a href="/">Home</a></li><li><a href="/blogs.html">Blog</a></li>
+  <li aria-current="page">Machine Learning</li></ol></nav>
+<div class="article-hero"><span class="badge">Machine Learning</span>
+<h1>Ridge vs Lasso: Regularization That Stops Overfitting</h1>
+<p class="meta">By <a href="https://abidhasan27.me" rel="author">Abid Hasan</a> · <time datetime="2026-12-08">8 Dec 2026</time> · Updated <time datetime="2026-12-11">11 Dec 2026</time> · 3 min read</p>
+<figure class="cover-figure"><img class="cover" src="/assets/covers/ridge-vs-lasso-regularization.svg" alt="Ridge versus Lasso cover illustration comparing coefficient shrinkage paths" width="1200" height="630" fetchpriority="high" decoding="async"></figure></div>
+<!-- ad-slot:articleTop disabled (add AdSense IDs in src/config/site.config.js) -->
+<div class="article-layout"><article>
+<p>Plain linear regression has a quiet failure mode: given enough features, it fits the training data beautifully — including its noise — and then disappoints on new data. That is <strong>overfitting</strong>. <strong>Regularization</strong> fights it by adding a penalty for large coefficients, trading a little training accuracy for a model that generalizes. This post follows the <a href="https://github.com/hasan2733/artificial-intelligence/blob/main/Notebooks/ML/Ridge_Lasso_Regression.ipynb" target="_blank" rel="noopener noreferrer">Ridge and Lasso notebook</a> in my Artificial Intelligence repo, which predicts Bangalore home prices.</p>
+<h2 id="two-penalties-two-personalities">Two penalties, two personalities</h2>
+<ul>
+<li><strong>Ridge (L2)</strong> penalizes the sum of <em>squared</em> coefficients. It shrinks every coefficient toward zero but almost never makes one exactly zero. All features stay in the model.</li>
+<li><strong>Lasso (L1)</strong> penalizes the sum of <em>absolute</em> coefficients. Its geometry pushes some coefficients to <strong>exactly zero</strong>, effectively performing feature selection.</li>
+</ul>
+<p>The strength of either penalty is controlled by <code>alpha</code>: <code>alpha=0</code> is plain regression, and as alpha grows the model becomes simpler and eventually underfits.</p>
+<h2 id="code-compare-all-three-fairly">Code: compare all three fairly</h2>
+<p>Regularization only makes sense when features share a scale — otherwise the penalty punishes features measured in large units. So each model is wrapped in a pipeline with <code>StandardScaler</code>, and the scaler is fitted inside the pipeline to avoid leaking test data into training:</p>
+<!-- ad-slot:articleInContent disabled (add AdSense IDs in src/config/site.config.js) -->
+<pre><code class="language-python">import pandas as pd
+from sklearn.linear_model import LinearRegression, Ridge, Lasso
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import mean_squared_error, r2_score
+
+df = pd.read_csv(&#39;homeprices_banglore.csv&#39;)
+numeric = df.select_dtypes(include=&#39;number&#39;).dropna()
+X, y = numeric.iloc[:, :-1], numeric.iloc[:, -1]
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)
+
+models = {
+    &#39;Linear&#39;: make_pipeline(StandardScaler(), LinearRegression()),
+    &#39;Ridge&#39;:  make_pipeline(StandardScaler(), Ridge(alpha=1.0)),
+    &#39;Lasso&#39;:  make_pipeline(StandardScaler(), Lasso(alpha=1.0, max_iter=10000)),
+}
+for name, model in models.items():
+    model.fit(X_train, y_train)
+    pred = model.predict(X_test)
+    print(name, &#39;R2 =&#39;, round(r2_score(y_test, pred), 4),
+          &#39;RMSE =&#39;, round(mean_squared_error(y_test, pred) ** 0.5, 2))</code></pre>
+<p>Then inspect the coefficients: Lasso&#39;s list will contain exact zeros where it decided a feature was not worth keeping, while Ridge&#39;s are merely small.</p>
+<h2 id="choosing-alpha-and-choosing-the-penalty">Choosing alpha and choosing the penalty</h2>
+<p>Never pick alpha by looking at the test set — that leaks the answer. Use cross-validation (see <a href="/posts/cross-validation-and-gridsearch.html">cross-validation and GridSearchCV</a>) over a log scale such as <code>0.01, 0.1, 1, 10, 100</code>. As a rule of thumb:</p>
+<ul>
+<li>Choose <strong>Ridge</strong> when many features each carry a little signal, or features are correlated.</li>
+<li>Choose <strong>Lasso</strong> when you suspect only a few features matter and you want an interpretable, sparse model.</li>
+</ul>
+<p><img src="/assets/figures/ridge-lasso.svg" alt="Diagram comparing Ridge circular L2 constraint shrinking coefficients and Lasso diamond L1 constraint pushing coefficients to zero" loading="lazy" decoding="async"></p>
+<p><em>Figure: Ridge (L2) shrinks coefficients toward zero without removing them, while Lasso (L1) can push coefficients exactly to zero and perform feature selection.</em></p>
+<ul>
+<li><strong>ElasticNet</strong> mixes both penalties when you want sparsity without Lasso&#39;s habit of arbitrarily dropping one of two correlated features.</li>
+</ul>
+<p>Regularization is one half of honest modeling; the other half is honest evaluation. It also connects back to <a href="/posts/gradient-descent-batch-sgd-mini-batch.html">gradient descent</a>: the penalty simply adds its own gradient term to every update.</p>
+<h2 id="worked-example-reading-alpha">Worked example: reading alpha</h2>
+<p>Try <code>alpha</code> values <code>0.01, 0.1, 1, 10, 100</code> with cross-validation and plot validation RMSE. Typically the curve falls as mild regularization removes noise-fitting, reaches a minimum, then rises when the penalty is so strong the model underfits. Choose the alpha at the validation minimum — never the one with the best test score.</p>
+</article><nav class="article-toc" data-toc aria-label="Table of contents"></nav></div>
+<div class="tags" aria-label="Tags"><span>Ridge</span><span>Lasso</span><span>Regularization</span><span>Regression</span><span>scikit-learn</span><span>Overfitting</span></div>
+<!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
+<section class="related" aria-labelledby="related-title"><h2 id="related-title">Related articles</h2>
+  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="DBSCAN vs K-Means: Clustering Shapes, Not Just Centers" data-category="Machine Learning" data-tags="DBSCAN,K-Means,Clustering,Unsupervised Learning,scikit-learn" data-series="" data-date="2026-12-10" data-reading="3">
+  <a class="blog-card-media" href="/posts/dbscan-vs-kmeans-clustering.html" tabindex="-1" aria-hidden="true"><img class="card-cover" src="/assets/covers/dbscan-vs-kmeans-clustering.svg" alt="DBSCAN versus K-Means cover illustration showing curved density clusters" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-10">10 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">DBSCAN</span><span class="tag">K-Means</span><span class="tag">Clustering</span></div>
+    <h3 class="post-title"><a href="/posts/dbscan-vs-kmeans-clustering.html" data-bn="DBSCAN বনাম K-Means: আকার অনুযায়ী ক্লাস্টারিং">DBSCAN vs K-Means: Clustering Shapes, Not Just Centers</a></h3>
+    <p class="post-excerpt" data-bn="K-means গোল ক্লাস্টার ধরে নেয় এবং আগে থেকে k লাগে। DBSCAN ঘনত্ব অনুসরণ করে, যেকোনো আকার খুঁজে পায়, আউটলায়ারকে নয়েজ বলে।">K-means assumes round clusters and needs k in advance. DBSCAN follows density, finds any shape, and labels outliers as noise — a side-by-side experiment.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/dbscan-vs-kmeans-clustering.html" aria-label="Read article: DBSCAN vs K-Means: Clustering Shapes, Not Just Centers">Read article<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="Cross-Validation and GridSearchCV: Evaluate Without Fooling Yourself" data-category="Machine Learning" data-tags="Cross-Validation,GridSearchCV,Hyperparameter Tuning,scikit-learn,Model Evaluation" data-series="" data-date="2026-12-09" data-reading="3">
+  <a class="blog-card-media" href="/posts/cross-validation-and-gridsearch.html" tabindex="-1" aria-hidden="true"><img class="card-cover" src="/assets/covers/cross-validation-and-gridsearch.svg" alt="Cross-validation cover illustration showing data folds and hyperparameter search" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-09">9 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Cross-Validation</span><span class="tag">GridSearchCV</span><span class="tag">Hyperparameter Tuning</span></div>
+    <h3 class="post-title"><a href="/posts/cross-validation-and-gridsearch.html" data-bn="Cross-Validation ও GridSearchCV: নিজেকে না ঠকিয়ে মূল্যায়ন">Cross-Validation and GridSearchCV: Evaluate Without Fooling Yourself</a></h3>
+    <p class="post-excerpt" data-bn="একটি train/test split বিভ্রান্ত করতে পারে। K-fold cross-validation বিশ্বস্ত স্কোর দেয়, GridSearchCV তা দিয়ে হাইপারপ্যারামিটার টিউন করে।">One train/test split can lie. K-fold cross-validation gives a trustworthy score, and GridSearchCV uses it to tune hyperparameters without touching the test set.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/cross-validation-and-gridsearch.html" aria-label="Read article: Cross-Validation and GridSearchCV: Evaluate Without Fooling Yourself">Read article<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="Backpropagation Explained: How Neural Networks Learn from Mistakes" data-category="Neural Networks" data-tags="Backpropagation,Neural Networks,Deep Learning,Chain Rule,NumPy" data-series="Neural Networks" data-date="2026-12-15" data-reading="9">
+  <a class="blog-card-media" href="/posts/backpropagation.html" tabindex="-1" aria-hidden="true"><img class="card-cover" src="/assets/images/backpropagation-cover.webp" alt="Illustration of a small neural network with arrows flowing forward for prediction and backward for learning" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Deep Learning</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Backpropagation</span><span class="tag">Neural Networks</span><span class="tag">Deep Learning</span></div>
+    <h3 class="post-title"><a href="/posts/backpropagation.html" data-bn="ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে">Backpropagation Explained: How Neural Networks Learn from Mistakes</a></h3>
+    <p class="post-excerpt" data-bn="ফরোয়ার্ড পাস, চেইন রুল, হাতে-কলমে সংখ্যার উদাহরণ আর NumPy কোডসহ ব্যাকপ্রোপাগেশন ধাপে ধাপে।">Backpropagation step by step: the forward pass, the chain rule, a fully worked numeric example, and NumPy code for a tiny neural network.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/backpropagation.html" aria-label="Read article: Backpropagation Explained: How Neural Networks Learn from Mistakes">Read article<span class="arrow"></span></a></div>
+  </div>
+</article></div>
+  <p class="all-posts"><a class="all-posts-btn" href="/blogs.html">← All posts</a></p></section>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+  <div class="footer-col footer-about">
+    <a class="footer-brand" href="/"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="38" height="38"><span>LearnWithAbid</span></a>
+    <p>Tech blog for developers — federated learning, AI security, privacy, blockchain, cryptography and machine learning, explained with code and experiments.</p>
+  </div>
+  <nav class="footer-col" aria-label="Explore"><h4>Explore</h4><ul>
+    <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li>
+    <li><a href="/#about">About</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
+  <nav class="footer-col" aria-label="Elsewhere"><h4>Elsewhere</h4><ul>
+    <li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
+    <li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    <li><a href="https://hasan2733.github.io/artificial-intelligence" target="_blank" rel="noopener noreferrer">AI Learning Path</a></li></ul></nav>
+</div><div class="footer-bottom"><span>© 2026 LearnWithAbid. Tech blog for developers.</span><span>learnwithabid.tech</span></div></footer>
+<script src="/assets/js/translations.js" defer></script>
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/premium.js" defer></script>
+<script src="/assets/js/simulations.js" defer></script>
+
+</body>
+</html>

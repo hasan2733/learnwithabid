@@ -28,7 +28,6 @@ series: "Databases"
 
 এই সাতটি সারি মনে রাখুন। নিচের প্রতিটি জয়েন আসলে একটি প্রশ্নেরই আলাদা আলাদা উত্তর: এক পাশের কোনো সারির অন্য পাশে মিল না থাকলে আমরা কি সেটিকে রাখব, আর রাখলে অনুপস্থিত কলামগুলোতে কী বসাব? দ্বিতীয় অংশের উত্তর সবসময় একই শব্দ: `NULL`, SQL-এর চিহ্ন যার অর্থ "এখানে কোনো মান নেই"।
 
-<!-- FIGURE: two overlapping circles labelled customers and orders, regions marked for each join type -->
 ![LEFT JOIN example: students and enrollments tables joined on student id, keeping unmatched students with NULL course values](/assets/images/sql-joins-diagram.webp)
 
 *Figure: A LEFT JOIN keeps every student; students with no enrollment get NULL instead of disappearing.*
@@ -124,11 +123,9 @@ LEFT JOIN employees m ON e.manager_id = m.employee_id;
 
 আসল প্রশ্ন প্রায়ই কয়েকটি টেবিল জুড়ে থাকে: অর্ডার, গ্রাহক, পণ্য, বিভাগ। ধরনটি শুধু শৃঙ্খলিত হয়: প্রতিটি নতুন `JOIN ... ON` একটি টেবিল যোগ করে আর বলে দেয় সেটি কীভাবে যুক্ত। এমন কোয়েরি একবারে একটি করে জয়েন দিয়ে গড়ুন, প্রতিটি যোগের পর সারির সংখ্যা যাচাই করে। সংখ্যা অপ্রত্যাশিতভাবে লাফ দিলে নতুন শর্তটি সম্ভবত আপনার ইচ্ছার চেয়ে বেশি সারি মেলাচ্ছে — প্রায়ই কারণ আপনি যে কলামে জয়েন করেছেন তা একটি টেবিলে অনন্য নয়, তাই প্রতিটি সারি কয়েকজন সঙ্গীর সঙ্গে মেলে আর ফলাফল জুড়ে পুনরাবৃত্তি গুণ হতে থাকে।
 
-<!-- FIGURE: customers and orders tables with arrows showing matched, left-only and right-only rows -->
-![Table of SQL join types — inner, natural, left, right and full — with what each returns and which rows are included](/assets/images/sql-joins-pdf-figure.webp)
+![Table of SQL join types — inner, natural, left, right and full — with what each returns and which rows are included](/assets/images/sql-join-types.svg)
 
-*Figure: Join types at a glance: what each one returns and which rows survive. Source: provided PDF material (concept figure, redrawn/cropped).*
-*Source: provided PDF material (concept figure, redrawn/cropped).*
+*Figure: Join types at a glance: what each one returns and which rows survive. Source: Original diagram for LearnWithAbid.*
 
 *চিত্র: গ্রাহকের সঙ্গে অর্ডার মেলানো: তিনটি মিলে যাওয়া জুটি, অর্ডারহীন একজন গ্রাহক, গ্রাহকহীন একটি অর্ডার।*
 *উৎস: LearnWithAbid-এর জন্য তৈরি করা মূল চিত্র — জায়গাটি পরে পূরণ করা হবে।*
