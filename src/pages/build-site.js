@@ -55,8 +55,8 @@ function englishHero(html, posts) {
   const f = posts.find(x => x.featured) || posts[0];
   if (!f) return html;
   return html
-    .replace(/<h2 class="card-title">[\s\S]*?<\/h2>/, `<h2 class="card-title" data-bn="${f.titleBn || f.title}">${f.title} <span class="en">Federated Learning, Optimized &amp; Secured</span></h2>`)
-    .replace(/<p class="card-desc">[\s\S]*?<\/p>/, `<p class="card-desc" data-bn="${f.excerptBn || f.excerpt}">${f.excerpt}</p>`)
+    .replace(/<h2 class="card-title"[^>]*>[\s\S]*?<\/h2>/, `<h2 class="card-title" data-bn="${f.titleBn || f.title}">${f.title}</h2>`)
+    .replace(/<p class="card-desc"[^>]*>[\s\S]*?<\/p>/, `<p class="card-desc" data-bn="${f.excerptBn || f.excerpt}">${f.excerpt}</p>`)
     .replace(/href="blogs\/Federated%20Learning%20Book\.html"/g, `href="${f.url.replace(/^\//, '')}"`);
 }
 const blogTools = `<nav data-topic-bar aria-label="Topics"></nav><div class="blog-tools"><div class="blog-search"><input data-blog-search type="search" placeholder="Search articles…" aria-label="Search articles"></div><span class="blog-count" data-blog-count></span><select data-blog-sort aria-label="Sort articles"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="title">Title</option><option value="shortest">Shortest read</option></select></div><p class="blog-empty" data-blog-empty hidden>No articles match. Try another topic or search.</p>`;
@@ -65,9 +65,10 @@ function patchStaticPage(base, file, seoBlock, title, cardsHtml, adName) {
   let s = fs.readFileSync(fp, 'utf8');
   s = injectBetween(s, 'POSTS', cardsHtml);
   if (file === 'blogs.html') {
+    s = s.replace(/<div class="lwa-blog-tools">[\s\S]*?<\/select><\/div>\s*/g, '');
     s = s.replace(/<nav data-topic-bar[\s\S]*?<p class="(?:lwa-)?blog-empty"[^>]*>[\s\S]*?<\/p>\n?/, '');
     s = s.replace(/<link rel="stylesheet" href="\/assets\/css\/premium\.css[^"]*">\n?/g, '');
-    s = s.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/css/premium.css?v=2">\n</head>');
+    s = s.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/css/premium.css?v=3">\n</head>');
     s = s.replace(/(<div class="blog-grid">)/, `${blogTools}\n      $1`);
   }
   s = s.replace(/<script src="\/assets\/js\/(?:premium|simulations)\.js" defer><\/script>\n?/g, '');
@@ -106,7 +107,7 @@ function build(base) {
   const blogsFp = path.join(base, 'blogs.html');
   fs.writeFileSync(blogsFp, fs.readFileSync(blogsFp, 'utf8')
     .replace(/<b id="postCount">\d+<\/b> Posts?/, `<b id="postCount">${posts.length}</b> Posts`)
-    .replace(/<b>\d+<\/b> Topics/, `<b>${new Set(posts.map(p => p.category)).size}</b> Topics`));
+    .replace(/<b(?: id="topicCount")?>\d+<\/b> Topics/, `<b id="topicCount">${new Set(posts.map(p => p.category)).size}</b> Topics`));
   fs.mkdirSync(path.join(base, 'posts'), { recursive: true });
   for (const p of posts) {
     if (p.externalUrl) patchLegacy(base, p);

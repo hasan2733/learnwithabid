@@ -5,11 +5,10 @@
    column with TOC sidebar, figures/credits, math, code copy, simulations. */
 
 /* ---------- blogs: topic nav (W3Schools pattern) ---------- */
-.topic-nav{position:sticky;top:73px;z-index:40;display:flex;gap:6px;align-items:center;
-  overflow-x:auto;scrollbar-width:none;padding:10px 2px;margin:0 0 18px;
+.topic-nav{position:sticky;top:73px;z-index:40;display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+  padding:10px 2px;margin:0 0 18px;
   background:var(--bg,#f7f4ec);border-bottom:1px solid var(--line,#ddd5c3)}
-.topic-nav::-webkit-scrollbar{display:none}
-.topic-btn{flex:0 0 auto;font:inherit;font-size:15px;font-weight:600;cursor:pointer;
+.topic-btn{flex:0 1 auto;font:inherit;font-size:15px;font-weight:600;cursor:pointer;
   padding:7px 16px;border-radius:999px;border:1px solid var(--line,#ddd5c3);
   background:var(--paper,#fffdf7);color:var(--ink-soft,#3d4756);white-space:nowrap}
 .topic-btn:hover{border-color:var(--accent,#0e6b62);color:var(--accent,#0e6b62)}
