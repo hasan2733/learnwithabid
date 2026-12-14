@@ -83,8 +83,8 @@ function patchStaticPage(base, file, seoBlock, title, cardsHtml, adName, posts =
     s = s.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/css/premium.css?v=7">\n</head>');
     s = s.replace(/(<div class="blog-grid">)/, `${blogTools(posts)}\n      $1`);
   }
-  s = s.replace(/<script src="\/assets\/js\/(?:premium|simulations)\.js" defer><\/script>\n?/g, '');
-  if (file === 'blogs.html') s = s.replace(/<\/body>/i, '<script src="/assets/js/premium.js" defer></script>\n</body>');
+  s = s.replace(/<script src="\/assets\/js\/(?:premium|simulations|search-autocomplete)\.js" defer><\/script>\n?/g, '');
+  if (file === 'blogs.html') s = s.replace(/<\/body>/i, '<script src="/assets/js/premium.js" defer></script>\n<script src="/assets/js/search-autocomplete.js" defer></script>\n</body>');
   s = s.replace(/family=Hind\+Siliguri:wght@[0-9;]+&family=Noto\+Serif\+Bengali:wght@[0-9;]+&family=IBM\+Plex\+Mono:wght@[0-9;]+/, 'family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400');
   s = injectSeo(s, seoBlock, title);
   s = fixAbout(s);
