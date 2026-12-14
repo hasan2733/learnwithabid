@@ -39,7 +39,7 @@ ${alternates.map(a => `<link rel="alternate" hreflang="${esc(a.lang)}" href="${e
 ${img ? `<meta property="og:image" content="${esc(img)}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="${esc(imageAlt || title)}">\n` : ''}<meta property="og:locale:alternate" content="${lang === 'bn' ? site.locale : 'bn_BD'}">\n${published ? `<meta property="article:published_time" content="${esc(published)}">\n<meta property="article:modified_time" content="${esc(updated || published)}">\n<meta property="article:author" content="${esc(site.author.url)}">\n${section ? `<meta property="article:section" content="${esc(section)}">\n` : ''}${tags.map(t => `<meta property="article:tag" content="${esc(t)}">`).join('\n')}${tags.length ? '\n' : ''}` : ''}<meta name="twitter:card" content="${img ? 'summary_large_image' : 'summary'}">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
-${img ? `<meta name="twitter:image" content="${esc(img)}">\n<meta name="twitter:image:alt" content="${esc(imageAlt || title)}">\n` : ''}${adsEnabled() ? '<link rel="stylesheet" href="/assets/css/ads.css">\n' : ''}<link rel="stylesheet" href="/assets/css/site-polish.css?v=8">
+${img ? `<meta name="twitter:image" content="${esc(img)}">\n<meta name="twitter:image:alt" content="${esc(imageAlt || title)}">\n` : ''}${adsEnabled() ? '<link rel="stylesheet" href="/assets/css/ads.css">\n' : ''}<link rel="stylesheet" href="/assets/css/site-polish.css?v=9">
 ${jsonLd({ '@context': 'https://schema.org', '@graph': graph })}
 <!-- SEO:END -->`;
 }

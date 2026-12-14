@@ -13,7 +13,7 @@
   background:var(--paper,#fffdf7);color:var(--ink-soft,#3d4756);white-space:nowrap}
 .topic-btn:hover{border-color:var(--accent,#0e6b62);color:var(--accent,#0e6b62)}
 .topic-btn[aria-pressed="true"]{background:var(--accent,#0e6b62);border-color:var(--accent,#0e6b62);color:#fff}
-.topic-btn .topic-count{font-size:12px;opacity:.75;margin-left:6px}
+.topic-btn .topic-count{font-size:12px;font-weight:700;opacity:.92;margin-left:6px}
 .blog-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 26px}
 .blog-search{flex:1 1 280px;max-width:440px;min-width:0}
 .blog-search input{width:100%;height:46px;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.2;
@@ -119,7 +119,7 @@ article img{height:auto;background:#fffdf7}
 [data-sim]{min-height:780px}
 .code-wrap{margin:1em 0}.code-wrap pre{margin:0}
 @media(max-width:1020px){.article-toc{min-height:0}}
-@media(max-width:640px){[data-sim]{min-height:680px}.topic-nav{min-height:58px}}
+@media(max-width:640px){[data-sim]{min-height:680px}.topic-nav{min-height:0}}
 
 /* Simulation containment: never paint under the TOC sidebar */
 .article-layout{grid-template-columns:minmax(0,1fr) 260px}

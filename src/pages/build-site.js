@@ -55,15 +55,23 @@ function injectI18n(html, altUrl = '', altLang = 'bn') {
   return s.replace(/<\/body>/i, '<script src="/assets/js/translations.js" defer></script>\n<script src="/assets/js/i18n.js" defer></script>\n</body>');
 }
 function englishHero(html, posts) {
-  const f = posts.find(x => x.featured) || posts[0];
+  const f = posts[0]; /* featured = newest post */
   if (!f) return html;
   return html
     .replace(/<h2 class="card-title"[^>]*>[\s\S]*?<\/h2>/, `<h2 class="card-title" data-bn="${f.titleBn || f.title}">${f.title}</h2>`)
     .replace(/<p class="card-desc"[^>]*>[\s\S]*?<\/p>/, `<p class="card-desc" data-bn="${f.excerptBn || f.excerpt}">${f.excerpt}</p>`)
-    .replace(/href="blogs\/Federated%20Learning%20Book\.html"/g, `href="${f.url.replace(/^\//, '')}"`);
+    .replace(/(<div class="badge-row">)[\s\S]*?(<\/div>)/, `$1${(f.tags || []).slice(0, 5).map(t => `<span class="badge">${t}</span>`).join('')}$2`)
+    .replace(/(<a href=")[^"]*(" class="btn btn-primary" style="margin-top:18px)/, `$1${f.url.replace(/^\//, '')}$2`);
 }
-const blogTools = `<nav class="topic-nav" data-topic-bar aria-label="Browse by topic"></nav><div class="blog-tools"><div class="blog-search"><input data-blog-search type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Search articles…" aria-label="Search articles"></div><span class="blog-count" data-blog-count role="status" aria-live="polite"></span><select data-blog-sort aria-label="Sort articles"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="title">Title</option><option value="shortest">Shortest read</option></select></div><p class="blog-empty" data-blog-empty hidden>No articles match. Try another topic or search.</p>`;
-function patchStaticPage(base, file, seoBlock, title, cardsHtml, adName) {
+function blogTools(posts) {
+  const ORDER = ["Neural Networks", "Computer Vision", "Generative AI", "Machine Learning", "Databases", "Web Development", "Science"];
+  const cats = [...new Set(posts.map(p => p.category))].sort((a, b) =>
+    (ORDER.indexOf(a) < 0 ? 99 : ORDER.indexOf(a)) - (ORDER.indexOf(b) < 0 ? 99 : ORDER.indexOf(b)) || a.localeCompare(b));
+  const btn = (cat, n, pressed) => `<button type="button" class="topic-btn" data-topic="${cat === 'All' ? 'all' : cat.toLowerCase()}" aria-pressed="${pressed}">${cat}<span class="topic-count">${n}</span></button>`;
+  const nav = btn('All', posts.length, 'true') + cats.map(c => btn(c, posts.filter(p => p.category === c).length, 'false')).join('');
+  return `<nav class="topic-nav" data-topic-bar aria-label="Browse by topic">${nav}</nav><div class="blog-tools"><div class="blog-search"><input data-blog-search type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Search articles…" aria-label="Search articles"></div><span class="blog-count" data-blog-count role="status" aria-live="polite">${posts.length} articles</span><select data-blog-sort aria-label="Sort articles"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="title">Title</option><option value="shortest">Shortest read</option></select></div><p class="blog-empty" data-blog-empty hidden>No articles match. Try another topic or search.</p>`;
+}
+function patchStaticPage(base, file, seoBlock, title, cardsHtml, adName, posts = []) {
   const fp = path.join(base, file);
   let s = fs.readFileSync(fp, 'utf8');
   s = injectBetween(s, 'POSTS', cardsHtml);
@@ -71,8 +79,8 @@ function patchStaticPage(base, file, seoBlock, title, cardsHtml, adName) {
     s = s.replace(/<div class="lwa-blog-tools">[\s\S]*?<\/select><\/div>\s*/g, '');
     s = s.replace(/<nav[^>]*data-topic-bar[\s\S]*?<p class="(?:lwa-)?blog-empty"[^>]*>[\s\S]*?<\/p>\n?/, '');
     s = s.replace(/<link rel="stylesheet" href="\/assets\/css\/premium\.css[^"]*">\n?/g, '');
-    s = s.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/css/premium.css?v=5">\n</head>');
-    s = s.replace(/(<div class="blog-grid">)/, `${blogTools}\n      $1`);
+    s = s.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/css/premium.css?v=6">\n</head>');
+    s = s.replace(/(<div class="blog-grid">)/, `${blogTools(posts)}\n      $1`);
   }
   s = s.replace(/<script src="\/assets\/js\/(?:premium|simulations)\.js" defer><\/script>\n?/g, '');
   if (file === 'blogs.html') s = s.replace(/<\/body>/i, '<script src="/assets/js/premium.js" defer></script>\n</body>');
@@ -111,7 +119,7 @@ function build(base) {
   const posts = attachTranslations(loadPosts(base), loadTranslations(base));
   { const fp = path.join(base, 'index.html'); fs.writeFileSync(fp, englishHero(fs.readFileSync(fp, 'utf8'), posts)); }
   patchStaticPage(base, 'index.html', homeSeo(), `${site.name} — Tech Blog by ${site.author.name}`, posts.map(homeCard).join('\n'), 'home');
-  patchStaticPage(base, 'blogs.html', blogIndexSeo(posts), `All Blogs — ${site.name}`, posts.map(blogIndexCard).join('\n'), 'blogIndex');
+  patchStaticPage(base, 'blogs.html', blogIndexSeo(posts), `All Blogs — ${site.name}`, posts.map(blogIndexCard).join('\n'), 'blogIndex', posts);
   const blogsFp = path.join(base, 'blogs.html');
   fs.writeFileSync(blogsFp, fs.readFileSync(blogsFp, 'utf8')
     .replace(/<b id="postCount">\d+<\/b> Posts?/, `<b id="postCount">${posts.length}</b> Posts`)

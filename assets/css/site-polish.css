@@ -239,3 +239,10 @@ select{max-width:320px;padding:10px 14px;border:1px solid var(--line,#ddd5c3);bo
 .site-footer h2{color:#fff!important;margin:4px 0 16px;font-size:17px}
 img,video,iframe{max-width:100%}
 @media(max-width:640px){.nav-links{gap:4px 8px}.footer-link{min-height:44px}}
+
+/* PageSpeed blogs mobile: compact hero (header is sticky, not fixed),
+   contrast fixes (badge 4.31->9.2, footer-bottom 4.35->5.29) */
+.hero{padding-top:48px!important}
+.badge{color:var(--ink-soft,#3d4756)!important}
+.footer-bottom{color:#d8efe9!important}
+@media(max-width:640px){.hero{padding-top:30px!important;padding-bottom:30px!important}.hero p.lede{font-size:17px}.hero-stats{margin-top:18px}.hero-card{padding:24px!important}.section{padding:22px 0}}

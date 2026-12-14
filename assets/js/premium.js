@@ -184,7 +184,7 @@
     if (state.q) search.value = state.q;
     if (nav) {
       nav.className = "topic-nav"; nav.setAttribute("aria-label", "Browse by topic");
-      nav.innerHTML = ["All"].concat(cats).map(function (cat) {
+      if (!nav.querySelector("[data-topic]")) nav.innerHTML = ["All"].concat(cats).map(function (cat) {
         var n = cat === "All" ? cards.length : cards.filter(function (c) {
           return (c.dataset.category || "").trim() === cat; }).length;
         return '<button type="button" class="topic-btn" data-topic="' +
