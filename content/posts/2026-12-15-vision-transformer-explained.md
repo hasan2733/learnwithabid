@@ -117,3 +117,17 @@ A Vision Transformer turns an image into a sequence: cut it into patches, embed 
 - [Training data-efficient image transformers & distillation through attention](https://arxiv.org/abs/2012.12877) — how distillation helps ViT on smaller datasets.
 - Related on this blog: [gradient descent](/posts/gradient-descent-batch-sgd-mini-batch.html) for how these weights are optimised, and [cross-validation](/posts/cross-validation-and-gridsearch.html) for evaluating a fine-tuned model honestly.
 For the generative side of modern vision, continue with [Latent Diffusion Explained](/posts/latent-diffusion-explained.html).
+
+## Frequently asked questions
+
+### How does a Vision Transformer see an image without convolutions?
+It cuts the image into fixed-size patches (commonly 16×16 pixels), flattens each patch into a vector, adds a position embedding, and lets self-attention compare every patch with every other patch. Global context comes from attention, not from stacked local filters.
+
+### Why do ViTs need so much training data?
+Convolutions have locality built in; a ViT must learn from data that nearby patches matter. With small datasets it underperforms CNNs, but with large-scale pretraining it matches or beats them.
+
+### What is the class token for?
+It is a learnable extra token prepended to the patch sequence. After the transformer layers, its final vector summarises the whole image and feeds the classification head.
+
+### ViT or CNN — which should I choose?
+CNNs are safer for small datasets and edge devices. ViTs shine with large pretraining, when global context matters, and when you want one architecture across image and text.

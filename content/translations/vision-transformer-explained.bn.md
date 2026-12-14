@@ -111,3 +111,41 @@ Vision Transformer ছবিকে sequence-এ বদলে দেয়: patch
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762) — ViT যে Transformer architecture ধার করেছে।
 - [Training data-efficient image transformers & distillation through attention](https://arxiv.org/abs/2012.12877) — ছোট dataset-এ distillation কীভাবে সাহায্য করে।
 - এই ব্লগে সম্পর্কিত: weight optimise করা নিয়ে [gradient descent](/bn/posts/gradient-descent-batch-sgd-mini-batch.html) এবং সৎ মূল্যায়ন নিয়ে [cross-validation](/bn/posts/cross-validation-and-gridsearch.html)।
+
+## সাধারণ ভুল
+
+- **ছোট dataset-এ scratch থেকে training** করে সিদ্ধান্ত নেওয়া যে vision-এ Transformer কাজ করে না। Pre-trained model ব্যবহার করুন, distillation বা hybrid model দেখুন, অথবা CNN বেছে নিন।
+- Positional embedding-এর মাপ ঠিক করার সময় **class token ভুলে যাওয়া**, ফলে off-by-one shape error।
+- Detail-এর আশায় **অতিরিক্ত ছোট patch** বেছে নেওয়া, কিন্তু quadratic attention খরচ ও memory-র হিসাব না করা।
+- Positional embedding interpolate না করে **input resolution বদলে ফেলা**, অথবা class token-এর row-কেও patch grid-এর সঙ্গে interpolate করা।
+- **Attention map-কে যুক্তির প্রমাণ** ধরে নেওয়া। এটি দেখায় তথ্য কোথা দিয়ে গেছে, সিদ্ধান্তের নিশ্চিত ব্যাখ্যা নয়।
+- Pre-training ও fine-tuning-এর মধ্যে **preprocessing-এর অমিল** — আলাদা normalisation বা channel order নীরবে accuracy কমিয়ে দেয়।
+
+## সারসংক্ষেপ
+
+Vision Transformer ছবিকে sequence-এ বদলে দেয়: patch-এ কাটে, প্রতিটি patch embed করে, অবস্থানের তথ্য ও class token যোগ করে, স্তরে স্তরে self-attention দিয়ে global তথ্য বিনিময় করে, এবং class token থেকে classification করে। এর দুর্বলতা ও শক্তি একই বৈশিষ্ট্য থেকে আসে — ছবির গঠন সম্পর্কে খুব কম কিছুই hard-code করা। Data কম থাকলে CNN-এর অনুমান সাহায্য করে; data ও compute প্রচুর থাকলে ViT নিজের visual ব্যাকরণ শিখে চমৎকারভাবে scale করে। একই token-ভিত্তিক নকশা detection, segmentation, video এবং image–text model-এও স্বাভাবিকভাবে বিস্তৃত হয়।
+
+![Vision Transformer-এর প্রি-ট্রেনিং ডায়াগ্রাম: ছবির প্যাচ থেকে ক্রস-এনট্রপি লস পর্যন্ত](/assets/images/vision-transformer-pipeline.svg)
+
+*Figure: Pre-training a ViT end to end, with annotations. Source: Original diagram for LearnWithAbid.*
+
+## আরও পড়ুন
+
+- [An Image is Worth 16×16 Words: Transformers for Image Recognition at Scale](https://arxiv.org/abs/2010.11929) — মূল ViT paper।
+- [Attention Is All You Need](https://arxiv.org/abs/1706.03762) — ViT যে Transformer architecture ধার করেছে।
+- [Training data-efficient image transformers & distillation through attention](https://arxiv.org/abs/2012.12877) — ছোট dataset-এ distillation কীভাবে সাহায্য করে।
+- এই ব্লগে সম্পর্কিত: weight optimise করা নিয়ে [gradient descent](/bn/posts/gradient-descent-batch-sgd-mini-batch.html) এবং সৎ মূল্যায়ন নিয়ে [cross-validation](/bn/posts/cross-validation-and-gridsearch.html)।
+
+## সাধারণ জিজ্ঞাসা (FAQ)
+
+### কনভোলিউশন ছাড়া Vision Transformer ছবি দেখে কীভাবে?
+এটি ছবিকে নির্দিষ্ট আকারের প্যাচে (সাধারণত 16×16 পিক্সেল) কাটে, প্রতিটি প্যাচকে ভেক্টরে রূপ দেয়, পজিশন এমবেডিং যোগ করে, তারপর সেলফ-অ্যাটেনশন দিয়ে প্রতিটি প্যাচকে অন্য সব প্যাচের সঙ্গে তুলনা করে। গ্লোবাল কনটেক্সট আসে অ্যাটেনশন থেকে, স্তূপীকৃত লোকাল ফিল্টার থেকে নয়।
+
+### ViT-এর এত বেশি ট্রেইনিং ডেটা লাগে কেন?
+কনভোলিউশনে লোকালিটি আগে থেকেই তৈরি থাকে; ViT-কে ডেটা থেকে শিখতে হয় যে কাছের প্যাচগুলো গুরুত্বপূর্ণ। ছোট ডেটাসেটে এটি CNN-এর চেয়ে খারাপ করে, কিন্তু বড় আকারের প্রিট্রেইনিংয়ে সমান বা ভালো ফল দেয়।
+
+### ক্লাস টোকেনের কাজ কী?
+এটি প্যাচ সিকোয়েন্সের শুরুতে যোগ করা একটি শেখার যোগ্য অতিরিক্ত টোকেন। ট্রান্সফরমার লেয়ারগুলোর পর এর চূড়ান্ত ভেক্টর পুরো ছবির সারসংক্ষেপ ধরে এবং ক্লাসিফিকেশন হেডে যায়।
+
+### ViT নাকি CNN — কোনটি বেছে নেব?
+ছোট ডেটাসেট ও এজ ডিভাইসে CNN নিরাপদ। বড় প্রিট্রেইনিং থাকলে, গ্লোবাল কনটেক্সট গুরুত্বপূর্ণ হলে এবং ছবি ও টেক্সটে একই আর্কিটেকচার চাইলে ViT এগিয়ে।

@@ -88,3 +88,16 @@ Suppose one scaled sample has `x = [0.5, 0.25]`, target `y = 0.8`, weights `w = 
 
 *Figure: Gradient descent repeatedly steps downhill on the loss curve. Batch steps are smooth, SGD steps are noisy, and mini-batch balances the two.*
 
+## Frequently asked questions
+
+### Batch, SGD, or mini-batch — which should I use?
+Mini-batch (roughly 32–256 examples) is the practical default: stable enough gradients, fast enough updates, and it uses GPU parallelism well. Pure batch is slow per update; pure SGD is noisy.
+
+### What happens if the learning rate is too large or too small?
+Too large and the loss bounces or diverges; too small and training crawls or stalls in a flat region. If the loss explodes, cut the rate by 10×; if it barely moves, raise it gradually.
+
+### Does gradient descent guarantee the best possible model?
+For convex problems like linear and logistic regression, yes, it converges to the global optimum. For neural networks the loss surface is non-convex, so it finds a good local solution — usually good enough in practice.
+
+### Why shuffle data before each epoch?
+Shuffling stops the model from learning the order of examples (for example all of one class first), which would bias each mini-batch gradient and slow or destabilise training.

@@ -116,3 +116,41 @@ Latent diffusion ছবিকে ছোট latent tensor-এ সংকুচি�
 - [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239) — diffusion training ও sampling-এর ভিত্তি।
 - [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598) — sampling-এর সময় ব্যবহৃত guidance পদ্ধতি।
 - এই ব্লগে সম্পর্কিত: conditioning-এ পুনর্ব্যবহৃত attention ধারণা নিয়ে [Vision Transformer](/bn/posts/vision-transformer-explained.html) এবং denoising network optimise করা নিয়ে [gradient descent](/bn/posts/gradient-descent-batch-sgd-mini-batch.html)।
+
+## সাধারণ ভুল
+
+- Sampling খুব তাড়াতাড়ি থামিয়ে **এখনো noisy latent decode করা**, তারপর ঝাপসা ছবির জন্য decoder-কে দোষ দেওয়া।
+- Decode-এর আগে **latent scaling factor ভুলে যাওয়া**, অথবা দুবার প্রয়োগ করা।
+- "আরও prompt" পেতে **guidance অতিরিক্ত বাড়িয়ে দেওয়া**, ফলে oversaturated ও artefact-ভরা ছবি।
+- **অমিল scheduler-এর সঙ্গে খুব কম step** ব্যবহার করা; step সংখ্যা ও scheduler একসঙ্গে বেছে নিতে হয়।
+- সংকুচিত latent থেকে **pixel-নিখুঁত লেখা বা logo** আশা করা — তথ্যটি autoencoder পার হয়েই আসতে নাও পারে।
+- শুধু prompt বদলে সেটিকে **পরীক্ষা বলে চালানো**; setting তুলনার সময় seed স্থির রাখুন, দৃঢ়তা বিচারের সময় seed বদলান।
+
+## সারসংক্ষেপ
+
+Latent diffusion ছবিকে ছোট latent tensor-এ সংকুচিত করে, text বা অন্য conditioning-এর অধীনে সেই space-এর ভেতরে schedule অনুযায়ী Gaussian noise সরাতে শেখে, এবং পরিষ্কার latent-কে আবার pixel-এ decode করে। Forward সূত্র signal ও noise-কে সরাসরি মেশায়, network noise অনুমান করতে শেখে, আর guidance sampling-কে prompt-এর দিকে চালায়। সংকোচনই পুরো পদ্ধতিটিকে সাশ্রয়ী করে — আবার সেটাই সূক্ষ্মতম detail-এর সীমা বেঁধে দেয়। এই বিনিময় বুঝলেই আধুনিক text-to-image tool-এর গতি এবং তাদের চেনা ব্যর্থতা, দুটোই ব্যাখ্যা করা যায়।
+
+![ল্যাটেন্ট ডিফিউশনের ফ্লোচার্ট: ল্যাটেন্ট সিড ও ব্যবহারকারীর প্রম্পট টেক্সট-কন্ডিশনড ল্যাটেন্ট U-Net-এ যায়, বারবার শিডিউলার ধাপের পর ভ্যারিয়েশনাল অটোএনকোডার ডিকোডার আউটপুট ছবি তৈরি করে](/assets/images/latent-diffusion-pipeline.svg)
+
+*Figure: The same pipeline as a flowchart, from latent seed and prompt to decoded image. Source: Original diagram for LearnWithAbid.*
+
+## আরও পড়ুন
+
+- [High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752) — মূল latent diffusion paper।
+- [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239) — diffusion training ও sampling-এর ভিত্তি।
+- [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598) — sampling-এর সময় ব্যবহৃত guidance পদ্ধতি।
+- এই ব্লগে সম্পর্কিত: conditioning-এ পুনর্ব্যবহৃত attention ধারণা নিয়ে [Vision Transformer](/bn/posts/vision-transformer-explained.html) এবং denoising network optimise করা নিয়ে [gradient descent](/bn/posts/gradient-descent-batch-sgd-mini-batch.html)।
+
+## সাধারণ জিজ্ঞাসা (FAQ)
+
+### পিক্সেল-স্পেস ডিফিউশনের চেয়ে ল্যাটেন্ট ডিফিউশন দ্রুত কেন?
+ডিনয়েজিং হয় সংকুচিত ল্যাটেন্ট স্পেসে, যা সাধারণত ছবির চেয়ে প্রতিটি মাত্রায় প্রায় ৮ গুণ ছোট, তাই প্রতিটি ধাপ অনেক সস্তা। ডিকোডার শেষ ল্যাটেন্টকে মাত্র একবার পিক্সেলে রূপ দেয়।
+
+### টেক্সট প্রম্পটের ভূমিকা কী?
+টেক্সট এনকোডার প্রম্পটকে এমবেডিংয়ে রূপ দেয়, আর ডিনয়েজিং নেটওয়ার্কের ক্রস-অ্যাটেনশন প্রতিটি ধাপকে ওই বর্ণনার সঙ্গে মেলা ছবির দিকে চালিত করে। গাইড্যান্স স্কেল ঠিক করে প্রম্পট কতটা কঠোরভাবে মানা হবে।
+
+### তৈরি হাত ও লেখা প্রায়ই ভুল হয় কেন?
+মডেল পরিসংখ্যানগত প্যাটার্ন শেখে, শারীরস্থান বা বানানের নিয়ম নয়। বিরল বিন্যাস ও হুবহু অক্ষরের আকার ট্রেইনিং ডেটায় দুর্বলভাবে থাকে, তাই স্যাম্পলার দেখতে বিশ্বাসযোগ্য কিন্তু ভুল বিবরণ বানিয়ে ফেলে।
+
+### ট্রেইনিংয়ে যোগ করা নয়েজ আর জেনারেশনের নয়েজ কি একই?
+ট্রেইনিংয়ে জানা পরিমাণ নয়েজ যোগ করে মডেলকে তা অনুমান করতে শেখানো হয়। জেনারেশন শুরু হয় পুরোপুরি এলোমেলো নয়েজ থেকে এবং ধাপে ধাপে তা সরায় — তাই একই প্রম্পটে ভিন্ন সিডে ভিন্ন ছবি আসে।
