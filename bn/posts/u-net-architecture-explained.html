@@ -57,7 +57,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/images/u-net-cover.webp" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=7">
+<link rel="stylesheet" href="/assets/css/premium.css?v=6">
 </head>
 <body data-page-lang="bn">
 <a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>
@@ -65,7 +65,7 @@
 <nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/glossary.html">Glossary</a><a href="/bn/about.html">About</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a><a class="lang-toggle" href="/posts/u-net-architecture-explained.html" hreflang="en" lang="en" data-alt-url="/posts/u-net-architecture-explained.html" aria-label="Read in English">English</a></nav></div></header>
 <main class="article-main" id="main-content" tabindex="-1">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
-  <li><a href="/">Home</a></li><li><a href="/blogs.html">Blog</a></li>
+  <li><a href="/">হোম</a></li><li><a href="/blogs.html">ব্লগ</a></li>
   <li aria-current="page">কম্পিউটার ভিশন</li></ol></nav>
 <div class="article-hero"><span class="badge">কম্পিউটার ভিশন</span>
 <h1>U-Net আর্কিটেকচার ব্যাখ্যা: নির্ভুল সেগমেন্টেশনের জন্য স্কিপ কানেকশন</h1>
@@ -120,7 +120,10 @@
 <h2 id="স-রস-ক-ষ-প">সারসংক্ষেপ</h2>
 <p>U-Net-এর ধারণা সরল কিন্তু শক্তিশালী: encoder সংকুচিত করে প্রসঙ্গ বোঝে, bottleneck সারমর্ম ধরে, decoder আকার ফিরিয়ে আনে, আর skip connection-এর concatenation হারানো খুঁটিনাটি ফিরিয়ে দেয়। তাই এটি medical segmentation থেকে diffusion model পর্যন্ত টিকে আছে। বাস্তবায়নে shape-এর হিসাব, Dice বা IoU loss, এবং mask preprocessing—এই তিন জায়গায় মনোযোগ দিলেই বেশিরভাগ সমস্যা এড়ানো যায়।</p>
 </article><nav class="article-toc" data-toc aria-label="সূচিপত্র"><p class="toc-title">এই পেজে</p><ol><li><a href="#segmentation-এ-ক-ন-u-net-দরক-র" data-depth="2" data-toc-link="segmentation-এ-ক-ন-u-net-দরক-র">Segmentation-এ কেন U-Net দরকার</a></li><li><a href="#encoder-contracting-path" data-depth="2" data-toc-link="encoder-contracting-path">Encoder: Contracting Path</a></li><li><a href="#bottleneck-সবচ-য-ন-চ-র-ধ-প" data-depth="2" data-toc-link="bottleneck-সবচ-য-ন-চ-র-ধ-প">Bottleneck: সবচেয়ে নিচের ধাপ</a></li><li><a href="#decoder-expanding-path" data-depth="2" data-toc-link="decoder-expanding-path">Decoder: Expanding Path</a></li><li><a href="#skip-connection-ও-concatenation" data-depth="2" data-toc-link="skip-connection-ও-concatenation">Skip Connection ও Concatenation</a></li><li><a href="#worked-example-256-256-ছব-র-shape" data-depth="2" data-toc-link="worked-example-256-256-ছব-র-shape">Worked Example: 256×256 ছবির Shape</a></li><li><a href="#loss-function-dice-ও-iou" data-depth="2" data-toc-link="loss-function-dice-ও-iou">Loss Function: Dice ও IoU</a></li><li><a href="#medical-imaging-এ-ব-যবহ-র" data-depth="2" data-toc-link="medical-imaging-এ-ব-যবহ-র">Medical Imaging-এ ব্যবহার</a></li><li><a href="#diffusion-model-এর-ভ-তর-u-net" data-depth="2" data-toc-link="diffusion-model-এর-ভ-তর-u-net">Diffusion Model-এর ভেতরে U-Net</a></li><li><a href="#স-ধ-রণ-ভ-ল" data-depth="2" data-toc-link="স-ধ-রণ-ভ-ল">সাধারণ ভুল</a></li><li><a href="#faq" data-depth="2" data-toc-link="faq">FAQ</a></li><li><a href="#স-রস-ক-ষ-প" data-depth="2" data-toc-link="স-রস-ক-ষ-প">সারসংক্ষেপ</a></li></ol></nav></div>
-<div class="tags" aria-label="Tags"><span>U-Net</span><span>semantic segmentation</span><span>medical imaging</span><span>encoder-decoder</span><span>skip connections</span><span>PyTorch</span><span>computer vision</span><span>deep learning</span></div>
+<nav class="series-nav" aria-label="সিরিজ নেভিগেশন">
+<p class="series-nav-title">সিরিজ: <a href="/blogs.html?series=Computer%20Vision">Computer Vision</a> <span>(2/2)</span></p>
+<div class="series-nav-grid"><a class="series-nav-card series-prev" rel="prev" href="/bn/posts/convolutional-neural-network.html"><span>← আগের আর্টিকেল</span><strong>কনভোলিউশনাল নিউরাল নেটওয়ার্ক: কার্নেল থেকে ক্লাস পর্যন্ত</strong></a><span class="series-nav-spacer"></span></div></nav>
+<nav class="tags" aria-label="Article tags"><a rel="tag" href="/blogs.html?tag=U-Net">U-Net</a><a rel="tag" href="/blogs.html?tag=semantic%20segmentation">semantic segmentation</a><a rel="tag" href="/blogs.html?tag=medical%20imaging">medical imaging</a><a rel="tag" href="/blogs.html?tag=encoder-decoder">encoder-decoder</a><a rel="tag" href="/blogs.html?tag=skip%20connections">skip connections</a><a rel="tag" href="/blogs.html?tag=PyTorch">PyTorch</a><a rel="tag" href="/blogs.html?tag=computer%20vision">computer vision</a><a rel="tag" href="/blogs.html?tag=deep%20learning">deep learning</a></nav>
 <section class="author-box" aria-labelledby="author-box-title">
   <img class="author-box-avatar" src="https://avatars.githubusercontent.com/u/155909255?v=4&amp;s=160" alt="Abid Hasan" width="72" height="72" loading="lazy" decoding="async">
   <div class="author-box-body">
@@ -133,11 +136,11 @@
 </section>
 <!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
 <section class="related" aria-labelledby="related-title"><h2 id="related-title">সম্পর্কিত আর্টিকেল</h2>
-  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence" data-category="Computer Vision" data-tags="Vision Transformer,ViT,Computer Vision,Self-Attention,Deep Learning,PyTorch" data-series="Computer Vision" data-date="2026-12-15" data-reading="10">
+  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence" data-category="Computer Vision" data-tags="Vision Transformer,ViT,Computer Vision,Self-Attention,Deep Learning,PyTorch" data-series="Deep Learning" data-date="2026-12-15" data-reading="9">
   <a class="blog-card-media" href="/bn/posts/vision-transformer-explained.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence"><img class="card-cover" src="/assets/images/vision-transformer-explained-cover.webp" srcset="/assets/images/vision-transformer-explained-cover-640.webp 640w, /assets/images/vision-transformer-explained-cover-800.webp 800w, /assets/images/vision-transformer-explained-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
   <div class="blog-card-body post-cover">
     <div class="blog-card-meta post-meta"><span class="post-tag">Computer Vision</span><time datetime="2026-12-15">15 Dec 2026</time></div>
-    <div class="tag-row"><span class="tag">Vision Transformer</span><span class="tag">ViT</span><span class="tag">Computer Vision</span></div>
+    <div class="tag-row"><a class="tag" rel="tag" href="/blogs.html?tag=Vision%20Transformer" aria-label="More articles tagged Vision Transformer">Vision Transformer</a><a class="tag" rel="tag" href="/blogs.html?tag=ViT" aria-label="More articles tagged ViT">ViT</a><a class="tag" rel="tag" href="/blogs.html?tag=Computer%20Vision" aria-label="More articles tagged Computer Vision">Computer Vision</a></div>
     <h3 class="post-title"><a href="/bn/posts/vision-transformer-explained.html" data-bn="Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence">Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence</a></h3>
     <p class="post-excerpt" data-bn="Vision Transformer ছবিকে patch-এ কেটে প্রতিটিকে token বানায়, তারপর self-attention দিয়ে ছবির প্রতিটি অংশের সঙ্গে বাকি অংশের সম্পর্ক শেখে।">Vision Transformer ছবিকে patch-এ কেটে প্রতিটিকে token বানায়, তারপর self-attention দিয়ে ছবির প্রতিটি অংশের সঙ্গে বাকি অংশের সম্পর্ক শেখে।</p>
     <div class="blog-card-footer post-footer"><a class="read-more" href="/bn/posts/vision-transformer-explained.html" aria-label="আর্টিকেল পড়ুন: Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence">আর্টিকেল পড়ুন<span class="arrow"></span></a></div>
@@ -146,16 +149,16 @@
   <a class="blog-card-media" href="/bn/posts/convolutional-neural-network.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: কনভোলিউশনাল নিউরাল নেটওয়ার্ক: কার্নেল থেকে ক্লাস পর্যন্ত"><img class="card-cover" src="/assets/images/convolutional-neural-network-cover.svg" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
   <div class="blog-card-body post-cover">
     <div class="blog-card-meta post-meta"><span class="post-tag">Computer Vision</span><time datetime="2026-12-15">15 Dec 2026</time></div>
-    <div class="tag-row"><span class="tag">Convolutional Neural Network</span><span class="tag">CNN</span><span class="tag">Computer Vision</span></div>
+    <div class="tag-row"><a class="tag" rel="tag" href="/blogs.html?tag=Convolutional%20Neural%20Network" aria-label="More articles tagged Convolutional Neural Network">Convolutional Neural Network</a><a class="tag" rel="tag" href="/blogs.html?tag=CNN" aria-label="More articles tagged CNN">CNN</a><a class="tag" rel="tag" href="/blogs.html?tag=Computer%20Vision" aria-label="More articles tagged Computer Vision">Computer Vision</a></div>
     <h3 class="post-title"><a href="/bn/posts/convolutional-neural-network.html" data-bn="কনভোলিউশনাল নিউরাল নেটওয়ার্ক: কার্নেল থেকে ক্লাস পর্যন্ত">কনভোলিউশনাল নিউরাল নেটওয়ার্ক: কার্নেল থেকে ক্লাস পর্যন্ত</a></h3>
     <p class="post-excerpt" data-bn="CNN কীভাবে ছবি পড়ে: ছোট কার্নেল পিক্সেলের ওপর স্লাইড করে ফিচার ম্যাপ বানায়, পুলিং তা ছোট করে, আর শেষে ক্লাসিফায়ার ক্লাসের সম্ভাবনা দেয়।">CNN কীভাবে ছবি পড়ে: ছোট কার্নেল পিক্সেলের ওপর স্লাইড করে ফিচার ম্যাপ বানায়, পুলিং তা ছোট করে, আর শেষে ক্লাসিফায়ার ক্লাসের সম্ভাবনা দেয়।</p>
     <div class="blog-card-footer post-footer"><a class="read-more" href="/bn/posts/convolutional-neural-network.html" aria-label="আর্টিকেল পড়ুন: কনভোলিউশনাল নিউরাল নেটওয়ার্ক: কার্নেল থেকে ক্লাস পর্যন্ত">আর্টিকেল পড়ুন<span class="arrow"></span></a></div>
   </div>
-</article><article class="blog-card post-card" data-blog-card data-title="Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি" data-category="Generative AI" data-tags="Latent Diffusion,Diffusion Models,Generative AI,Text-to-Image,VAE,Deep Learning" data-series="Generative AI" data-date="2026-12-15" data-reading="10">
+</article><article class="blog-card post-card" data-blog-card data-title="Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি" data-category="Generative AI" data-tags="Latent Diffusion,Diffusion Models,Generative AI,Text-to-Image,VAE,Deep Learning" data-series="Deep Learning" data-date="2026-12-15" data-reading="9">
   <a class="blog-card-media" href="/bn/posts/latent-diffusion-explained.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি"><img class="card-cover" src="/assets/images/latent-diffusion-explained-cover.webp" srcset="/assets/images/latent-diffusion-explained-cover-640.webp 640w, /assets/images/latent-diffusion-explained-cover-800.webp 800w, /assets/images/latent-diffusion-explained-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
   <div class="blog-card-body post-cover">
     <div class="blog-card-meta post-meta"><span class="post-tag">Generative AI</span><time datetime="2026-12-15">15 Dec 2026</time></div>
-    <div class="tag-row"><span class="tag">Latent Diffusion</span><span class="tag">Diffusion Models</span><span class="tag">Generative AI</span></div>
+    <div class="tag-row"><a class="tag" rel="tag" href="/blogs.html?tag=Latent%20Diffusion" aria-label="More articles tagged Latent Diffusion">Latent Diffusion</a><a class="tag" rel="tag" href="/blogs.html?tag=Diffusion%20Models" aria-label="More articles tagged Diffusion Models">Diffusion Models</a><a class="tag" rel="tag" href="/blogs.html?tag=Generative%20AI" aria-label="More articles tagged Generative AI">Generative AI</a></div>
     <h3 class="post-title"><a href="/bn/posts/latent-diffusion-explained.html" data-bn="Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি">Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি</a></h3>
     <p class="post-excerpt" data-bn="Latent diffusion ব্যয়বহুল denoising প্রক্রিয়াটি লক্ষ লক্ষ pixel থেকে ছোট সংকুচিত representation-এ নিয়ে যায়, তারপর ফলাফল decode করে ছবি বানায়।">Latent diffusion ব্যয়বহুল denoising প্রক্রিয়াটি লক্ষ লক্ষ pixel থেকে ছোট সংকুচিত representation-এ নিয়ে যায়, তারপর ফলাফল decode করে ছবি বানায়।</p>
     <div class="blog-card-footer post-footer"><a class="read-more" href="/bn/posts/latent-diffusion-explained.html" aria-label="আর্টিকেল পড়ুন: Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি">আর্টিকেল পড়ুন<span class="arrow"></span></a></div>
@@ -174,7 +177,7 @@
     <p>Tech blog for developers — federated learning, AI security, privacy, blockchain, cryptography and machine learning, explained with code and experiments.</p>
   </div>
   <nav class="footer-col" aria-label="Explore"><h2>Explore</h2><ul>
-    <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li><li><a href="/glossary.html">ML Glossary (বাংলা)</a></li><li><a href="/computer-vision.html">Computer Vision</a></li>
+    <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li><li><a href="/glossary.html">ML Glossary (বাংলা)</a></li><li><a href="/computer-vision.html">Computer Vision</a></li><li><a href="/databases.html">Databases</a></li>
     <li><a href="/about.html">About the Author</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
   <nav class="footer-col" aria-label="Elsewhere"><h2>Elsewhere</h2><ul>
     <li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
@@ -184,7 +187,7 @@
 
 <script src="/assets/js/i18n.js" defer></script>
 <script src="/assets/js/premium.js" defer></script>
-<script src="/assets/js/simulations.js?v=3" defer></script>
+<script src="/assets/js/simulations.js?v=2" defer></script>
 
 
 </body>

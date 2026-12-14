@@ -54,7 +54,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/images/gcn-cover.svg" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=7">
+<link rel="stylesheet" href="/assets/css/premium.css?v=6">
 </head>
 <body data-page-lang="en">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -157,7 +157,10 @@ print(f&quot;Test accuracy: {acc:.3f}&quot;)</code></pre>
 <li>PyTorch Geometric documentation: <a href="https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.nn.conv.GCNConv.html" target="_blank" rel="noopener noreferrer">GCNConv</a> and the <a href="https://pytorch-geometric.readthedocs.io/" target="_blank" rel="noopener noreferrer">documentation home</a>.</li>
 </ul>
 </article><nav class="article-toc" data-toc aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li><a href="#why-graphs-need-their-own-networks" data-depth="2" data-toc-link="why-graphs-need-their-own-networks">Why graphs need their own networks</a></li><li><a href="#nodes-edges-and-features" data-depth="2" data-toc-link="nodes-edges-and-features">Nodes, edges and features</a></li><li><a href="#message-passing-the-heart-of-a-gcn" data-depth="2" data-toc-link="message-passing-the-heart-of-a-gcn">Message passing: the heart of a GCN</a></li><li><a href="#the-gcn-formula" data-depth="2" data-toc-link="the-gcn-formula">The GCN formula</a></li><li><a href="#worked-example-averaging-neighbours-by-hand" data-depth="2" data-toc-link="worked-example-averaging-neighbours-by-hand">Worked example: averaging neighbours by hand</a></li><li><a href="#layers-receptive-field-and-oversmoothing" data-depth="2" data-toc-link="layers-receptive-field-and-oversmoothing">Layers, receptive field and oversmoothing</a></li><li><a href="#node-classification-semi-supervised-style" data-depth="2" data-toc-link="node-classification-semi-supervised-style">Node classification, semi-supervised style</a></li><li><a href="#code-a-two-layer-gcn-in-pytorch-geometric" data-depth="2" data-toc-link="code-a-two-layer-gcn-in-pytorch-geometric">Code: a two-layer GCN in PyTorch Geometric</a></li><li><a href="#applications" data-depth="2" data-toc-link="applications">Applications</a></li><li><a href="#limitations" data-depth="2" data-toc-link="limitations">Limitations</a></li><li><a href="#common-mistakes" data-depth="2" data-toc-link="common-mistakes">Common mistakes</a></li><li><a href="#summary" data-depth="2" data-toc-link="summary">Summary</a></li><li><a href="#faq" data-depth="2" data-toc-link="faq">FAQ</a></li><li><a href="#references" data-depth="2" data-toc-link="references">References</a></li></ol></nav></div>
-<div class="tags" aria-label="Tags"><span>Graph Convolutional Networks</span><span>GCN</span><span>Graph Neural Networks</span><span>Machine Learning</span><span>PyTorch Geometric</span></div>
+<nav class="series-nav" aria-label="Series navigation">
+<p class="series-nav-title">Series: <a href="/blogs.html?series=Machine%20Learning">Machine Learning</a> <span>(2/2)</span></p>
+<div class="series-nav-grid"><a class="series-nav-card series-prev" rel="prev" href="/posts/explainable-ai-xai.html"><span>← Previous in series</span><strong>Explainable AI (XAI) Explained: Why Models Must Show Their Reasoning</strong></a><span class="series-nav-spacer"></span></div></nav>
+<nav class="tags" aria-label="Article tags"><a rel="tag" href="/blogs.html?tag=Graph%20Convolutional%20Networks">Graph Convolutional Networks</a><a rel="tag" href="/blogs.html?tag=GCN">GCN</a><a rel="tag" href="/blogs.html?tag=Graph%20Neural%20Networks">Graph Neural Networks</a><a rel="tag" href="/blogs.html?tag=Machine%20Learning">Machine Learning</a><a rel="tag" href="/blogs.html?tag=PyTorch%20Geometric">PyTorch Geometric</a></nav>
 <section class="author-box" aria-labelledby="author-box-title">
   <img class="author-box-avatar" src="https://avatars.githubusercontent.com/u/155909255?v=4&amp;s=160" alt="Abid Hasan" width="72" height="72" loading="lazy" decoding="async">
   <div class="author-box-body">
@@ -170,32 +173,32 @@ print(f&quot;Test accuracy: {acc:.3f}&quot;)</code></pre>
 </section>
 <!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
 <section class="related" aria-labelledby="related-title"><h2 id="related-title">Related articles</h2>
-  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries" data-category="Machine Learning" data-tags="Logistic Regression,Classification,Machine Learning,Sigmoid,Python" data-series="Machine Learning" data-date="2026-12-15" data-reading="10">
+  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries" data-category="Machine Learning" data-tags="Logistic Regression,Classification,Machine Learning,Sigmoid,Python" data-series="Machine Learning Foundations" data-date="2026-12-15" data-reading="9">
   <a class="blog-card-media" href="/posts/logistic-regression.html" tabindex="-1" aria-label="Read article: Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries"><img class="card-cover" src="/assets/images/logistic-regression-cover.webp" srcset="/assets/images/logistic-regression-cover-640.webp 640w, /assets/images/logistic-regression-cover-800.webp 800w, /assets/images/logistic-regression-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
   <div class="blog-card-body post-cover">
     <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-15">15 Dec 2026</time></div>
-    <div class="tag-row"><span class="tag">Logistic Regression</span><span class="tag">Classification</span><span class="tag">Machine Learning</span></div>
+    <div class="tag-row"><a class="tag" rel="tag" href="/blogs.html?tag=Logistic%20Regression" aria-label="More articles tagged Logistic Regression">Logistic Regression</a><a class="tag" rel="tag" href="/blogs.html?tag=Classification" aria-label="More articles tagged Classification">Classification</a><a class="tag" rel="tag" href="/blogs.html?tag=Machine%20Learning" aria-label="More articles tagged Machine Learning">Machine Learning</a></div>
     <h3 class="post-title"><a href="/posts/logistic-regression.html" data-bn="লজিস্টিক রিগ্রেশন: সম্ভাবনা, সিগময়েড আর সিদ্ধান্তের সীমানা">Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries</a></h3>
     <p class="post-excerpt" data-bn="সিগময়েড ফাংশন, লগ লস, হাতে-কলমে উদাহরণ আর Python কোডসহ লজিস্টিক রিগ্রেশন শুরু থেকে।">Logistic regression from scratch: the sigmoid function, log loss, a worked numeric example, and NumPy plus scikit-learn code for binary classification.</p>
     <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/logistic-regression.html" aria-label="Read article: Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries">Read article<span class="arrow"></span></a></div>
-  </div>
-</article><article class="blog-card post-card" data-blog-card data-title="From Q-Learning to DQN: How Agents Learn by Trial and Error" data-category="Machine Learning" data-tags="Reinforcement Learning,Q-Learning,DQN,SARSA,Bellman Equation,Machine Learning" data-series="Machine Learning" data-date="2026-12-11" data-reading="8">
-  <a class="blog-card-media" href="/posts/q-learning-to-dqn.html" tabindex="-1" aria-label="Read article: From Q-Learning to DQN: How Agents Learn by Trial and Error"><img class="card-cover" src="/assets/images/q-learning-to-dqn-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
-  <div class="blog-card-body post-cover">
-    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-11">11 Dec 2026</time></div>
-    <div class="tag-row"><span class="tag">Reinforcement Learning</span><span class="tag">Q-Learning</span><span class="tag">DQN</span></div>
-    <h3 class="post-title"><a href="/posts/q-learning-to-dqn.html" data-bn="Q-Learning থেকে DQN: ট্রায়াল-অ্যান্ড-এররে এজেন্টের শেখা">From Q-Learning to DQN: How Agents Learn by Trial and Error</a></h3>
-    <p class="post-excerpt" data-bn="MDP, Bellman, SARSA ও Double Q সহ 4x4 গ্রিডে Q-table, তারপর neural network দিয়ে DQN।">MDPs, the Bellman equation, SARSA and Double Q on a 4x4 grid — then DQN replaces the Q-table with a neural network.</p>
-    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/q-learning-to-dqn.html" aria-label="Read article: From Q-Learning to DQN: How Agents Learn by Trial and Error">Read article<span class="arrow"></span></a></div>
   </div>
 </article><article class="blog-card post-card" data-blog-card data-title="Explainable AI (XAI) Explained: Why Models Must Show Their Reasoning" data-category="Machine Learning" data-tags="Explainable AI,XAI,SHAP,LIME,Grad-CAM,Interpretable Machine Learning" data-series="Machine Learning" data-date="2026-12-15" data-reading="7">
   <a class="blog-card-media" href="/posts/explainable-ai-xai.html" tabindex="-1" aria-label="Read article: Explainable AI (XAI) Explained: Why Models Must Show Their Reasoning"><img class="card-cover" src="/assets/images/explainable-ai-black-box-vs-glass-box.svg" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
   <div class="blog-card-body post-cover">
     <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-15">15 Dec 2026</time></div>
-    <div class="tag-row"><span class="tag">Explainable AI</span><span class="tag">XAI</span><span class="tag">SHAP</span></div>
+    <div class="tag-row"><a class="tag" rel="tag" href="/blogs.html?tag=Explainable%20AI" aria-label="More articles tagged Explainable AI">Explainable AI</a><a class="tag" rel="tag" href="/blogs.html?tag=XAI" aria-label="More articles tagged XAI">XAI</a><a class="tag" rel="tag" href="/blogs.html?tag=SHAP" aria-label="More articles tagged SHAP">SHAP</a></div>
     <h3 class="post-title"><a href="/posts/explainable-ai-xai.html" data-bn="এক্সপ্লেইনেবল এআই (XAI): মডেলকে কেন তার যুক্তি দেখাতে হবে">Explainable AI (XAI) Explained: Why Models Must Show Their Reasoning</a></h3>
     <p class="post-excerpt" data-bn="একটি মডেল নির্ভুল হলেও বিশ্বাসযোগ্য নাও হতে পারে। লোকাল ও গ্লোবাল ব্যাখ্যা এবং SHAP, LIME ও Grad-CAM দিয়ে কীভাবে ব্ল্যাক বক্স খোলা যায়, তা শিখুন।">A model can be accurate and still be untrustworthy. Learn how explainable AI opens the black box with local and global explanations, SHAP, LIME, and Grad-CAM.</p>
     <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/explainable-ai-xai.html" aria-label="Read article: Explainable AI (XAI) Explained: Why Models Must Show Their Reasoning">Read article<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="Gradient Descent Explained: Batch vs SGD vs Mini-Batch" data-category="Machine Learning" data-tags="Gradient Descent,Machine Learning,NumPy,Optimization,SGD" data-series="Machine Learning Foundations" data-date="2026-12-07" data-reading="4">
+  <a class="blog-card-media" href="/posts/gradient-descent-batch-sgd-mini-batch.html" tabindex="-1" aria-label="Read article: Gradient Descent Explained: Batch vs SGD vs Mini-Batch"><img class="card-cover" src="/assets/covers/gradient-descent-batch-sgd-mini-batch.svg" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-07">7 Dec 2026</time></div>
+    <div class="tag-row"><a class="tag" rel="tag" href="/blogs.html?tag=Gradient%20Descent" aria-label="More articles tagged Gradient Descent">Gradient Descent</a><a class="tag" rel="tag" href="/blogs.html?tag=Machine%20Learning" aria-label="More articles tagged Machine Learning">Machine Learning</a><a class="tag" rel="tag" href="/blogs.html?tag=NumPy" aria-label="More articles tagged NumPy">NumPy</a></div>
+    <h3 class="post-title"><a href="/posts/gradient-descent-batch-sgd-mini-batch.html" data-bn="গ্র্যাডিয়েন্ট ডিসেন্ট: Batch vs SGD vs Mini-Batch">Gradient Descent Explained: Batch vs SGD vs Mini-Batch</a></h3>
+    <p class="post-excerpt" data-bn="গ্র্যাডিয়েন্ট ডিসেন্ট কীভাবে ওজন আপডেট করে এবং batch, stochastic ও mini-batch ধরনের পার্থক্য — NumPy কোডসহ।">How gradient descent actually updates weights, and how batch, stochastic and mini-batch variants differ in speed, stability and noise — with runnable NumPy code.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/gradient-descent-batch-sgd-mini-batch.html" aria-label="Read article: Gradient Descent Explained: Batch vs SGD vs Mini-Batch">Read article<span class="arrow"></span></a></div>
   </div>
 </article></div>
   <p class="all-posts"><a class="all-posts-btn" href="/blogs.html">← All posts</a></p></section>
@@ -211,7 +214,7 @@ print(f&quot;Test accuracy: {acc:.3f}&quot;)</code></pre>
     <p>Tech blog for developers — federated learning, AI security, privacy, blockchain, cryptography and machine learning, explained with code and experiments.</p>
   </div>
   <nav class="footer-col" aria-label="Explore"><h2>Explore</h2><ul>
-    <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li><li><a href="/glossary.html">ML Glossary (বাংলা)</a></li><li><a href="/computer-vision.html">Computer Vision</a></li>
+    <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li><li><a href="/glossary.html">ML Glossary (বাংলা)</a></li><li><a href="/computer-vision.html">Computer Vision</a></li><li><a href="/databases.html">Databases</a></li>
     <li><a href="/about.html">About the Author</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
   <nav class="footer-col" aria-label="Elsewhere"><h2>Elsewhere</h2><ul>
     <li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
@@ -222,7 +225,7 @@ print(f&quot;Test accuracy: {acc:.3f}&quot;)</code></pre>
 
 <script src="/assets/js/i18n.js" defer></script>
 <script src="/assets/js/premium.js" defer></script>
-<script src="/assets/js/simulations.js?v=3" defer></script>
+<script src="/assets/js/simulations.js?v=2" defer></script>
 
 
 </body>

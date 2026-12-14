@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Databases Explained: SQL JOINs, Indexing &amp; Design — LearnWithAbid</title>
+<!-- SEO:START -->
+<meta name="description" content="Database tutorial for beginners: SQL JOINs, indexing, normalization and design explained with worked examples, diagrams and interactive simulations.">
+<meta name="author" content="Abid Hasan">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="keywords" content="database tutorial for beginners, sql joins explained, sql indexing explained, database normalization, mysql tutorial, ডেটাবেস টিউটোরিয়াল">
+<link rel="canonical" href="https://learnwithabid.tech/databases.html">
+<link rel="alternate" hreflang="en" href="https://learnwithabid.tech/databases.html">
+<link rel="alternate" hreflang="bn" href="https://learnwithabid.tech/bn/databases.html">
+<link rel="alternate" hreflang="x-default" href="https://learnwithabid.tech/databases.html">
+
+<link rel="alternate" type="application/rss+xml" title="LearnWithAbid RSS" href="https://learnwithabid.tech/feed.xml">
+<meta name="theme-color" content="#0e6b62">
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/assets/icons/manifest.webmanifest">
+<meta name="application-name" content="LearnWithAbid">
+<meta name="apple-mobile-web-app-title" content="LearnWithAbid">
+<meta property="og:site_name" content="LearnWithAbid">
+<meta property="og:title" content="Databases Explained: SQL JOINs, Indexing &amp; Design — LearnWithAbid">
+<meta property="og:description" content="Database tutorial for beginners: SQL JOINs, indexing, normalization and design explained with worked examples, diagrams and interactive simulations.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://learnwithabid.tech/databases.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://learnwithabid.tech/assets/images/sql-joins-cover.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Database tables and SQL joins illustration">
+<meta property="og:locale:alternate" content="bn_BD">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Databases Explained: SQL JOINs, Indexing &amp; Design — LearnWithAbid">
+<meta name="twitter:description" content="Database tutorial for beginners: SQL JOINs, indexing, normalization and design explained with worked examples, diagrams and interactive simulations.">
+<meta name="twitter:image" content="https://learnwithabid.tech/assets/images/sql-joins-cover.webp">
+<meta name="twitter:image:alt" content="Database tables and SQL joins illustration">
+<link rel="stylesheet" href="/assets/css/site-polish.css?v=9">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://learnwithabid.tech/#website","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://learnwithabid.tech/blogs.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://learnwithabid.tech/#author","name":"Abid Hasan","url":"https://learnwithabid.tech/about.html","mainEntityOfPage":"https://learnwithabid.tech/about.html","image":"https://avatars.githubusercontent.com/u/155909255?v=4&s=160","jobTitle":"Computer Science & Engineering undergraduate","description":"I explain machine learning, neural networks, federated learning and web development with code, diagrams and interactive simulations — the way I wish someone had explained them to me.","alumniOf":{"@type":"CollegeOrUniversity","name":"Southeast University"},"knowsAbout":["Machine Learning","Neural Networks","Federated Learning","Explainable AI","Computer Vision","Generative AI","SQL","Web Development"],"sameAs":["https://abidhasan27.me","https://github.com/hasan2733","https://www.linkedin.com/in/abidhasan720"]},{"@type":"Blog","@id":"https://learnwithabid.tech/blogs.html#blog","name":"LearnWithAbid","url":"https://learnwithabid.tech/blogs.html","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"isPartOf":{"@id":"https://learnwithabid.tech/#website"},"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"}},{"@type":"CollectionPage","@id":"https://learnwithabid.tech/databases.html#webpage","url":"https://learnwithabid.tech/databases.html","name":"Databases Explained: SQL JOINs, Indexing & Design — LearnWithAbid","description":"Database tutorial for beginners: SQL JOINs, indexing, normalization and design explained with worked examples, diagrams and interactive simulations.","isPartOf":{"@id":"https://learnwithabid.tech/#website"},"about":{"@id":"https://learnwithabid.tech/blogs.html#blog"},"inLanguage":"en","mainEntity":{"@id":"https://learnwithabid.tech/databases.html#itemlist"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"Databases","item":"https://learnwithabid.tech/databases.html"}]},{"@type":"ItemList","@id":"https://learnwithabid.tech/databases.html#itemlist","name":"Database articles","numberOfItems":1,"itemListOrder":"https://schema.org/ItemListOrderAscending","itemListElement":[{"@type":"ListItem","position":1,"name":"SQL JOINs Explained: INNER, LEFT, RIGHT, FULL, CROSS and Self Joins","item":"https://learnwithabid.tech/posts/sql-joins.html"}]}]}</script>
+<!-- SEO:END -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f4ec;--paper:#fffdf7;--ink:#1c2430;--ink-soft:#3d4756;--muted:#626e7e;--accent:#0e6b62;--accent-soft:#e3efe9;--accent-ink:#0a4f47;--amber:#b97a1c;--line:#ddd5c3;--line-soft:#e9e3d3;--shadow:0 1px 3px rgba(28,36,48,.08),0 8px 24px rgba(28,36,48,.06);--serif:"Noto Serif Bengali",serif;--sans:"Hind Siliguri",sans-serif;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink);text-decoration:none}
+header{position:sticky;top:0;z-index:60;padding:14px 0;background:rgba(247,244,236,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.nav{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:800;font-size:clamp(24px,4vw,34px);color:var(--ink)}
+.nav-links{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nav-links a{font-size:15px;font-weight:600;color:var(--ink-soft);padding:8px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.nav-links a:hover{background:var(--accent-soft);color:var(--accent-ink)}
+.pillar-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.pillar-hero{padding:56px 0 8px;max-width:820px}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font-family:var(--serif);font-size:clamp(34px,5vw,54px);line-height:1.25;margin:0;font-weight:800}
+.lede{font-size:19px;color:var(--ink-soft);margin:18px 0 0;line-height:1.85}
+.hero-stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.stat-pill{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:14px;color:var(--ink-soft);box-shadow:var(--shadow)}
+.crumbs{font-size:14px;color:var(--muted);margin:26px 0 0}
+.crumbs a{font-weight:600}
+.pillar-section{padding:44px 0 4px}
+.section-title{font-family:var(--serif);font-size:clamp(28px,4vw,40px);line-height:1.2;margin:0 0 12px}
+.section-sub{max-width:68ch;color:var(--ink-soft);margin:0 0 28px}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.path li{display:flex;gap:18px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow)}
+.path-num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.path li.soon .path-num{background:var(--line);color:var(--muted)}
+.path h3{font-family:var(--serif);font-size:21px;margin:4px 0 6px;line-height:1.4}
+.path p{margin:0;color:var(--ink-soft);line-height:1.75}
+.path .soon-tag{font-size:13px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.08em}
+.concepts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px}
+.concept{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
+.concept h3{font-family:var(--mono);font-size:16px;margin:0 0 8px;color:var(--accent-ink)}
+.concept p{margin:0;color:var(--ink-soft);line-height:1.75;font-size:15.5px}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:24px;align-items:stretch}
+.blog-grid:has(>.post-card:only-child){grid-template-columns:minmax(0,640px);justify-content:center}
+.post-card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s}
+.post-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(28,36,48,.12);border-color:var(--accent)}
+.blog-card-media{display:block}.card-cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.blog-card-body{padding:22px 26px 26px;display:flex;flex-direction:column;flex:1}
+.post-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.92rem}
+.post-tag{background:var(--accent-soft);color:var(--accent-ink);font-weight:700;border-radius:999px;padding:2px 12px;font-size:13px}
+.tag-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.tag-row .tag,.tag-row span{background:#f0ead9;color:var(--ink-soft);border-radius:999px;padding:2px 10px;font-size:13px}
+.post-title{font-family:var(--serif);font-size:21px;line-height:1.45;margin:14px 0 10px}
+.post-title a{color:var(--ink)}
+.post-excerpt{font-size:15px;color:var(--ink-soft);margin:0;line-height:1.75}
+.blog-card-footer{margin-top:auto;padding-top:18px}
+.read-more{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.bn-box{background:var(--accent-soft);border:1px solid var(--line);border-radius:16px;padding:26px 28px}
+.bn-box h2{font-family:var(--serif);margin:0 0 10px;font-size:26px}
+.bn-box p{margin:0;color:var(--ink-soft);line-height:1.85}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
+.faq summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.faq p{margin:10px 0 4px;color:var(--ink-soft);line-height:1.8}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 56px}
+.cta a{border-radius:999px;padding:12px 22px;font-weight:700;min-height:48px;display:inline-flex;align-items:center}
+.cta .primary{background:var(--accent);color:#fff}
+.cta .ghost{border:2px solid var(--line);color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:640px){.pillar-hero{padding-top:30px}.lede{font-size:17px}.path li{padding:18px}.pillar-section{padding-top:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.post-card{transition:none}.post-card:hover{transform:none}}
+</style>
+</head>
+<body data-page-lang="en">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
+<nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/glossary.html">Glossary</a><a href="/about.html">About</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a><a class="lang-toggle" href="/bn/databases.html" hreflang="bn" lang="bn" data-alt-url="/bn/databases.html" aria-label="বাংলায় পড়ুন">বাংলা</a></nav></div></header>
+<main class="pillar-wrap" id="main-content" tabindex="-1">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blogs.html">Blog</a> › <span aria-current="page">Databases</span></nav>
+  <div class="pillar-hero">
+    <p class="eyebrow">LearnWithAbid · Topic hub</p>
+    <h1>Databases, explained visually</h1>
+    <p class="lede">A beginner-friendly database tutorial path: how tables relate, how SQL JOINs recombine them, how indexes make queries fast, and how normalization keeps data honest — each topic with worked examples, diagrams and an interactive simulation.</p>
+    <div class="hero-stats"><span class="stat-pill"><b>1 article</b></span><span class="stat-pill"><b>EN / বাংলা</b></span><span class="stat-pill"><b>SQL · MySQL</b></span></div>
+  </div>
+  <section class="pillar-section" aria-labelledby="path-title">
+    <h2 class="section-title" id="path-title">The learning path</h2>
+    <p class="section-sub">Read in this order. Each step builds on the previous one, and every article works on small tables you can count by hand.</p>
+    <ol class="path">
+<li><span class="path-num" aria-hidden="true">1</span><div><h3><a href="/posts/sql-joins.html">SQL JOINs</a></h3><p>INNER, LEFT, RIGHT, FULL, CROSS and self joins — which rows survive, where NULLs appear, and the mistakes that silently lose data.</p><p><a class="read-more" href="/posts/sql-joins.html">Read the article →</a></p></div></li>
+<li class="soon"><span class="path-num" aria-hidden="true">2</span><div><h3>SQL Indexing <span class="soon-tag">· Coming soon</span></h3><p>Why a query scans a million rows or finds one instantly: B-trees, clustered vs non-clustered indexes, and when an index hurts.</p></div></li>
+<li class="soon"><span class="path-num" aria-hidden="true">3</span><div><h3>Database Normalization <span class="soon-tag">· Coming soon</span></h3><p>1NF, 2NF and 3NF without the textbook fog: split one messy table step by step until every fact lives in exactly one place.</p></div></li>
+<li class="soon"><span class="path-num" aria-hidden="true">4</span><div><h3>Transactions &amp; ACID <span class="soon-tag">· Coming soon</span></h3><p>What happens when two users update the same row at once — atomicity, isolation levels and safe concurrent writes.</p></div></li>
+    </ol>
+  </section>
+  <section class="pillar-section" aria-labelledby="concepts-title">
+    <h2 class="section-title" id="concepts-title">Core concepts, in one line each</h2>
+    <div class="concepts">
+<div class="concept"><h3>Primary key</h3><p>The column (or set) that uniquely identifies every row — no duplicates, never NULL.</p></div>
+<div class="concept"><h3>Foreign key</h3><p>A column that points at another table’s primary key; it is how relationships are stored.</p></div>
+<div class="concept"><h3>NULL</h3><p>“Unknown / not applicable” — not zero, not empty text. It is why LEFT JOIN results need care.</p></div>
+<div class="concept"><h3>Index</h3><p>A sorted shortcut (usually a B-tree) that lets the database find rows without scanning the whole table.</p></div>
+<div class="concept"><h3>Normal form</h3><p>A checklist level (1NF → 3NF) for removing duplicated facts and update anomalies from a design.</p></div>
+<div class="concept"><h3>ACID</h3><p>Atomicity, Consistency, Isolation, Durability — the guarantees that make transactions trustworthy.</p></div>
+    </div>
+  </section>
+  <section class="pillar-section" aria-labelledby="articles-title">
+    <h2 class="section-title" id="articles-title">Database articles</h2>
+    <p class="section-sub">Every Databases article on LearnWithAbid, in learning-path order. New topics are added here automatically.</p>
+    <div class="blog-grid">
+<article class="blog-card post-card" data-blog-card data-title="SQL JOINs Explained: INNER, LEFT, RIGHT, FULL, CROSS and Self Joins" data-category="Databases" data-tags="SQL,SQL JOIN,INNER JOIN,LEFT JOIN,Databases,MySQL" data-series="Databases" data-date="2026-12-15" data-reading="9">
+  <a class="blog-card-media" href="/posts/sql-joins.html" tabindex="-1" aria-label="Read article: SQL JOINs Explained: INNER, LEFT, RIGHT, FULL, CROSS and Self Joins"><img class="card-cover" src="/assets/images/sql-joins-cover.webp" srcset="/assets/images/sql-joins-cover-640.webp 640w, /assets/images/sql-joins-cover-800.webp 800w, /assets/images/sql-joins-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Databases</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><a class="tag" rel="tag" href="/blogs.html?tag=SQL" aria-label="More articles tagged SQL">SQL</a><a class="tag" rel="tag" href="/blogs.html?tag=SQL%20JOIN" aria-label="More articles tagged SQL JOIN">SQL JOIN</a><a class="tag" rel="tag" href="/blogs.html?tag=INNER%20JOIN" aria-label="More articles tagged INNER JOIN">INNER JOIN</a></div>
+    <h3 class="post-title"><a href="/posts/sql-joins.html" data-bn="SQL JOIN ব্যাখ্যা: INNER, LEFT, RIGHT, FULL, CROSS ও Self Join">SQL JOINs Explained: INNER, LEFT, RIGHT, FULL, CROSS and Self Joins</a></h3>
+    <p class="post-excerpt" data-bn="একটি ছোট দোকানের ডেটাবেস দিয়ে সব ধরনের SQL JOIN: কোন সারি থাকবে, কোথায় NULL আসবে, আর কোন ভুলে ডেটা হারায়।">Every SQL JOIN type explained with one small shop database: which rows survive, where NULLs appear, worked queries and the mistakes that silently lose data.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/sql-joins.html" aria-label="Read article: SQL JOINs Explained: INNER, LEFT, RIGHT, FULL, CROSS and Self Joins">Read article<span class="arrow"></span></a></div>
+  </div>
+</article>
+    </div>
+  </section>
+  <section class="pillar-section">
+    <div class="bn-box"><h2>বাংলায় বুঝো</h2><p>ডেটাবেস মানে সাজানো টেবিলের সমষ্টি: প্রতিটি টেবিলে এক ধরনের তথ্য, আর টেবিলগুলো key দিয়ে একে অপরের সাথে যুক্ত। JOIN দিয়ে সেই টেবিল আবার জোড়া লাগে, index দিয়ে খোঁজা দ্রুত হয়, আর normalization দিয়ে একই তথ্য বারবার রাখার ঝামেলা দূর হয়। প্রতিটি আর্টিকেলের বাংলা সংস্করণও আছে — উপরের বাংলা বোতামে ক্লিক করলেই হবে।</p></div>
+  </section>
+  <section class="pillar-section faq" aria-labelledby="faq-title">
+    <h2 class="section-title" id="faq-title">Common questions</h2>
+<details><summary>Where should a complete beginner start with databases?</summary><p>Start with tables, rows, primary keys and foreign keys, then learn SQL JOINs — joining is the operation you will use every day. Indexing and normalization make sense right after, because both answer problems you meet once your tables hold real data.</p></details>
+<details><summary>INNER JOIN or LEFT JOIN — which one do I need?</summary><p>Use INNER JOIN when you only want rows that match on both sides. Use LEFT JOIN when every row from the left table must appear, with NULLs where the right side has no match — for example, all customers including those who never ordered.</p></details>
+<details><summary>Does an index always make queries faster?</summary><p>No. An index speeds up reads that filter or join on the indexed column, but every INSERT and UPDATE must also update the index. Index the columns you search by, not every column.</p></details>
+<details><summary>Is normalization always worth it?</summary><p>For transactional systems, yes — it prevents contradictory copies of the same fact. Reporting and analytics tables sometimes denormalize on purpose for read speed, accepting the duplication with open eyes.</p></details>
+  </section>
+  <section class="pillar-section" aria-labelledby="cta-title">
+    <h2 class="section-title" id="cta-title">Keep exploring</h2>
+    <p class="section-sub">Filter the full article list to Databases, or browse every topic on LearnWithAbid.</p>
+    <div class="cta"><a class="primary" href="/blogs.html?cat=databases">Databases articles only</a><a class="ghost" href="/blogs.html">All articles</a></div>
+  </section>
+</main>
+<footer class="site-footer"><div class="subscribe-strip">
+  <p><strong>New articles, no spam.</strong> Subscribe via RSS — no account or email needed.</p>
+  <p class="subscribe-strip-actions"><a class="subscribe-strip-btn" href="/feed.html">Subscribe</a>
+  <button type="button" class="subscribe-strip-copy" data-copy-feed="https://learnwithabid.tech/feed.xml">Copy feed URL</button></p>
+  <p class="subscribe-status" role="status" aria-live="polite" data-copy-status></p>
+</div><div class="footer-inner">
+  <div class="footer-col footer-about">
+    <a class="footer-brand" href="/"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="38" height="38"><span>LearnWithAbid</span></a>
+    <p>Tech blog for developers — federated learning, AI security, privacy, blockchain, cryptography and machine learning, explained with code and experiments.</p>
+  </div>
+  <nav class="footer-col" aria-label="Explore"><h2>Explore</h2><ul>
+    <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li><li><a href="/glossary.html">ML Glossary (বাংলা)</a></li><li><a href="/computer-vision.html">Computer Vision</a></li><li><a href="/databases.html">Databases</a></li>
+    <li><a href="/about.html">About the Author</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
+  <nav class="footer-col" aria-label="Elsewhere"><h2>Elsewhere</h2><ul>
+    <li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
+    <li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    <li><a href="https://hasan2733.github.io/artificial-intelligence" target="_blank" rel="noopener noreferrer">AI Learning Path</a></li></ul></nav>
+</div><div class="footer-bottom"><span>© 2026 LearnWithAbid. Tech blog for developers.</span><span>learnwithabid.tech</span></div></footer>
+<script src="/assets/js/i18n.js" defer></script>
+</body>
+</html>

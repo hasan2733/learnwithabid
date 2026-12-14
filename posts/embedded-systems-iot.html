@@ -57,7 +57,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/images/embedded-iot-cover.webp" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=7">
+<link rel="stylesheet" href="/assets/css/premium.css?v=6">
 </head>
 <body data-page-lang="en">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -131,7 +131,10 @@ void loop() {
 <h2 id="summary">Summary</h2>
 <p>An embedded system is a dedicated computer inside a machine, built around a microcontroller that reads sensors through GPIO, ADC and serial buses, drives actuators with digital outputs and PWM, and meets timing deadlines through interrupts or an RTOS. IoT layers connectivity, cloud platforms and applications on top, with lightweight protocols like MQTT matching the reality of small, sleepy, battery-powered devices. The craft lies in the constraints: limited memory, limited power, hostile environments and failures that must be safe. Master the sense–decide–act loop, respect the electrical boundary between code and hardware, design for disconnection and attack, and you can build devices that quietly do their one job for years. If you publish your project&#39;s dashboard as a static site, <a href="/posts/github-pages.html">GitHub Pages</a> is a simple way to share it.</p>
 </article><nav class="article-toc" data-toc aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li><a href="#anatomy-of-an-embedded-system" data-depth="2" data-toc-link="anatomy-of-an-embedded-system">Anatomy of an embedded system</a></li><li><a href="#talking-to-hardware-gpio-adc-pwm-and-buses" data-depth="2" data-toc-link="talking-to-hardware-gpio-adc-pwm-and-buses">Talking to hardware: GPIO, ADC, PWM and buses</a></li><li><a href="#real-time-polling-interrupts-and-deadlines" data-depth="2" data-toc-link="real-time-polling-interrupts-and-deadlines">Real time: polling, interrupts and deadlines</a></li><li><a href="#from-embedded-to-iot-layers-and-protocols" data-depth="2" data-toc-link="from-embedded-to-iot-layers-and-protocols">From embedded to IoT: layers and protocols</a></li><li><a href="#a-worked-example-smart-irrigation" data-depth="2" data-toc-link="a-worked-example-smart-irrigation">A worked example: smart irrigation</a></li><li><a href="#power-reliability-and-security" data-depth="2" data-toc-link="power-reliability-and-security">Power, reliability and security</a></li><li><a href="#common-mistakes" data-depth="2" data-toc-link="common-mistakes">Common mistakes</a></li><li><a href="#summary" data-depth="2" data-toc-link="summary">Summary</a></li></ol></nav></div>
-<div class="tags" aria-label="Tags"><span>Embedded Systems</span><span>IoT</span><span>Microcontroller</span><span>Arduino</span><span>ESP32</span><span>MQTT</span><span>Sensors</span><span>Real-Time Systems</span></div>
+<nav class="series-nav" aria-label="Series navigation">
+<p class="series-nav-title">Series: <a href="/blogs.html?series=Embedded%20Systems">Embedded Systems</a> <span>(1/2)</span></p>
+<div class="series-nav-grid"><span class="series-nav-spacer"></span><a class="series-nav-card series-next" rel="next" href="/posts/microprocessor-vs-microcontroller.html"><span>Next in series →</span><strong>Microprocessor vs Microcontroller: What Is the Real Difference?</strong></a></div></nav>
+<nav class="tags" aria-label="Article tags"><a rel="tag" href="/blogs.html?tag=Embedded%20Systems">Embedded Systems</a><a rel="tag" href="/blogs.html?tag=IoT">IoT</a><a rel="tag" href="/blogs.html?tag=Microcontroller">Microcontroller</a><a rel="tag" href="/blogs.html?tag=Arduino">Arduino</a><a rel="tag" href="/blogs.html?tag=ESP32">ESP32</a><a rel="tag" href="/blogs.html?tag=MQTT">MQTT</a><a rel="tag" href="/blogs.html?tag=Sensors">Sensors</a><a rel="tag" href="/blogs.html?tag=Real-Time%20Systems">Real-Time Systems</a></nav>
 <section class="author-box" aria-labelledby="author-box-title">
   <img class="author-box-avatar" src="https://avatars.githubusercontent.com/u/155909255?v=4&amp;s=160" alt="Abid Hasan" width="72" height="72" loading="lazy" decoding="async">
   <div class="author-box-body">
@@ -144,32 +147,32 @@ void loop() {
 </section>
 <!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
 <section class="related" aria-labelledby="related-title"><h2 id="related-title">Related articles</h2>
-  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries" data-category="Machine Learning" data-tags="Logistic Regression,Classification,Machine Learning,Sigmoid,Python" data-series="Machine Learning" data-date="2026-12-15" data-reading="10">
+  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="Microprocessor vs Microcontroller: What Is the Real Difference?" data-category="Embedded Systems" data-tags="Microprocessor,Microcontroller,Embedded Systems,CPU,Arduino,IoT" data-series="Embedded Systems" data-date="2026-12-15" data-reading="9">
+  <a class="blog-card-media" href="/posts/microprocessor-vs-microcontroller.html" tabindex="-1" aria-label="Read article: Microprocessor vs Microcontroller: What Is the Real Difference?"><img class="card-cover" src="/assets/images/microprocessor-vs-microcontroller-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Embedded Systems</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><a class="tag" rel="tag" href="/blogs.html?tag=Microprocessor" aria-label="More articles tagged Microprocessor">Microprocessor</a><a class="tag" rel="tag" href="/blogs.html?tag=Microcontroller" aria-label="More articles tagged Microcontroller">Microcontroller</a><a class="tag" rel="tag" href="/blogs.html?tag=Embedded%20Systems" aria-label="More articles tagged Embedded Systems">Embedded Systems</a></div>
+    <h3 class="post-title"><a href="/posts/microprocessor-vs-microcontroller.html" data-bn="মাইক্রোপ্রসেসর বনাম মাইক্রোকন্ট্রোলার: আসল পার্থক্যটা কী?">Microprocessor vs Microcontroller: What Is the Real Difference?</a></h3>
+    <p class="post-excerpt" data-bn="মাইক্রোপ্রসেসর হলো CPU যার বাইরের মেমোরি ও পেরিফেরাল লাগে, আর মাইক্রোকন্ট্রোলারে CPU, মেমোরি ও I/O এক চিপেই থাকে। দুটোকে আলাদা করার সহজ উপায় এখানে।">A microprocessor is a CPU that needs external memory and peripherals, while a microcontroller puts CPU, memory and I/O on one chip. Here is how to tell them apart.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/microprocessor-vs-microcontroller.html" aria-label="Read article: Microprocessor vs Microcontroller: What Is the Real Difference?">Read article<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries" data-category="Machine Learning" data-tags="Logistic Regression,Classification,Machine Learning,Sigmoid,Python" data-series="Machine Learning Foundations" data-date="2026-12-15" data-reading="9">
   <a class="blog-card-media" href="/posts/logistic-regression.html" tabindex="-1" aria-label="Read article: Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries"><img class="card-cover" src="/assets/images/logistic-regression-cover.webp" srcset="/assets/images/logistic-regression-cover-640.webp 640w, /assets/images/logistic-regression-cover-800.webp 800w, /assets/images/logistic-regression-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
   <div class="blog-card-body post-cover">
     <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-15">15 Dec 2026</time></div>
-    <div class="tag-row"><span class="tag">Logistic Regression</span><span class="tag">Classification</span><span class="tag">Machine Learning</span></div>
+    <div class="tag-row"><a class="tag" rel="tag" href="/blogs.html?tag=Logistic%20Regression" aria-label="More articles tagged Logistic Regression">Logistic Regression</a><a class="tag" rel="tag" href="/blogs.html?tag=Classification" aria-label="More articles tagged Classification">Classification</a><a class="tag" rel="tag" href="/blogs.html?tag=Machine%20Learning" aria-label="More articles tagged Machine Learning">Machine Learning</a></div>
     <h3 class="post-title"><a href="/posts/logistic-regression.html" data-bn="লজিস্টিক রিগ্রেশন: সম্ভাবনা, সিগময়েড আর সিদ্ধান্তের সীমানা">Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries</a></h3>
     <p class="post-excerpt" data-bn="সিগময়েড ফাংশন, লগ লস, হাতে-কলমে উদাহরণ আর Python কোডসহ লজিস্টিক রিগ্রেশন শুরু থেকে।">Logistic regression from scratch: the sigmoid function, log loss, a worked numeric example, and NumPy plus scikit-learn code for binary classification.</p>
     <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/logistic-regression.html" aria-label="Read article: Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries">Read article<span class="arrow"></span></a></div>
   </div>
-</article><article class="blog-card post-card" data-blog-card data-title="Federated Learning — An Advanced Guide for Hospitals" data-category="Machine Learning" data-tags="Federated Learning,FedAvg,Privacy,Hospitals,Differential Privacy,Secure Aggregation" data-series="Federated Learning" data-date="2026-11-17" data-reading="8">
+</article><article class="blog-card post-card" data-blog-card data-title="Federated Learning — An Advanced Guide for Hospitals" data-category="Machine Learning" data-tags="Federated Learning,Privacy,Hospitals,Differential Privacy,Blockchain,Cryptography" data-series="Privacy-Preserving AI" data-date="2026-11-17" data-reading="2">
   <a class="blog-card-media" href="/posts/federated-learning-guide.html" tabindex="-1" aria-label="Read article: Federated Learning — An Advanced Guide for Hospitals"><img class="card-cover" src="/assets/covers/federated-learning-guide.svg" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
   <div class="blog-card-body post-cover">
     <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-11-17">17 Nov 2026</time></div>
-    <div class="tag-row"><span class="tag">Federated Learning</span><span class="tag">FedAvg</span><span class="tag">Privacy</span></div>
+    <div class="tag-row"><a class="tag" rel="tag" href="/blogs.html?tag=Federated%20Learning" aria-label="More articles tagged Federated Learning">Federated Learning</a><a class="tag" rel="tag" href="/blogs.html?tag=Privacy" aria-label="More articles tagged Privacy">Privacy</a><a class="tag" rel="tag" href="/blogs.html?tag=Hospitals" aria-label="More articles tagged Hospitals">Hospitals</a></div>
     <h3 class="post-title"><a href="/posts/federated-learning-guide.html" data-bn="ফেডারেটেড লার্নিং — হাসপাতালের জন্য উন্নত নির্দেশিকা">Federated Learning — An Advanced Guide for Hospitals</a></h3>
-    <p class="post-excerpt" data-bn="FedAvg থেকে FedOpt, গ্র্যাডিয়েন্ট-লিকেজ প্রতিরোধ, ডিফারেনশিয়াল প্রাইভেসি, Secure Aggregation, ব্লকচেইন FL, হোমোমরফিক এনক্রিপশন, পোস্ট-কোয়ান্টাম ক্রিপ্টোগ্রাফি ও মডেল কমপ্রেশন পর্যন্ত।">How hospitals train one shared model without sharing patient data: FedAvg step by step with a simulation, client drift, differential privacy and secure aggregation.</p>
+    <p class="post-excerpt" data-bn="FedAvg থেকে FedOpt, গ্র্যাডিয়েন্ট-লিকেজ প্রতিরোধ, ডিফারেনশিয়াল প্রাইভেসি, Secure Aggregation, ব্লকচেইন FL, হোমোমরফিক এনক্রিপশন, পোস্ট-কোয়ান্টাম ক্রিপ্টোগ্রাফি ও মডেল কমপ্রেশন পর্যন্ত।">From FedAvg and FedOpt to gradient-leakage defense, differential privacy, Secure Aggregation, blockchain FL, homomorphic encryption, post-quantum cryptography, and model compression.</p>
     <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/federated-learning-guide.html" aria-label="Read article: Federated Learning — An Advanced Guide for Hospitals">Read article<span class="arrow"></span></a></div>
-  </div>
-</article><article class="blog-card post-card" data-blog-card data-title="Getting Started with GitHub Pages" data-category="Web Development" data-tags="GitHub Pages,GitHub,Portfolio Website,Web Development,Custom Domain" data-series="" data-date="2024-11-15" data-reading="2">
-  <a class="blog-card-media" href="/posts/github-pages.html" tabindex="-1" aria-label="Read article: Getting Started with GitHub Pages"><img class="card-cover" src="/assets/covers/github-pages.svg" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
-  <div class="blog-card-body post-cover">
-    <div class="blog-card-meta post-meta"><span class="post-tag">Web Development</span><time datetime="2024-11-15">15 Nov 2024</time></div>
-    <div class="tag-row"><span class="tag">GitHub Pages</span><span class="tag">GitHub</span><span class="tag">Portfolio Website</span></div>
-    <h3 class="post-title"><a href="/posts/github-pages.html" data-bn="GitHub Pages দিয়ে শুরু করা">Getting Started with GitHub Pages</a></h3>
-    <p class="post-excerpt" data-bn="GitHub Pages ব্যবহার করে ফ্রি পোর্টফোলিও ওয়েবসাইট তৈরি করুন এবং কাস্টম ডোমেইনসহ প্রজেক্ট অনলাইনে হোস্ট করুন।">Learn how to create a free portfolio website using GitHub Pages and host your projects online with a custom domain.</p>
-    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/github-pages.html" aria-label="Read article: Getting Started with GitHub Pages">Read article<span class="arrow"></span></a></div>
   </div>
 </article></div>
   <p class="all-posts"><a class="all-posts-btn" href="/blogs.html">← All posts</a></p></section>
@@ -185,7 +188,7 @@ void loop() {
     <p>Tech blog for developers — federated learning, AI security, privacy, blockchain, cryptography and machine learning, explained with code and experiments.</p>
   </div>
   <nav class="footer-col" aria-label="Explore"><h2>Explore</h2><ul>
-    <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li><li><a href="/glossary.html">ML Glossary (বাংলা)</a></li><li><a href="/computer-vision.html">Computer Vision</a></li>
+    <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li><li><a href="/glossary.html">ML Glossary (বাংলা)</a></li><li><a href="/computer-vision.html">Computer Vision</a></li><li><a href="/databases.html">Databases</a></li>
     <li><a href="/about.html">About the Author</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
   <nav class="footer-col" aria-label="Elsewhere"><h2>Elsewhere</h2><ul>
     <li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
@@ -196,7 +199,7 @@ void loop() {
 
 <script src="/assets/js/i18n.js" defer></script>
 <script src="/assets/js/premium.js" defer></script>
-<script src="/assets/js/simulations.js?v=3" defer></script>
+<script src="/assets/js/simulations.js?v=2" defer></script>
 
 
 </body>
