@@ -1,0 +1,40 @@
+name: IndexNow ping
+
+# Notify IndexNow engines (Bing, Yandex, Naver, Seznam) after each
+# successful Pages deploy, so new/updated articles are discovered fast.
+# Google does not use IndexNow; Search Console sitemap submission covers it.
+# The key is public by design (served at /<key>.txt) — no secret needed.
+
+on:
+  workflow_run:
+    workflows: ["Build and deploy LearnWithAbid"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Optional space-separated URLs to ping (empty = whole sitemap)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ping IndexNow
+        env:
+          INPUT_URLS: ${{ inputs.urls }}
+        run: node scripts/indexnow-ping.mjs $INPUT_URLS
