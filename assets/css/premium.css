@@ -188,7 +188,7 @@ article img{height:auto;background:#fffdf7}
   header,footer,.site-footer,.skip-link,.breadcrumbs,.lang-toggle,
   .topic-nav,[data-topic-bar],.blog-tools,.article-toc,.related,.tags,
   .ad-slot,.code-copy,.lwa-sim__controls,.lwa-sim__hint,.lwa-sim summary,
-  .author-box-links,.all-posts{display:none!important}
+  .author-box-links,.all-posts,.subscribe-box{display:none!important}
   main,.article-main{max-width:none!important;width:auto!important;margin:0!important;padding:0!important}
   .article-layout{display:block!important}
   article{max-width:none!important;overflow:visible!important}
@@ -234,7 +234,8 @@ article img{height:auto;background:#fffdf7}
     border:1px solid #ccc;border-radius:0;box-shadow:none!important;margin:1em 0!important}
   .lwa-sim canvas{max-width:100%!important;height:auto!important;filter:none!important}
   .lwa-sim__status{min-height:0}
-  .author-box{border:1px solid #ccc;border-radius:0;box-shadow:none!important;
+  .author-box{width:auto!important;margin:1em 0!important;transform:none!important;
+    border:1px solid #ccc;border-radius:0;box-shadow:none!important;
     break-inside:avoid;page-break-inside:avoid;background:#fff!important}
   *{-webkit-print-color-adjust:economy;print-color-adjust:economy;
     animation:none!important;transition:none!important}
