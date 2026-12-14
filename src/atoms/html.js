@@ -12,8 +12,7 @@ const slugify = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[^
 /** Covers that have 640w/800w WebP derivatives in assets/images (responsive srcset). */
 const RESPONSIVE_COVERS = new Set([
   'backpropagation-cover', 'latent-diffusion-explained-cover', 'logistic-regression-cover',
-  'pale-blue-dot-cover', 'sql-joins-cover', 'vision-transformer-explained-cover',
-  'microprocessor-vs-microcontroller-cover',
+  'pale-blue-dot-cover', 'sql-joins-cover', 'vision-transformer-explained-cover', 'ridge-lasso-cover',
 ]);
 function coverSrcset(cover, sizes) {
   const m = String(cover || '').match(/^(\/assets\/images\/)([a-z0-9-]+-cover)\.webp$/);

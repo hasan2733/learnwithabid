@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>U-Net Architecture: ছবির প্রতিটি Pixel-এর জন্য সিদ্ধান্ত — LearnWithAbid</title>
+<!-- SEO:START -->
+<meta name="description" content="Encoder, bottleneck, decoder আর skip connection ধাপে ধাপে — U-Net কীভাবে pixel-নিখুঁত segmentation map বানায়।">
+<meta name="author" content="Abid Hasan">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="keywords" content="U-Net, semantic segmentation, medical imaging, encoder-decoder, skip connections, PyTorch, computer vision, deep learning">
+<link rel="canonical" href="https://learnwithabid.tech/bn/posts/u-net-architecture-explained.html">
+<link rel="alternate" hreflang="en" href="https://learnwithabid.tech/posts/u-net-architecture-explained.html">
+<link rel="alternate" hreflang="bn" href="https://learnwithabid.tech/bn/posts/u-net-architecture-explained.html">
+<link rel="alternate" hreflang="x-default" href="https://learnwithabid.tech/posts/u-net-architecture-explained.html">
+
+<link rel="alternate" type="application/rss+xml" title="LearnWithAbid RSS" href="https://learnwithabid.tech/feed.xml">
+<meta name="theme-color" content="#0e6b62">
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/assets/icons/manifest.webmanifest">
+<meta name="application-name" content="LearnWithAbid">
+<meta name="apple-mobile-web-app-title" content="LearnWithAbid">
+<meta property="og:site_name" content="LearnWithAbid">
+<meta property="og:title" content="U-Net Architecture: ছবির প্রতিটি Pixel-এর জন্য সিদ্ধান্ত — LearnWithAbid">
+<meta property="og:description" content="Encoder, bottleneck, decoder আর skip connection ধাপে ধাপে — U-Net কীভাবে pixel-নিখুঁত segmentation map বানায়।">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://learnwithabid.tech/bn/posts/u-net-architecture-explained.html">
+<meta property="og:locale" content="bn_BD">
+<meta property="og:image" content="https://learnwithabid.tech/assets/images/u-net-cover.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="U-Net আর্কিটেকচারের ডায়াগ্রাম: সংকোচনশীল এনকোডার পথ, বটলনেক, সম্প্রসারণশীল ডিকোডার পথ এবং অনুভূমিক স্কিপ কানেকশন">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:modified_time" content="2026-12-15">
+<meta property="article:author" content="https://abidhasan27.me">
+<meta property="article:section" content="Computer Vision">
+<meta property="article:tag" content="U-Net">
+<meta property="article:tag" content="semantic segmentation">
+<meta property="article:tag" content="medical imaging">
+<meta property="article:tag" content="encoder-decoder">
+<meta property="article:tag" content="skip connections">
+<meta property="article:tag" content="PyTorch">
+<meta property="article:tag" content="computer vision">
+<meta property="article:tag" content="deep learning">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="U-Net Architecture: ছবির প্রতিটি Pixel-এর জন্য সিদ্ধান্ত — LearnWithAbid">
+<meta name="twitter:description" content="Encoder, bottleneck, decoder আর skip connection ধাপে ধাপে — U-Net কীভাবে pixel-নিখুঁত segmentation map বানায়।">
+<meta name="twitter:image" content="https://learnwithabid.tech/assets/images/u-net-cover.webp">
+<meta name="twitter:image:alt" content="U-Net আর্কিটেকচারের ডায়াগ্রাম: সংকোচনশীল এনকোডার পথ, বটলনেক, সম্প্রসারণশীল ডিকোডার পথ এবং অনুভূমিক স্কিপ কানেকশন">
+<link rel="stylesheet" href="/assets/css/site-polish.css?v=9">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://learnwithabid.tech/#website","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://learnwithabid.tech/blogs.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://learnwithabid.tech/#author","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://abidhasan27.me","https://github.com/hasan2733","https://www.linkedin.com/in/abidhasan720"]},{"@type":"Blog","@id":"https://learnwithabid.tech/blogs.html#blog","name":"LearnWithAbid","url":"https://learnwithabid.tech/blogs.html","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"isPartOf":{"@id":"https://learnwithabid.tech/#website"},"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"}},{"@type":"BlogPosting","@id":"https://learnwithabid.tech/bn/posts/u-net-architecture-explained.html#article","headline":"U-Net Architecture: ছবির প্রতিটি Pixel-এর জন্য সিদ্ধান্ত","description":"Encoder, bottleneck, decoder আর skip connection ধাপে ধাপে — U-Net কীভাবে pixel-নিখুঁত segmentation map বানায়।","url":"https://learnwithabid.tech/bn/posts/u-net-architecture-explained.html","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"bn","keywords":"U-Net, semantic segmentation, medical imaging, encoder-decoder, skip connections, PyTorch, computer vision, deep learning","articleSection":"Computer Vision","author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"isPartOf":{"@id":"https://learnwithabid.tech/blogs.html#blog"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://learnwithabid.tech/bn/posts/u-net-architecture-explained.html"},"wordCount":1493,"timeRequired":"PT9M","thumbnailUrl":"https://learnwithabid.tech/assets/images/u-net-cover.webp","image":{"@type":"ImageObject","@id":"https://learnwithabid.tech/bn/posts/u-net-architecture-explained.html#primaryimage","url":"https://learnwithabid.tech/assets/images/u-net-cover.webp","contentUrl":"https://learnwithabid.tech/assets/images/u-net-cover.webp","width":1200,"height":630,"caption":"U-Net আর্কিটেকচারের ডায়াগ্রাম: সংকোচনশীল এনকোডার পথ, বটলনেক, সম্প্রসারণশীল ডিকোডার পথ এবং অনুভূমিক স্কিপ কানেকশন"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"U-Net Architecture: ছবির প্রতিটি Pixel-এর জন্য সিদ্ধান্ত","item":"https://learnwithabid.tech/bn/posts/u-net-architecture-explained.html"}]}]}</script>
+<!-- SEO:END -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/images/u-net-cover.webp" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/article.css">
+<link rel="stylesheet" href="/assets/css/premium.css?v=7">
+</head>
+<body data-page-lang="bn">
+<a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>
+<header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
+<nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/glossary.html">Glossary</a><a href="/#about">About</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a><a class="lang-toggle" href="/posts/u-net-architecture-explained.html" hreflang="en" lang="en" data-alt-url="/posts/u-net-architecture-explained.html" aria-label="Read in English">English</a></nav></div></header>
+<main class="article-main" id="main-content" tabindex="-1">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+  <li><a href="/">Home</a></li><li><a href="/blogs.html">Blog</a></li>
+  <li aria-current="page">কম্পিউটার ভিশন</li></ol></nav>
+<div class="article-hero"><span class="badge">কম্পিউটার ভিশন</span>
+<h1>U-Net Architecture: ছবির প্রতিটি Pixel-এর জন্য সিদ্ধান্ত</h1>
+<p class="meta">By <a href="https://abidhasan27.me" rel="author">Abid Hasan</a> · <time datetime="2026-12-15">15 Dec 2026</time> · 9 min read</p>
+<figure class="cover-figure"><img class="cover" src="/assets/images/u-net-cover.webp" alt="U-Net আর্কিটেকচারের ডায়াগ্রাম: সংকোচনশীল এনকোডার পথ, বটলনেক, সম্প্রসারণশীল ডিকোডার পথ এবং অনুভূমিক স্কিপ কানেকশন" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption class="cover-credit"><a href="https://commons.wikimedia.org/wiki/File:Example_architecture_of_U-Net_for_producing_k_256-by-256_image_masks_for_a_256-by-256_RGB_image.png" target="_blank" rel="noopener noreferrer">Image: Mehrdad Yazdani, CC BY-SA 4.0, via Wikimedia Commons (resized on a white background).</a></figcaption></figure></div>
+<!-- ad-slot:articleTop disabled (add AdSense IDs in src/config/site.config.js) -->
+<div class="article-layout"><article>
+<p>ছবি দেখে শুধু বলা যে এতে টিউমার আছে, আর ঠিক কোন জায়গায় আছে তা আঁকিয়ে দেখানো—দুটি কাজ এক নয়। দ্বিতীয়টির নাম segmentation: ছবির প্রতিটি pixel-কে একটি class দেওয়া হয়, যেমন background, টিউমার বা সুস্থ tissue। এই কাজের সবচেয়ে পরিচিত architecture-গুলোর একটি U-Net। নাম এসেছে আকৃতি থেকে: বাম দিকে তথ্য ধীরে ধীরে সংকুচিত হয়, মাঝখানে সবচেয়ে ছোট হয়, তারপর ডান দিকে আবার বড় হয়ে মূল ছবির আকারে ফিরে আসে—দেখতে ইংরেজি U অক্ষরের মতো।</p>
+<p>U-Net প্রথম জনপ্রিয় হয় medical image segmentation-এ, যেখানে অল্প annotated ছবি দিয়েও নিখুঁত সীমানা দরকার ছিল। আজ এটি satellite ছবিতে রাস্তা আলাদা করা থেকে diffusion model-এ noise অনুমান পর্যন্ত নানা কাজে ব্যবহৃত হয়। এই লেখায় encoder, bottleneck, decoder ও skip connection ধাপে ধাপে বুঝব, একটি shape example দিয়ে হিসাব মেলাব, এবং loss ও সাধারণ ভুল নিয়ে আলোচনা করব।</p>
+<p><img src="/assets/images/u-net-diagram.webp" alt="U-Net আর্কিটেকচারের এনকোডার, বটলনেক, ডিকোডার ও স্কিপ কানেকশন" width="1200" height="560" loading="lazy" decoding="async"></p>
+<!-- ad-slot:articleInContent disabled (add AdSense IDs in src/config/site.config.js) -->
+<p><em>Figure: বামে encoder ছবিকে সংকুচিত করে, মাঝে bottleneck, ডানে decoder আবার বড় করে; অনুভূমিক রেখাগুলো skip connection। Source: Image: Mehrdad Yazdani, CC BY-SA 4.0, via Wikimedia Commons (resized on a white background).</em></p>
+<h2 id="segmentation-এ-ক-ন-u-net-দরক-র">Segmentation-এ কেন U-Net দরকার</h2>
+<p>সাধারণ classification network ছবিকে ক্রমাগত ছোট করে শেষে একটি উত্তর দেয়: “টিউমার আছে।” এতে বড় ধারণাটি ধরা পড়ে, কিন্তু কোন pixel কোথায় ছিল, সেই সূক্ষ্ম তথ্য হারিয়ে যায়। অথচ segmentation-এর output নিজেই একটি ছবি—input-এর সমান আকারের mask, যেখানে প্রতিটি pixel-এর class বলা থাকে। তাই network-কে একসঙ্গে দুটি বিপরীত কাজ করতে হয়: পুরো ছবি দেখে প্রসঙ্গ বোঝা, আবার প্রতিটি pixel-এর নিখুঁত অবস্থান মনে রাখা।</p>
+<p>শুধু ছোট করে আবার বড় করলে সীমানা ঝাপসা হয়, কারণ হারানো খুঁটিনাটি ফিরে আসে না। U-Net সমাধান করে দুইভাবে: decoder ধাপে ধাপে আকার ফিরিয়ে আনে, আর skip connection দিয়ে encoder-এর প্রতিটি ধাপের বিস্তারিত feature map সরাসরি decoder-এর সমান আকারের ধাপে পাঠানো হয়। ফলে network প্রসঙ্গও পায়, খুঁটিনাটিও পায়। এই ভারসাম্যই U-Net-এর মূল শক্তি, এবং এ কারণে অল্প data থাকলেও এটি প্রায়ই ভালো ফল দেয়।</p>
+<div data-sim="u-net"></div>
+<h2 id="encoder-contracting-path">Encoder: Contracting Path</h2>
+<p>Encoder হলো U-এর বাম দিক। প্রতিটি ধাপে সাধারণত দুটি convolution layer থাকে, মাঝে ReLU-এর মতো activation, তারপর downsampling—সাধারণত max pooling বা strided convolution। Downsampling-এ উচ্চতা ও প্রস্থ অর্ধেক হয়, কিন্তু channel সংখ্যা দ্বিগুণ করা হয়: জায়গা কমে, তবে প্রতিটি জায়গা সম্পর্কে তথ্যের ধরন বাড়ে।</p>
+<p>প্রথম ধাপগুলো শেখে edge, রঙের পরিবর্তন ও ছোট texture। যত গভীরে যাওয়া যায়, প্রতিটি feature তত বড় এলাকার দিকে তাকায়—receptive field বড় হয়। গভীর ধাপে network শুধু একটি দাগ দেখে না; বোঝে দাগটি কোনো অঙ্গের সীমানা নাকি কোনো বস্তুর অংশ। সহজ ভাষায়, encoder “কোথায়” প্রশ্নের বদলে ক্রমশ “কী” প্রশ্নের উত্তরে মন দেয়।</p>
+<h2 id="bottleneck-সবচ-য-ন-চ-র-ধ-প">Bottleneck: সবচেয়ে নিচের ধাপ</h2>
+<p>Encoder-এর শেষে bottleneck, U-এর সবচেয়ে ছোট অংশ। এখানে feature map-এর আকার সবচেয়ে কম, channel সবচেয়ে বেশি। পুরো ছবির সারমর্ম যেন এখানে জমা থাকে: কোন বস্তু আছে, মোটামুটি কোথায়, আশপাশের প্রসঙ্গ কী। Bottleneck গভীর হলে বড় প্রসঙ্গ ধরা যায়, তবে বেশি ছোট করলে ছোট বস্তু হারিয়েও যেতে পারে।</p>
+<p>অনেক আধুনিক রূপে এখানে attention বা residual block যোগ করা হয়, যাতে দূরবর্তী অংশের সম্পর্ক ধরা সহজ হয়। Transformer-ভিত্তিক ধারণা বুঝতে <a href="/bn/posts/vision-transformer-explained.html">Vision Transformer নিয়ে আমাদের লেখাটি</a> পড়তে পারেন। মূল U-Net-এ bottleneck সরল: কয়েকটি convolution, যারা সংকুচিত তথ্যকে অর্থবহ করে decoder-এর হাতে তুলে দেয়।</p>
+<h2 id="decoder-expanding-path">Decoder: Expanding Path</h2>
+<p>Decoder হলো U-এর ডান দিক, expanding path। কাজ encoder-এর উল্টো: ছোট feature map ধাপে ধাপে বড় করে মূল আকারে ফিরিয়ে আনা। প্রতিটি ধাপে upsampling হয়—transposed convolution, অথবা bilinear upsampling-এর পর convolution—যাতে উচ্চতা ও প্রস্থ দ্বিগুণ হয়, আর channel সাধারণত অর্ধেক করা হয়।</p>
+<p>কিন্তু শুধু বড় করলেই নিখুঁত mask মেলে না, কারণ bottleneck প্রসঙ্গ জানে, সীমানার খুঁটিনাটি জানে না। তাই প্রতিটি ধাপে encoder-এর সমান আকারের feature map এনে জুড়ে convolution দিয়ে মেশানো হয়। শেষে 1×1 convolution প্রতিটি pixel-এর জন্য class অনুযায়ী score দেয়: binary segmentation-এ একটি channel ও sigmoid, একাধিক class-এ প্রতিটি class-এর channel ও softmax।</p>
+<h2 id="skip-connection-ও-concatenation">Skip Connection ও Concatenation</h2>
+<p>Skip connection U-Net-এর সবচেয়ে গুরুত্বপূর্ণ ধারণা। Encoder-এর প্রতিটি ধাপের output মাঝের ধাপ এড়িয়ে সরাসরি decoder-এর একই আকারের ধাপে যায়। Decoder তখন দুটি তথ্য পায়: নিচ থেকে গভীর প্রসঙ্গ, পাশ থেকে সূক্ষ্ম সীমানা ও texture। ফলে mask-এর ধার নিখুঁত হয়, ছোট বস্তুও হারায় না। Training-এর সময় gradient পৌঁছানোর ছোট পথও তৈরি হয়, তাই গভীর network সহজে শেখে।</p>
+<p>একটি সূক্ষ্ম পার্থক্য মনে রাখা জরুরি। ResNet-ধাঁচের network-এ skip connection সাধারণত addition করে—দুটি feature map যোগ হয়। U-Net-এ হয় concatenation: feature map দুটি channel বরাবর পাশাপাশি জোড়া হয়। Decoder-এ 128 channel থাকলে encoder থেকে আরও 128 এলে মোট 256 channel হয়, তারপর convolution শেখে কোন তথ্য কতটা গুরুত্বপূর্ণ। তথ্য আলাদা থাকে বলে network নিজে বেছে নিতে পারে, তবে channel বাড়ায় computation ও memory-ও বাড়ে।</p>
+<h2 id="worked-example-256-256-ছব-র-shape">Worked Example: 256×256 ছবির Shape</h2>
+<p>ধরুন input grayscale ছবি, 256×256, channel 1টি। প্রতিটি encoder ধাপে আকার অর্ধেক, channel দ্বিগুণ:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">ধাপ</th><th scope="col">আকার (H×W)</th><th scope="col">Channel</th></tr></thead><tbody><tr><td>Input</td><td>256×256</td><td>1</td></tr><tr><td>Encoder 1</td><td>256×256</td><td>64</td></tr><tr><td>Encoder 2</td><td>128×128</td><td>128</td></tr><tr><td>Encoder 3</td><td>64×64</td><td>256</td></tr><tr><td>Encoder 4</td><td>32×32</td><td>512</td></tr><tr><td>Bottleneck</td><td>16×16</td><td>1024</td></tr><tr><td>Decoder 4</td><td>32×32</td><td>512</td></tr><tr><td>Decoder 3</td><td>64×64</td><td>256</td></tr><tr><td>Decoder 2</td><td>128×128</td><td>128</td></tr><tr><td>Decoder 1</td><td>256×256</td><td>64</td></tr><tr><td>Output mask</td><td>256×256</td><td>1 বা class সংখ্যা</td></tr></tbody></table></div>
+<p>লক্ষ করুন, আকার 256, 128, 64, 32 হয়ে bottleneck-এ 16, channel 64, 128, 256, 512 হয়ে 1024। Decoder উল্টো পথে ফেরে। প্রতিটি decoder ধাপে skip connection থেকে সমান আকারের encoder feature এসে concatenation হয়; যেমন Decoder 2-তে 128 channel-এর সঙ্গে আরও 128 জুড়ে সাময়িকভাবে 256 হয়, convolution তা আবার 128-এ নামায়। Shape মেলানোই বাস্তবায়নের সবচেয়ে ব্যবহারিক অংশ: আকার না মিললে concatenation সম্ভব নয়। তাই code-এ প্রতিটি ধাপের shape print করে দেখা ভালো অভ্যাস।</p>
+<h2 id="loss-function-dice-ও-iou">Loss Function: Dice ও IoU</h2>
+<p>Pixel-wise cross-entropy ব্যবহার করা যায়, কিন্তু সমস্যা আছে। ছবির মাত্র ২ শতাংশ pixel টিউমার হলে, সব pixel-কে background বললেই ৯৮ শতাংশ accuracy মেলে, অথচ আসল কাজ হয় না। এই class imbalance সামলাতে overlap-ভিত্তিক loss ব্যবহার হয়।</p>
+<p>Dice coefficient মাপে predicted ও আসল mask-এর মিল: overlap-এর দ্বিগুণ ভাগ দুটির মোট আকার। মান 1 মানে পুরো মিল, 0 মানে মিল নেই; Dice loss হলো 1 থেকে এই মান বাদ। IoU বা Jaccard index হলো overlap ভাগ union। উদাহরণ: আসল mask-এ 100 pixel, অনুমান 120, মিল 80 হলে Dice = 160/220 ≈ 0.73, IoU = 80/140 ≈ 0.57। দুটিই ছোট বস্তুতে সংবেদনশীল, কারণ বিশাল background হিসাব ফাঁকি দিতে পারে না। বাস্তবে প্রায়ই Dice ও cross-entropy মিশিয়ে ব্যবহার হয়, আর মূল্যায়নে accuracy-র বদলে Dice বা IoU জানানোই সৎ পদ্ধতি।</p>
+<h2 id="medical-imaging-এ-ব-যবহ-র">Medical Imaging-এ ব্যবহার</h2>
+<p>U-Net-এর জন্মই medical imaging-এর প্রয়োজনে। MRI বা CT scan-এ টিউমার ও অঙ্গের সীমানা আঁকা, microscope ছবিতে cell আলাদা করা, retina-য় রক্তনালী চিহ্নিত করা—এসব কাজে এটি দীর্ঘদিনের নির্ভরযোগ্য মানদণ্ড। কারণ তিনটি: skip connection নিখুঁত সীমানা দেয়; অল্প annotated data-তেও augmentation ব্যবহার করে ভালো ফল মেলে, যা জরুরি কারণ হাতে mask আঁকা ব্যয়বহুল; আর একই ধারণা 3D volume-এর জন্য বাড়িয়ে 3D U-Net বানানো যায়।</p>
+<p>তবে ভালো Dice score মানেই নিরাপদ চিকিৎসা-সিদ্ধান্ত নয়। ভিন্ন scanner বা ভিন্ন রোগীগোষ্ঠীতে ফল খারাপ হতে পারে, তাই আলাদা data-তে যাচাই ও বিশেষজ্ঞের তদারকি অপরিহার্য।</p>
+<h2 id="diffusion-model-এর-ভ-তর-u-net">Diffusion Model-এর ভেতরে U-Net</h2>
+<p>আজ U-Net-এর সবচেয়ে আলোচিত ব্যবহার diffusion model-এর ভেতরে। এখানে ছবিতে ধাপে ধাপে noise যোগ করে এলোমেলো করা হয়, তারপর network শেখে উল্টো পথে noise সরাতে। প্রতিটি ধাপে বলতে হয়, noisy ছবির কোথায় কতটা noise আছে। এই output-ও input-এর সমান আকারের ছবি—ঠিক mask-এর মতো। তাই U-Net স্বাভাবিক পছন্দ: encoder প্রসঙ্গ বোঝে, skip connection খুঁটিনাটি ধরে, decoder প্রতিটি pixel-এর noise অনুমান দেয়।</p>
+<p>Diffusion-এর U-Net-এ বাড়তি থাকে time embedding, লেখার শর্তের জন্য cross-attention ও residual block। Latent diffusion-এ প্রক্রিয়াটি pixel-এর বদলে সংকুচিত latent space-এ ঘটে, ফলে computation কমে; বিস্তারিত <a href="/bn/posts/latent-diffusion-explained.html">Latent Diffusion নিয়ে আমাদের লেখায়</a>। মূল কাঠামো কিন্তু সেই একই U আকৃতি।</p>
+<h2 id="স-ধ-রণ-ভ-ল">সাধারণ ভুল</h2>
+<p>প্রথম ভুল, shape না মেলানো: input-এর আকার ধাপের সংখ্যা দিয়ে ভাগযোগ্য না হলে concatenation-এ আকার মিলবে না; resize, pad বা crop করতে হয়। দ্বিতীয়, শুধু accuracy দেখা; class imbalance থাকলে Dice বা IoU ছাড়া ফল বোঝা যায় না। তৃতীয়, addition ও concatenation গুলিয়ে channel-এর হিসাব ভুল করা।</p>
+<p>চতুর্থ, mask resize-এ bilinear interpolation ব্যবহার করা, এতে class-এর মান ভেঙে ভগ্নাংশ হয়; mask-এর জন্য nearest-neighbour উচিত। পঞ্চম, augmentation ছবিতে করে mask-এ না করা, বা উল্টোটা। ষষ্ঠ, sigmoid বা softmax দুবার প্রয়োগ করা। সবশেষে, অতিরিক্ত গভীর network বানিয়ে ছোট বস্তু হারিয়ে ফেলা; data ও বস্তুর আকার অনুযায়ী গভীরতা বেছে নিতে হয়।</p>
+<h2 id="faq">FAQ</h2>
+<p><strong>প্রশ্ন ১: U-Net আর সাধারণ encoder-decoder-এর পার্থক্য কী?</strong></p>
+<p>Skip connection। সাধারণ encoder-decoder-এ সব তথ্য bottleneck হয়ে যায়, খুঁটিনাটি হারায়। U-Net-এ প্রতিটি ধাপের বিস্তারিত তথ্য সরাসরি decoder-এ পৌঁছায়, তাই সীমানা নিখুঁত থাকে।</p>
+<p><strong>প্রশ্ন ২: Input কি সবসময় 256×256 হতেই হবে?</strong></p>
+<p>না, U-Net fully convolutional বলে নানা আকার নিতে পারে। তবে চারটি downsampling থাকলে আকার 16 দিয়ে ভাগযোগ্য হওয়া সুবিধাজনক।</p>
+<p><strong>প্রশ্ন ৩: অল্প data থাকলে কি কাজ করবে?</strong></p>
+<p>তুলনামূলকভাবে হ্যাঁ, এটাই এর শক্তি। তবে augmentation, উপযুক্ত loss ও সতর্ক validation ছাড়া ভালো ফল আশা করা ঠিক নয়; pretrained encoder-ও ভালো বিকল্প।</p>
+<h2 id="স-রস-ক-ষ-প">সারসংক্ষেপ</h2>
+<p>U-Net-এর ধারণা সরল কিন্তু শক্তিশালী: encoder সংকুচিত করে প্রসঙ্গ বোঝে, bottleneck সারমর্ম ধরে, decoder আকার ফিরিয়ে আনে, আর skip connection-এর concatenation হারানো খুঁটিনাটি ফিরিয়ে দেয়। তাই এটি medical segmentation থেকে diffusion model পর্যন্ত টিকে আছে। বাস্তবায়নে shape-এর হিসাব, Dice বা IoU loss, এবং mask preprocessing—এই তিন জায়গায় মনোযোগ দিলেই বেশিরভাগ সমস্যা এড়ানো যায়।</p>
+</article><nav class="article-toc" data-toc aria-label="সূচিপত্র"><p class="toc-title">এই পেজে</p><ol><li><a href="#segmentation-এ-ক-ন-u-net-দরক-র" data-depth="2" data-toc-link="segmentation-এ-ক-ন-u-net-দরক-র">Segmentation-এ কেন U-Net দরকার</a></li><li><a href="#encoder-contracting-path" data-depth="2" data-toc-link="encoder-contracting-path">Encoder: Contracting Path</a></li><li><a href="#bottleneck-সবচ-য-ন-চ-র-ধ-প" data-depth="2" data-toc-link="bottleneck-সবচ-য-ন-চ-র-ধ-প">Bottleneck: সবচেয়ে নিচের ধাপ</a></li><li><a href="#decoder-expanding-path" data-depth="2" data-toc-link="decoder-expanding-path">Decoder: Expanding Path</a></li><li><a href="#skip-connection-ও-concatenation" data-depth="2" data-toc-link="skip-connection-ও-concatenation">Skip Connection ও Concatenation</a></li><li><a href="#worked-example-256-256-ছব-র-shape" data-depth="2" data-toc-link="worked-example-256-256-ছব-র-shape">Worked Example: 256×256 ছবির Shape</a></li><li><a href="#loss-function-dice-ও-iou" data-depth="2" data-toc-link="loss-function-dice-ও-iou">Loss Function: Dice ও IoU</a></li><li><a href="#medical-imaging-এ-ব-যবহ-র" data-depth="2" data-toc-link="medical-imaging-এ-ব-যবহ-র">Medical Imaging-এ ব্যবহার</a></li><li><a href="#diffusion-model-এর-ভ-তর-u-net" data-depth="2" data-toc-link="diffusion-model-এর-ভ-তর-u-net">Diffusion Model-এর ভেতরে U-Net</a></li><li><a href="#স-ধ-রণ-ভ-ল" data-depth="2" data-toc-link="স-ধ-রণ-ভ-ল">সাধারণ ভুল</a></li><li><a href="#faq" data-depth="2" data-toc-link="faq">FAQ</a></li><li><a href="#স-রস-ক-ষ-প" data-depth="2" data-toc-link="স-রস-ক-ষ-প">সারসংক্ষেপ</a></li></ol></nav></div>
+<div class="tags" aria-label="Tags"><span>U-Net</span><span>semantic segmentation</span><span>medical imaging</span><span>encoder-decoder</span><span>skip connections</span><span>PyTorch</span><span>computer vision</span><span>deep learning</span></div>
+<section class="author-box" aria-labelledby="author-box-title">
+  <img class="author-box-avatar" src="https://avatars.githubusercontent.com/u/155909255?v=4&amp;s=160" alt="Abid Hasan" width="72" height="72" loading="lazy" decoding="async">
+  <div class="author-box-body">
+    <p class="author-box-kicker">লিখেছেন</p>
+    <h2 id="author-box-title"><a href="https://abidhasan27.me" rel="author">Abid Hasan</a></h2>
+    <p class="author-box-role">সাউথইস্ট ইউনিভার্সিটির CSE শিক্ষার্থী · ML ও ওয়েব ডেভেলপার</p>
+    <p class="author-box-bio">আমি মেশিন লার্নিং, নিউরাল নেটওয়ার্ক, ফেডারেটেড লার্নিং আর ওয়েব ডেভেলপমেন্ট কোড, ডায়াগ্রাম ও ইন্টারঅ্যাক্টিভ সিমুলেশন দিয়ে বোঝাই — যেভাবে আমি নিজে বুঝতে চেয়েছিলাম।</p>
+    <ul class="author-box-links"><li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li><li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/abidhasan720" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/blogs.html">সব আর্টিকেল</a></li></ul>
+  </div>
+</section>
+<!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
+<section class="related" aria-labelledby="related-title"><h2 id="related-title">সম্পর্কিত আর্টিকেল</h2>
+  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence" data-category="Computer Vision" data-tags="Vision Transformer,ViT,Computer Vision,Self-Attention,Deep Learning,PyTorch" data-series="Computer Vision" data-date="2026-12-15" data-reading="10">
+  <a class="blog-card-media" href="/bn/posts/vision-transformer-explained.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence"><img class="card-cover" src="/assets/images/vision-transformer-explained-cover.webp" srcset="/assets/images/vision-transformer-explained-cover-640.webp 640w, /assets/images/vision-transformer-explained-cover-800.webp 800w, /assets/images/vision-transformer-explained-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Computer Vision</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Vision Transformer</span><span class="tag">ViT</span><span class="tag">Computer Vision</span></div>
+    <h3 class="post-title"><a href="/bn/posts/vision-transformer-explained.html" data-bn="Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence">Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence</a></h3>
+    <p class="post-excerpt" data-bn="Vision Transformer ছবিকে patch-এ কেটে প্রতিটিকে token বানায়, তারপর self-attention দিয়ে ছবির প্রতিটি অংশের সঙ্গে বাকি অংশের সম্পর্ক শেখে।">Vision Transformer ছবিকে patch-এ কেটে প্রতিটিকে token বানায়, তারপর self-attention দিয়ে ছবির প্রতিটি অংশের সঙ্গে বাকি অংশের সম্পর্ক শেখে।</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/bn/posts/vision-transformer-explained.html" aria-label="আর্টিকেল পড়ুন: Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence">আর্টিকেল পড়ুন<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি" data-category="Generative AI" data-tags="Latent Diffusion,Diffusion Models,Generative AI,Text-to-Image,VAE,Deep Learning" data-series="Generative AI" data-date="2026-12-15" data-reading="10">
+  <a class="blog-card-media" href="/bn/posts/latent-diffusion-explained.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি"><img class="card-cover" src="/assets/images/latent-diffusion-explained-cover.webp" srcset="/assets/images/latent-diffusion-explained-cover-640.webp 640w, /assets/images/latent-diffusion-explained-cover-800.webp 800w, /assets/images/latent-diffusion-explained-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Generative AI</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Latent Diffusion</span><span class="tag">Diffusion Models</span><span class="tag">Generative AI</span></div>
+    <h3 class="post-title"><a href="/bn/posts/latent-diffusion-explained.html" data-bn="Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি">Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি</a></h3>
+    <p class="post-excerpt" data-bn="Latent diffusion ব্যয়বহুল denoising প্রক্রিয়াটি লক্ষ লক্ষ pixel থেকে ছোট সংকুচিত representation-এ নিয়ে যায়, তারপর ফলাফল decode করে ছবি বানায়।">Latent diffusion ব্যয়বহুল denoising প্রক্রিয়াটি লক্ষ লক্ষ pixel থেকে ছোট সংকুচিত representation-এ নিয়ে যায়, তারপর ফলাফল decode করে ছবি বানায়।</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/bn/posts/latent-diffusion-explained.html" aria-label="আর্টিকেল পড়ুন: Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি">আর্টিকেল পড়ুন<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে" data-category="Neural Networks" data-tags="Backpropagation,Neural Networks,Deep Learning,Chain Rule,NumPy" data-series="Neural Networks" data-date="2026-12-15" data-reading="10">
+  <a class="blog-card-media" href="/bn/posts/backpropagation.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে"><img class="card-cover" src="/assets/images/backpropagation-cover.webp" srcset="/assets/images/backpropagation-cover-640.webp 640w, /assets/images/backpropagation-cover-800.webp 800w, /assets/images/backpropagation-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Neural Networks</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Backpropagation</span><span class="tag">Neural Networks</span><span class="tag">Deep Learning</span></div>
+    <h3 class="post-title"><a href="/bn/posts/backpropagation.html" data-bn="ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে">ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে</a></h3>
+    <p class="post-excerpt" data-bn="ফরোয়ার্ড পাস, চেইন রুল, হাতে-কলমে সংখ্যার উদাহরণ আর NumPy কোডসহ ব্যাকপ্রোপাগেশন ধাপে ধাপে।">ফরোয়ার্ড পাস, চেইন রুল, হাতে-কলমে সংখ্যার উদাহরণ আর NumPy কোডসহ ব্যাকপ্রোপাগেশন ধাপে ধাপে।</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/bn/posts/backpropagation.html" aria-label="আর্টিকেল পড়ুন: ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে">আর্টিকেল পড়ুন<span class="arrow"></span></a></div>
+  </div>
+</article></div>
+  <p class="all-posts"><a class="all-posts-btn" href="/blogs.html">← সব পোস্ট</a></p></section>
+</main>
+<footer class="site-footer"><div class="subscribe-strip">
+  <p><strong>New articles, no spam.</strong> Subscribe via RSS — no account or email needed.</p>
+  <p class="subscribe-strip-actions"><a class="subscribe-strip-btn" href="/feed.html">Subscribe</a>
+  <button type="button" class="subscribe-strip-copy" data-copy-feed="https://learnwithabid.tech/feed.xml">Copy feed URL</button></p>
+  <p class="subscribe-status" role="status" aria-live="polite" data-copy-status></p>
+</div><div class="footer-inner">
+  <div class="footer-col footer-about">
+    <a class="footer-brand" href="/"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="38" height="38"><span>LearnWithAbid</span></a>
+    <p>Tech blog for developers — federated learning, AI security, privacy, blockchain, cryptography and machine learning, explained with code and experiments.</p>
+  </div>
+  <nav class="footer-col" aria-label="Explore"><h2>Explore</h2><ul>
+    <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li><li><a href="/glossary.html">ML Glossary (বাংলা)</a></li><li><a href="/computer-vision.html">Computer Vision</a></li>
+    <li><a href="/#about">About</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
+  <nav class="footer-col" aria-label="Elsewhere"><h2>Elsewhere</h2><ul>
+    <li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
+    <li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    <li><a href="https://hasan2733.github.io/artificial-intelligence" target="_blank" rel="noopener noreferrer">AI Learning Path</a></li></ul></nav>
+</div><div class="footer-bottom"><span>© 2026 LearnWithAbid. Tech blog for developers.</span><span>learnwithabid.tech</span></div></footer>
+
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/premium.js" defer></script>
+<script src="/assets/js/simulations.js?v=3" defer></script>
+
+
+</body>
+</html>

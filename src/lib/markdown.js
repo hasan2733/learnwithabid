@@ -7,6 +7,8 @@ const IMG_SIZE = {
   '/assets/images/logistic-regression-diagram.webp': [1100, 761],
   '/assets/images/sql-joins-diagram.webp': [1200, 700],
   '/assets/images/vision-transformer-explained-diagram.webp': [1000, 949],
+  '/assets/images/ridge-lasso-paths.webp': [1200, 776],
+  '/assets/images/ridge-lasso-alpha.webp': [1200, 785],
   '/assets/images/federated-learning-process.webp': [906, 435],
 };
 const imgTag = (alt, src) => { const [w, h] = IMG_SIZE[src] || (src.includes('/assets/figures/') ? [960, 540] : [1200, 560]);

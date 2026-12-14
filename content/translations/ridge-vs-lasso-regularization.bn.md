@@ -12,6 +12,12 @@ badge: "মেশিন লার্নিং"
 
 পেনাল্টির শক্তি নিয়ন্ত্রণ করে `alpha`: 0 মানে সাধারণ regression, alpha বাড়লে মডেল সরল হয়, শেষে underfit করে।
 
+## নিজে দেখুন: alpha টেনে কোএফিসিয়েন্ট দেখুন
+
+নিচের সিমুলেশনে দুটো মডেলই লাইভ ফিট হয় — ৮টি ফিচার, কিন্তু সত্যিকারে কাজের মাত্র ৩টি (আসল ওজন 3, 1.5 ও 2; বাকিগুলো আসলে শূন্য)। **alpha** টানুন আর বারগুলো তুলনা করুন: Ridge (টিল) সবকিছু মসৃণভাবে ছোট করে, Lasso (সোনালি) অকাজের ফিচারগুলো ঠিক শূন্য করে বন্ধ করে দেয়। ডানদিকের প্যানেল validation error-এর U-আকৃতির curve।
+
+{{sim:ridge-lasso}}
+
 ## কোড: ন্যায্য তুলনা
 
 ফিচার একই স্কেলে না থাকলে পেনাল্টি অর্থহীন, তাই প্রতিটি মডেল `StandardScaler` pipeline-এ মোড়ানো:
@@ -35,3 +41,11 @@ Alpha কখনো test set দেখে বাছবেন না — [cross-va
 ## হাতে-কলমে উদাহরণ
 
 `alpha` মান `0.01, 0.1, 1, 10, 100` cross-validation দিয়ে পরীক্ষা করে validation RMSE দেখুন। Curve প্রথমে কমে, minimum-এ পৌঁছায়, তারপর underfit-এ বাড়ে। Validation minimum-এর alpha-ই বাছুন।
+
+![Lasso কোএফিসিয়েন্ট পথ: alpha বাড়লে প্রতিটি ওজন বেঁকে ঠিক শূন্যে পৌঁছায়](/assets/images/ridge-lasso-paths.webp)
+
+*চিত্র: Lasso coefficient paths — alpha বাড়লে ওজন শুধু ছোট হয় না, ঠিক শূন্যে পৌঁছে সেখানেই থাকে। ছবি: Chamaemelum, CC BY-SA 4.0, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lassoreg.png) (আকার বদলানো)।*
+
+![Alpha-র বিপরীতে cross-validation MSE, সেরা alpha-তে স্পষ্ট minimum](/assets/images/ridge-lasso-alpha.webp)
+
+*চিত্র: 5-fold cross-validation MSE বনাম alpha — এই curve-এর minimum দেখেই alpha বাছতে হয়, test score দেখে নয়। ছবি: Chamaemelum, CC BY 4.0, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Optimalalpha.png) (আকার বদলানো)।*

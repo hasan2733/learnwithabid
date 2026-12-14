@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>U-Net Architecture Explained — LearnWithAbid</title>
+<!-- SEO:START -->
+<meta name="description" content="Learn U-Net architecture explained with encoder-decoder paths, skip connections, tensor shapes, PyTorch code, Dice loss, and medical image segmentation tips.">
+<meta name="author" content="Abid Hasan">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="keywords" content="U-Net, semantic segmentation, medical imaging, encoder-decoder, skip connections, PyTorch, computer vision, deep learning">
+<link rel="canonical" href="https://learnwithabid.tech/posts/u-net-architecture-explained.html">
+<link rel="alternate" hreflang="en" href="https://learnwithabid.tech/posts/u-net-architecture-explained.html">
+<link rel="alternate" hreflang="bn" href="https://learnwithabid.tech/bn/posts/u-net-architecture-explained.html">
+<link rel="alternate" hreflang="x-default" href="https://learnwithabid.tech/posts/u-net-architecture-explained.html">
+
+<link rel="alternate" type="application/rss+xml" title="LearnWithAbid RSS" href="https://learnwithabid.tech/feed.xml">
+<meta name="theme-color" content="#0e6b62">
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/assets/icons/manifest.webmanifest">
+<meta name="application-name" content="LearnWithAbid">
+<meta name="apple-mobile-web-app-title" content="LearnWithAbid">
+<meta property="og:site_name" content="LearnWithAbid">
+<meta property="og:title" content="U-Net Architecture Explained — LearnWithAbid">
+<meta property="og:description" content="Learn U-Net architecture explained with encoder-decoder paths, skip connections, tensor shapes, PyTorch code, Dice loss, and medical image segmentation tips.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://learnwithabid.tech/posts/u-net-architecture-explained.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://learnwithabid.tech/assets/images/u-net-cover.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Diagram of the U-Net architecture showing a contracting encoder path, a bottleneck, an expansive decoder path, and horizontal skip connections">
+<meta property="og:locale:alternate" content="bn_BD">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:modified_time" content="2026-12-15">
+<meta property="article:author" content="https://abidhasan27.me">
+<meta property="article:section" content="Computer Vision">
+<meta property="article:tag" content="U-Net">
+<meta property="article:tag" content="semantic segmentation">
+<meta property="article:tag" content="medical imaging">
+<meta property="article:tag" content="encoder-decoder">
+<meta property="article:tag" content="skip connections">
+<meta property="article:tag" content="PyTorch">
+<meta property="article:tag" content="computer vision">
+<meta property="article:tag" content="deep learning">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="U-Net Architecture Explained — LearnWithAbid">
+<meta name="twitter:description" content="Learn U-Net architecture explained with encoder-decoder paths, skip connections, tensor shapes, PyTorch code, Dice loss, and medical image segmentation tips.">
+<meta name="twitter:image" content="https://learnwithabid.tech/assets/images/u-net-cover.webp">
+<meta name="twitter:image:alt" content="Diagram of the U-Net architecture showing a contracting encoder path, a bottleneck, an expansive decoder path, and horizontal skip connections">
+<link rel="stylesheet" href="/assets/css/site-polish.css?v=9">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://learnwithabid.tech/#website","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://learnwithabid.tech/blogs.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://learnwithabid.tech/#author","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://abidhasan27.me","https://github.com/hasan2733","https://www.linkedin.com/in/abidhasan720"]},{"@type":"Blog","@id":"https://learnwithabid.tech/blogs.html#blog","name":"LearnWithAbid","url":"https://learnwithabid.tech/blogs.html","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"isPartOf":{"@id":"https://learnwithabid.tech/#website"},"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"}},{"@type":"BlogPosting","@id":"https://learnwithabid.tech/posts/u-net-architecture-explained.html#article","headline":"U-Net Architecture Explained: Skip Connections for Precise Segmentation","description":"Learn U-Net architecture explained with encoder-decoder paths, skip connections, tensor shapes, PyTorch code, Dice loss, and medical image segmentation tips.","url":"https://learnwithabid.tech/posts/u-net-architecture-explained.html","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"en","keywords":"U-Net, semantic segmentation, medical imaging, encoder-decoder, skip connections, PyTorch, computer vision, deep learning","articleSection":"Computer Vision","author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"isPartOf":{"@id":"https://learnwithabid.tech/blogs.html#blog"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://learnwithabid.tech/posts/u-net-architecture-explained.html"},"wordCount":1771,"timeRequired":"PT9M","thumbnailUrl":"https://learnwithabid.tech/assets/images/u-net-cover.webp","image":{"@type":"ImageObject","@id":"https://learnwithabid.tech/posts/u-net-architecture-explained.html#primaryimage","url":"https://learnwithabid.tech/assets/images/u-net-cover.webp","contentUrl":"https://learnwithabid.tech/assets/images/u-net-cover.webp","width":1200,"height":630,"caption":"Diagram of the U-Net architecture showing a contracting encoder path, a bottleneck, an expansive decoder path, and horizontal skip connections"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"U-Net Architecture Explained: Skip Connections for Precise Segmentation","item":"https://learnwithabid.tech/posts/u-net-architecture-explained.html"}]}]}</script>
+<!-- SEO:END -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/images/u-net-cover.webp" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/article.css">
+<link rel="stylesheet" href="/assets/css/premium.css?v=7">
+</head>
+<body data-page-lang="en">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
+<nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/glossary.html">Glossary</a><a href="/#about">About</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a><a class="lang-toggle" href="/bn/posts/u-net-architecture-explained.html" hreflang="bn" lang="bn" data-alt-url="/bn/posts/u-net-architecture-explained.html" aria-label="বাংলায় পড়ুন">বাংলা</a></nav></div></header>
+<main class="article-main" id="main-content" tabindex="-1">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+  <li><a href="/">Home</a></li><li><a href="/blogs.html">Blog</a></li>
+  <li aria-current="page">Computer Vision</li></ol></nav>
+<div class="article-hero"><span class="badge">Computer Vision</span>
+<h1>U-Net Architecture Explained: Skip Connections for Precise Segmentation</h1>
+<p class="meta">By <a href="https://abidhasan27.me" rel="author">Abid Hasan</a> · <time datetime="2026-12-15">15 Dec 2026</time> · 9 min read</p>
+<figure class="cover-figure"><img class="cover" src="/assets/images/u-net-cover.webp" alt="Diagram of the U-Net architecture showing a contracting encoder path, a bottleneck, an expansive decoder path, and horizontal skip connections" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption class="cover-credit"><a href="https://commons.wikimedia.org/wiki/File:Example_architecture_of_U-Net_for_producing_k_256-by-256_image_masks_for_a_256-by-256_RGB_image.png" target="_blank" rel="noopener noreferrer">Image: Mehrdad Yazdani, CC BY-SA 4.0, via Wikimedia Commons (resized on a white background).</a></figcaption></figure></div>
+<!-- ad-slot:articleTop disabled (add AdSense IDs in src/config/site.config.js) -->
+<div class="article-layout"><article>
+<h2 id="introduction-why-segmentation-needs-a-different-shape">Introduction: why segmentation needs a different shape</h2>
+<p>Image classification asks <em>what is in this image?</em> Semantic segmentation asks a harder question: <em>what is at every pixel?</em> The output is a map, the same height and width as the input, where each pixel gets its own class — background, cell, tumour, road, and so on.</p>
+<p>That creates a tension. Deciding what a pixel belongs to needs context: a dark blob could be a cell nucleus or a shadow, and only the surrounding tissue tells you which. Context comes from downsampling, which shrinks the feature map so each unit sees more of the image. But downsampling throws away exactly what segmentation needs most: precise location. At 1/16 resolution you know <em>roughly</em> where a boundary is, not <em>exactly</em> where it is.</p>
+<p>U-Net, introduced by Ronneberger, Fischer, and Brox in 2015 for biomedical segmentation, resolves this with an elegant shape. A <strong>contracting path</strong> (encoder) compresses the image to capture context, an <strong>expansive path</strong> (decoder) expands it back to recover resolution, and <strong>skip connections</strong> copy fine detail across from encoder to decoder at every level. Drawn out, it forms a letter U — and it works so well that U-Net is still a default for medical segmentation, and a core component inside modern diffusion models.</p>
+<!-- ad-slot:articleInContent disabled (add AdSense IDs in src/config/site.config.js) -->
+<div data-sim="u-net"></div>
+<h2 id="the-architecture-piece-by-piece">The architecture, piece by piece</h2>
+<h3 id="contracting-path-encoder">Contracting path (encoder)</h3>
+<p>The encoder resembles a classification network. Each level applies two 3×3 convolutions with ReLU, then 2×2 max-pooling that halves height and width, while the channel count doubles. Resolution falls as feature richness rises: early layers encode edges and textures, deeper layers encode shapes and meaning. For the training mechanics behind this, see our explainer on <a href="/posts/backpropagation.html">backpropagation</a>.</p>
+<h3 id="bottleneck">Bottleneck</h3>
+<p>At the bottom of the U is the smallest, deepest feature map. Each unit there sees a large patch of the input, so it carries the most global context and the least spatial detail. Everything about <em>what</em> is in the image flows through here; everything about <em>where exactly</em> boundaries lie must come from the skip connections.</p>
+<h3 id="expansive-path-decoder-and-skip-connections">Expansive path (decoder) and skip connections</h3>
+<p>The decoder mirrors the encoder. Each level upsamples with a 2×2 transposed convolution (doubling height and width, halving channels), then <strong>concatenates</strong> the result with the encoder feature map from the matching level, delivered by a skip connection. Two 3×3 convolutions with ReLU blend the coarse semantics coming up from below with the fine detail coming across. A final 1×1 convolution maps features to one score channel per class.</p>
+<p><img src="/assets/images/u-net-diagram.webp" alt="U-Net architecture diagram with contracting path on the left, expansive path on the right, and skip connections copying feature maps across" width="1200" height="560" loading="lazy" decoding="async"></p>
+<p><em>Figure: The U-Net architecture — contracting path (left), expansive path (right), and skip connections carrying high-resolution detail across. Source: Image: Mehrdad Yazdani, CC BY-SA 4.0, via Wikimedia Commons (resized on a white background).</em></p>
+<h3 id="concatenation-versus-addition">Concatenation versus addition</h3>
+<p>This is where U-Net differs from residual networks. A ResNet skip <em>adds</em> its input to its output, forcing equal channels and blending both signals into one. U-Net <em>stacks</em> encoder features alongside decoder features on the channel axis, so the following convolutions learn how to combine &quot;what&quot; (decoder) with &quot;where&quot; (encoder). Concatenation preserves both signals intact; the cost is more channels, hence more parameters, in the decoder. For dense prediction, that trade is usually worth it.</p>
+<h2 id="worked-example-tensor-shapes">Worked example: tensor shapes</h2>
+<p>Let us trace a modern padded U-Net (padding keeps sizes tidy), base width 64, four levels, grayscale 256×256 input. Shapes are channels × height × width, ignoring batch.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Stage</th><th scope="col">Output shape</th></tr></thead><tbody><tr><td>Input</td><td>1 × 256 × 256</td></tr><tr><td>Encoder 1: 2× conv 3×3</td><td>64 × 256 × 256</td></tr><tr><td>Pool, Encoder 2</td><td>128 × 128 × 128</td></tr><tr><td>Pool, Encoder 3</td><td>256 × 64 × 64</td></tr><tr><td>Pool, Bottleneck</td><td>512 × 32 × 32</td></tr><tr><td>Upsample + concat skip 3</td><td>512 × 64 × 64</td></tr><tr><td>Decoder 3</td><td>256 × 64 × 64</td></tr><tr><td>Upsample + concat skip 2</td><td>256 × 128 × 128</td></tr><tr><td>Decoder 2</td><td>128 × 128 × 128</td></tr><tr><td>Upsample + concat skip 1</td><td>128 × 256 × 256</td></tr><tr><td>Decoder 1</td><td>64 × 256 × 256</td></tr><tr><td>Output: conv 1×1</td><td>num_classes × 256 × 256</td></tr></tbody></table></div>
+<p>The pattern at each decoder level: upsampling halves channels, concatenation doubles them back, convolutions reduce them again. Channel-mismatch crashes almost always happen at a concatenation — check that upsampled channels plus skip channels equal the next convolution&#39;s input channels.</p>
+<h2 id="the-original-paper-valid-convolutions-and-overlap-tile">The original paper: valid convolutions and overlap-tile</h2>
+<p>The 2015 paper used <strong>valid (unpadded) convolutions</strong>, so every 3×3 convolution shrank the map. A 572×572 input produced a 388×388 output, and skip connections were centre-cropped to match. The missing border was the price of never padding with invented values.</p>
+<p>For images larger than one tile, the authors used the <strong>overlap-tile strategy</strong>: cut the image into overlapping tiles, predict each with extra context around its edges, and keep only the central region of each prediction, so every kept pixel was predicted with full surrounding context. Mirroring filled in context at the image borders.</p>
+<p>Two more ideas matter in practice. Medical datasets are small — sometimes dozens of annotated images — so the authors relied on elastic deformation augmentation, warping image and mask together. And they used <strong>weighted cross-entropy</strong>, giving pixels near borders between touching cells higher weight so the network learns thin separation lines:</p>
+<p>$$L = -\sum_{x} w(x) \log p_{\ell(x)}(x)$$</p>
+<p>Here $p_{\ell(x)}(x)$ is the predicted probability of the true class at pixel $x$, and $w(x)$ is a precomputed weight map, larger near boundaries and for rare classes.</p>
+<h2 id="dice-and-iou-losses-and-metrics-that-fit-segmentation">Dice and IoU: losses and metrics that fit segmentation</h2>
+<p>Plain cross-entropy fails quietly under class imbalance: if 99% of pixels are background, predicting all background scores 99% accuracy and learns nothing. Segmentation therefore uses overlap measures. For predicted set $P$ and ground truth $G$, the <strong>Dice coefficient</strong> is</p>
+<p>$$\text{Dice} = \frac{2\,|P \cap G|}{|P| + |G|}$$</p>
+<p>and <strong>Intersection over Union (IoU)</strong> is</p>
+<p>$$\text{IoU} = \frac{|P \cap G|}{|P \cup G|}$$</p>
+<p>Both run from 0 to 1, related by $\text{Dice} = 2\,\text{IoU}/(1+\text{IoU})$, so Dice always reads higher for the same prediction — never compare one paper&#39;s Dice with another&#39;s IoU. A soft Dice loss, often combined with cross-entropy, handles imbalance far better than cross-entropy alone.</p>
+<h2 id="a-compact-pytorch-implementation">A compact PyTorch implementation</h2>
+<pre><code class="language-python">import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class DoubleConv(nn.Module):
+    def __init__(self, in_ch, out_ch):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Conv2d(in_ch, out_ch, 3, padding=1, bias=False),
+            nn.BatchNorm2d(out_ch), nn.ReLU(inplace=True),
+            nn.Conv2d(out_ch, out_ch, 3, padding=1, bias=False),
+            nn.BatchNorm2d(out_ch), nn.ReLU(inplace=True))
+    def forward(self, x):
+        return self.net(x)
+
+class UNet(nn.Module):
+    def __init__(self, in_ch=1, num_classes=2, base=64):
+        super().__init__()
+        widths = [base, base*2, base*4, base*8]
+        self.enc, ch = nn.ModuleList(), in_ch
+        for w in widths:
+            self.enc.append(DoubleConv(ch, w)); ch = w
+        self.pool = nn.MaxPool2d(2)
+        self.bottleneck = DoubleConv(widths[-1], widths[-1]*2)
+        self.up, self.dec, ch = nn.ModuleList(), nn.ModuleList(), widths[-1]*2
+        for w in reversed(widths):
+            self.up.append(nn.ConvTranspose2d(ch, w, 2, stride=2))
+            self.dec.append(DoubleConv(w*2, w))  # w upsampled + w skip
+            ch = w
+        self.head = nn.Conv2d(base, num_classes, 1)
+
+    def forward(self, x):
+        skips = []
+        for block in self.enc:
+            x = block(x); skips.append(x); x = self.pool(x)
+        x = self.bottleneck(x)
+        for up, block, skip in zip(self.up, self.dec, reversed(skips)):
+            x = up(x)
+            if x.shape[-2:] != skip.shape[-2:]:
+                x = F.interpolate(x, size=skip.shape[-2:],
+                                  mode=&quot;bilinear&quot;, align_corners=False)
+            x = block(torch.cat([x, skip], dim=1))  # concat, not add
+        return self.head(x)
+
+print(UNet()(torch.randn(1, 1, 256, 256)).shape)  # [1, 2, 256, 256]</code></pre>
+<p>Modern versions add normalisation (the original had none) and sometimes replace transposed convolutions with bilinear upsampling plus convolution to avoid checkerboard artefacts.</p>
+<h2 id="where-u-net-is-used-and-where-it-lives-now">Where U-Net is used — and where it lives now</h2>
+<p>U-Net still dominates <strong>medical image segmentation</strong>: cells and nuclei in microscopy, organs and tumours in CT and MRI, retinal vessels — anywhere data is limited but boundaries must be exact. The same properties suit satellite imagery and industrial inspection.</p>
+<p>Its second life is arguably bigger. The denoising network inside most <strong>diffusion models</strong> is a U-Net: it receives a noisy image plus a timestep embedding and predicts the noise at the same resolution — exactly the dense, resolution-preserving prediction U-Net is built for, with attention added at low resolutions. In our guide to <a href="/posts/latent-diffusion-explained.html">latent diffusion models</a>, the U-Net does that iterative denoising. Contrast the <a href="/posts/vision-transformer-explained.html">Vision Transformer</a>, which replaces convolutions with self-attention over patches; hybrids mix both, but the encoder–decoder-with-skips skeleton survives in nearly all of them.</p>
+<p>Variants worth knowing: <strong>UNet++</strong> nests dense skip pathways to narrow the semantic gap between encoder and decoder features; <strong>nnU-Net</strong> self-configures preprocessing, architecture, and training for a dataset and remains a formidable medical baseline; <strong>ResUNet</strong> adds residual connections inside blocks to ease training deeper networks.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Channel arithmetic at concatenation.</strong> Decoder input channels must equal upsampled plus skip channels — the most common U-Net bug.</li>
+<li><strong>Spatial size mismatch.</strong> If input dimensions are not divisible by $2^{\text{depth}}$, pooling and upsampling misalign. Pad, resize, or interpolate before concatenating.</li>
+<li><strong>Plain cross-entropy on imbalanced masks.</strong> The model collapses to background. Use Dice or Dice + cross-entropy, and judge by Dice/IoU, not accuracy.</li>
+<li><strong>Augmenting image and mask differently.</strong> Geometric transforms must match exactly; intensity transforms apply only to the image.</li>
+<li><strong>Leaking slices across splits.</strong> Slices from one patient are highly correlated — split by patient, not by slice, or validation scores will flatter you.</li>
+<li><strong>Expecting same-size output from valid convolutions.</strong> The original design shrinks 572×572 to 388×388; most modern code pads instead. Know which you are running.</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<p>U-Net architecture explained in one sentence: compress to understand, expand to locate, and copy detail across at every level so nothing precise is lost on the way down. Add overlap-tile inference, weighted or Dice-based losses, and strong augmentation, and you have a design that conquered medical segmentation and became the backbone of diffusion models. When you need pixel-accurate output, start with U-Net — then justify anything more complicated against it.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="why-concatenation-instead-of-addition-in-skip-connections">Why concatenation instead of addition in skip connections?</h3>
+<p>Encoder features carry fine spatial detail, decoder features carry coarse semantics. Addition would blend them irreversibly into the same channels; concatenation keeps both intact and lets later convolutions learn the combination, at the cost of more parameters.</p>
+<h3 id="how-much-training-data-does-u-net-need">How much training data does U-Net need?</h3>
+<p>Less than most segmentation architectures — the original paper won challenges with a few dozen annotated images, thanks to heavy augmentation, especially elastic deformations. More data helps, but augmentation and a Dice-based loss matter as much.</p>
+<h3 id="is-u-net-still-relevant-now-that-transformers-exist">Is U-Net still relevant now that transformers exist?</h3>
+<p>Yes. Transformer segmenters need large datasets to shine, while U-Net&#39;s convolutional biases work well with limited data. nnU-Net remains a top medical baseline, and diffusion models use U-Net variants as their denoising backbone.</p>
+</article><nav class="article-toc" data-toc aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li><a href="#introduction-why-segmentation-needs-a-different-shape" data-depth="2" data-toc-link="introduction-why-segmentation-needs-a-different-shape">Introduction: why segmentation needs a different shape</a></li><li><a href="#the-architecture-piece-by-piece" data-depth="2" data-toc-link="the-architecture-piece-by-piece">The architecture, piece by piece</a></li><li><a href="#contracting-path-encoder" data-depth="3" data-toc-link="contracting-path-encoder">Contracting path (encoder)</a></li><li><a href="#bottleneck" data-depth="3" data-toc-link="bottleneck">Bottleneck</a></li><li><a href="#expansive-path-decoder-and-skip-connections" data-depth="3" data-toc-link="expansive-path-decoder-and-skip-connections">Expansive path (decoder) and skip connections</a></li><li><a href="#concatenation-versus-addition" data-depth="3" data-toc-link="concatenation-versus-addition">Concatenation versus addition</a></li><li><a href="#worked-example-tensor-shapes" data-depth="2" data-toc-link="worked-example-tensor-shapes">Worked example: tensor shapes</a></li><li><a href="#the-original-paper-valid-convolutions-and-overlap-tile" data-depth="2" data-toc-link="the-original-paper-valid-convolutions-and-overlap-tile">The original paper: valid convolutions and overlap-tile</a></li><li><a href="#dice-and-iou-losses-and-metrics-that-fit-segmentation" data-depth="2" data-toc-link="dice-and-iou-losses-and-metrics-that-fit-segmentation">Dice and IoU: losses and metrics that fit segmentation</a></li><li><a href="#a-compact-pytorch-implementation" data-depth="2" data-toc-link="a-compact-pytorch-implementation">A compact PyTorch implementation</a></li><li><a href="#where-u-net-is-used-and-where-it-lives-now" data-depth="2" data-toc-link="where-u-net-is-used-and-where-it-lives-now">Where U-Net is used — and where it lives now</a></li><li><a href="#common-mistakes" data-depth="2" data-toc-link="common-mistakes">Common mistakes</a></li><li><a href="#summary" data-depth="2" data-toc-link="summary">Summary</a></li><li><a href="#faq" data-depth="2" data-toc-link="faq">FAQ</a></li><li><a href="#why-concatenation-instead-of-addition-in-skip-connections" data-depth="3" data-toc-link="why-concatenation-instead-of-addition-in-skip-connections">Why concatenation instead of addition in skip connections?</a></li><li><a href="#how-much-training-data-does-u-net-need" data-depth="3" data-toc-link="how-much-training-data-does-u-net-need">How much training data does U-Net need?</a></li><li><a href="#is-u-net-still-relevant-now-that-transformers-exist" data-depth="3" data-toc-link="is-u-net-still-relevant-now-that-transformers-exist">Is U-Net still relevant now that transformers exist?</a></li></ol></nav></div>
+<div class="tags" aria-label="Tags"><span>U-Net</span><span>semantic segmentation</span><span>medical imaging</span><span>encoder-decoder</span><span>skip connections</span><span>PyTorch</span><span>computer vision</span><span>deep learning</span></div>
+<section class="author-box" aria-labelledby="author-box-title">
+  <img class="author-box-avatar" src="https://avatars.githubusercontent.com/u/155909255?v=4&amp;s=160" alt="Abid Hasan" width="72" height="72" loading="lazy" decoding="async">
+  <div class="author-box-body">
+    <p class="author-box-kicker">Written by</p>
+    <h2 id="author-box-title"><a href="https://abidhasan27.me" rel="author">Abid Hasan</a></h2>
+    <p class="author-box-role">CSE undergraduate at Southeast University · ML &amp; web developer</p>
+    <p class="author-box-bio">I explain machine learning, neural networks, federated learning and web development with code, diagrams and interactive simulations — the way I wish someone had explained them to me.</p>
+    <ul class="author-box-links"><li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li><li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/abidhasan720" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/blogs.html">All articles</a></li></ul>
+  </div>
+</section>
+<!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
+<section class="related" aria-labelledby="related-title"><h2 id="related-title">Related articles</h2>
+  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="Vision Transformer Explained: An Image as a Sequence of Patches" data-category="Computer Vision" data-tags="Vision Transformer,ViT,Computer Vision,Self-Attention,Deep Learning,PyTorch" data-series="Computer Vision" data-date="2026-12-15" data-reading="10">
+  <a class="blog-card-media" href="/posts/vision-transformer-explained.html" tabindex="-1" aria-label="Read article: Vision Transformer Explained: An Image as a Sequence of Patches"><img class="card-cover" src="/assets/images/vision-transformer-explained-cover.webp" srcset="/assets/images/vision-transformer-explained-cover-640.webp 640w, /assets/images/vision-transformer-explained-cover-800.webp 800w, /assets/images/vision-transformer-explained-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Computer Vision</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Vision Transformer</span><span class="tag">ViT</span><span class="tag">Computer Vision</span></div>
+    <h3 class="post-title"><a href="/posts/vision-transformer-explained.html" data-bn="Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence">Vision Transformer Explained: An Image as a Sequence of Patches</a></h3>
+    <p class="post-excerpt" data-bn="Vision Transformer ছবিকে patch-এ কেটে প্রতিটিকে token বানায়, তারপর self-attention দিয়ে ছবির প্রতিটি অংশের সঙ্গে বাকি অংশের সম্পর্ক শেখে।">A Vision Transformer cuts an image into patches, turns each patch into a token, and lets self-attention decide how every part of the picture relates to every other part.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/vision-transformer-explained.html" aria-label="Read article: Vision Transformer Explained: An Image as a Sequence of Patches">Read article<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="Backpropagation Explained: How Neural Networks Learn from Mistakes" data-category="Neural Networks" data-tags="Backpropagation,Neural Networks,Deep Learning,Chain Rule,NumPy" data-series="Neural Networks" data-date="2026-12-15" data-reading="10">
+  <a class="blog-card-media" href="/posts/backpropagation.html" tabindex="-1" aria-label="Read article: Backpropagation Explained: How Neural Networks Learn from Mistakes"><img class="card-cover" src="/assets/images/backpropagation-cover.webp" srcset="/assets/images/backpropagation-cover-640.webp 640w, /assets/images/backpropagation-cover-800.webp 800w, /assets/images/backpropagation-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Neural Networks</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Backpropagation</span><span class="tag">Neural Networks</span><span class="tag">Deep Learning</span></div>
+    <h3 class="post-title"><a href="/posts/backpropagation.html" data-bn="ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে">Backpropagation Explained: How Neural Networks Learn from Mistakes</a></h3>
+    <p class="post-excerpt" data-bn="ফরোয়ার্ড পাস, চেইন রুল, হাতে-কলমে সংখ্যার উদাহরণ আর NumPy কোডসহ ব্যাকপ্রোপাগেশন ধাপে ধাপে।">Backpropagation step by step: the forward pass, the chain rule, a fully worked numeric example, and NumPy code for a tiny neural network.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/backpropagation.html" aria-label="Read article: Backpropagation Explained: How Neural Networks Learn from Mistakes">Read article<span class="arrow"></span></a></div>
+  </div>
+</article><article class="blog-card post-card" data-blog-card data-title="Latent Diffusion Explained: Generating Images in a Compressed Space" data-category="Generative AI" data-tags="Latent Diffusion,Diffusion Models,Generative AI,Text-to-Image,VAE,Deep Learning" data-series="Generative AI" data-date="2026-12-15" data-reading="10">
+  <a class="blog-card-media" href="/posts/latent-diffusion-explained.html" tabindex="-1" aria-label="Read article: Latent Diffusion Explained: Generating Images in a Compressed Space"><img class="card-cover" src="/assets/images/latent-diffusion-explained-cover.webp" srcset="/assets/images/latent-diffusion-explained-cover-640.webp 640w, /assets/images/latent-diffusion-explained-cover-800.webp 800w, /assets/images/latent-diffusion-explained-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="blog-card-body post-cover">
+    <div class="blog-card-meta post-meta"><span class="post-tag">Generative AI</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><span class="tag">Latent Diffusion</span><span class="tag">Diffusion Models</span><span class="tag">Generative AI</span></div>
+    <h3 class="post-title"><a href="/posts/latent-diffusion-explained.html" data-bn="Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি">Latent Diffusion Explained: Generating Images in a Compressed Space</a></h3>
+    <p class="post-excerpt" data-bn="Latent diffusion ব্যয়বহুল denoising প্রক্রিয়াটি লক্ষ লক্ষ pixel থেকে ছোট সংকুচিত representation-এ নিয়ে যায়, তারপর ফলাফল decode করে ছবি বানায়।">Latent diffusion moves the expensive denoising process from millions of pixels into a small compressed representation, then decodes the result back into an image.</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/posts/latent-diffusion-explained.html" aria-label="Read article: Latent Diffusion Explained: Generating Images in a Compressed Space">Read article<span class="arrow"></span></a></div>
+  </div>
+</article></div>
+  <p class="all-posts"><a class="all-posts-btn" href="/blogs.html">← All posts</a></p></section>
+</main>
+<footer class="site-footer"><div class="subscribe-strip">
+  <p><strong>New articles, no spam.</strong> Subscribe via RSS — no account or email needed.</p>
+  <p class="subscribe-strip-actions"><a class="subscribe-strip-btn" href="/feed.html">Subscribe</a>
+  <button type="button" class="subscribe-strip-copy" data-copy-feed="https://learnwithabid.tech/feed.xml">Copy feed URL</button></p>
+  <p class="subscribe-status" role="status" aria-live="polite" data-copy-status></p>
+</div><div class="footer-inner">
+  <div class="footer-col footer-about">
+    <a class="footer-brand" href="/"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="38" height="38"><span>LearnWithAbid</span></a>
+    <p>Tech blog for developers — federated learning, AI security, privacy, blockchain, cryptography and machine learning, explained with code and experiments.</p>
+  </div>
+  <nav class="footer-col" aria-label="Explore"><h2>Explore</h2><ul>
+    <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li><li><a href="/glossary.html">ML Glossary (বাংলা)</a></li><li><a href="/computer-vision.html">Computer Vision</a></li>
+    <li><a href="/#about">About</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
+  <nav class="footer-col" aria-label="Elsewhere"><h2>Elsewhere</h2><ul>
+    <li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
+    <li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    <li><a href="https://hasan2733.github.io/artificial-intelligence" target="_blank" rel="noopener noreferrer">AI Learning Path</a></li></ul></nav>
+</div><div class="footer-bottom"><span>© 2026 LearnWithAbid. Tech blog for developers.</span><span>learnwithabid.tech</span></div></footer>
+<script src="/assets/js/translations.js" defer></script>
+
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/premium.js" defer></script>
+<script src="/assets/js/simulations.js?v=3" defer></script>
+
+
+</body>
+</html>
