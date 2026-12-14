@@ -5,7 +5,8 @@ updated: 2026-12-15
 author: "Abid Hasan"
 badge: "Deep Learning"
 category: "Neural Networks"
-series: "Neural Networks"
+series: "Deep Learning"
+series_order: 1
 excerpt: "Backpropagation step by step: the forward pass, the chain rule, a fully worked numeric example, and NumPy code for a tiny neural network."
 seo_title: "Backpropagation Explained: Worked Example — LearnWithAbid"
 seo_description: "Learn backpropagation from scratch: forward pass, chain rule, gradients, a hand-worked example and runnable NumPy code, plus common mistakes to avoid."
@@ -134,17 +135,3 @@ print("predictions:", np.round(sigmoid(sigmoid(X @ W1 + b1) @ W2 + b2).ravel(), 
 
 Backpropagation is the chain rule organised as an efficient two-pass algorithm. The forward pass computes a prediction and a loss while remembering intermediate values. The backward pass turns the loss into an error signal, divides the blame among weights in proportion to their influence, and produces a gradient for every parameter in roughly the cost of one extra forward pass. Gradient descent then takes the step. Every deep network you will ever train, from a two-layer toy to a large language model, learns through this same loop repeated over many examples. Master the tiny example above — be able to reproduce its numbers on paper — and the larger machinery will feel like bookkeeping rather than magic. From here, a natural next step is [logistic regression](/posts/logistic-regression.html) for the single-neuron case, and [cross-validation](/posts/cross-validation-and-gridsearch.html) for checking honestly whether all this learning actually generalises.
 Backpropagation also trains the neural network inside a DQN — see [Q-Learning to DQN](/posts/q-learning-to-dqn.html) for that next step.
-
-## Frequently asked questions
-
-### Is backpropagation the same as gradient descent?
-No. Backpropagation computes the gradient of the loss for every weight; gradient descent is the rule that then updates each weight using that gradient. One measures blame, the other acts on it.
-
-### Why do gradients vanish in deep networks?
-Each layer multiplies the error signal by a derivative that is often smaller than 1 (for sigmoid, at most 0.25). Multiplied across many layers, the signal shrinks toward zero, so early layers learn very slowly. ReLU activations and residual connections largely fix this.
-
-### Do I need calculus to understand backpropagation?
-Only one idea: the chain rule — if A affects B and B affects the loss, then A's effect on the loss is the product of the two rates. Everything else is bookkeeping.
-
-### Why are weights updated after the backward pass, not during it?
-The backward pass must use the same weights that produced the prediction, otherwise the gradients would describe a network that never made that prediction. So all gradients are computed first, then applied together.

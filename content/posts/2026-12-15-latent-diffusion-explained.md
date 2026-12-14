@@ -4,7 +4,8 @@ date: 2026-12-15
 updated: 2026-12-15
 author: "Abid Hasan"
 category: "Generative AI"
-series: "Generative AI"
+series: "Deep Learning"
+series_order: 4
 badge: "Generative AI"
 excerpt: "Latent diffusion moves the expensive denoising process from millions of pixels into a small compressed representation, then decodes the result back into an image."
 seo_title: "Latent Diffusion Explained: Stable Diffusion — LearnWithAbid"
@@ -126,21 +127,3 @@ Latent diffusion compresses an image into a small latent tensor, learns to remov
 - [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239) — the diffusion training and sampling foundation.
 - [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598) — the guidance method used at sampling time.
 - Related on this blog: [Vision Transformer](/posts/vision-transformer-explained.html) for the attention ideas reused in conditioning, and [gradient descent](/posts/gradient-descent-batch-sgd-mini-batch.html) for how the denoising network is optimised.
-
-## Frequently asked questions
-
-### What makes latent diffusion faster than pixel-space diffusion?
-The denoising happens in a compressed latent space, often 8× smaller in each dimension than the image, so each step is far cheaper. A decoder expands the final latent back to pixels only once.
-
-### What role does the text prompt play?
-A text encoder turns the prompt into embeddings, and cross-attention inside the denoising network steers each step toward images matching that description. Guidance scale controls how strongly the prompt is obeyed.
-
-### Why do generated hands and text often look wrong?
-The model learns statistical patterns, not anatomy or spelling rules. Rare configurations and exact character shapes are weakly represented in training data, so the sampler improvises plausible-looking but incorrect detail.
-
-### Is the noise added during training the same as at generation?
-Training adds known amounts of noise and teaches the model to predict it. Generation starts from pure random noise and removes it step by step, which is why the same prompt with a different seed gives a different image.
-
-## Keep exploring
-
-This article is part of the [Computer Vision and Generative AI hub](/computer-vision.html) — the full learning path from CNNs to diffusion models. For the recognition side, read [Vision Transformer Explained](/posts/vision-transformer-explained.html).

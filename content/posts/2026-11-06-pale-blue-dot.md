@@ -19,6 +19,8 @@ language: "en"
 featured: false
 draft: false
 external_url: ""
+series: "Science"
+series_order: 1
 ---
 
 ## One pixel is home

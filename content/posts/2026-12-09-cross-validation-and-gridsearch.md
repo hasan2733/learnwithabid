@@ -17,6 +17,8 @@ draft: false
 external_url: ""
 title_bn: "Cross-Validation ও GridSearchCV: নিজেকে না ঠকিয়ে মূল্যায়ন"
 excerpt_bn: "একটি train/test split বিভ্রান্ত করতে পারে। K-fold cross-validation বিশ্বস্ত স্কোর দেয়, GridSearchCV তা দিয়ে হাইপারপ্যারামিটার টিউন করে।"
+series: "Machine Learning Foundations"
+series_order: 4
 ---
 Train a model, split off 20% as a test set, get 94% accuracy, celebrate. Then a different random split gives 89%. Which number is true? Neither — a single split is a noisy estimate, and if you keep tweaking until that split looks good, you are quietly overfitting to it. Two tools fix this: **K-fold cross-validation** for honest scores, and **GridSearchCV** for honest tuning. Both appear in my Artificial Intelligence repo ([K-fold notebook](https://github.com/hasan2733/artificial-intelligence/blob/main/Notebooks/ML/K_Fold_Cross_validation.ipynb), [GridSearchCV notebook](https://github.com/hasan2733/artificial-intelligence/blob/main/Notebooks/ML/GridSearchCV.ipynb)).
 

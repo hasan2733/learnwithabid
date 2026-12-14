@@ -5,7 +5,8 @@ updated: 2026-12-15
 author: "Abid Hasan"
 badge: "Machine Learning"
 category: "Machine Learning"
-series: "Machine Learning"
+series: "Machine Learning Foundations"
+series_order: 2
 excerpt: "Logistic regression from scratch: the sigmoid function, log loss, a worked numeric example, and NumPy plus scikit-learn code for binary classification."
 seo_title: "Logistic Regression Explained with Examples — LearnWithAbid"
 seo_description: "Logistic regression explained simply: sigmoid, odds, log loss, threshold choice, decision boundaries, a hand-worked example and runnable Python code."
@@ -140,17 +141,3 @@ print("class probabilities:", model.predict_proba([[0.85, 0.75]]))
 ## Summary
 
 Logistic regression computes a linear score, squashes it through the sigmoid into a probability, and is trained by minimising log loss, whose gradient is the beautifully simple error-times-input. Its coefficients speak the language of odds, its boundary is a straight line, and its threshold is yours to choose according to the cost of each kind of mistake. It is fast, interpretable, and often surprisingly hard to beat, which is why experienced practitioners reach for it first and treat it as the baseline. Understand this one model well — sigmoid, log loss, gradient, threshold — and you have also understood the output layer of almost every neural network classifier you will meet later.
-
-## Frequently asked questions
-
-### Why is it called regression if it does classification?
-Because it regresses a continuous score (the log-odds) first, then squashes that score through the sigmoid into a probability. The classification comes from thresholding the probability, usually at 0.5.
-
-### What does the sigmoid output actually mean?
-It is the model's estimated probability that the example belongs to the positive class. An output of 0.8 means "about 80% likely", which is more useful than a bare yes/no when decisions have different costs.
-
-### When should I use logistic regression instead of a neural network?
-When the data is tabular and modest in size, when you need coefficients you can explain, or as a strong baseline before trying anything fancier. It trains fast and rarely overfits small datasets.
-
-### Why not use plain linear regression for classification?
-Linear regression can output values far outside 0–1 and its squared-error loss punishes confident correct answers. Logistic regression's log loss matches the probability interpretation and behaves better at the extremes.

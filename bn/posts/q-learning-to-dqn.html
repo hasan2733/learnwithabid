@@ -5,10 +5,10 @@
 <meta name="color-scheme" content="light">
 <title>Q-Learning থেকে DQN: ট্রায়াল-অ্যান্ড-এররে এজেন্টের শেখা — LearnWithAbid</title>
 <!-- SEO:START -->
-<meta name="description" content="MDP, Bellman, SARSA ও Double Q সহ 4x4 গ্রিডে Q-table, তারপর neural network দিয়ে DQN।">
+<meta name="description" content="4x4 গ্রিডে Q-table দিয়ে reinforcement learning-এর মূল লুপ, তারপর বড় state space-এর জন্য neural network দিয়ে DQN।">
 <meta name="author" content="Abid Hasan">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-<meta name="keywords" content="Reinforcement Learning, Q-Learning, DQN, SARSA, Bellman Equation, Machine Learning">
+<meta name="keywords" content="Reinforcement Learning, Q-Learning, DQN, Deep Learning, CartPole">
 <link rel="canonical" href="https://learnwithabid.tech/bn/posts/q-learning-to-dqn.html">
 <link rel="alternate" hreflang="en" href="https://learnwithabid.tech/posts/q-learning-to-dqn.html">
 <link rel="alternate" hreflang="bn" href="https://learnwithabid.tech/bn/posts/q-learning-to-dqn.html">
@@ -24,189 +24,116 @@
 <meta name="apple-mobile-web-app-title" content="LearnWithAbid">
 <meta property="og:site_name" content="LearnWithAbid">
 <meta property="og:title" content="Q-Learning থেকে DQN: ট্রায়াল-অ্যান্ড-এররে এজেন্টের শেখা — LearnWithAbid">
-<meta property="og:description" content="MDP, Bellman, SARSA ও Double Q সহ 4x4 গ্রিডে Q-table, তারপর neural network দিয়ে DQN।">
+<meta property="og:description" content="4x4 গ্রিডে Q-table দিয়ে reinforcement learning-এর মূল লুপ, তারপর বড় state space-এর জন্য neural network দিয়ে DQN।">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://learnwithabid.tech/bn/posts/q-learning-to-dqn.html">
 <meta property="og:locale" content="bn_BD">
-<meta property="og:image" content="https://learnwithabid.tech/assets/images/q-learning-to-dqn-cover.webp">
+<meta property="og:image" content="https://learnwithabid.tech/assets/images/og/q-learning-to-dqn.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Q-learning matrix before and after training: a table of states and actions filling with learned Q-values">
+<meta property="og:image:alt" content="Q-learning থেকে DQN-এর কভার ছবি: গ্রিডের মধ্য দিয়ে এজেন্টের পথ">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="article:published_time" content="2026-12-11">
-<meta property="article:modified_time" content="2026-12-15">
+<meta property="article:modified_time" content="2026-12-11">
 <meta property="article:author" content="https://abidhasan27.me">
 <meta property="article:section" content="Machine Learning">
 <meta property="article:tag" content="Reinforcement Learning">
 <meta property="article:tag" content="Q-Learning">
 <meta property="article:tag" content="DQN">
-<meta property="article:tag" content="SARSA">
-<meta property="article:tag" content="Bellman Equation">
-<meta property="article:tag" content="Machine Learning">
+<meta property="article:tag" content="Deep Learning">
+<meta property="article:tag" content="CartPole">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Q-Learning থেকে DQN: ট্রায়াল-অ্যান্ড-এররে এজেন্টের শেখা — LearnWithAbid">
-<meta name="twitter:description" content="MDP, Bellman, SARSA ও Double Q সহ 4x4 গ্রিডে Q-table, তারপর neural network দিয়ে DQN।">
-<meta name="twitter:image" content="https://learnwithabid.tech/assets/images/q-learning-to-dqn-cover.webp">
-<meta name="twitter:image:alt" content="Q-learning matrix before and after training: a table of states and actions filling with learned Q-values">
+<meta name="twitter:description" content="4x4 গ্রিডে Q-table দিয়ে reinforcement learning-এর মূল লুপ, তারপর বড় state space-এর জন্য neural network দিয়ে DQN।">
+<meta name="twitter:image" content="https://learnwithabid.tech/assets/images/og/q-learning-to-dqn.png">
+<meta name="twitter:image:alt" content="Q-learning থেকে DQN-এর কভার ছবি: গ্রিডের মধ্য দিয়ে এজেন্টের পথ">
 <link rel="stylesheet" href="/assets/css/site-polish.css?v=9">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://learnwithabid.tech/#website","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://learnwithabid.tech/blogs.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://learnwithabid.tech/#author","name":"Abid Hasan","url":"https://learnwithabid.tech/about.html","mainEntityOfPage":"https://learnwithabid.tech/about.html","image":"https://avatars.githubusercontent.com/u/155909255?v=4&s=160","jobTitle":"Computer Science & Engineering undergraduate","description":"I explain machine learning, neural networks, federated learning and web development with code, diagrams and interactive simulations — the way I wish someone had explained them to me.","alumniOf":{"@type":"CollegeOrUniversity","name":"Southeast University"},"knowsAbout":["Machine Learning","Neural Networks","Federated Learning","Explainable AI","Computer Vision","Generative AI","SQL","Web Development"],"sameAs":["https://abidhasan27.me","https://github.com/hasan2733","https://www.linkedin.com/in/abidhasan720"]},{"@type":"Blog","@id":"https://learnwithabid.tech/blogs.html#blog","name":"LearnWithAbid","url":"https://learnwithabid.tech/blogs.html","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"isPartOf":{"@id":"https://learnwithabid.tech/#website"},"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"}},{"@type":"BlogPosting","@id":"https://learnwithabid.tech/bn/posts/q-learning-to-dqn.html#article","headline":"Q-Learning থেকে DQN: ট্রায়াল-অ্যান্ড-এররে এজেন্টের শেখা","description":"MDP, Bellman, SARSA ও Double Q সহ 4x4 গ্রিডে Q-table, তারপর neural network দিয়ে DQN।","url":"https://learnwithabid.tech/bn/posts/q-learning-to-dqn.html","datePublished":"2026-12-11","dateModified":"2026-12-15","inLanguage":"bn","keywords":"Reinforcement Learning, Q-Learning, DQN, SARSA, Bellman Equation, Machine Learning","articleSection":"Machine Learning","author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"isPartOf":{"@id":"https://learnwithabid.tech/blogs.html#blog"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://learnwithabid.tech/bn/posts/q-learning-to-dqn.html"},"wordCount":1526,"timeRequired":"PT8M","thumbnailUrl":"https://learnwithabid.tech/assets/images/q-learning-to-dqn-cover.webp","image":{"@type":"ImageObject","@id":"https://learnwithabid.tech/bn/posts/q-learning-to-dqn.html#primaryimage","url":"https://learnwithabid.tech/assets/images/q-learning-to-dqn-cover.webp","contentUrl":"https://learnwithabid.tech/assets/images/q-learning-to-dqn-cover.webp","width":1200,"height":630,"caption":"Q-learning matrix before and after training: a table of states and actions filling with learned Q-values"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"Q-Learning থেকে DQN: ট্রায়াল-অ্যান্ড-এররে এজেন্টের শেখা","item":"https://learnwithabid.tech/bn/posts/q-learning-to-dqn.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://learnwithabid.tech/#website","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://learnwithabid.tech/blogs.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://learnwithabid.tech/#author","name":"Abid Hasan","url":"https://abidhasan27.me","sameAs":["https://abidhasan27.me","https://github.com/hasan2733","https://www.linkedin.com/in/abidhasan720"]},{"@type":"Blog","@id":"https://learnwithabid.tech/blogs.html#blog","name":"LearnWithAbid","url":"https://learnwithabid.tech/blogs.html","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"isPartOf":{"@id":"https://learnwithabid.tech/#website"},"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"}},{"@type":"BlogPosting","@id":"https://learnwithabid.tech/bn/posts/q-learning-to-dqn.html#article","headline":"Q-Learning থেকে DQN: ট্রায়াল-অ্যান্ড-এররে এজেন্টের শেখা","description":"4x4 গ্রিডে Q-table দিয়ে reinforcement learning-এর মূল লুপ, তারপর বড় state space-এর জন্য neural network দিয়ে DQN।","url":"https://learnwithabid.tech/bn/posts/q-learning-to-dqn.html","datePublished":"2026-12-11","dateModified":"2026-12-11","inLanguage":"bn","keywords":"Reinforcement Learning, Q-Learning, DQN, Deep Learning, CartPole","articleSection":"Machine Learning","author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"isPartOf":{"@id":"https://learnwithabid.tech/blogs.html#blog"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://learnwithabid.tech/bn/posts/q-learning-to-dqn.html"},"wordCount":251,"timeRequired":"PT3M","thumbnailUrl":"https://learnwithabid.tech/assets/images/og/q-learning-to-dqn.png","image":{"@type":"ImageObject","@id":"https://learnwithabid.tech/bn/posts/q-learning-to-dqn.html#primaryimage","url":"https://learnwithabid.tech/assets/images/og/q-learning-to-dqn.png","contentUrl":"https://learnwithabid.tech/assets/images/og/q-learning-to-dqn.png","width":1200,"height":630,"caption":"Q-learning থেকে DQN-এর কভার ছবি: গ্রিডের মধ্য দিয়ে এজেন্টের পথ"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"Q-Learning থেকে DQN: ট্রায়াল-অ্যান্ড-এররে এজেন্টের শেখা","item":"https://learnwithabid.tech/bn/posts/q-learning-to-dqn.html"}]}]}</script>
 <!-- SEO:END -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/assets/images/q-learning-to-dqn-cover.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/covers/q-learning-to-dqn.svg" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=7">
+<link rel="stylesheet" href="/assets/css/premium.css?v=6">
 </head>
 <body data-page-lang="bn">
 <a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>
 <header><div class="nav"><a class="brand" href="/">LearnWithAbid</a>
-<nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/glossary.html">Glossary</a><a href="/bn/about.html">About</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a><a class="lang-toggle" href="/posts/q-learning-to-dqn.html" hreflang="en" lang="en" data-alt-url="/posts/q-learning-to-dqn.html" aria-label="Read in English">English</a></nav></div></header>
+<nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/blogs.html">Blog</a><a href="/#about">About</a><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a><a class="lang-toggle" href="/posts/q-learning-to-dqn.html" hreflang="en" lang="en" data-alt-url="/posts/q-learning-to-dqn.html" aria-label="Read in English">English</a></nav></div></header>
 <main class="article-main" id="main-content" tabindex="-1">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
   <li><a href="/">Home</a></li><li><a href="/blogs.html">Blog</a></li>
   <li aria-current="page">Reinforcement Learning</li></ol></nav>
 <div class="article-hero"><span class="badge">Reinforcement Learning</span>
 <h1>Q-Learning থেকে DQN: ট্রায়াল-অ্যান্ড-এররে এজেন্টের শেখা</h1>
-<p class="meta">By <a href="/bn/about.html" rel="author">Abid Hasan</a> · <time datetime="2026-12-11">11 Dec 2026</time> · Updated <time datetime="2026-12-15">15 Dec 2026</time> · 8 min read</p>
-<figure class="cover-figure"><img class="cover" src="/assets/images/q-learning-to-dqn-cover.webp" alt="Q-learning matrix before and after training: a table of states and actions filling with learned Q-values" width="1200" height="630" fetchpriority="high" decoding="async"><figcaption class="cover-credit"><a href="https://commons.wikimedia.org/wiki/File:Q-Learning_Matrix_Initialized_and_After_Training.png" target="_blank" rel="noopener noreferrer">Image: LearnDataSci, CC BY-SA 4.0, via Wikimedia Commons (resized on a white background).</a></figcaption></figure></div>
+<p class="meta">By <a href="https://abidhasan27.me" rel="author">Abid Hasan</a> · <time datetime="2026-12-11">11 Dec 2026</time> · 3 min read</p>
+<figure class="cover-figure"><img class="cover" src="/assets/covers/q-learning-to-dqn.svg" alt="Q-learning থেকে DQN-এর কভার ছবি: গ্রিডের মধ্য দিয়ে এজেন্টের পথ" width="1200" height="630" fetchpriority="high" decoding="async"></figure></div>
 <!-- ad-slot:articleTop disabled (add AdSense IDs in src/config/site.config.js) -->
 <div class="article-layout"><article>
-<p>Supervised learning-এ labelled উত্তর লাগে। <strong>Reinforcement learning (RL)</strong>-এ লাগে শুধু reward: এজেন্ট কাজ করে, reward পায়, শেখে কোন কাজ দীর্ঘমেয়াদে লাভজনক। কেউ সঠিক চাল বলে দেয় না — ভুল করতে করতেই শিখতে হয়, নতুন গেমের মতো। শুরু সবচেয়ে ছোট এজেন্টে, 4×4 গ্রিডে Q-table, তারপর SARSA, Expected SARSA ও Double Q-learning, শেষে <strong>Deep Q-Network (DQN)</strong>, যেখানে table-এর বদলে neural network। চালানো যায় এমন সংস্করণ আমার Artificial Intelligence রিপোতে আছে (<a href="https://github.com/hasan2733/artificial-intelligence/blob/main/Notebooks/Reinforcement_Learning/Q_Learning.ipynb" target="_blank" rel="noopener noreferrer">Q-learning</a>, <a href="https://github.com/hasan2733/artificial-intelligence/blob/main/Notebooks/Reinforcement_Learning/DQN.ipynb" target="_blank" rel="noopener noreferrer">DQN</a>)।</p>
-<h2 id="সমস-য-র-ক-ঠ-ম-markov-decision-process">সমস্যার কাঠামো: Markov Decision Process</h2>
-<p>প্রায় সব RL সমস্যাই <strong>Markov Decision Process (MDP)</strong>: <strong>state</strong> (গ্রিডের কোন cell; খুঁটির অবস্থান ও কোণ), <strong>action</strong> (চারদিকে যাওয়া), <strong>transition</strong> (action কোথায় নিয়ে যায়, কখনো এলোমেলোভাবে — পিচ্ছিল গ্রিডে পাশে স্লাইড হতে পারে), <strong>reward</strong> (environment-এর সংখ্যা, একমাত্র শিক্ষক), আর <strong>discount factor</strong> γ (0–1), পরে পাওয়া reward এখনকার তুলনায় কতটা মূল্যবান।</p>
-<p><em>Markov</em>-ই মূল অনুমান: পরের state ও reward শুধু বর্তমান state-action-এর ওপর নির্ভর করে, ইতিহাসের ওপর নয়। State সব প্রাসঙ্গিক তথ্য ধরলে — দাবায় পুরো বোর্ড, শেষ চাল নয় — স্মৃতি লাগে না। না ধরলে state সমৃদ্ধ করুন; তাই Atari DQN সাম্প্রতিক frame-এর স্তূপ দেখে।</p>
-<!-- ad-slot:articleInContent disabled (add AdSense IDs in src/config/site.config.js) -->
-<p>এজেন্টের আচরণই <strong>policy</strong>; লক্ষ্য <strong>return</strong> সর্বোচ্চ করা — discounted ভবিষ্যৎ reward <code>r + γ·r&#39; + γ²·r&#39;&#39; + …</code>। Discounting কাছের reward-কে প্রাধান্য দেয়, return সসীম রাখে। γ = 0 স্বল্পদৃষ্টি, γ 1-এর কাছে দূর পরিকল্পনা; বাস্তব মান 0.9–0.99।</p>
-<h2 id="value-function-আর-bellman-equation">Value function আর Bellman equation</h2>
-<p><strong>State-value</strong> V(s) হলো s থেকে policy মেনে প্রত্যাশিত return; <strong>action-value</strong> Q(s, a) হলো প্রথমে a নেওয়ার পর প্রত্যাশিত return। কাজেরটি Q: জানা থাকলে সবচেয়ে বড় Q-ওয়ালা action নিলেই হয়। Q শেখাই পুরো খেলা।</p>
-<p>ইঞ্জিনটি <strong>Bellman equation</strong>: কোনো state-এর value সমান তাৎক্ষণিক reward যোগ যেখানে পৌঁছালে তার discounted value। Optimal Q-function-এর জন্য, পরের state থেকে greedy আচরণ ধরে নিলে:</p>
-<pre><code class="language-text">Q*(s, a) = E[ r + γ · max_a&#39; Q*(s&#39;, a&#39;) ]</code></pre>
-<p>অজানা রাশি দুই পাশেই — বৃত্তাকার, কিন্তু এটাই শেখা সম্ভব করে। Q(s, a) ডানপাশের হিসাবের সঙ্গে না মিললে target-এর দিকে ঠেলে দিন; সব জোড়ায় বারবার করলে অনুমান optimal value-তে পৌঁছায়। নিচের সব algorithm এই ধারণার রকমফের।</p>
+<p>Supervised learning-এ labelled উত্তর লাগে। <strong>Reinforcement learning</strong>-এ লাগে শুধু reward: এজেন্ট environment-এ কাজ করে, reward পায়, আর শেখে কোন কাজে দীর্ঘমেয়াদে বেশি reward আসে। সবচেয়ে ছোট এজেন্ট — 4×4 গ্রিডে Q-table — দিয়ে শুরু করে দেখা যাক কেন বাস্তব সমস্যায় table-এর বদলে neural network লাগে। দুটোই আমার রিপোতে আছে (<a href="https://github.com/hasan2733/artificial-intelligence/blob/main/Notebooks/Reinforcement_Learning/Q_Learning.ipynb" target="_blank" rel="noopener noreferrer">Q-learning</a>, <a href="https://github.com/hasan2733/artificial-intelligence/blob/main/Notebooks/Reinforcement_Learning/DQN.ipynb" target="_blank" rel="noopener noreferrer">DQN</a>)।</p>
 <h2 id="গ-র-ড-tabular-q-learning">গ্রিডে tabular Q-learning</h2>
 <p>এজেন্ট ১৬টি cell-এর একটিতে থাকে, চারদিকে নড়তে পারে। ১৫ নম্বর cell-এ পৌঁছালে reward 1, বাকি সব 0। Q-table প্রতিটি state-action জোড়ার প্রত্যাশিত ভবিষ্যৎ reward রাখে:</p>
-<pre><code class="language-python">import numpy as np
-
-n_states, n_actions, goal_state = 16, 4, 15
-Q = np.zeros((n_states, n_actions))
-learning_rate, discount, epsilon = 0.8, 0.95, 0.2
-
-for episode in range(1000):
-    state = np.random.randint(n_states)
-    while state != goal_state:
-        if np.random.rand() &lt; epsilon:          # explore
-            action = np.random.randint(n_actions)
-        else:                                   # exploit
-            action = np.argmax(Q[state])
-        next_state = step(state, action)
-        reward = 1 if next_state == goal_state else 0
-        Q[state, action] += learning_rate * (
-            reward + discount * Q[next_state].max() - Q[state, action])
-        state = next_state</code></pre>
-<p>বন্ধনীর অংশটি <strong>temporal-difference (TD) error</strong>: যা সত্যিই ঘটল — reward যোগ discounted সেরা next value — বিয়োগ table-এর ভবিষ্যদ্বাণী। তিনটি hyperparameter খেলা চালায়। <strong>Learning rate</strong> α ঠিক করে নতুন অভিজ্ঞতা কত দ্রুত পুরোনো অনুমান বদলাবে। <strong>Discount factor</strong> γ ভবিষ্যৎ reward-এর মূল্য দেয়: 0.95 হলে দশ ধাপ দূরের reward তাৎক্ষণিকের প্রায় 0.6 গুণ, তাই goal-এর কাছের cell-এর Q-value সবচেয়ে বেশি, দূরত্বে মসৃণভাবে কমে। <strong>Epsilon-greedy exploration</strong> ε মানে 20% সময় random action, কারণ explore না করলে এজেন্ট goal খুঁজেই পাবে না — শুরুতে table পুরো শূন্য, খাঁটি greed গোল গোল ঘোরায়।</p>
-<p><strong>হাতে-কলমে উদাহরণ।</strong> <code>Q[state, action] = 0.2</code>, reward <code>0</code>, সেরা next value <code>0.9</code>, α <code>0.8</code>, γ <code>0.95</code> হলে target <code>0 + 0.95 × 0.9 = 0.855</code>, নতুন value <code>0.2 + 0.8 × (0.855 − 0.2) = 0.724</code>। Value goal থেকে এক ধাপ পিছিয়ে ছড়াল; হাজার হাজার বার এমন হলে গ্রিড ভরে ওঠে reward-এর দিকে নির্দেশ করা ঢালে, আর প্রতিটি cell-এ সবচেয়ে বড় Q অনুসরণ করলেই সবচেয়ে ছোট পথ। ε, γ আর goal-এর অবস্থান নিজে বদলে দেখুন:</p>
-<div data-sim="qlearning"></div>
-<p>Exploration-এর খরচ খেয়াল করুন: ε 0.2-তে স্থির থাকলে পথ জানার পরও এজেন্ট পাঁচ ধাপে এক ধাপ ভুল করে, তাই বাস্তব training-এ ε সাধারণত <strong>ধীরে ধীরে কমানো</strong> হয় — শুরুতে সাহসী exploration, শেষে আত্মবিশ্বাসী exploitation।</p>
-<h2 id="sarsa-ও-expected-sarsa-on-policy-ন-ক-off">SARSA ও Expected SARSA: on-policy নাকি off?</h2>
-<p>Q-learning-এর target ব্যবহার করে <code>max Q[next_state]</code> — <em>সেরা</em> পরের action, এজেন্ট তা নেবে কি না নির্বিশেষে। সে exploratory আচরণ করে greedy policy সম্পর্কে শেখে: এটি <strong>off-policy</strong>। তার ভাই <strong>SARSA</strong> — নাম এসেছে যে পঞ্চক (State, Action, Reward, State, Action) থেকে সে update করে — <strong>on-policy</strong>: target-এ থাকে <em>সত্যিই নেওয়া</em> পরের action, exploration সহ। <strong>Expected SARSA</strong> একটি action নমুনা না নিয়ে সব পরের action-এর ওপর policy-র সম্ভাবনা দিয়ে ওজন করে গড় নেয়:</p>
-<pre><code class="language-text">Q-learning:      target = r + γ · max_a&#39; Q(s&#39;, a&#39;)
-SARSA:           target = r + γ · Q(s&#39;, a&#39;)        # a&#39; = সত্যিই নেওয়া পরের action
-Expected SARSA:  target = r + γ · Σ_a&#39; π(a&#39;|s&#39;) · Q(s&#39;, a&#39;)</code></pre>
-<p>খাদ (cliff) থাকলে পার্থক্য গুরুত্বপূর্ণ: ছোট পথ কিনারা ঘেঁষে, একটি exploratory ধাপেই পতন। Q-learning ঝুঁকিপূর্ণ পথই পায়; SARSA নিরাপদ দূরত্ব রেখে training-এ বেশি reward পায়। কোনোটাই ভুল নয় — Q-learning: &quot;নিখুঁত খেললে optimal কী?&quot;, SARSA: &quot;আমার প্রকৃত আচরণে optimal কী?&quot;। Expected SARSA ভাগ্যের ব্যাপার দূর করে, update মসৃণ, শেখা প্রায়ই দ্রুত। ε-greedy-তে greedy action-এর ওজন <code>1 − ε + ε/n_actions</code>, বাকিদের <code>ε/n_actions</code>।</p>
-<h2 id="double-q-learning-অত-র-ক-ত-আশ-ব-দ-ঠ-ক-কর">Double Q-learning: অতিরিক্ত আশাবাদ ঠিক করা</h2>
-<p>ওই <code>max</code>-এ ত্রুটি লুকিয়ে: Q-value নয়েজযুক্ত অনুমান, আর তাদের maximum ভাগ্যবানগুলোকেই বেছে নেয়। ফল <strong>maximisation bias</strong> — value বাড়িয়ে অনুমান হয়, আর তা Bellman update বেয়ে পেছনে ছড়ায়। <strong>Double Q-learning</strong> <em>দুটি</em> table রাখে, Q_A আর Q_B। Q_A update-এ সেরা পরের action <em>বেছে নিতে</em> Q_A, কিন্তু <em>মূল্যায়নে</em> Q_B:</p>
-<pre><code class="language-text">a* = argmax_a&#39; Q_A(s&#39;, a&#39;)
-target = r + γ · Q_B(s&#39;, a*)</code></pre>
-<p>মূল্যায়নকারী table বেছে নেয়নি বলে ভাগ্যবান বাড়তি অনুমান নিজের target ফোলাতে পারে না। Table দুটি পালা করে update হয়, এজেন্ট তাদের গড়ে আচরণ করে। কৌশলটি মনে রাখুন — neural network পরে এটি ফিরবে Double DQN নামে।</p>
-<h2 id="table-ক-ন-ভ-ঙ-আর-dqn-ক-কর">Table কেন ভাঙে, আর DQN কী করে</h2>
-<p>CartPole — গাড়ির ওপর খুঁটি ভারসাম্যে রাখা — এর state continuous: গাড়ির অবস্থান, বেগ, খুঁটির কোণ, কৌণিক বেগ। অসীম state table-এ যায় না, মোটা ভাগেও বিস্ফোরণ: প্রতি মাত্রায় 10 ভাগ মানেই 10,000 state; Atari screen-এর সম্ভাব্য state মহাবিশ্বের পরমাণুর চেয়েও বেশি। <strong>DQN</strong> table-এর বদলে neural network বসায়, যা Q-value <em>অনুমান</em> করে — দেখা state থেকে একই রকম না-দেখা state-এ সাধারণীকরণ করে:</p>
-<pre><code class="language-python">import gymnasium as gym
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Dense
-
-env = gym.make(&quot;CartPole-v1&quot;)
-state_size = env.observation_space.shape[0]
-action_size = env.action_space.n
-
-model = Sequential([
+<pre><code class="language-python">Q[state, action] += learning_rate * (
+    reward + discount * Q[next_state].max() - Q[state, action])</code></pre>
+<p>তিনটি hyperparameter: <strong>learning rate</strong> (α) নতুন অভিজ্ঞতা কত দ্রুত পুরোনোকে বদলাবে, <strong>discount factor</strong> (γ) ভবিষ্যৎ reward-এর মূল্য, আর <strong>epsilon-greedy exploration</strong> (ε) মাঝে মাঝে random action — explore না করলে এজেন্ট goal খুঁজেই পাবে না।</p>
+<!-- ad-slot:articleInContent disabled (add AdSense IDs in src/config/site.config.js) -->
+<h2 id="dqn-ক-ন">DQN কেন</h2>
+<p>CartPole-এর state continuous — অসীম state table-এ রাখা যায় না। <strong>Deep Q-Network</strong> table-এর বদলে neural network দিয়ে Q-value অনুমান করে:</p>
+<pre><code class="language-python">model = Sequential([
     Dense(24, activation=&quot;relu&quot;, input_shape=(state_size,)),
     Dense(action_size, activation=&quot;linear&quot;),
 ])
 model.compile(optimizer=&quot;adam&quot;, loss=&quot;mse&quot;)</code></pre>
-<p>Network state নিয়ে প্রতি action-এর জন্য একটি Q-value দেয়। Training সেই একই Bellman update — target = reward + γ · max Q(next state) — regression loss আকারে, ε 1.0 থেকে 0.01-এর দিকে কমে। এখানেই ফিরে আসে <a href="/bn/posts/backpropagation.html">backpropagation</a> আর <a href="/bn/posts/gradient-descent-batch-sgd-mini-batch.html">gradient descent</a>: Bellman target-এর সঙ্গে Q-ভবিষ্যদ্বাণী মেলাতে weight এভাবেই নড়ে।</p>
-<p>সরলভাবে এটি অস্থিতিশীল: weight নড়লেই target নড়ে, পরপর নমুনা অত্যন্ত সম্পর্কযুক্ত। Production DQN-এ দুটি stabiliser থাকে। <strong>Experience replay</strong> অতীত transition জমিয়ে random minibatch-এ train করে — correlation ভাঙে, অভিজ্ঞতা পুনর্ব্যবহৃত হয়। <strong>Target network</strong> ধীরে update হওয়া কপি, শুধু target হিসাবে ব্যবহৃত, যাতে গোলপোস্ট কিছুক্ষণ স্থির থাকে। Double Q কৌশল যোগ করলে <strong>Double DQN</strong>, যা <code>max</code> থেকে পাওয়া বাড়তি অনুমান কমায়। Notebook-টি ইচ্ছে করেই ন্যূনতম; replay আর target network-ই স্বাভাবিক পরের পরীক্ষা।</p>
-<p><img src="/assets/images/q-learning-to-dqn-diagram.svg" alt="Diagram showing a Q-table grid-world path scaling up to a DQN neural network that approximates Q-values" width="1200" height="560" loading="lazy" decoding="async"></p>
-<p><em>চিত্র: সঠিক Q-table বড় state space-এ চলে না; DQN neural network দিয়ে Q-value অনুমান করে।</em></p>
-<h2 id="ফ-দ-আর-স-র-জ-র-স-ত-র">ফাঁদ, আর সিরিজের সূত্র</h2>
-<p><strong>Reward design-ই আসল programming</strong>: ফাঁক দিলে — shaping reward কুড়োতে গোল গোল ঘোরা — এজেন্ট তার সুযোগ নেবেই, কারণ যা reward দেন তাই পান, যা ভেবেছিলেন তা নয়। <strong>Reward-এর মাপ যুক্তিসংগত রাখুন</strong>, নইলে TD error বিস্ফোরিত হয়ে training বিচ্যুত হয়; Atari DQN reward-কে চিহ্নে ছেঁটে দিত। শুধু score নয়, <strong>Q-value দেখুন</strong>: ক্রমাগত ফুলতে থাকা Q maximisation bias বা বিচ্যুত target-এর ছাপ। আর <strong>seed করা একাধিক run-এর গড় নিন</strong> — RL উচ্চ-variance, একটি ভাগ্যবান run তেমন কিছু প্রমাণ করে না; <a href="/bn/posts/cross-validation-and-gridsearch.html">cross-validation</a>-এর সততার শিক্ষাই এখানে।</p>
-<p>সেই শিক্ষাই এই Machine Learning সিরিজের সূত্র: <a href="/bn/posts/gradient-descent-batch-sgd-mini-batch.html">gradient descent</a> optimize করে, <a href="/bn/posts/ridge-vs-lasso-regularization.html">regularization</a> সংযত রাখে, <a href="/bn/posts/cross-validation-and-gridsearch.html">cross-validation</a> মূল্যায়ন সৎ রাখে, <a href="/bn/posts/dbscan-vs-kmeans-clustering.html">DBSCAN</a> label ছাড়া গঠন খুঁজে পায়, <a href="/bn/posts/logistic-regression.html">logistic regression</a> আর <a href="/bn/posts/backpropagation.html">backpropagation</a> network গড়ে — আর reinforcement learning পরিণতি থেকে শিখে লুপ সম্পূর্ণ করে, যা <a href="https://github.com/hasan2733/artificial-intelligence" target="_blank" rel="noopener noreferrer">Artificial Intelligence learning path</a> ও এই ব্লগের বাঁক।</p>
-<h2 id="স-ধ-রণ-প-রশ-ন-faq">সাধারণ প্রশ্ন (FAQ)</h2>
-<h3 id="q-learning-আর-sarsa-র-মধ-য-প-র-থক-য-ক">Q-learning আর SARSA-র মধ্যে পার্থক্য কী?</h3>
-<p>Q-learning off-policy: target-এ সেরা সম্ভাব্য পরের action (<code>max Q</code>), তাই explore করতে করতেই optimal policy শেখে। SARSA on-policy: target-এ সত্যিই নেওয়া পরের action, exploration সহ, তাই প্রকৃত আচরণের value শেখে — খাদের মতো বিপদের কাছে প্রায়ই নিরাপদ।</p>
-<h3 id="discount-factor-γ-ক-কর">Discount factor γ কী করে?</h3>
-<p>Return <code>r + γ·r&#39; + γ²·r&#39;&#39; + …</code>-এ ভবিষ্যৎ বনাম তাৎক্ষণিক reward-এর ওজন ঠিক করে। γ = 0 পুরোপুরি স্বল্পদৃষ্টি; γ 1-এর কাছাকাছি হলে দূর পরিকল্পনা। কখনো শেষ না হওয়া কাজে return সসীমও রাখে। সাধারণ মান 0.9 থেকে 0.99।</p>
-<h3 id="q-learning-ক-ন-ব-শ-অন-ম-ন-কর-double-q-learning-ক-ভ-ব-স-হ-য-য-কর">Q-learning কেন বেশি অনুমান করে, Double Q-learning কীভাবে সাহায্য করে?</h3>
-<p>নয়েজযুক্ত অনুমানের <code>max</code> ভাগ্যবান বাড়তি অনুমান বেছে নেয়, target ফোলে — maximisation bias। Double Q-learning-এ দুটি table: একটি সেরা পরের action বেছে নেয়, অন্যটি মূল্যায়ন করে, তাই বাড়তি অনুমান নিজের target ফোলাতে পারে না। Double DQN একই কাজ network দিয়ে করে।</p>
-<h3 id="কখন-table-কখন-dqn">কখন table, কখন DQN?</h3>
-<p>State কম ও discrete হলে table: সঠিক, দ্রুত, debug সহজ। State space বিশাল বা continuous হলে DQN; না-দেখা state-এ সাধারণীকরণের বিনিময়ে approximation error ও অস্থিতিশীলতা মেনে নিতে হয়।</p>
-<h3 id="experience-replay-আর-target-network-ক-স-র-জন-য">Experience replay আর target network কীসের জন্য?</h3>
-<p>দুটোই DQN স্থিতিশীল করে। Replay মেশানো অতীত transition-এ train করে পরপর নমুনার correlation ভাঙে; target network ধীরে update হওয়া কপি হিসেবে Bellman target হিসাব করে, যাতে প্রতি weight update-এ target না সরে।</p>
-</article><nav class="article-toc" data-toc aria-label="সূচিপত্র"><p class="toc-title">এই পেজে</p><ol><li><a href="#সমস-য-র-ক-ঠ-ম-markov-decision-process" data-depth="2" data-toc-link="সমস-য-র-ক-ঠ-ম-markov-decision-process">সমস্যার কাঠামো: Markov Decision Process</a></li><li><a href="#value-function-আর-bellman-equation" data-depth="2" data-toc-link="value-function-আর-bellman-equation">Value function আর Bellman equation</a></li><li><a href="#গ-র-ড-tabular-q-learning" data-depth="2" data-toc-link="গ-র-ড-tabular-q-learning">গ্রিডে tabular Q-learning</a></li><li><a href="#sarsa-ও-expected-sarsa-on-policy-ন-ক-off" data-depth="2" data-toc-link="sarsa-ও-expected-sarsa-on-policy-ন-ক-off">SARSA ও Expected SARSA: on-policy নাকি off?</a></li><li><a href="#double-q-learning-অত-র-ক-ত-আশ-ব-দ-ঠ-ক-কর" data-depth="2" data-toc-link="double-q-learning-অত-র-ক-ত-আশ-ব-দ-ঠ-ক-কর">Double Q-learning: অতিরিক্ত আশাবাদ ঠিক করা</a></li><li><a href="#table-ক-ন-ভ-ঙ-আর-dqn-ক-কর" data-depth="2" data-toc-link="table-ক-ন-ভ-ঙ-আর-dqn-ক-কর">Table কেন ভাঙে, আর DQN কী করে</a></li><li><a href="#ফ-দ-আর-স-র-জ-র-স-ত-র" data-depth="2" data-toc-link="ফ-দ-আর-স-র-জ-র-স-ত-র">ফাঁদ, আর সিরিজের সূত্র</a></li><li><a href="#স-ধ-রণ-প-রশ-ন-faq" data-depth="2" data-toc-link="স-ধ-রণ-প-রশ-ন-faq">সাধারণ প্রশ্ন (FAQ)</a></li><li><a href="#q-learning-আর-sarsa-র-মধ-য-প-র-থক-য-ক" data-depth="3" data-toc-link="q-learning-আর-sarsa-র-মধ-য-প-র-থক-য-ক">Q-learning আর SARSA-র মধ্যে পার্থক্য কী?</a></li><li><a href="#discount-factor-γ-ক-কর" data-depth="3" data-toc-link="discount-factor-γ-ক-কর">Discount factor γ কী করে?</a></li><li><a href="#q-learning-ক-ন-ব-শ-অন-ম-ন-কর-double-q-learning-ক-ভ-ব-স-হ-য-য-কর" data-depth="3" data-toc-link="q-learning-ক-ন-ব-শ-অন-ম-ন-কর-double-q-learning-ক-ভ-ব-স-হ-য-য-কর">Q-learning কেন বেশি অনুমান করে, Double Q-learning কীভাবে সাহায্য করে?</a></li><li><a href="#কখন-table-কখন-dqn" data-depth="3" data-toc-link="কখন-table-কখন-dqn">কখন table, কখন DQN?</a></li><li><a href="#experience-replay-আর-target-network-ক-স-র-জন-য" data-depth="3" data-toc-link="experience-replay-আর-target-network-ক-স-র-জন-য">Experience replay আর target network কীসের জন্য?</a></li></ol></nav></div>
-<div class="tags" aria-label="Tags"><span>Reinforcement Learning</span><span>Q-Learning</span><span>DQN</span><span>SARSA</span><span>Bellman Equation</span><span>Machine Learning</span></div>
-<section class="author-box" aria-labelledby="author-box-title">
-  <img class="author-box-avatar" src="https://avatars.githubusercontent.com/u/155909255?v=4&amp;s=160" alt="Abid Hasan" width="72" height="72" loading="lazy" decoding="async">
-  <div class="author-box-body">
-    <p class="author-box-kicker">লিখেছেন</p>
-    <h2 id="author-box-title"><a href="/bn/about.html" rel="author">Abid Hasan</a></h2>
-    <p class="author-box-role">সাউথইস্ট ইউনিভার্সিটির CSE শিক্ষার্থী · ML ও ওয়েব ডেভেলপার</p>
-    <p class="author-box-bio">আমি মেশিন লার্নিং, নিউরাল নেটওয়ার্ক, ফেডারেটেড লার্নিং আর ওয়েব ডেভেলপমেন্ট কোড, ডায়াগ্রাম ও ইন্টারঅ্যাক্টিভ সিমুলেশন দিয়ে বোঝাই — যেভাবে আমি নিজে বুঝতে চেয়েছিলাম।</p>
-    <ul class="author-box-links"><li><a href="/bn/about.html">লেখক সম্পর্কে</a></li><li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li><li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/abidhasan720" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/blogs.html">সব আর্টিকেল</a></li></ul>
-  </div>
-</section>
+<p>Training একই Bellman update, epsilon ধীরে ধীরে কমে। Production DQN-এ আরও দুটি stabilizer থাকে: <strong>experience replay</strong> ও <strong>target network</strong> — পরের পরীক্ষার জন্য এগুলোই স্বাভাবিক ধাপ।</p>
+<h2 id="এই-স-র-জ-র-স-ত-র">এই সিরিজের সূত্র</h2>
+<p><a href="/bn/posts/gradient-descent-batch-sgd-mini-batch.html">Gradient descent</a> optimize করে, <a href="/bn/posts/ridge-vs-lasso-regularization.html">regularization</a> সংযত রাখে, <a href="/bn/posts/cross-validation-and-gridsearch.html">cross-validation</a> মূল্যায়ন সৎ রাখে, <a href="/bn/posts/dbscan-vs-kmeans-clustering.html">DBSCAN</a> label ছাড়া গঠন খুঁজে পায় — আর reinforcement learning পরিণতি থেকে শিখে লুপটি সম্পূর্ণ করে।</p>
+<h2 id="হ-ত-কলম-উদ-হরণ">হাতে-কলমে উদাহরণ</h2>
+<p><code>Q=0.2</code>, reward <code>0</code>, সেরা next value <code>0.9</code>, α <code>0.8</code>, γ <code>0.95</code> হলে target <code>0.855</code>, নতুন Q <code>0.724</code>। এভাবে value goal থেকে এক ধাপ পিছিয়ে ছড়ায়।</p>
+</article><nav class="article-toc" data-toc aria-label="সূচিপত্র"><p class="toc-title">এই পেজে</p><ol><li><a href="#গ-র-ড-tabular-q-learning" data-depth="2" data-toc-link="গ-র-ড-tabular-q-learning">গ্রিডে tabular Q-learning</a></li><li><a href="#dqn-ক-ন" data-depth="2" data-toc-link="dqn-ক-ন">DQN কেন</a></li><li><a href="#এই-স-র-জ-র-স-ত-র" data-depth="2" data-toc-link="এই-স-র-জ-র-স-ত-র">এই সিরিজের সূত্র</a></li><li><a href="#হ-ত-কলম-উদ-হরণ" data-depth="2" data-toc-link="হ-ত-কলম-উদ-হরণ">হাতে-কলমে উদাহরণ</a></li></ol></nav></div>
+<nav class="series-nav" aria-label="সিরিজ নেভিগেশন">
+<p class="series-nav-title">সিরিজ: <a href="/blogs.html?series=Deep%20Learning">Deep Learning</a> <span>(2/4)</span></p>
+<div class="series-nav-grid"><a class="series-nav-card series-prev" rel="prev" href="/bn/posts/backpropagation.html"><span>← আগের আর্টিকেল</span><strong>ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে</strong></a><a class="series-nav-card series-next" rel="next" href="/bn/posts/vision-transformer-explained.html"><span>পরের আর্টিকেল →</span><strong>Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence</strong></a></div></nav>
+<nav class="tags" aria-label="Article tags"><a rel="tag" href="/blogs.html?tag=Reinforcement%20Learning">Reinforcement Learning</a><a rel="tag" href="/blogs.html?tag=Q-Learning">Q-Learning</a><a rel="tag" href="/blogs.html?tag=DQN">DQN</a><a rel="tag" href="/blogs.html?tag=Deep%20Learning">Deep Learning</a><a rel="tag" href="/blogs.html?tag=CartPole">CartPole</a></nav>
 <!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
 <section class="related" aria-labelledby="related-title"><h2 id="related-title">সম্পর্কিত আর্টিকেল</h2>
-  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="লজিস্টিক রিগ্রেশন: সম্ভাবনা, সিগময়েড আর সিদ্ধান্তের সীমানা" data-category="Machine Learning" data-tags="Logistic Regression,Classification,Machine Learning,Sigmoid,Python" data-series="Machine Learning" data-date="2026-12-15" data-reading="10">
-  <a class="blog-card-media" href="/bn/posts/logistic-regression.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: লজিস্টিক রিগ্রেশন: সম্ভাবনা, সিগময়েড আর সিদ্ধান্তের সীমানা"><img class="card-cover" src="/assets/images/logistic-regression-cover.webp" srcset="/assets/images/logistic-regression-cover-640.webp 640w, /assets/images/logistic-regression-cover-800.webp 800w, /assets/images/logistic-regression-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে" data-category="Neural Networks" data-tags="Backpropagation,Neural Networks,Deep Learning,Chain Rule,NumPy" data-series="Neural Networks" data-date="2026-12-15" data-reading="9">
+  <a class="blog-card-media" href="/bn/posts/backpropagation.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে"><img class="card-cover" src="/assets/images/backpropagation-cover.webp" srcset="/assets/images/backpropagation-cover-640.webp 640w, /assets/images/backpropagation-cover-800.webp 800w, /assets/images/backpropagation-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
   <div class="blog-card-body post-cover">
-    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-15">15 Dec 2026</time></div>
-    <div class="tag-row"><span class="tag">Logistic Regression</span><span class="tag">Classification</span><span class="tag">Machine Learning</span></div>
-    <h3 class="post-title"><a href="/bn/posts/logistic-regression.html" data-bn="লজিস্টিক রিগ্রেশন: সম্ভাবনা, সিগময়েড আর সিদ্ধান্তের সীমানা">লজিস্টিক রিগ্রেশন: সম্ভাবনা, সিগময়েড আর সিদ্ধান্তের সীমানা</a></h3>
-    <p class="post-excerpt" data-bn="সিগময়েড ফাংশন, লগ লস, হাতে-কলমে উদাহরণ আর Python কোডসহ লজিস্টিক রিগ্রেশন শুরু থেকে।">সিগময়েড ফাংশন, লগ লস, হাতে-কলমে উদাহরণ আর Python কোডসহ লজিস্টিক রিগ্রেশন শুরু থেকে।</p>
-    <div class="blog-card-footer post-footer"><a class="read-more" href="/bn/posts/logistic-regression.html" aria-label="আর্টিকেল পড়ুন: লজিস্টিক রিগ্রেশন: সম্ভাবনা, সিগময়েড আর সিদ্ধান্তের সীমানা">আর্টিকেল পড়ুন<span class="arrow"></span></a></div>
+    <div class="blog-card-meta post-meta"><span class="post-tag">Neural Networks</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><a class="tag" rel="tag" href="/blogs.html?tag=Backpropagation" aria-label="More articles tagged Backpropagation">Backpropagation</a><a class="tag" rel="tag" href="/blogs.html?tag=Neural%20Networks" aria-label="More articles tagged Neural Networks">Neural Networks</a><a class="tag" rel="tag" href="/blogs.html?tag=Deep%20Learning" aria-label="More articles tagged Deep Learning">Deep Learning</a></div>
+    <h3 class="post-title"><a href="/bn/posts/backpropagation.html" data-bn="ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে">ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে</a></h3>
+    <p class="post-excerpt" data-bn="ফরোয়ার্ড পাস, চেইন রুল, হাতে-কলমে সংখ্যার উদাহরণ আর NumPy কোডসহ ব্যাকপ্রোপাগেশন ধাপে ধাপে।">ফরোয়ার্ড পাস, চেইন রুল, হাতে-কলমে সংখ্যার উদাহরণ আর NumPy কোডসহ ব্যাকপ্রোপাগেশন ধাপে ধাপে।</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/bn/posts/backpropagation.html" aria-label="আর্টিকেল পড়ুন: ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে">আর্টিকেল পড়ুন<span class="arrow"></span></a></div>
   </div>
-</article><article class="blog-card post-card" data-blog-card data-title="গ্রাফ কনভোলিউশনাল নেটওয়ার্ক: প্রতিবেশীদের কাছ থেকে শেখা" data-category="Machine Learning" data-tags="Graph Convolutional Networks,GCN,Graph Neural Networks,Machine Learning,PyTorch Geometric" data-series="Machine Learning" data-date="2026-12-15" data-reading="8">
-  <a class="blog-card-media" href="/bn/posts/graph-convolutional-networks.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: গ্রাফ কনভোলিউশনাল নেটওয়ার্ক: প্রতিবেশীদের কাছ থেকে শেখা"><img class="card-cover" src="/assets/images/gcn-cover.svg" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+</article><article class="blog-card post-card" data-blog-card data-title="Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি" data-category="Generative AI" data-tags="Latent Diffusion,Diffusion Models,Generative AI,Text-to-Image,VAE,Deep Learning" data-series="Generative AI" data-date="2026-12-15" data-reading="9">
+  <a class="blog-card-media" href="/bn/posts/latent-diffusion-explained.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি"><img class="card-cover" src="/assets/images/latent-diffusion-explained-cover.webp" srcset="/assets/images/latent-diffusion-explained-cover-640.webp 640w, /assets/images/latent-diffusion-explained-cover-800.webp 800w, /assets/images/latent-diffusion-explained-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
   <div class="blog-card-body post-cover">
-    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-15">15 Dec 2026</time></div>
-    <div class="tag-row"><span class="tag">Graph Convolutional Networks</span><span class="tag">GCN</span><span class="tag">Graph Neural Networks</span></div>
-    <h3 class="post-title"><a href="/bn/posts/graph-convolutional-networks.html" data-bn="গ্রাফ কনভোলিউশনাল নেটওয়ার্ক: প্রতিবেশীদের কাছ থেকে শেখা">গ্রাফ কনভোলিউশনাল নেটওয়ার্ক: প্রতিবেশীদের কাছ থেকে শেখা</a></h3>
-    <p class="post-excerpt" data-bn="মেসেজ পাসিং, সেলফ-লুপ, নরমালাইজেশন, হাতে-কলমে প্রতিবেশী-গড়ের উদাহরণ আর PyTorch Geometric কোডসহ GCN সহজভাবে।">মেসেজ পাসিং, সেলফ-লুপ, নরমালাইজেশন, হাতে-কলমে প্রতিবেশী-গড়ের উদাহরণ আর PyTorch Geometric কোডসহ GCN সহজভাবে।</p>
-    <div class="blog-card-footer post-footer"><a class="read-more" href="/bn/posts/graph-convolutional-networks.html" aria-label="আর্টিকেল পড়ুন: গ্রাফ কনভোলিউশনাল নেটওয়ার্ক: প্রতিবেশীদের কাছ থেকে শেখা">আর্টিকেল পড়ুন<span class="arrow"></span></a></div>
+    <div class="blog-card-meta post-meta"><span class="post-tag">Generative AI</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><a class="tag" rel="tag" href="/blogs.html?tag=Latent%20Diffusion" aria-label="More articles tagged Latent Diffusion">Latent Diffusion</a><a class="tag" rel="tag" href="/blogs.html?tag=Diffusion%20Models" aria-label="More articles tagged Diffusion Models">Diffusion Models</a><a class="tag" rel="tag" href="/blogs.html?tag=Generative%20AI" aria-label="More articles tagged Generative AI">Generative AI</a></div>
+    <h3 class="post-title"><a href="/bn/posts/latent-diffusion-explained.html" data-bn="Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি">Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি</a></h3>
+    <p class="post-excerpt" data-bn="Latent diffusion ব্যয়বহুল denoising প্রক্রিয়াটি লক্ষ লক্ষ pixel থেকে ছোট সংকুচিত representation-এ নিয়ে যায়, তারপর ফলাফল decode করে ছবি বানায়।">Latent diffusion ব্যয়বহুল denoising প্রক্রিয়াটি লক্ষ লক্ষ pixel থেকে ছোট সংকুচিত representation-এ নিয়ে যায়, তারপর ফলাফল decode করে ছবি বানায়।</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/bn/posts/latent-diffusion-explained.html" aria-label="আর্টিকেল পড়ুন: Latent Diffusion ব্যাখ্যা: সংকুচিত space-এ ছবি তৈরি">আর্টিকেল পড়ুন<span class="arrow"></span></a></div>
   </div>
-</article><article class="blog-card post-card" data-blog-card data-title="গ্র্যাডিয়েন্ট ডিসেন্ট: Batch vs SGD vs Mini-Batch" data-category="Machine Learning" data-tags="Gradient Descent,Machine Learning,NumPy,Optimization,SGD" data-series="" data-date="2026-12-07" data-reading="4">
-  <a class="blog-card-media" href="/bn/posts/gradient-descent-batch-sgd-mini-batch.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: গ্র্যাডিয়েন্ট ডিসেন্ট: Batch vs SGD vs Mini-Batch"><img class="card-cover" src="/assets/covers/gradient-descent-batch-sgd-mini-batch.svg" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+</article><article class="blog-card post-card" data-blog-card data-title="Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence" data-category="Computer Vision" data-tags="Vision Transformer,ViT,Computer Vision,Self-Attention,Deep Learning,PyTorch" data-series="Computer Vision" data-date="2026-12-15" data-reading="9">
+  <a class="blog-card-media" href="/bn/posts/vision-transformer-explained.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence"><img class="card-cover" src="/assets/images/vision-transformer-explained-cover.webp" srcset="/assets/images/vision-transformer-explained-cover-640.webp 640w, /assets/images/vision-transformer-explained-cover-800.webp 800w, /assets/images/vision-transformer-explained-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
   <div class="blog-card-body post-cover">
-    <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-07">7 Dec 2026</time></div>
-    <div class="tag-row"><span class="tag">Gradient Descent</span><span class="tag">Machine Learning</span><span class="tag">NumPy</span></div>
-    <h3 class="post-title"><a href="/bn/posts/gradient-descent-batch-sgd-mini-batch.html" data-bn="গ্র্যাডিয়েন্ট ডিসেন্ট: Batch vs SGD vs Mini-Batch">গ্র্যাডিয়েন্ট ডিসেন্ট: Batch vs SGD vs Mini-Batch</a></h3>
-    <p class="post-excerpt" data-bn="গ্র্যাডিয়েন্ট ডিসেন্ট কীভাবে ওজন আপডেট করে এবং batch, stochastic ও mini-batch ধরনের পার্থক্য — NumPy কোডসহ।">গ্র্যাডিয়েন্ট ডিসেন্ট কীভাবে ওজন আপডেট করে এবং batch, stochastic ও mini-batch ধরনের পার্থক্য — NumPy কোডসহ।</p>
-    <div class="blog-card-footer post-footer"><a class="read-more" href="/bn/posts/gradient-descent-batch-sgd-mini-batch.html" aria-label="আর্টিকেল পড়ুন: গ্র্যাডিয়েন্ট ডিসেন্ট: Batch vs SGD vs Mini-Batch">আর্টিকেল পড়ুন<span class="arrow"></span></a></div>
+    <div class="blog-card-meta post-meta"><span class="post-tag">Computer Vision</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+    <div class="tag-row"><a class="tag" rel="tag" href="/blogs.html?tag=Vision%20Transformer" aria-label="More articles tagged Vision Transformer">Vision Transformer</a><a class="tag" rel="tag" href="/blogs.html?tag=ViT" aria-label="More articles tagged ViT">ViT</a><a class="tag" rel="tag" href="/blogs.html?tag=Computer%20Vision" aria-label="More articles tagged Computer Vision">Computer Vision</a></div>
+    <h3 class="post-title"><a href="/bn/posts/vision-transformer-explained.html" data-bn="Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence">Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence</a></h3>
+    <p class="post-excerpt" data-bn="Vision Transformer ছবিকে patch-এ কেটে প্রতিটিকে token বানায়, তারপর self-attention দিয়ে ছবির প্রতিটি অংশের সঙ্গে বাকি অংশের সম্পর্ক শেখে।">Vision Transformer ছবিকে patch-এ কেটে প্রতিটিকে token বানায়, তারপর self-attention দিয়ে ছবির প্রতিটি অংশের সঙ্গে বাকি অংশের সম্পর্ক শেখে।</p>
+    <div class="blog-card-footer post-footer"><a class="read-more" href="/bn/posts/vision-transformer-explained.html" aria-label="আর্টিকেল পড়ুন: Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence">আর্টিকেল পড়ুন<span class="arrow"></span></a></div>
   </div>
 </article></div>
   <p class="all-posts"><a class="all-posts-btn" href="/blogs.html">← সব পোস্ট</a></p></section>
 </main>
-<footer class="site-footer"><div class="subscribe-strip">
-  <p><strong>New articles, no spam.</strong> Subscribe via RSS — no account or email needed.</p>
-  <p class="subscribe-strip-actions"><a class="subscribe-strip-btn" href="/feed.html">Subscribe</a>
-  <button type="button" class="subscribe-strip-copy" data-copy-feed="https://learnwithabid.tech/feed.xml">Copy feed URL</button></p>
-  <p class="subscribe-status" role="status" aria-live="polite" data-copy-status></p>
-</div><div class="footer-inner">
+<footer class="site-footer"><div class="footer-inner">
   <div class="footer-col footer-about">
     <a class="footer-brand" href="/"><img class="brand-logo" src="/assets/icons/logo.svg" alt="" width="38" height="38"><span>LearnWithAbid</span></a>
     <p>Tech blog for developers — federated learning, AI security, privacy, blockchain, cryptography and machine learning, explained with code and experiments.</p>
   </div>
   <nav class="footer-col" aria-label="Explore"><h2>Explore</h2><ul>
-    <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li><li><a href="/glossary.html">ML Glossary (বাংলা)</a></li><li><a href="/computer-vision.html">Computer Vision</a></li>
-    <li><a href="/about.html">About the Author</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
+    <li><a href="/">Home</a></li><li><a href="/blogs.html">All Blogs</a></li>
+    <li><a href="/#about">About</a></li><li><a href="/feed.html">RSS Feed</a></li></ul></nav>
   <nav class="footer-col" aria-label="Elsewhere"><h2>Elsewhere</h2><ul>
     <li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
     <li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li>
@@ -215,7 +142,6 @@ model.compile(optimizer=&quot;adam&quot;, loss=&quot;mse&quot;)</code></pre>
 
 <script src="/assets/js/i18n.js" defer></script>
 <script src="/assets/js/premium.js" defer></script>
-<script src="/assets/js/simulations.js?v=3" defer></script>
 
 
 </body>

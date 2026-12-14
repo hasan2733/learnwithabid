@@ -15,6 +15,8 @@ language: "en"
 featured: false
 draft: false
 external_url: ""
+series: "Web Development"
+series_order: 2
 ---
 
 # Getting Started with GitHub Pages
