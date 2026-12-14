@@ -1,5 +1,5 @@
 /* LearnWithAbid interactive simulations — standalone Canvas 2D, zero dependencies.
-   Usage: <div data-sim="backprop|vit|diffusion|sql|logistic|pale-blue-dot|xai|embedded-iot"
+   Usage: <div data-sim="css|backprop|vit|diffusion|sql|logistic|pale-blue-dot|xai|embedded-iot"
                data-title="…" data-autoplay></div>
    Every sim: play/pause, step, reset, labelled sliders, live status text,
    keyboard (Space play · → step · ← back · R reset), pointer/touch drag,
@@ -859,359 +859,425 @@
     }
   };
 
-/* LearnWithAbid — U-Net encoder–decoder simulation. Vanilla JS, zero dependencies.
- *
- * Two ways to use this snippet:
- *  1) Inside assets/js/simulations.js: paste the whole snippet before the SIMS
- *     registry and add  unet: unet  to it. Then <div data-sim="unet"></div>
- *     gets the host shell (controls, keyboard, reduced-motion handling).
- *     Helper names are prefixed (unetText, …) so nothing collides.
- *  2) Standalone: load this file and call unet(el) on a container element.
- *     It builds its own Play/Pause/Prev/Next/Reset controls, stage slider,
- *     keyboard support (Space · → · ← · R), a static first frame with no
- *     autoplay under prefers-reduced-motion, and a text fallback.
- *
- * The walk: 256 → 128 → 64 → 32 → 16 (bottleneck) → 32 → 64 → 128 → 256,
- * with each skip connection lighting up when its decoder level is reached.
- * Shapes assume padded 3×3 convolutions (size kept, channels doubled);
- * the original 2015 paper used unpadded convolutions, so its 572×572 input
- * produced a smaller 388×388 mask. */
 
-function unetClamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
-function unetPalette() {
-  var dark = typeof document !== "undefined" &&
-    document.documentElement.dataset.theme === "dark";
-  return dark
-    ? { ink:"#edf3ef", faint:"#8ba098", line:"#2a443f", teal:"#2dd4bf", deep:"#99f6e4",
-        gold:"#e3b45c", coral:"#fb923c", card:"#152824", soft:"rgba(45,212,191,.16)" }
-    : { ink:"#182420", faint:"#7c8a84", line:"#ddd3bd", teal:"#0f766e", deep:"#0b3d3a",
-        gold:"#b8862b", coral:"#c2410c", card:"#fffdf7", soft:"rgba(15,118,110,.13)" };
-}
-function unetText(ctx, s, x, y, size, color, align, weight) {
-  ctx.fillStyle = color; ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
-  ctx.font = (weight || 600) + " " + size + "px Inter, system-ui, sans-serif";
-  ctx.fillText(s, x, y);
-}
-function unetRoundRect(ctx, x, y, w, h, r) {
-  ctx.beginPath(); ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
-}
-function unetArrow(ctx, x1, y1, x2, y2, color, width, dashed) {
-  var a = Math.atan2(y2 - y1, x2 - x1);
-  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width;
-  ctx.setLineDash(dashed ? [5, 5] : []);
-  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.beginPath();
-  ctx.moveTo(x2, y2);
-  ctx.lineTo(x2 - 9 * Math.cos(a - 0.42), y2 - 9 * Math.sin(a - 0.42));
-  ctx.lineTo(x2 - 9 * Math.cos(a + 0.42), y2 - 9 * Math.sin(a + 0.42));
-  ctx.closePath(); ctx.fill();
-}
-
-function unet(el) {
-  /* Standalone mount (registry use goes through the properties below). */
-  if (!el || el.dataset.lwaMounted) return null;
-  el.dataset.lwaMounted = "1";
-  el.classList.add("lwa-sim");
-  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var state = { seed: 1, stage: 0 }, params = { stage: 0 };
-  unet.init(state);
-
-  el.innerHTML =
-    '<div class="lwa-sim__head"><div><div class="lwa-sim__kicker">' + unet.kicker +
-    ' · interactive</div><h3 class="lwa-sim__title">' +
-    (el.dataset.title || unet.title) + '</h3></div></div>' +
-    '<div class="lwa-sim__stage"><canvas width="880" height="520" tabindex="0" role="img"></canvas></div>' +
-    '<div class="lwa-sim__controls">' +
-      '<button type="button" class="lwa-sim__btn" data-act="play" aria-pressed="false">▶ Play</button>' +
-      '<button type="button" class="lwa-sim__btn lwa-sim__btn--ghost" data-act="prev">◂ Prev</button>' +
-      '<button type="button" class="lwa-sim__btn lwa-sim__btn--ghost" data-act="step">Next ▸</button>' +
-      '<button type="button" class="lwa-sim__btn lwa-sim__btn--ghost" data-act="reset">↺ Reset</button>' +
-      '<label class="lwa-sim__slider">Stage <output data-out="stage"></output>' +
-        '<input type="range" data-slider="stage" min="0" max="' + (unet.STAGES.length - 1) +
-        '" step="1" value="0" aria-label="Stage"></label>' +
-    '</div>' +
-    '<p class="lwa-sim__status" role="status" aria-live="polite"></p>' +
-    '<p class="lwa-sim__hint">Keyboard: Space play/pause · → next step · ← previous step · R reset. Drag on the canvas to scrub.' +
-    (REDUCED ? " Reduced motion is on, so nothing animates until you press Play." : "") + '</p>' +
-    '<details><summary>What this shows (text version)</summary><p>' + unet.fallback + '</p></details>' +
-    '<noscript><p class="lwa-sim__status">' + unet.fallback + '</p></noscript>';
-
-  var canvas = el.querySelector("canvas"), ctx = canvas.getContext("2d");
-  var statusEl = el.querySelector(".lwa-sim__status");
-  var playBtn = el.querySelector('[data-act="play"]');
-  var slider = el.querySelector('[data-slider="stage"]');
-  var out = el.querySelector('[data-out="stage"]');
-  var timer = null;
-
-  function setParam(id, v) {
-    if (id !== "stage") return;
-    params.stage = unetClamp(Math.round(v), 0, unet.STAGES.length - 1);
-    slider.value = params.stage;
-    draw();
+  /* ================= CSS Animations (easing race) ================= */
+  function cubicBezier(x1, y1, x2, y2) {
+    return function (t) {
+      var u = t, i, x, dx;
+      for (i = 0; i < 8; i++) {
+        x = 3*(1-u)*(1-u)*u*x1 + 3*(1-u)*u*u*x2 + u*u*u;
+        dx = 3*(1-u)*(1-u)*x1 + 6*(1-u)*u*(x2-x1) + 3*u*u*(1-x2);
+        u = clamp(u - (x - t) / Math.max(dx, 1e-6), 0, 1);
+      }
+      return 3*(1-u)*(1-u)*u*y1 + 3*(1-u)*u*u*y2 + u*u*u;
+    };
   }
-  function draw() {
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
-    var w = canvas.clientWidth || 880, h = w * 520 / 880;
-    if (canvas.width !== Math.round(w * dpr)) {
-      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+  function easeOutBounce(t) {
+    var n1 = 7.5625, d1 = 2.75;
+    if (t < 1/d1) return n1*t*t;
+    if (t < 2/d1) { t -= 1.5/d1; return n1*t*t + .75; }
+    if (t < 2.5/d1) { t -= 2.25/d1; return n1*t*t + .9375; }
+    t -= 2.625/d1; return n1*t*t + .984375;
+  }
+  var EASINGS = [
+    { name:"linear", css:"linear", fn:function(t){return t;} },
+    { name:"ease", css:"ease", fn:cubicBezier(.25,.1,.25,1) },
+    { name:"ease-in-out", css:"ease-in-out", fn:cubicBezier(.42,0,.58,1) },
+    { name:"bounce", css:"cubic-bezier(.34,1.56,.64,1)", fn:easeOutBounce }
+  ];
+  var cssSim = {
+    title: "The easing race: same duration, different speed", kicker: "CSS animations",
+    tickMs: 40,
+    desc: "Four balls, one duration. Press Play and watch how animation-timing-function changes the speed between the same 0% and 100% keyframes.",
+    fallback: "A CSS animation interpolates between keyframes over its duration. The timing " +
+      "function (easing) decides how fast the value moves at each moment: linear moves at a " +
+      "constant speed; ease starts fast and settles gently; ease-in-out is slow at both ends " +
+      "and fast in the middle; a bounce curve overshoots and settles. All four finish at the " +
+      "same time — easing changes the journey, not the destination. In code: " +
+      "animation: slide 1.6s ease-in-out infinite alternate; — try changing ease-in-out to " +
+      "linear and feel how mechanical it becomes. Scrub the progress slider to compare where " +
+      "each ball is at the same instant.",
+    sliders: [
+      { id:"progress", label:"Keyframe progress", min:0, max:1, step:0.005, value:0,
+        fmt:function(v){return Math.round(v*100)+"%";} },
+      { id:"duration", label:"Duration (s)", min:0.6, max:4, step:0.2, value:1.6,
+        fmt:function(v){return v.toFixed(1)+"s";} }],
+    init: function (s) { s.dir = 1; },
+    step: function (s, p, setParam) {
+      var next = p.progress + s.dir * (0.04 / p.duration);
+      if (next >= 1) { next = 1; s.dir = -1; }
+      if (next <= 0) { next = 0; s.dir = 1; }
+      setParam("progress", next);
+    },
+    back: function (s, p, setParam) {
+      setParam("progress", clamp(p.progress - 0.04 / p.duration, 0, 1));
+    },
+    draw: function (ctx, W, H, s, p, C) {
+      var colors = [C.faint, C.teal, C.gold, C.coral];
+      var x0 = 210, x1 = 800;
+      text(ctx, "0% keyframe", x0, 52, 15, C.faint, "center", 700);
+      text(ctx, "100% keyframe", x1, 52, 15, C.faint, "center", 700);
+      EASINGS.forEach(function (e, i) {
+        var y = 105 + i * 92, v = e.fn(p.progress), bx = lerp(x0, x1, v);
+        text(ctx, e.name, 24, y, 19, C.ink, "left", 800);
+        ctx.strokeStyle = C.line; ctx.lineWidth = 3; ctx.setLineDash([7,7]);
+        ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = colors[i]; ctx.lineWidth = 5; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(bx, y); ctx.stroke();
+        ctx.fillStyle = colors[i];
+        ctx.beginPath(); ctx.arc(bx, y, 19, 0, 6.283); ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,.85)";
+        ctx.beginPath(); ctx.arc(bx - 6, y - 6, 6, 0, 6.283); ctx.fill();
+        text(ctx, Math.round(v*100) + "%", x1 + 34, y, 17, colors[i], "left", 800);
+      });
+      /* mini easing-curve graph */
+      var gx = 210, gy = 452, gw = 590, gh = 44;
+      ctx.strokeStyle = C.line; ctx.lineWidth = 1.5;
+      ctx.strokeRect(gx, gy - gh, gw, gh);
+      EASINGS.forEach(function (e, i) {
+        ctx.strokeStyle = colors[i]; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (var k = 0; k <= 40; k++) {
+          var t = k / 40, px = gx + t * gw, py = gy - e.fn(t) * gh;
+          if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      });
+      var mx = gx + p.progress * gw;
+      ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(mx, gy - gh); ctx.lineTo(mx, gy); ctx.stroke();
+      text(ctx, "easing curves — the marker is 'now'", gx, gy + 24, 14, C.faint, "left", 600);
+      text(ctx, "animation: slide " + p.duration.toFixed(1) + "s ease-in-out infinite alternate;",
+        W/2, 496, 16, C.deep, "center", 700);
+    },
+    status: function (s, p) {
+      var vals = EASINGS.map(function (e) {
+        return e.name + " <strong>" + Math.round(e.fn(p.progress)*100) + "%</strong>";
+      }).join(" · ");
+      return "At <strong>" + Math.round(p.progress*100) + "%</strong> of the " +
+        p.duration.toFixed(1) + "s duration: " + vals +
+        ". Same start, same finish — only the speed in between differs.";
     }
-    ctx.setTransform(canvas.width / 880, 0, 0, canvas.width / 880, 0, 0);
-    ctx.clearRect(0, 0, 880, 520);
-    unet.draw(ctx, 880, 520, state, params, unetPalette());
-    statusEl.innerHTML = unet.status(state, params);
-    out.textContent = unet.sliders[0].fmt(params.stage);
-    canvas.setAttribute("aria-label", unet.title + ". " + statusEl.textContent);
-  }
-  function setPlaying(on) {
-    if (on && !timer) {
-      if (params.stage >= unet.STAGES.length - 1) setParam("stage", 0);
-      timer = setInterval(function () {
-        if (params.stage >= unet.STAGES.length - 1) { setPlaying(false); return; }
-        unet.step(state, params, setParam);
-        if (params.stage >= unet.STAGES.length - 1) setPlaying(false);
-      }, unet.tickMs);
-    } else if (!on && timer) { clearInterval(timer); timer = null; }
-    playBtn.textContent = timer ? "❚❚ Pause" : "▶ Play";
-    playBtn.setAttribute("aria-pressed", String(!!timer));
-  }
-  function reset() { setPlaying(false); unet.init(state); setParam("stage", 0); }
+  };
 
-  playBtn.addEventListener("click", function () { setPlaying(!timer); });
-  el.querySelector('[data-act="step"]').addEventListener("click", function () {
-    setPlaying(false); unet.step(state, params, setParam); });
-  el.querySelector('[data-act="prev"]').addEventListener("click", function () {
-    setPlaying(false); unet.back(state, params, setParam); });
-  el.querySelector('[data-act="reset"]').addEventListener("click", reset);
-  slider.addEventListener("input", function () {
-    setPlaying(false); setParam("stage", parseFloat(slider.value)); });
-  canvas.addEventListener("keydown", function (e) {
-    if (e.key === " " || e.key.toLowerCase() === "k") { e.preventDefault(); playBtn.click(); }
-    else if (e.key === "ArrowRight") { e.preventDefault(); setPlaying(false); unet.step(state, params, setParam); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); setPlaying(false); unet.back(state, params, setParam); }
-    else if (e.key.toLowerCase() === "r") { e.preventDefault(); reset(); }
-  });
-  var dragging = false;
-  function pointer(e) {
-    var r = canvas.getBoundingClientRect();
-    unet.pointer(state, params, (e.clientX - r.left) / r.width,
-                 (e.clientY - r.top) / r.height, setParam);
-  }
-  canvas.addEventListener("pointerdown", function (e) {
-    dragging = true; canvas.setPointerCapture(e.pointerId);
-    setPlaying(false); pointer(e); });
-  canvas.addEventListener("pointermove", function (e) { if (dragging) pointer(e); });
-  canvas.addEventListener("pointerup", function () { dragging = false; });
-  canvas.addEventListener("pointercancel", function () { dragging = false; });
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) setPlaying(false); });
-  if ("ResizeObserver" in window) new ResizeObserver(draw).observe(canvas);
-  addEventListener("resize", draw, { passive: true });
-
-  draw(); /* static first frame always (reduced-motion safe, no autoplay) */
-  var api = { play: function () { setPlaying(true); },
-              pause: function () { setPlaying(false); },
-              step: function () { unet.step(state, params, setParam); },
-              back: function () { unet.back(state, params, setParam); },
-              reset: reset, state: state, params: params };
-  el._lwaSim = api;
-  return api;
-}
-
-/* ---- SIMS-registry interface (same shape as backprop/vit/sql/…) ---- */
-unet.title = "U-Net: shrink, then expand — with shortcuts";
-unet.kicker = "Image segmentation";
-unet.tickMs = 1500;
-unet.desc = "Walk one 256×256 image down the encoder to a 16×16 bottleneck and back up " +
-  "the decoder, watching each skip connection carry fine detail across the U.";
-unet.fallback = "A U-Net labels every pixel. The encoder (left side of the U) repeatedly " +
-  "applies convolutions and 2×2 max pooling: the feature map shrinks 256×256 → 128×128 → " +
-  "64×64 → 32×32 → 16×16 while channels double (64 → 128 → 256 → 512 → 1024), trading " +
-  "precise position for context about what is in the image. The decoder (right side) " +
-  "upsamples back 16 → 32 → 64 → 128 → 256. Pooling threw away exact boundaries, so at " +
-  "each level a skip connection copies the encoder feature map of the same size across and " +
-  "concatenates it with the upsampled decoder features — context from below, detail from " +
-  "the skip. A final 1×1 convolution turns the 256×256×64 result into one score per class " +
-  "per pixel: the segmentation mask. (Shapes here assume padded convolutions; the original " +
-  "2015 network used unpadded convolutions, so its output was smaller than its input.) " +
-  "Use Next/Prev or the Stage slider to walk the eleven stages.";
-unet.sliders = [
-  { id: "stage", label: "Stage", min: 0, max: 10, step: 1, value: 0,
-    fmt: function (v) {
-      var s = unet.STAGES[unetClamp(Math.round(v), 0, unet.STAGES.length - 1)];
-      return (Math.round(v) + 1) + " / " + unet.STAGES.length + " · " + s.size + "×" + s.size;
-    } }];
-/* kind: input | enc | bottle | dec | output.  skipFrom = encoder stage index
-   whose feature map this decoder stage concatenates. */
-unet.STAGES = [
-  { name: "Input image",        size: 256, ch: 3,    kind: "input" },
-  { name: "Encoder 1 · conv",   size: 256, ch: 64,   kind: "enc" },
-  { name: "Encoder 2 · conv",   size: 128, ch: 128,  kind: "enc" },
-  { name: "Encoder 3 · conv",   size: 64,  ch: 256,  kind: "enc" },
-  { name: "Encoder 4 · conv",   size: 32,  ch: 512,  kind: "enc" },
-  { name: "Bottleneck · conv",  size: 16,  ch: 1024, kind: "bottle" },
-  { name: "Decoder 4 · concat", size: 32,  ch: 512,  kind: "dec", skipFrom: 4 },
-  { name: "Decoder 3 · concat", size: 64,  ch: 256,  kind: "dec", skipFrom: 3 },
-  { name: "Decoder 2 · concat", size: 128, ch: 128,  kind: "dec", skipFrom: 2 },
-  { name: "Decoder 1 · concat", size: 256, ch: 64,   kind: "dec", skipFrom: 1 },
-  { name: "Output mask",        size: 256, ch: 0,    kind: "output" }
-];
-unet.init = function (s) { s.stage = 0; };
-unet.stageOf = function (p) {
-  return unetClamp(Math.round(p && p.stage || 0), 0, unet.STAGES.length - 1);
-};
-unet.step = function (s, p, setParam) {
-  var n = (unet.stageOf(p) + 1) % unet.STAGES.length;
-  s.stage = n; if (setParam) setParam("stage", n);
-};
-unet.back = function (s, p, setParam) {
-  var n = (unet.stageOf(p) - 1 + unet.STAGES.length) % unet.STAGES.length;
-  s.stage = n; if (setParam) setParam("stage", n);
-};
-unet.pointer = function (s, p, x, y, setParam) { /* drag = scrub stages */
-  if (setParam) setParam("stage", Math.round(unetClamp(x, 0, 1) * (unet.STAGES.length - 1)));
-};
-unet.numbers = function (stage) {
-  var s = unet.STAGES[stage];
-  switch (s.kind) {
-    case "input":
-      return ["Input: 256×256×3 — one RGB image, one label wanted per pixel",
-              "Goal: a 256×256 mask, same size as the input. Press Next →"];
-    case "enc": {
-      var next = unet.STAGES[stage + 1];
-      return ["Conv keeps size, doubles channels:  " + s.size + "×" + s.size + "×" + s.ch +
-              "   (saved for the skip connection)",
-              "Then 2×2 max pool halves it:  " + s.size + " → " + next.size +
-              "   ·   position detail is lost here — the skip keeps a copy"];
+/* ================= Q-learning gridworld (5x5, goal + pit) =================
+   Drop-in sim object for LearnWithAbid simulations.js — see README.md.
+   Relies only on helpers already in scope there: rng, clamp, text, roundRect.
+   Canvas is the shell's fixed 880x520. No assets, no CSS, no dependencies.
+   One step() = one environment step = one Q update (or, after a terminal
+   cell, one reset back to start so the goal/pit stays visible for a tick). */
+var qlearning = {
+  title: "Q-learning on a gridworld", kicker: "Reinforcement learning",
+  tickMs: 200,
+  desc: "An agent that knows nothing learns to reach the goal (+10) and avoid the pit (−10). " +
+    "Every arrow is a Q-value it has earned from experience — press Play and watch the policy appear. " +
+    "Click any cell to drop the agent there and test what it has learned.",
+  fallback: "A 5 by 5 grid. The agent starts in the bottom-left corner (S), the goal is the " +
+    "top-right corner and pays +10, and a pit in the centre cell pays −10; either one ends the " +
+    "episode and the agent restarts at S, keeping everything it has learned. Every ordinary step " +
+    "costs −0.1 (so dawdling is punished) and bumping into a wall costs −1; an episode also ends " +
+    "after 60 steps. The agent keeps a Q-table: one value for each of the 25 cells times 4 actions " +
+    "(up, right, down, left), all starting at 0. In each cell the four small numbers are those " +
+    "Q-values and the arrows point the same way, longer and brighter for larger values; the gold " +
+    "arrow is the currently best action. To act, the agent usually picks the best action but with " +
+    "probability epsilon picks a random one instead — that is exploration, and without it the agent " +
+    "may never find the goal. After each move it updates exactly one number: Q(s,a) becomes " +
+    "Q(s,a) + alpha × (reward + gamma × best Q of the next cell − Q(s,a)). Alpha is how much each " +
+    "new experience overwrites the old estimate; gamma is how much future reward counts compared " +
+    "with reward right now. Because the update uses the best next Q, the goal's +10 slowly leaks " +
+    "backwards cell by cell, and the gold arrows gradually form a path from S to the goal that " +
+    "bends around the pit. Things to try: epsilon = 0 (pure exploitation — it can loop forever " +
+    "without learning), gamma = 0 (only immediate reward matters, so the goal's value never " +
+    "propagates beyond its neighbours), and alpha = 1 (every estimate is replaced by the latest " +
+    "sample, so learning is fast but noisy). The status line under the canvas announces the " +
+    "episode, each move, its reward and the Q-value that changed, so the learning can be followed " +
+    "without seeing the arrows.",
+  sliders: [
+    { id:"epsilon", label:"Exploration ε (epsilon)", min:0, max:1, step:0.01, value:0.2,
+      fmt:function(v){ return Math.round(v*100) + "% random"; } },
+    { id:"alpha", label:"Learning rate α (alpha)", min:0.01, max:1, step:0.01, value:0.5,
+      fmt:function(v){ return v.toFixed(2); } },
+    { id:"gamma", label:"Discount γ (gamma)", min:0, max:0.99, step:0.01, value:0.95,
+      fmt:function(v){ return v.toFixed(2); } }],
+  N: 5, START: 20, GOAL: 4, PIT: 12, MAXSTEPS: 60,
+  DIRS: [[0,-1],[1,0],[0,1],[-1,0]],           /* up, right, down, left */
+  NAMES: ["up","right","down","left"],
+  ARROWS: ["↑","→","↓","←"],
+  init: function (s) {
+    s.Q = [];
+    for (var i = 0; i < 25; i++) s.Q.push([0, 0, 0, 0]);
+    s.agent = qlearning.START; s.done = false; s.trail = [s.agent];
+    s.episode = 1; s.completed = 0; s.goals = 0; s.pits = 0;
+    s.epSteps = 0; s.epReturn = 0; s.totalSteps = 0; s.returns = [];
+    s.history = []; s.last = null;
+  },
+  /* Deterministic per-step randomness from the shell seed: replaying after
+     Prev (which restores totalSteps) makes the same choices again. */
+  rand: function (s, salt) { return rng(s.seed + s.totalSteps * 7919 + salt * 104729)(); },
+  bestQ: function (s, cell) { return Math.max.apply(null, s.Q[cell]); },
+  snap: function (s) {
+    return JSON.stringify({ Q:s.Q, agent:s.agent, done:s.done, trail:s.trail,
+      episode:s.episode, completed:s.completed, goals:s.goals, pits:s.pits,
+      epSteps:s.epSteps, epReturn:s.epReturn, totalSteps:s.totalSteps,
+      returns:s.returns, last:s.last });
+  },
+  pushHistory: function (s) {
+    s.history.push(qlearning.snap(s));
+    if (s.history.length > 800) s.history.shift();
+  },
+  step: function (s, p) {
+    qlearning.pushHistory(s);
+    if (s.done) { /* dwell tick over: restart, but keep the Q-table */
+      s.episode++; s.agent = qlearning.START; s.done = false;
+      s.trail = [s.agent]; s.epSteps = 0; s.epReturn = 0;
+      s.last = { kind:"reset", episode:s.episode };
+      return;
     }
-    case "bottle":
-      return ["Bottleneck: 16×16×1024 — smallest map, widest channels",
-              "Each of the 256 positions now summarises a large patch: context, not detail"];
-    case "dec": {
-      var enc = unet.STAGES[s.skipFrom], prev = unet.STAGES[stage - 1];
-      return ["Upsample " + prev.size + " → " + s.size + " (" + prev.ch + " → " + s.ch +
-              " ch), then CONCAT the skip: " + s.ch + " + " + enc.ch + " = " + (s.ch + enc.ch) + " ch",
-              "Conv mixes them back to " + s.size + "×" + s.size + "×" + s.ch +
-              "   ·   context from below + boundaries from the skip"];
+    var from = s.agent, row = Math.floor(from / 5), col = from % 5;
+    var explore = qlearning.rand(s, 0) < p.epsilon, action;
+    if (explore) {
+      action = Math.min(3, Math.floor(qlearning.rand(s, 1) * 4));
+    } else { /* exploit, breaking ties at random so a fresh table still wanders */
+      var best = qlearning.bestQ(s, from), tied = [];
+      s.Q[from].forEach(function (q, a) { if (q >= best - 1e-12) tied.push(a); });
+      action = tied[Math.min(tied.length - 1, Math.floor(qlearning.rand(s, 2) * tied.length))];
     }
-    default:
-      return ["1×1 conv: 256×256×64 → 256×256×k  (k = number of classes)",
-              "Argmax over k at every pixel = the segmentation mask, full resolution again"];
-  }
-};
-unet.status = function (s, p) {
-  var stage = unet.stageOf(p), st = unet.STAGES[stage];
-  var lead = [
-    "<strong>Input.</strong> One 256×256 image in; the answer must be a label for every pixel, so the output has to come back to 256×256.",
-    "<strong>Encoder 1.</strong> Convolutions find edges and textures at full resolution. This 256×256×64 map is saved — watch its skip line.",
-    "<strong>Encoder 2.</strong> Pooling halved the map to 128×128; channels doubled to 128. Bigger receptive field, blurrier positions.",
-    "<strong>Encoder 3.</strong> 64×64×256. The network now sees shapes and parts rather than pixels.",
-    "<strong>Encoder 4.</strong> 32×32×512. Almost all exact boundary information is gone from this path — that is what the skips are for.",
-    "<strong>Bottleneck.</strong> 16×16×1024: the whole image compressed into 256 positions with rich context. Now turn around.",
-    "<strong>Decoder 4 — first skip lights up.</strong> Upsampled context is concatenated with Encoder 4's saved 32×32 features.",
-    "<strong>Decoder 3.</strong> 64×64 again, with Encoder 3's finer detail concatenated in.",
-    "<strong>Decoder 2.</strong> 128×128: boundaries sharpen as the higher-resolution skips arrive.",
-    "<strong>Decoder 1 — last skip.</strong> Back to 256×256, reunited with the full-resolution features from Encoder 1.",
-    "<strong>Output mask.</strong> A 1×1 convolution scores every class at every pixel. Same size as the input — that is the point of the U."
-  ][stage];
-  return lead + " <em>(" + unet.numbers(stage)[0] + ")</em>";
-};
-unet.draw = function (ctx, W, H, s, p, C) {
-  var stage = unet.stageOf(p); s.stage = stage;
-  /* geometry: input tile, 9 U blocks (stages 1–9), output tile */
-  var blockX = [], i;
-  for (i = 0; i < 9; i++) blockX.push(140 + i * 76);
-  var levelY = [148, 196, 244, 292, 340, 292, 244, 196, 148]; /* stages 1..9 */
-  var heights = { 256: 96, 128: 82, 64: 70, 32: 58, 16: 48 };
-  function nodeXY(st) { /* centre of a stage's tile */
-    if (st === 0) return [56, 148];
-    if (st === 10) return [824, 148];
-    return [blockX[st - 1], levelY[st - 1]];
-  }
-  function tile(st, w, h) {
-    var c = nodeXY(st), spec = unet.STAGES[st];
-    var active = st === stage, done = st < stage;
-    /* stacked sheets = channels (more sheets when wider) */
-    var sheets = spec.ch >= 512 ? 3 : spec.ch >= 64 ? 2 : 1;
-    for (var k = sheets - 1; k >= 0; k--) {
-      ctx.fillStyle = active ? C.soft : C.card;
-      ctx.strokeStyle = active ? C.gold : done ? C.teal : C.line;
-      ctx.lineWidth = active ? 3.5 : 2;
-      ctx.globalAlpha = done || active ? 1 : 0.55;
-      unetRoundRect(ctx, c[0] - w / 2 - k * 5, c[1] - h / 2 - k * 5, w, h, 8);
-      ctx.fill(); ctx.stroke();
+    var d = qlearning.DIRS[action];
+    var nr = clamp(row + d[1], 0, 4), nc = clamp(col + d[0], 0, 4);
+    var bump = nr === row && nc === col, to = nr * 5 + nc;
+    var terminal = to === qlearning.GOAL ? "goal" : to === qlearning.PIT ? "pit" : null;
+    var reward = terminal === "goal" ? 10 : terminal === "pit" ? -10 : bump ? -1 : -0.1;
+    var nextMax = terminal ? 0 : qlearning.bestQ(s, to); /* no future after a terminal cell */
+    var oldQ = s.Q[from][action];
+    var target = reward + p.gamma * nextMax;
+    var newQ = oldQ + p.alpha * (target - oldQ);
+    s.Q[from][action] = newQ;
+    s.agent = to; s.trail.push(to);
+    s.epSteps++; s.totalSteps++; s.epReturn += reward;
+    s.last = { kind:"move", from:from, to:to, action:action, explore:explore, bump:bump,
+      reward:reward, oldQ:oldQ, newQ:newQ, target:target, nextMax:nextMax,
+      terminal:terminal, timeout:false, alpha:p.alpha, gamma:p.gamma };
+    if (terminal || s.epSteps >= qlearning.MAXSTEPS) {
+      s.done = true; s.completed++;
+      if (terminal === "goal") s.goals++; else if (terminal === "pit") s.pits++;
+      else s.last.timeout = true;
+      s.returns.push(s.epReturn); if (s.returns.length > 120) s.returns.shift();
     }
-    ctx.globalAlpha = 1;
-    unetText(ctx, spec.size + "×" + spec.size, c[0], c[1] - 9, 13.5,
-             active ? C.deep : C.ink, "center", 750);
-    unetText(ctx, spec.kind === "output" ? "k masks" : spec.ch + " ch",
-             c[0], c[1] + 11, 11.5, C.faint, "center", 650);
-  }
+  },
+  back: function (s) {
+    var prev = s.history.pop(); if (!prev) return;
+    var o = JSON.parse(prev);
+    ["Q","agent","done","trail","episode","completed","goals","pits","epSteps",
+     "epReturn","totalSteps","returns","last"].forEach(function (k) { s[k] = o[k]; });
+  },
+  pointer: function (s, p, x, y) { /* click a cell to drop the agent there */
+    var col = Math.floor((x * 880 - 56) / 76), row = Math.floor((y * 520 - 64) / 76);
+    if (col < 0 || col > 4 || row < 0 || row > 4) return;
+    var cell = row * 5 + col;
+    if (cell === s.agent || cell === qlearning.GOAL || cell === qlearning.PIT) return;
+    qlearning.pushHistory(s);
+    s.agent = cell; s.done = false; s.trail = [cell];
+    s.last = { kind:"teleport", to:cell };
+  },
+  /* Follow the greedy policy (epsilon = 0) from S: the honest progress meter. */
+  greedy: function (s) {
+    var cell = qlearning.START, seen = {}, steps = 0;
+    while (steps <= 25) {
+      if (cell === qlearning.GOAL) return { kind:"goal", steps:steps };
+      if (cell === qlearning.PIT) return { kind:"pit", steps:steps };
+      if (seen[cell]) return { kind:"loop", steps:steps };
+      seen[cell] = 1;
+      var row = s.Q[cell], best = Math.max.apply(null, row);
+      if (best - Math.min.apply(null, row) < 1e-9) return { kind:"undecided", steps:steps };
+      var a = row.indexOf(best), d = qlearning.DIRS[a];
+      var nr = clamp(Math.floor(cell / 5) + d[1], 0, 4), nc = clamp(cell % 5 + d[0], 0, 4);
+      cell = nr * 5 + nc; steps++;
+    }
+    return { kind:"loop", steps:steps };
+  },
+  fmtQ: function (q) { return (Math.abs(q) < 0.05 ? 0 : q).toFixed(1); },
+  draw: function (ctx, W, H, s, p, C) {
+    var OX = 56, OY = 64, CELL = 76;
+    text(ctx, "5 × 5 grid — numbers are Q(s,a), gold arrow = best action",
+         OX, 36, 14, C.faint, "left", 650);
+    text(ctx, "ε " + Math.round(p.epsilon*100) + "% · α " + p.alpha.toFixed(2) +
+              " · γ " + p.gamma.toFixed(2), 836, 36, 14, C.deep, "right", 700);
 
-  /* headings */
-  unetText(ctx, unet.STAGES[stage].name, 46, 34, 17, C.deep, "left", 750);
-  for (i = 0; i < unet.STAGES.length; i++) {
-    ctx.beginPath(); ctx.arc(596 + i * 24, 34, i === stage ? 6 : 4, 0, 6.283);
-    ctx.fillStyle = i < stage ? C.teal : i === stage ? C.gold : C.line; ctx.fill();
-  }
-  unetText(ctx, "ENCODER ↓ shrink", 140, 78, 12, C.faint, "center", 700);
-  unetText(ctx, "skip connections →", 444, 78, 12, C.faint, "center", 700);
-  unetText(ctx, "DECODER ↑ expand", 748, 78, 12, C.faint, "center", 700);
+    for (var cell = 0; cell < 25; cell++) {
+      var r = Math.floor(cell / 5), c = cell % 5;
+      var x = OX + c * CELL, y = OY + r * CELL, cx = x + CELL/2, cy = y + CELL/2;
+      var maxQ = qlearning.bestQ(s, cell);
+      ctx.fillStyle = C.card; roundRect(ctx, x+2, y+2, CELL-4, CELL-4, 10); ctx.fill();
+      if (cell !== qlearning.GOAL && cell !== qlearning.PIT && maxQ !== 0) {
+        ctx.fillStyle = maxQ > 0 ? C.teal : C.coral;
+        ctx.globalAlpha = clamp(Math.abs(maxQ) / 10, 0, 1) * 0.26;
+        roundRect(ctx, x+2, y+2, CELL-4, CELL-4, 10); ctx.fill(); ctx.globalAlpha = 1;
+      }
+      ctx.strokeStyle = cell === s.agent ? C.gold : C.line;
+      ctx.lineWidth = cell === s.agent ? 3 : 1.2;
+      roundRect(ctx, x+2, y+2, CELL-4, CELL-4, 10); ctx.stroke();
 
-  /* skip connections (under the tiles): lit when their decoder stage runs */
-  for (i = 6; i <= 9; i++) {
-    var from = nodeXY(unet.STAGES[i].skipFrom), to = nodeXY(i);
-    var lit = stage === i, used = stage > i, saved = stage >= unet.STAGES[i].skipFrom;
-    unetArrow(ctx, from[0] + 34, from[1], to[0] - 36, to[1],
-              lit ? C.gold : used ? C.teal : saved ? C.teal : C.line,
-              lit ? 4 : used ? 2.5 : 1.5, !(lit || used));
-    if (lit) unetText(ctx, "concat: copy + join channels", (from[0] + to[0]) / 2,
-                      from[1] - 16, 13, C.gold, "center", 750);
-  }
-  /* main path arrows between consecutive stages */
-  var pathLabel = ["conv", "pool ↓", "pool ↓", "pool ↓", "pool ↓",
-                   "up ↑", "up ↑", "up ↑", "up ↑", "1×1"];
-  for (i = 0; i < 10; i++) {
-    var a = nodeXY(i), b = nodeXY(i + 1);
-    var aw = i === 0 || i === 9 ? 34 : 30, bw = i === 0 || i === 8 ? 34 : 30;
-    var hot = stage === i + 1;
-    unetArrow(ctx, a[0] + aw, a[1], b[0] - bw - 2, b[1],
-              hot ? C.gold : i < stage ? C.teal : C.line, hot ? 3.5 : 2, false);
-    if (hot || i === stage)
-      unetText(ctx, pathLabel[i], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 14,
-               12, hot ? C.gold : C.faint, "center", 700);
-  }
+      if (cell === qlearning.GOAL || cell === qlearning.PIT) {
+        var goal = cell === qlearning.GOAL;
+        ctx.strokeStyle = goal ? C.gold : C.coral; ctx.lineWidth = 3;
+        roundRect(ctx, x+5, y+5, CELL-10, CELL-10, 8); ctx.stroke();
+        text(ctx, goal ? "★" : "✕", cx, cy - 17, 24, goal ? C.gold : C.coral, "center", 800);
+        text(ctx, goal ? "GOAL" : "PIT", cx, cy + 8, 14, C.ink, "center", 800);
+        text(ctx, goal ? "+10" : "−10", cx, cy + 27, 13, goal ? C.teal : C.coral, "center", 700);
+        continue;
+      }
+      /* four Q arrows + values, one per action */
+      var spread = maxQ - Math.min.apply(null, s.Q[cell]);
+      for (var a = 0; a < 4; a++) {
+        var q = s.Q[cell][a], d = qlearning.DIRS[a];
+        var isBest = spread > 1e-9 && q >= maxQ - 1e-12;
+        var mag = clamp(Math.abs(q) / 10, 0, 1);
+        var x1 = cx + d[0] * 6, y1 = cy + d[1] * 6;
+        var x2 = cx + d[0] * (14 + mag * 10), y2 = cy + d[1] * (14 + mag * 10);
+        ctx.strokeStyle = isBest ? C.gold : q > 0 ? C.teal : q < 0 ? C.coral : C.faint;
+        ctx.globalAlpha = isBest ? 1 : q === 0 ? 0.35 : 0.45 + 0.55 * mag;
+        ctx.lineWidth = isBest ? 3.2 : 1.8;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+        /* arrowhead: two short barbs either side of the direction */
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - d[0]*6 - d[1]*4, y2 - d[1]*6 + d[0]*4);
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - d[0]*6 + d[1]*4, y2 - d[1]*6 - d[0]*4);
+        ctx.stroke(); ctx.globalAlpha = 1;
+        text(ctx, qlearning.fmtQ(q), cx + d[0] * 30, cy + d[1] * 30, 9.5,
+             isBest ? C.deep : C.faint, "center", isBest ? 800 : 600);
+      }
+      if (cell === qlearning.START)
+        text(ctx, "S", x + 12, y + CELL - 12, 12, C.faint, "center", 800);
+    }
+    /* trail of this episode, then the agent on top */
+    s.trail.forEach(function (cell, i) {
+      if (i === s.trail.length - 1) return;
+      ctx.beginPath();
+      ctx.arc(OX + (cell % 5) * CELL + CELL/2, OY + Math.floor(cell / 5) * CELL + CELL/2,
+              4, 0, 6.283);
+      ctx.fillStyle = C.deep; ctx.globalAlpha = 0.3; ctx.fill(); ctx.globalAlpha = 1;
+    });
+    var ax = OX + (s.agent % 5) * CELL + CELL/2, ay = OY + Math.floor(s.agent / 5) * CELL + CELL/2;
+    ctx.beginPath(); ctx.arc(ax, ay, 15, 0, 6.283);
+    ctx.fillStyle = C.deep; ctx.fill();
+    ctx.strokeStyle = C.gold; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = C.card;
+    ctx.beginPath(); ctx.arc(ax - 5, ay - 3, 2.6, 0, 6.283); ctx.fill();
+    ctx.beginPath(); ctx.arc(ax + 5, ay - 3, 2.6, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = C.card; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(ax, ay + 2, 6, 0.25, 2.89); ctx.stroke();
 
-  tile(0, 62, 78);
-  for (i = 1; i <= 9; i++) tile(i, 58, heights[unet.STAGES[i].size]);
-  tile(10, 62, 78);
-  unetText(ctx, "image", 56, 148 + 56, 12, C.faint, "center", 650);
-  unetText(ctx, "mask", 824, 148 + 56, 12, C.faint, "center", 650);
-  unetText(ctx, "bottleneck", blockX[4], 340 + 42, 12, C.faint, "center", 650);
+    /* ---- right panel: episode stats, greedy policy, return chart ---- */
+    var PX = 464, PW = 372;
+    ctx.fillStyle = C.soft; roundRect(ctx, PX, OY, PW, 380, 14); ctx.fill();
+    text(ctx, "Episode " + s.episode, PX + 24, OY + 34, 23, C.deep, "left", 800);
+    text(ctx, s.completed + " finished · ★ " + s.goals + " · ✕ " + s.pits,
+         PX + PW - 24, OY + 34, 14, C.faint, "right", 650);
+    var avg = s.returns.length
+      ? s.returns.slice(-20).reduce(function (u, v) { return u + v; }, 0) /
+        Math.min(20, s.returns.length) : null;
+    text(ctx, "step " + s.epSteps + " / " + qlearning.MAXSTEPS + " · total steps " + s.totalSteps,
+         PX + 24, OY + 66, 14, C.ink, "left", 600);
+    text(ctx, "return so far " + s.epReturn.toFixed(1) +
+              (avg === null ? "" : " · avg last " + Math.min(20, s.returns.length) +
+               " episodes " + avg.toFixed(1)),
+         PX + 24, OY + 90, 14, C.ink, "left", 600);
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(PX + 24, OY + 112); ctx.lineTo(PX + PW - 24, OY + 112); ctx.stroke();
 
-  /* numbers panel */
-  var lines = unet.numbers(stage);
-  ctx.fillStyle = C.soft; unetRoundRect(ctx, 46, 428, 788, 72, 12); ctx.fill();
-  lines.forEach(function (ln, j) {
-    unetText(ctx, ln, 66, 452 + j * 26, 15, C.ink, "left", j ? 600 : 700);
-  });
+    var g = qlearning.greedy(s);
+    text(ctx, "Greedy policy from S (ε = 0):", PX + 24, OY + 136, 14, C.faint, "left", 700);
+    var gMsg = g.kind === "goal" ? "reaches the goal in " + g.steps + " steps ✓"
+      : g.kind === "pit" ? "falls in the pit after " + g.steps + " steps"
+      : g.kind === "loop" ? "loops without reaching the goal"
+      : "no preference yet — Q is still flat somewhere";
+    text(ctx, gMsg, PX + 24, OY + 160, 16,
+         g.kind === "goal" ? C.teal : C.coral, "left", 750);
+
+    var chartX = PX + 24, chartY = OY + 196, chartW = PW - 48, chartH = 104;
+    text(ctx, "return per finished episode", chartX, chartY - 14, 13, C.faint, "left", 650);
+    ctx.strokeStyle = C.line; ctx.strokeRect(chartX, chartY, chartW, chartH);
+    var zeroY = chartY + chartH / 2;
+    ctx.setLineDash([4, 4]); ctx.beginPath();
+    ctx.moveTo(chartX, zeroY); ctx.lineTo(chartX + chartW, zeroY); ctx.stroke(); ctx.setLineDash([]);
+    text(ctx, "+10", chartX + chartW - 4, chartY + 10, 11, C.faint, "right", 600);
+    text(ctx, "−10", chartX + chartW - 4, chartY + chartH - 10, 11, C.faint, "right", 600);
+    if (s.returns.length > 1) {
+      var recent = s.returns.slice(-60);
+      ctx.strokeStyle = C.gold; ctx.lineWidth = 2.5; ctx.beginPath();
+      recent.forEach(function (v, i) {
+        var px = chartX + chartW * i / 59;
+        var py = zeroY - clamp(v, -12, 12) / 12 * (chartH / 2 - 6);
+        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      });
+      ctx.stroke();
+    } else {
+      text(ctx, "finish an episode to start the curve", chartX + chartW/2,
+           zeroY, 13, C.faint, "center", 600);
+    }
+    text(ctx, "gold = best action · teal Q > 0 · coral Q < 0 · click a cell to move the agent",
+         PX + 24, OY + 352, 12.5, C.faint, "left", 600);
+
+    /* ---- bottom strip: the update, with this step's real numbers ---- */
+    ctx.fillStyle = C.soft; roundRect(ctx, 56, 458, 780, 50, 12); ctx.fill();
+    var L = s.last, line1, line2;
+    if (!L) {
+      line1 = "Q(s,a) ← Q(s,a) + α [ r + γ · max Q(s′) − Q(s,a) ]";
+      line2 = "Press Play — each step moves the agent once and rewrites exactly one Q-value.";
+    } else if (L.kind === "reset") {
+      line1 = "Episode " + L.episode + " — agent back at S.";
+      line2 = "The Q-table is kept. That memory, carried across episodes, is the learning.";
+    } else if (L.kind === "teleport") {
+      line1 = "Agent dropped at row " + (Math.floor(L.to / 5) + 1) + ", column " + (L.to % 5 + 1) + ".";
+      line2 = "Press Play to see which way its current Q-values send it from here.";
+    } else {
+      line1 = "Q(s,a) ← Q(s,a) + α [ r + γ · max Q(s′) − Q(s,a) ]" +
+              (L.terminal ? "   (terminal cell: max Q(s′) = 0)" : "");
+      line2 = L.oldQ.toFixed(2) + " → " + L.newQ.toFixed(2) + "   =   " + L.oldQ.toFixed(2) +
+        " + " + L.alpha.toFixed(2) + " [ " + L.reward.toFixed(2) + " + " + L.gamma.toFixed(2) +
+        " × " + L.nextMax.toFixed(2) + " − " + L.oldQ.toFixed(2) + " ]" +
+        "    (" + qlearning.ARROWS[L.action] + " " + (L.explore ? "explore" : "exploit") +
+        ", r = " + L.reward.toFixed(2) + ")";
+    }
+    text(ctx, line1, 76, 475, 15, C.deep, "left", 750);
+    text(ctx, line2, 76, 496, 14.5, C.ink, "left", 600);
+  },
+  status: function (s, p) {
+    var L = s.last;
+    var where = "row " + (Math.floor(s.agent / 5) + 1) + ", column " + (s.agent % 5 + 1);
+    if (!L) return "<strong>Episode 1.</strong> The agent is at the start (bottom-left) and every " +
+      "Q-value is 0 — it knows nothing. Press <strong>Play</strong> and watch the gold arrows " +
+      "form a path to the goal that avoids the pit.";
+    if (L.kind === "reset") return "<strong>Episode " + L.episode + ".</strong> Back at the start, " +
+      "but the Q-table survived — " + s.completed + " episodes finished, " + s.goals +
+      " goals, " + s.pits + " pits so far.";
+    if (L.kind === "teleport") return "Agent moved to <strong>" + where + "</strong>. " +
+      "Its Q-values here decide the next move — exploit the gold arrow, or explore with " +
+      "probability ε = " + Math.round(p.epsilon * 100) + "%.";
+    var head = L.terminal === "goal" ? "<strong>Goal! +10.</strong> "
+      : L.terminal === "pit" ? "<strong>Pit. −10.</strong> "
+      : L.timeout ? "<strong>60 steps, episode over.</strong> "
+      : L.bump ? "<strong>Wall bump (−1).</strong> "
+      : "<strong>Episode " + s.episode + ", step " + s.epSteps + ".</strong> ";
+    return head + "Moved " + qlearning.NAMES[L.action] + " (" +
+      (L.explore ? "exploring — a random action" : "exploiting — the best known action") +
+      ") to " + where + ", reward " + L.reward.toFixed(2) + ". Q for that move: " +
+      L.oldQ.toFixed(2) + " → " + L.newQ.toFixed(2) + "." +
+      (s.done ? " Next step restarts the episode; the Q-table is kept." : "");
+  }
 };
 
-/* Standalone export (harmless when pasted into simulations.js). */
-if (typeof module !== "undefined" && module.exports) module.exports = unet;
-if (typeof window !== "undefined") window.LearnWithAbidUnet = unet;
-
-  var SIMS = { "u-net":unet, backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, "pale-blue-dot":pale, "embedded-iot":embeddedIot, xai:xai };
+  var SIMS = { qlearning:qlearning, css:cssSim, backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, "pale-blue-dot":pale, "embedded-iot":embeddedIot, xai:xai };
 
   /* ================= shell: controls, a11y, lifecycle ================= */
   /* Map a blog post to its simulation, so every article gets an animated sim:
      <div data-sim-auto data-category="Databases" data-title="SQL joins"></div> */
   function suggestSim(title, category) {
     var t = ((title || "") + " " + (category || "")).toLowerCase();
+    if (/css|animation|keyframe|easing/.test(t)) return "css";
+    if (/q-learning|qlearning|reinforcement|dqn|agent/.test(t)) return "qlearning";
     if (/backprop|gradient|neural|perceptron|deep learning/.test(t)) return "backprop";
-    if (/u-net|unet|segmentation/.test(t)) return "u-net";
     if (/vision|vit|image|attention|convolution|cnn/.test(t)) return "vit";
     if (/diffusion|generative|gan|denois|stable/.test(t)) return "diffusion";
     if (/explainab|xai|shap|lime|grad-cam|interpretab/.test(t)) return "xai";

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-label="Original diagram: a grid world and Q-table on the left scale up to a Deep Q-Network that approximates Q-values on the right">
+<title>From a grid Q-table to a Deep Q-Network (DQN)</title>
+<desc>Left: an agent in a 4 by 4 grid stores one Q-value for every state-action pair in a table. Right: when states are continuous or too many to enumerate, a neural network takes the state as input and outputs an estimated Q-value for each action.</desc>
+<rect width="1200" height="700" fill="#ffffff"/>
+<style>
+text{font-family:'DejaVu Sans',Arial,sans-serif;fill:#14213d}
+.title{font-size:34px;font-weight:bold}
+.head{font-size:25px;font-weight:bold}
+.lab{font-size:21px}
+.small{font-size:19px;fill:#5a6b7f}
+.cell{font-size:18px;fill:#33526b}
+.foot{font-size:18px;fill:#5a6b7f;font-style:italic}
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0e7c7b"/></marker></defs>
+<text x="600" y="52" text-anchor="middle" class="title">From a Q-table to a Deep Q-Network</text>
+<rect x="40" y="85" width="470" height="520" rx="18" fill="#f2f7f7" stroke="#b9c9d9" stroke-width="2"/>
+<text x="275" y="125" text-anchor="middle" class="head">Tabular Q-learning</text>
+<text x="275" y="155" text-anchor="middle" class="small">small, countable states</text>
+<rect x="85" y="180" width="62" height="62" fill="rgb(130,178,179)" stroke="#ffffff" stroke-width="3"/>
+<text x="116" y="218" text-anchor="middle" font-size="18" style="fill:#33526b">0.6</text>
+<rect x="151" y="180" width="62" height="62" fill="rgb(96,156,158)" stroke="#ffffff" stroke-width="3"/>
+<text x="182" y="218" text-anchor="middle" font-size="18" style="fill:#ffffff">0.8</text>
+<rect x="217" y="180" width="62" height="62" fill="rgb(79,145,147)" stroke="#ffffff" stroke-width="3"/>
+<text x="248" y="218" text-anchor="middle" font-size="18" style="fill:#ffffff">0.9</text>
+<rect x="283" y="180" width="62" height="62" fill="rgb(62,134,137)" stroke="#ffffff" stroke-width="3"/>
+<rect x="85" y="246" width="62" height="62" fill="rgb(164,200,200)" stroke="#ffffff" stroke-width="3"/>
+<text x="116" y="284" text-anchor="middle" font-size="18" style="fill:#33526b">0.4</text>
+<rect x="151" y="246" width="62" height="62" fill="rgb(130,178,179)" stroke="#ffffff" stroke-width="3"/>
+<text x="182" y="284" text-anchor="middle" font-size="18" style="fill:#33526b">0.6</text>
+<rect x="217" y="246" width="62" height="62" fill="rgb(96,156,158)" stroke="#ffffff" stroke-width="3"/>
+<text x="248" y="284" text-anchor="middle" font-size="18" style="fill:#ffffff">0.8</text>
+<rect x="283" y="246" width="62" height="62" fill="rgb(79,145,147)" stroke="#ffffff" stroke-width="3"/>
+<text x="314" y="284" text-anchor="middle" font-size="18" style="fill:#ffffff">0.9</text>
+<rect x="85" y="312" width="62" height="62" fill="rgb(198,222,221)" stroke="#ffffff" stroke-width="3"/>
+<text x="116" y="350" text-anchor="middle" font-size="18" style="fill:#33526b">0.2</text>
+<rect x="151" y="312" width="62" height="62" fill="rgb(164,200,200)" stroke="#ffffff" stroke-width="3"/>
+<text x="182" y="350" text-anchor="middle" font-size="18" style="fill:#33526b">0.4</text>
+<rect x="217" y="312" width="62" height="62" fill="rgb(130,178,179)" stroke="#ffffff" stroke-width="3"/>
+<text x="248" y="350" text-anchor="middle" font-size="18" style="fill:#33526b">0.6</text>
+<rect x="283" y="312" width="62" height="62" fill="rgb(96,156,158)" stroke="#ffffff" stroke-width="3"/>
+<text x="314" y="350" text-anchor="middle" font-size="18" style="fill:#ffffff">0.8</text>
+<rect x="85" y="378" width="62" height="62" fill="rgb(215,233,231)" stroke="#ffffff" stroke-width="3"/>
+<rect x="151" y="378" width="62" height="62" fill="rgb(198,222,221)" stroke="#ffffff" stroke-width="3"/>
+<text x="182" y="416" text-anchor="middle" font-size="18" style="fill:#33526b">0.2</text>
+<rect x="217" y="378" width="62" height="62" fill="rgb(164,200,200)" stroke="#ffffff" stroke-width="3"/>
+<text x="248" y="416" text-anchor="middle" font-size="18" style="fill:#33526b">0.4</text>
+<rect x="283" y="378" width="62" height="62" fill="rgb(130,178,179)" stroke="#ffffff" stroke-width="3"/>
+<text x="314" y="416" text-anchor="middle" font-size="18" style="fill:#33526b">0.6</text>
+<circle cx="116" cy="409" r="17" fill="#14213d"/><text x="116" y="416" text-anchor="middle" font-size="17" font-weight="bold" style="fill:#ffffff">A</text>
+<text x="314" y="222" text-anchor="middle" font-size="26" style="fill:#ffffff">&#9733;</text>
+<text x="85" y="478" class="small">agent A &#8594; goal &#9733; (reward)</text>
+<text x="370" y="205" class="lab" font-weight="bold">Q[s][a]</text>
+<rect x="360" y="220" width="34" height="30" fill="#0e7c7b"/><text x="377" y="242" text-anchor="middle" font-size="17" style="fill:#ffffff">&#8592;</text>
+<rect x="396" y="220" width="34" height="30" fill="#0e7c7b"/><text x="413" y="242" text-anchor="middle" font-size="17" style="fill:#ffffff">&#8593;</text>
+<rect x="432" y="220" width="34" height="30" fill="#0e7c7b"/><text x="449" y="242" text-anchor="middle" font-size="17" style="fill:#ffffff">&#8594;</text>
+<rect x="468" y="220" width="34" height="30" fill="#0e7c7b"/><text x="485" y="242" text-anchor="middle" font-size="17" style="fill:#ffffff">&#8595;</text>
+<rect x="360" y="252" width="34" height="30" fill="#ffffff" stroke="#b9c9d9"/><text x="377" y="273" text-anchor="middle" font-size="14" fill="#33526b">0.1</text>
+<rect x="396" y="252" width="34" height="30" fill="#ffffff" stroke="#b9c9d9"/><text x="413" y="273" text-anchor="middle" font-size="14" fill="#33526b">0.4</text>
+<rect x="432" y="252" width="34" height="30" fill="#ffffff" stroke="#b9c9d9"/><text x="449" y="273" text-anchor="middle" font-size="14" fill="#33526b">0.2</text>
+<rect x="468" y="252" width="34" height="30" fill="#ffffff" stroke="#b9c9d9"/><text x="485" y="273" text-anchor="middle" font-size="14" fill="#33526b">0.0</text>
+<rect x="360" y="284" width="34" height="30" fill="#ffffff" stroke="#b9c9d9"/><text x="377" y="305" text-anchor="middle" font-size="14" fill="#33526b">0.3</text>
+<rect x="396" y="284" width="34" height="30" fill="#ffffff" stroke="#b9c9d9"/><text x="413" y="305" text-anchor="middle" font-size="14" fill="#33526b">0.8</text>
+<rect x="432" y="284" width="34" height="30" fill="#ffffff" stroke="#b9c9d9"/><text x="449" y="305" text-anchor="middle" font-size="14" fill="#33526b">0.6</text>
+<rect x="468" y="284" width="34" height="30" fill="#ffffff" stroke="#b9c9d9"/><text x="485" y="305" text-anchor="middle" font-size="14" fill="#33526b">0.1</text>
+<rect x="360" y="316" width="34" height="30" fill="#ffffff" stroke="#b9c9d9"/><text x="377" y="337" text-anchor="middle" font-size="14" fill="#33526b">0.5</text>
+<rect x="396" y="316" width="34" height="30" fill="#ffffff" stroke="#b9c9d9"/><text x="413" y="337" text-anchor="middle" font-size="14" fill="#33526b">0.9</text>
+<rect x="432" y="316" width="34" height="30" fill="#ffffff" stroke="#b9c9d9"/><text x="449" y="337" text-anchor="middle" font-size="14" fill="#33526b">1.0</text>
+<rect x="468" y="316" width="34" height="30" fill="#ffffff" stroke="#b9c9d9"/><text x="485" y="337" text-anchor="middle" font-size="14" fill="#33526b">0.4</text>
+<text x="432" y="372" text-anchor="middle" font-size="17" fill="#5a6b7f">one number per</text>
+<text x="432" y="396" text-anchor="middle" font-size="17" fill="#5a6b7f">state-action pair</text>
+<text x="275" y="540" text-anchor="middle" font-size="19" fill="#14213d">Q(s,a) &#8592; Q(s,a) + &#945;[r + &#947; max Q(s&#8242;,a&#8242;) &#8722; Q(s,a)]</text>
+<text x="275" y="575" text-anchor="middle" font-size="17" fill="#5a6b7f">exact lookup &#183; works while every state fits in the table</text>
+<line x1="530" y1="330" x2="655" y2="330" stroke="#0e7c7b" stroke-width="6" marker-end="url(#arr)"/>
+<text x="592" y="285" text-anchor="middle" class="small">states become</text>
+<text x="592" y="312" text-anchor="middle" class="small">continuous /</text>
+<text x="592" y="372" text-anchor="middle" class="small">too many</text>
+<text x="592" y="399" text-anchor="middle" class="small">to enumerate</text>
+<rect x="680" y="85" width="480" height="520" rx="18" fill="#fdf6ec" stroke="#e3cfa8" stroke-width="2"/>
+<text x="920" y="125" text-anchor="middle" class="head">Deep Q-Network (DQN)</text>
+<text x="920" y="155" text-anchor="middle" class="small">neural network approximates Q</text>
+<line x1="745" y1="250" x2="880" y2="215" stroke="#c9b896" stroke-width="2"/>
+<line x1="745" y1="250" x2="880" y2="300" stroke="#c9b896" stroke-width="2"/>
+<line x1="745" y1="250" x2="880" y2="385" stroke="#c9b896" stroke-width="2"/>
+<line x1="745" y1="250" x2="880" y2="470" stroke="#c9b896" stroke-width="2"/>
+<line x1="745" y1="345" x2="880" y2="215" stroke="#c9b896" stroke-width="2"/>
+<line x1="745" y1="345" x2="880" y2="300" stroke="#c9b896" stroke-width="2"/>
+<line x1="745" y1="345" x2="880" y2="385" stroke="#c9b896" stroke-width="2"/>
+<line x1="745" y1="345" x2="880" y2="470" stroke="#c9b896" stroke-width="2"/>
+<line x1="745" y1="440" x2="880" y2="215" stroke="#c9b896" stroke-width="2"/>
+<line x1="745" y1="440" x2="880" y2="300" stroke="#c9b896" stroke-width="2"/>
+<line x1="745" y1="440" x2="880" y2="385" stroke="#c9b896" stroke-width="2"/>
+<line x1="745" y1="440" x2="880" y2="470" stroke="#c9b896" stroke-width="2"/>
+<line x1="880" y1="215" x2="1015" y2="250" stroke="#c9b896" stroke-width="2"/>
+<line x1="880" y1="215" x2="1015" y2="345" stroke="#c9b896" stroke-width="2"/>
+<line x1="880" y1="215" x2="1015" y2="440" stroke="#c9b896" stroke-width="2"/>
+<line x1="880" y1="300" x2="1015" y2="250" stroke="#c9b896" stroke-width="2"/>
+<line x1="880" y1="300" x2="1015" y2="345" stroke="#c9b896" stroke-width="2"/>
+<line x1="880" y1="300" x2="1015" y2="440" stroke="#c9b896" stroke-width="2"/>
+<line x1="880" y1="385" x2="1015" y2="250" stroke="#c9b896" stroke-width="2"/>
+<line x1="880" y1="385" x2="1015" y2="345" stroke="#c9b896" stroke-width="2"/>
+<line x1="880" y1="385" x2="1015" y2="440" stroke="#c9b896" stroke-width="2"/>
+<line x1="880" y1="470" x2="1015" y2="250" stroke="#c9b896" stroke-width="2"/>
+<line x1="880" y1="470" x2="1015" y2="345" stroke="#c9b896" stroke-width="2"/>
+<line x1="880" y1="470" x2="1015" y2="440" stroke="#c9b896" stroke-width="2"/>
+<circle cx="745" cy="250" r="24" fill="#14213d"/>
+<circle cx="745" cy="345" r="24" fill="#14213d"/>
+<circle cx="745" cy="440" r="24" fill="#14213d"/>
+<text x="745" y="520" text-anchor="middle" class="small">state s</text>
+<circle cx="880" cy="215" r="24" fill="#0e7c7b"/>
+<circle cx="880" cy="300" r="24" fill="#0e7c7b"/>
+<circle cx="880" cy="385" r="24" fill="#0e7c7b"/>
+<circle cx="880" cy="470" r="24" fill="#0e7c7b"/>
+<text x="880" y="520" text-anchor="middle" class="small">hidden</text>
+<circle cx="1015" cy="250" r="24" fill="#c46a1b"/>
+<circle cx="1015" cy="345" r="24" fill="#c46a1b"/>
+<circle cx="1015" cy="440" r="24" fill="#c46a1b"/>
+<text x="1052" y="257" class="lab">Q(s,&#8592;)</text>
+<text x="1052" y="352" class="lab">Q(s,&#8593;)</text>
+<text x="1052" y="447" class="lab">Q(s,&#8594;)</text>
+<text x="920" y="552" text-anchor="middle" font-size="19" fill="#14213d">pick the largest Q(s,a) &#183; train on replay</text>
+<text x="920" y="582" text-anchor="middle" font-size="17" fill="#5a6b7f">replay + target network keep learning stable</text>
+<text x="600" y="652" text-anchor="middle" class="foot">Original diagram for LearnWithAbid &#8212; drawn for this article, not copied from any source figure.</text>
+</svg>
