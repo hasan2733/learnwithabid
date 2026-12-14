@@ -89,6 +89,9 @@ km_labels = KMeans(n_clusters=2, n_init=10, random_state=42).fit_predict(X)</cod
 <p>গোল ক্লাস্টার ও সব পয়েন্ট assign করা জরুরি হলে <strong>K-means</strong>; আকার অনিয়মিত হলে বা outlier চিহ্নিত করা দরকার হলে <strong>DBSCAN</strong>। আর <a href="/bn/posts/cross-validation-and-gridsearch.html">cross-validation</a>-এর শিক্ষা মনে রাখুন: একটি lucky run-এ বিশ্বাস না করে কয়েকটি <code>eps</code> পরীক্ষা করুন।</p>
 <h2 id="হ-ত-কলম-উদ-হরণ">হাতে-কলমে উদাহরণ</h2>
 <p><code>eps</code> মান <code>0.08, 0.15, 0.25, 0.4</code> চালিয়ে cluster সংখ্যা ও noise count লিখুন। ছোট eps ভেঙে ফেলে, মাঝারি মান দুটি moon পায়, বড় eps সব মিশিয়ে দেয়।</p>
+<div data-sim="dbscan-kmeans"></div>
+<p>নিজে চেষ্টা করো: <strong>eps</strong> ছোট থেকে বড় করো। খুব ছোট হলে moon দুটো টুকরো আর noise হয়ে যায়; মাঝামাঝি DBSCAN দুটো moon-ই ফিরে পায়; খুব বড় হলে সব এক cluster-এ মিশে যায় — আর K-Means প্রতিটি k-তেই দুটো moon কেটে ফেলে।</p>
+<figure><img src="/assets/figures/dbscan-eps-neighbourhood.svg" alt="মূল ডায়াগ্রাম: DBSCAN-এর eps প্রতিবেশ — core point, border point, এবং ধূসর noise point" width="1200" height="630" loading="lazy"><figcaption>Figure: eps বৃত্তের ভিতরে core point-এর অন্তত min_samples প্রতিবেশী থাকে এবং সে cluster বাড়াতে পারে; border point যোগ দেয় কিন্তু বাড়াতে পারে না; খুব কম প্রতিবেশী থাকলে point-টি noise। LearnWithAbid-এর মূল ডায়াগ্রাম।</figcaption></figure>
 </article><nav class="article-toc" data-toc aria-label="সূচিপত্র"><p class="toc-title">এই পেজে</p><ol><li><a href="#two-moons-পর-ক-ষ" data-depth="2" data-toc-link="two-moons-পর-ক-ষ">Two-moons পরীক্ষা</a></li><li><a href="#দ-ট-প-য-র-ম-ট-র" data-depth="2" data-toc-link="দ-ট-প-য-র-ম-ট-র">দুটি প্যারামিটার</a></li><li><a href="#ক-নট-কখন" data-depth="2" data-toc-link="ক-নট-কখন">কোনটি কখন</a></li><li><a href="#হ-ত-কলম-উদ-হরণ" data-depth="2" data-toc-link="হ-ত-কলম-উদ-হরণ">হাতে-কলমে উদাহরণ</a></li></ol></nav></div>
 <nav class="series-nav" aria-label="সিরিজ নেভিগেশন">
 <p class="series-nav-title">সিরিজ: <a href="/blogs.html?series=Machine%20Learning%20Foundations">Machine Learning Foundations</a> <span>(5/5)</span></p>
@@ -144,5 +147,6 @@ km_labels = KMeans(n_clusters=2, n_init=10, random_state=42).fit_predict(X)</cod
 <script src="/assets/js/premium.js" defer></script>
 
 
+<script src="/assets/js/simulations.js" defer></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* LearnWithAbid interactive simulations — standalone Canvas 2D, zero dependencies.
-   Usage: <div data-sim="css|backprop|vit|diffusion|sql|logistic|pale-blue-dot|xai|embedded-iot"
+   Usage: <div data-sim="css|backprop|vit|diffusion|sql|logistic|pale-blue-dot|xai|embedded-iot|dbscan-kmeans"
                data-title="…" data-autoplay></div>
    Every sim: play/pause, step, reset, labelled sliders, live status text,
    keyboard (Space play · → step · ← back · R reset), pointer/touch drag,
@@ -1239,257 +1239,116 @@
     }
   };
 
-var microprocessor = {
-  title: "Microprocessor vs microcontroller: where does the data travel?",
-  kicker: "Microprocessors & microcontrollers",
-  tickMs: 460,
-  desc: "Step through fetching an instruction, reading data and switching an LED. " +
-    "Watch the pulse: on the left it must leave the CPU chip every time; on the " +
-    "right everything it needs is already inside one chip.",
-  fallback: "A microprocessor is a CPU on its own: the chip contains the processor " +
-    "core, but program memory (ROM/Flash), working memory (RAM) and input/output " +
-    "live on separate chips, joined by buses on the circuit board. A microcontroller " +
-    "puts the CPU, Flash program memory, RAM, timers, GPIO pins and often an ADC " +
-    "inside a single chip. Walk through three jobs. (1) Fetch an instruction: the " +
-    "microprocessor reads it from the external ROM chip, so the instruction crosses " +
-    "the chip boundary over the board; the microcontroller reads it from Flash on " +
-    "the same chip. (2) Read data: the microprocessor fetches it from the external " +
-    "RAM chip, crossing the boundary again; the microcontroller reads its internal " +
-    "RAM. (3) Switch an LED: the microprocessor sends the command out to a separate " +
-    "I/O chip, which drives the LED; the microcontroller drives its own GPIO pin " +
-    "directly (the LED itself is external in both cases). Because the microcontroller " +
-    "needs fewer chips, its whole system is usually cheaper, lower-power and simpler " +
-    "to build — ideal for washing machines, remotes and sensors. The microprocessor " +
-    "system costs more, uses more power and is more complex to lay out, but you can " +
-    "choose bigger memory and faster parts, so it suits computers and high-performance " +
-    "work. Neither is 'better': it is a trade-off between flexibility and simplicity.",
-  sliders: [
-    { id: "stage", label: "Stage", min: 1, max: 3, step: 1, value: 1,
-      fmt: function (v) {
-        return ["", "1 · Fetch instruction", "2 · Read data", "3 · Control LED"][Math.round(v)] || "";
-      } }],
-  STAGES: [
-    { name: "Fetch instruction", packet: "instruction",
-      leftFrom: "ROM", rightFrom: "Flash",
-      what: "the next instruction" },
-    { name: "Read data", packet: "data",
-      leftFrom: "RAM", rightFrom: "RAM",
-      what: "the data it needs" },
-    { name: "Control output pin / LED", packet: "control",
-      leftFrom: "I/O chip", rightFrom: "GPIO",
-      what: "the 'LED on' command" }
-  ],
-  init: function (s) {
-    s.t = 0.3; /* pulse part-way along the bus, so frame 1 already shows the idea */
-  },
-  stageOf: function (p) { return clamp(Math.round(p.stage || 1), 1, 3); },
-  step: function (s, p, setParam) {
-    if (s.t < 0.999) { s.t = Math.min(1, s.t + 0.25); return; }
-    s.t = 0;
-    if (setParam) setParam("stage", microprocessor.stageOf(p) % 3 + 1);
-  },
-  back: function (s, p, setParam) {
-    if (s.t > 0.001) { s.t = Math.max(0, s.t - 0.25); return; }
-    s.t = 0.75;
-    if (setParam) setParam("stage", (microprocessor.stageOf(p) + 1) % 3 + 1);
-  },
-  /* point at fraction t along a polyline path [[x,y],...] */
-  pointOn: function (path, t) {
-    var lens = [], total = 0, i, dx, dy;
-    for (i = 1; i < path.length; i++) {
-      dx = path[i][0] - path[i - 1][0]; dy = path[i][1] - path[i - 1][1];
-      lens.push(Math.sqrt(dx * dx + dy * dy)); total += lens[i - 1];
-    }
-    var d = clamp(t, 0, 1) * total;
-    for (i = 0; i < lens.length; i++) {
-      if (d <= lens[i] || i === lens.length - 1) {
-        var f = lens[i] ? d / lens[i] : 0;
-        return [lerp(path[i][0], path[i + 1][0], f), lerp(path[i][1], path[i + 1][1], f)];
-      }
-      d -= lens[i];
-    }
-    return path[path.length - 1];
-  },
-  chip: function (ctx, C, x, y, w, h, label, sub, hot) {
-    ctx.fillStyle = hot ? C.soft : C.card;
-    roundRect(ctx, x, y, w, h, 9); ctx.fill();
-    ctx.strokeStyle = hot ? C.gold : C.teal; ctx.lineWidth = hot ? 3.5 : 2; ctx.stroke();
-    /* pins */
-    ctx.strokeStyle = C.faint; ctx.lineWidth = 2;
-    for (var px = x + 14; px < x + w - 6; px += 18) {
-      ctx.beginPath(); ctx.moveTo(px, y); ctx.lineTo(px, y - 6); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(px, y + h); ctx.lineTo(px, y + h + 6); ctx.stroke();
-    }
-    text(ctx, label, x + w / 2, y + h / 2 - (sub ? 10 : 0), 15, C.ink, "center", 800);
-    if (sub) text(ctx, sub, x + w / 2, y + h / 2 + 13, 11.5, C.faint, "center", 600);
-  },
-  wire: function (ctx, C, path, active) {
-    ctx.strokeStyle = active ? C.gold : C.line;
-    ctx.lineWidth = active ? 3.5 : 2;
-    ctx.beginPath();
-    path.forEach(function (pt, i) { i ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]); });
-    ctx.stroke();
-  },
-  pulse: function (ctx, C, path, t, color) {
-    for (var k = 2; k >= 0; k--) { /* trailing dots behind the head */
-      var pt = microprocessor.pointOn(path, t - k * 0.07);
-      if (t - k * 0.07 < 0) continue;
-      ctx.beginPath(); ctx.arc(pt[0], pt[1], k === 0 ? 7 : 5 - k, 0, 6.283);
-      ctx.fillStyle = color; ctx.globalAlpha = k === 0 ? 1 : 0.45 - k * 0.15;
-      ctx.fill(); ctx.globalAlpha = 1;
-      if (k === 0) { ctx.strokeStyle = C.card; ctx.lineWidth = 2; ctx.stroke(); }
-    }
-  },
-  packetLabel: function (ctx, C, path, t, label, color) {
-    var pt = microprocessor.pointOn(path, t);
-    var w = label.length * 7.2 + 18, x = clamp(pt[0], 40 + w / 2, 840 - w / 2);
-    var y = Math.max(66, pt[1] - 24);
-    ctx.fillStyle = C.card; roundRect(ctx, x - w / 2, y - 11, w, 22, 11); ctx.fill();
-    ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.stroke();
-    text(ctx, label, x, y + 1, 12, color, "center", 800);
-  },
-  led: function (ctx, C, x, y, on) {
-    if (on) {
-      ctx.strokeStyle = C.gold; ctx.lineWidth = 2.5;
-      for (var a = 0; a < 8; a++) {
-        var th = a * 0.785 + 0.39;
-        ctx.beginPath();
-        ctx.moveTo(x + Math.cos(th) * 21, y + Math.sin(th) * 21);
-        ctx.lineTo(x + Math.cos(th) * 28, y + Math.sin(th) * 28); ctx.stroke();
-      }
-    }
-    ctx.beginPath(); ctx.arc(x, y, 16, 0, 6.283);
-    ctx.fillStyle = on ? C.gold : C.soft; ctx.fill();
-    ctx.strokeStyle = on ? C.gold : C.faint; ctx.lineWidth = 2.5; ctx.stroke();
-    text(ctx, "LED", x + 24, y - 8, 13, C.ink, "left", 800);
-    text(ctx, on ? "ON" : "off", x + 24, y + 10, 12, on ? C.gold : C.faint, "left", 700);
-  },
-  meters: function (ctx, C, x, values, words) {
-    var labels = ["Cost (whole system)", "Power use", "Board complexity"];
-    labels.forEach(function (lab, i) {
-      var y = 428 + i * 26;
-      text(ctx, lab, x, y, 13, C.ink, "left", 650);
-      for (var d = 0; d < 5; d++) {
-        ctx.beginPath(); ctx.arc(x + 172 + d * 20, y, 6, 0, 6.283);
-        ctx.fillStyle = d < values[i] ? (values[i] >= 4 ? C.coral : C.teal) : C.line;
-        ctx.fill();
-      }
-      text(ctx, words[i], x + 282, y, 13, values[i] >= 4 ? C.coral : C.teal, "left", 800);
-    });
-  },
-  draw: function (ctx, W, H, s, p, C) {
-    var stage = microprocessor.stageOf(p), st = microprocessor.STAGES[stage - 1];
-    var t = clamp(s.t || 0, 0, 1), ledOn = stage === 3 && t >= 0.72;
 
-    /* ---- stage banner + progress dots ---- */
-    text(ctx, "Stage " + stage + " of 3 · " + st.name, 28, 30, 18, C.deep, "left", 800);
-    text(ctx, "same job, two designs — follow the pulse", 852, 30, 13, C.faint, "right", 600);
-    for (var i = 0; i < 3; i++) {
-      ctx.beginPath(); ctx.arc(404 + i * 36, 30, i === stage - 1 ? 7 : 5, 0, 6.283);
-      ctx.fillStyle = i < stage - 1 ? C.teal : i === stage - 1 ? C.gold : C.line; ctx.fill();
-    }
-
-    /* ---- panels ---- */
-    [[24, "MICROPROCESSOR", "CPU only — the brain, alone on its chip"],
-     [448, "MICROCONTROLLER", "CPU + memory + I/O — a whole computer on one chip"]]
-      .forEach(function (pn) {
-        ctx.fillStyle = C.card; roundRect(ctx, pn[0], 54, 408, 348, 14); ctx.fill();
-        ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; ctx.stroke();
-        text(ctx, pn[1], pn[0] + 20, 74, 16, C.deep, "left", 850);
-        text(ctx, pn[2], pn[0] + 20, 93, 12.5, C.faint, "left", 600);
+  /* ================= DBSCAN vs K-Means (two moons, real algorithms) ================= */
+  var dbscan = {
+    title: "DBSCAN vs K-Means on two moons", kicker: "Clustering",
+    desc: "Same points, two ideas: K-Means cuts with straight lines between centers, DBSCAN follows density. Drag eps and watch clusters merge, split, or dissolve into noise.",
+    fallback: "K-Means chooses k centers and assigns every point to its nearest center, so its " +
+      "borders are straight lines and it cannot follow a curved moon shape; outliers are forced " +
+      "into a cluster. DBSCAN instead grows a cluster from any core point that has at least " +
+      "min_samples neighbours within radius eps, then expands through density-connected points. " +
+      "It discovers the number of clusters, follows any shape, and labels sparse points as noise " +
+      "(grey). Small eps fragments the moons and creates noise; a middle eps recovers two moons; " +
+      "large eps merges everything into one cluster. Use the eps, min_samples and k sliders, " +
+      "or press Play to sweep eps automatically.",
+    sliders: [
+      { id:"eps", label:"DBSCAN eps (radius)", min:0.06, max:0.45, step:0.01, value:0.16, fmt:function(v){return v.toFixed(2);} },
+      { id:"minPts", label:"DBSCAN min_samples", min:2, max:12, step:1, value:5, fmt:function(v){return String(Math.round(v));} },
+      { id:"k", label:"K-Means k", min:2, max:5, step:1, value:2, fmt:function(v){return String(Math.round(v));} }],
+    init: function (s) {
+      var r = rng(s.seed); s.data = [];
+      for (var i = 0; i < 150; i++) { var a = Math.PI * r();
+        s.data.push({ x: Math.cos(a) + gauss(r)*.07, y: Math.sin(a)*.72 + gauss(r)*.07 }); }
+      for (var j = 0; j < 150; j++) { var b = Math.PI * r();
+        s.data.push({ x: 1 - Math.cos(b) + gauss(r)*.07, y: .45 - Math.sin(b)*.72 + gauss(r)*.07 }); }
+      for (var n = 0; n < 14; n++) s.data.push({ x: -1.15 + r()*3.3, y: -.75 + r()*1.9 });
+      s.dir = 1;
+    },
+    runDbscan: function (s, eps, minPts) {
+      var pts = s.data, labels = pts.map(function(){return -2;}), cluster = 0;
+      function neighbours(i){ var out=[]; pts.forEach(function(q,j){
+        var dx=q.x-pts[i].x, dy=q.y-pts[i].y; if (dx*dx+dy*dy <= eps*eps) out.push(j); }); return out; }
+      pts.forEach(function (_, i) {
+        if (labels[i] !== -2) return;
+        var nb = neighbours(i);
+        if (nb.length < minPts) { labels[i] = -1; return; }
+        labels[i] = cluster; var queue = nb.slice();
+        while (queue.length) { var j = queue.pop();
+          if (labels[j] === -1) labels[j] = cluster;
+          if (labels[j] !== -2) continue;
+          labels[j] = cluster;
+          var nb2 = neighbours(j);
+          if (nb2.length >= minPts) nb2.forEach(function(m){ if (labels[m] < 0) queue.push(m); });
+        }
+        cluster++;
       });
-    ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; ctx.setLineDash([5, 6]);
-    ctx.beginPath(); ctx.moveTo(440, 66); ctx.lineTo(440, 390); ctx.stroke(); ctx.setLineDash([]);
-
-    /* ---- LEFT: microprocessor + external chips over board buses ---- */
-    var leftPaths = [
-      [[268, 137], [215, 137], [215, 196], [164, 196]],                    /* ROM -> CPU */
-      [[268, 207], [164, 207]],                                            /* RAM -> CPU */
-      [[164, 196], [215, 196], [215, 277], [268, 277], [332, 277], [332, 320]] /* CPU -> I/O -> LED */
-    ];
-    /* idle bus trunk + wires first, so chips sit on top */
-    microprocessor.wire(ctx, C, [[215, 137], [215, 277]], false);
-    leftPaths.forEach(function (path, j) {
-      microprocessor.wire(ctx, C, path, j === stage - 1);
-    });
-    text(ctx, "bus on the circuit board", 215, 324, 11.5, C.faint, "center", 600);
-    /* dashed boundary around the CPU chip alone */
-    ctx.strokeStyle = C.coral; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
-    roundRect(ctx, 44, 142, 128, 116, 12); ctx.stroke(); ctx.setLineDash([]);
-    text(ctx, "chip boundary", 108, 130, 11.5, C.coral, "center", 750);
-    microprocessor.chip(ctx, C, 52, 152, 112, 96, "CPU core", "processor only", true);
-    microprocessor.chip(ctx, C, 268, 110, 128, 54, "ROM / Flash", "program", stage === 1);
-    microprocessor.chip(ctx, C, 268, 180, 128, 54, "RAM", "data", stage === 2);
-    microprocessor.chip(ctx, C, 268, 250, 128, 54, "I/O chip", "ports", stage === 3);
-    microprocessor.led(ctx, C, 332, 338, ledOn);
-    microprocessor.pulse(ctx, C, leftPaths[stage - 1], t, C.coral);
-    microprocessor.packetLabel(ctx, C, leftPaths[stage - 1], t, st.packet, C.coral);
-    /* verdict pill */
-    ctx.fillStyle = C.soft; roundRect(ctx, 44, 364, 238, 30, 15); ctx.fill();
-    ctx.strokeStyle = C.coral; ctx.lineWidth = 1.5; ctx.stroke();
-    text(ctx, "✕ crosses the chip boundary", 163, 380, 13, C.coral, "center", 800);
-
-    /* ---- RIGHT: everything inside one microcontroller chip ---- */
-    var rightPaths = [
-      [[628, 148], [614, 148], [614, 172], [602, 172]],                    /* Flash -> CPU */
-      [[771, 122], [771, 100], [614, 100], [614, 172], [602, 172]],        /* RAM -> CPU */
-      [[602, 208], [614, 208], [614, 280], [628, 280], [770, 280], [770, 354]] /* CPU -> GPIO -> pin -> LED */
-    ];
-    /* the single chip outline, with pins */
-    ctx.fillStyle = C.soft; roundRect(ctx, 476, 110, 352, 232, 14); ctx.fill();
-    ctx.strokeStyle = C.deep; ctx.lineWidth = 3; ctx.stroke();
-    ctx.strokeStyle = C.faint; ctx.lineWidth = 2;
-    for (var px = 496; px < 816; px += 24) {
-      if (Math.abs(px - 770) > 10) {
-        ctx.beginPath(); ctx.moveTo(px, 342); ctx.lineTo(px, 352); ctx.stroke();
+      return { labels: labels, clusters: cluster,
+               noise: labels.filter(function(l){return l===-1;}).length };
+    },
+    runKmeans: function (s, k) {
+      var r = rng(987654), cents = [], i;
+      for (i = 0; i < k; i++) { var p = s.data[Math.floor(r()*s.data.length)]; cents.push([p.x, p.y]); }
+      var labels = s.data.map(function(){return 0;});
+      for (var it = 0; it < 60; it++) {
+        s.data.forEach(function (d, di) { var best = 0, bd = 1e18;
+          cents.forEach(function (c, ci) { var dx=d.x-c[0], dy=d.y-c[1], dist=dx*dx+dy*dy;
+            if (dist < bd) { bd = dist; best = ci; } });
+          labels[di] = best; });
+        cents = cents.map(function (c, ci) { var sx=0, sy=0, n=0;
+          s.data.forEach(function (d, di) { if (labels[di]===ci){ sx+=d.x; sy+=d.y; n++; } });
+          return n ? [sx/n, sy/n] : c; });
       }
+      return { labels: labels, cents: cents };
+    },
+    step: function (s, p, setParam) {
+      var e = p.eps + s.dir * 0.01;
+      if (e >= 0.45) { e = 0.45; s.dir = -1; }
+      if (e <= 0.06) { e = 0.06; s.dir = 1; }
+      setParam("eps", Math.round(e*100)/100);
+    },
+    back: function (s, p, setParam) { setParam("eps", Math.max(0.06, Math.round((p.eps-0.02)*100)/100)); },
+    draw: function (ctx, W, H, s, p, C) {
+      var db = dbscan.runDbscan(s, p.eps, Math.round(p.minPts));
+      var km = dbscan.runKmeans(s, Math.round(p.k));
+      var cols = [C.teal, C.coral, C.gold, "#7c3aed", "#0369a1", "#be185d"];
+      function panel(ox, title, labels, cents) {
+        var size = 360, oy = 78, R = 1.75, cx = 0.5, cy = 0.22;
+        var px = function(x){ return ox + (x-cx+R)/(2*R)*size; };
+        var py = function(y){ return oy + (cy+R-y)/(2*R)*size; };
+        text(ctx, title, ox, 48, 17, C.ink, "left", 800);
+        ctx.strokeStyle = C.line; ctx.strokeRect(ox, oy, size, size);
+        s.data.forEach(function (d, i) { var l = labels[i];
+          ctx.beginPath(); ctx.arc(px(d.x), py(d.y), l < 0 ? 3.4 : 4.6, 0, 6.283);
+          ctx.fillStyle = l < 0 ? "#9aa39d" : cols[l % cols.length];
+          ctx.globalAlpha = l < 0 ? .75 : .92; ctx.fill(); ctx.globalAlpha = 1; });
+        if (cents) cents.forEach(function (c, ci) {
+          ctx.strokeStyle = C.deep; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(px(c[0]), py(c[1]), 11, 0, 6.283); ctx.stroke();
+          text(ctx, "×", px(c[0]), py(c[1])+1, 20, C.deep, "center", 800); });
+        return { px: px, py: py };
+      }
+      panel(45, "DBSCAN · eps=" + p.eps.toFixed(2) + ", min_samples=" + Math.round(p.minPts), db.labels, null);
+      panel(475, "K-Means · k=" + Math.round(p.k) + " (× = center)", km.labels, km.cents);
+      text(ctx, db.clusters + " clusters found · " + db.noise + " noise points (grey)", 45, 472, 15, C.teal, "left", 700);
+      text(ctx, "every point forced into a cluster", 475, 472, 15, C.coral, "left", 700);
+      text(ctx, "Drag on the canvas or press Play to sweep eps: too small fragments, too large merges.", 45, 502, 13.5, C.faint);
+      s._db = db;
+    },
+    status: function (s, p) {
+      var db = s._db || dbscan.runDbscan(s, p.eps, Math.round(p.minPts));
+      if (db.clusters === 0) return "<strong>eps too small:</strong> no point has " + Math.round(p.minPts) +
+        " neighbours within " + p.eps.toFixed(2) + ", so everything is noise. Raise eps.";
+      if (db.clusters === 1) return "<strong>eps too large:</strong> both moons merged into one cluster (" +
+        db.noise + " noise). Lower eps until the moons separate.";
+      if (db.clusters === 2) return "<strong>eps = " + p.eps.toFixed(2) + ":</strong> DBSCAN recovered the two moons " +
+        "and labelled " + db.noise + " sparse points as noise. K-Means still cuts both moons in half.";
+      return "<strong>eps = " + p.eps.toFixed(2) + ":</strong> " + db.clusters + " fragments and " + db.noise +
+        " noise points — eps is too small, the moons are shattering. Raise eps slowly.";
     }
-    text(ctx, "← one chip outline", 494, 324, 12, C.deep, "left", 800);
-    rightPaths.forEach(function (path, j) {
-      microprocessor.wire(ctx, C, path, j === stage - 1);
-    });
-    microprocessor.chip(ctx, C, 494, 140, 108, 92, "CPU core", "", true);
-    microprocessor.chip(ctx, C, 628, 122, 86, 52, "Flash", "program", stage === 1);
-    microprocessor.chip(ctx, C, 728, 122, 86, 52, "RAM", "data", stage === 2);
-    microprocessor.chip(ctx, C, 628, 188, 86, 52, "Timers", "", false);
-    microprocessor.chip(ctx, C, 728, 188, 86, 52, "ADC", "analog in", false);
-    microprocessor.chip(ctx, C, 628, 254, 186, 52, "GPIO", "output pins", stage === 3);
-    microprocessor.led(ctx, C, 770, 372, ledOn);
-    microprocessor.pulse(ctx, C, rightPaths[stage - 1], t, C.teal);
-    microprocessor.packetLabel(ctx, C, rightPaths[stage - 1], t, st.packet, C.teal);
-    ctx.fillStyle = C.soft; roundRect(ctx, 468, 364, 238, 30, 15); ctx.fill();
-    ctx.strokeStyle = C.teal; ctx.lineWidth = 1.5; ctx.stroke();
-    text(ctx, "✓ stays inside one chip", 587, 380, 13, C.teal, "center", 800);
+  };
 
-    /* ---- cost / power / complexity indicators ---- */
-    microprocessor.meters(ctx, C, 44, [4, 4, 5], ["High", "High", "Highest"]);
-    microprocessor.meters(ctx, C, 468, [2, 1, 2], ["Low", "Lowest", "Low"]);
-    text(ctx, "Trade-off: flexibility & raw power  vs  cheap, simple, low-power",
-      W / 2, 506, 13, C.faint, "center", 650);
-  },
-  status: function (s, p) {
-    var stage = microprocessor.stageOf(p), st = microprocessor.STAGES[stage - 1];
-    var t = clamp(s.t || 0, 0, 1);
-    var head = "<strong>Stage " + stage + " of 3 — " + st.name.toLowerCase() + ".</strong> ";
-    if (stage === 3) {
-      return head + "Left: the CPU must send " + st.what + " <strong>out of its chip</strong>, " +
-        "across the board bus to a separate <strong>I/O chip</strong>, which drives the LED" +
-        (t >= 0.72 ? " — LED <strong>ON</strong>." : ".") +
-        " Right: the CPU drives its own <strong>GPIO pin</strong> on the same chip" +
-        (t >= 0.72 ? " — LED <strong>ON</strong>." : ".") +
-        " (The LED itself sits outside both chips.) Fewer chips means the microcontroller " +
-        "system is cheaper, lower-power and simpler to build. Press <strong>Next</strong> to run it again.";
-    }
-    return head + "Left: " + st.what + " lives on the external <strong>" + st.leftFrom +
-      " chip</strong>, so it travels over the board bus and <strong>crosses the CPU's chip " +
-      "boundary</strong>. Right: the <strong>" + st.rightFrom + "</strong> is on the same chip " +
-      "as the CPU, so the " + st.packet + " <strong>never leaves the chip</strong>. " +
-      "Press <strong>Next</strong> to follow the pulse" +
-      (stage === 1 ? ", then read data." : ", then switch the LED.");
-  }
-};
-
-  var SIMS = { css:cssSim, backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, federated:federated, "pale-blue-dot":pale, "embedded-iot":embeddedIot, xai:xai , "ridge-lasso":ridgeLasso, microprocessor:microprocessor };
+  var SIMS = { css:cssSim, backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, federated:federated, "pale-blue-dot":pale, "embedded-iot":embeddedIot, xai:xai , "ridge-lasso":ridgeLasso , "dbscan-kmeans":dbscan };
 
   /* ================= shell: controls, a11y, lifecycle ================= */
   /* Map a blog post to its simulation, so every article gets an animated sim:
@@ -1502,9 +1361,9 @@ var microprocessor = {
     if (/vision|vit|image|attention|convolution|cnn/.test(t)) return "vit";
     if (/diffusion|generative|gan|denois|stable/.test(t)) return "diffusion";
     if (/explainab|xai|shap|lime|grad-cam|interpretab/.test(t)) return "xai";
+    if (/dbscan|k-?means|cluster/.test(t)) return "dbscan-kmeans";
     if (/sql|database|query|index|join/.test(t)) return "sql";
-    if (/microprocessor|microcontroller/.test(t)) return "microprocessor";
-    if (/embedded|iot|sensor|esp32|arduino|mqtt|gateway/.test(t)) return "embedded-iot";
+    if (/embedded|iot|sensor|microcontroller|esp32|arduino|mqtt|gateway/.test(t)) return "embedded-iot";
       if (/ridge|lasso|regular|overfit/.test(t)) return "ridge-lasso";
     return "logistic"; /* regression / classification / ML basics */
   }
