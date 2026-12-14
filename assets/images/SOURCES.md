@@ -238,10 +238,17 @@ Original diagram created for this project (sensor → microcontroller →
 gateway → cloud → app). It contains no third-party or AI-generated imagery
 and no external fonts or linked assets, so no external credit is required.
 
+## explainable-ai-xai
 
-## graph-convolutional-networks
+### cover/diagram: `assets/images/explainable-ai-black-box-vs-glass-box.svg` (1200×630)
 
-### cover: `assets/images/gcn-cover.svg` (1200×630)
-- Original diagram for LearnWithAbid. No external/AI-generated image.
-### diagram: `assets/images/gcn-diagram.svg` (1200×675)
-- Original diagram for LearnWithAbid. Reference: Kipf & Welling 2017, arXiv:1609.02907.
+- Original diagram for LearnWithAbid (black box vs glass box with feature contributions).
+- Credit line: Original diagram for LearnWithAbid.
+
+### article: `assets/images/explainable-ai-gradcam.webp` (800×850)
+
+- Real diagram, not AI-generated: "CAM and Grad-CAM example" from Wikimedia Commons.
+- Credit line: Image: TomMarine (Grad-CAM/CAM), architecture by Guo et al., CC BY 4.0, via Wikimedia Commons (resized and converted to WebP).
+- Licence: CC BY 4.0.
+- Source page: https://commons.wikimedia.org/wiki/File:CAM_and_Grad-CAM_example.png
+- Changes: resized, converted to WebP.

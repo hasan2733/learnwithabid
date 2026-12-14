@@ -1,5 +1,5 @@
 /* LearnWithAbid interactive simulations — standalone Canvas 2D, zero dependencies.
-   Usage: <div data-sim="backprop|vit|diffusion|sql|logistic|pale-blue-dot|embedded-iot"
+   Usage: <div data-sim="backprop|vit|diffusion|sql|logistic|pale-blue-dot|xai|embedded-iot"
                data-title="…" data-autoplay></div>
    Every sim: play/pause, step, reset, labelled sliders, live status text,
    keyboard (Space play · → step · ← back · R reset), pointer/touch drag,
@@ -785,464 +785,81 @@
     }
   };
 
-/* LearnWithAbid simulation: Graph Convolutional Networks (message passing).
-   Paste this whole `var gcn = { ... };` block into simulations.js BEFORE
-   the `var SIMS = { ..., gcn:gcn }` registry, then register it as `gcn: gcn`.
-   See INTEGRATION.txt. Canvas is designed for roughly 880 x 520.
-   The maths is real: every layer replaces each node's value with a
-   normalised average of itself (weighted by the self-weight slider)
-   and its neighbours:
-       newValue = (selfWeight * value + sum of neighbour values)
-                  / (selfWeight + number of neighbours)
-   This is the same idea as D^-1 (A + I) H in a GCN, with a tunable
-   self-loop weight instead of a fixed 1. */
-var gcn = {
-  title: "Graph Convolutional Networks: message passing",
-  kicker: "Graph neural networks",
-  desc: "Nine nodes in two communities, joined by one bridge node. " +
-        "Each layer, every node averages its own value with its " +
-        "neighbours' values. Step through the layers and watch the " +
-        "two colours blend — by layer 3 the nodes have nearly forgotten " +
-        "which community they started in (oversmoothing). Click any " +
-        "node to highlight exactly who it listens to.",
-  fallback: "Simulation: a fixed 9-node graph with two communities " +
-            "(values near 0.85 on the left, near 0.17 on the right) " +
-            "joined by a bridge node at 0.50. Each GCN layer replaces " +
-            "every node's value with a normalised average of itself " +
-            "and its neighbours. After 1 layer the communities soften, " +
-            "after 2 the bridge has mixed both sides, and after 3 " +
-            "layers the value spread has collapsed from 0.82 to about " +
-            "0.27 — oversmoothing. Raising the self-weight makes each node " +
-            "trust itself more and slows the blending down.",
-  w: 880,
-  h: 520,
-  width: 880,
-  height: 520,
-  sliders: [
-    {
-      id: "layers", key: "layers", name: "layers",
-      label: "Layers", min: 0, max: 3, step: 1, value: 3, default: 3,
-      format: function (v) { return Math.round(v) + (Math.round(v) === 1 ? " layer" : " layers"); }
+
+  /* ================= XAI: feature contributions (loan decision) ================= */
+  var xai = {
+    title: "Why did the model say that?", kicker: "Explainable AI",
+    tickMs: 1400,
+    desc: "Drag the sliders and watch each feature push the loan-approval score up or down — that push is the explanation.",
+    fallback: "A loan model starts from a base approval score of 0.55. Income stability adds up to " +
+      "+0.25, existing debt subtracts up to 0.45, and credit history adds up to +0.20. The final " +
+      "score is the base plus all three contributions, and the decision flips at 0.50. An explanation " +
+      "is exactly this list of pushes: it tells you which features mattered, in which direction, and " +
+      "by how much — instead of only showing the final verdict.",
+    sliders: [
+      { id:"income", label:"Income stability", min:0, max:1, step:0.05, value:0.6, fmt:function(v){return Math.round(v*100)+"%";} },
+      { id:"debt", label:"Existing debt", min:0, max:1, step:0.05, value:0.8, fmt:function(v){return Math.round(v*100)+"%";} },
+      { id:"history", label:"Credit history", min:0, max:1, step:0.05, value:0.5, fmt:function(v){return Math.round(v*100)+"%";} }],
+    init: function (s) { s.focus = 0; },
+    parts: function (p) {
+      return [
+        { name:"Income stability", v: 0.25 * p.income },
+        { name:"Existing debt", v: -0.45 * p.debt },
+        { name:"Credit history", v: 0.20 * p.history }];
     },
-    {
-      id: "selfWeight", key: "selfWeight", name: "selfWeight",
-      label: "Self-weight (self-loop)", min: 0, max: 3, step: 0.25, value: 1, default: 1,
-      format: function (v) { return Number(v).toFixed(2).replace(/\.?0+$/, "") + "x"; }
+    score: function (p) {
+      var t = 0.55; xai.parts(p).forEach(function (x) { t += x.v; });
+      return clamp(t, 0.02, 0.98);
+    },
+    step: function (s) { s.focus = (s.focus + 1) % 4; },
+    back: function (s) { s.focus = (s.focus + 3) % 4; },
+    draw: function (ctx, W, H, s, p, C) {
+      var parts = xai.parts(p), score = xai.score(p), approved = score >= 0.5;
+      text(ctx, "Loan model — explanation", 46, 40, 20, C.deep, "left", 800);
+      text(ctx, "Base score 0.55", 46, 74, 15, C.faint);
+      var y = 130;
+      parts.forEach(function (part, i) {
+        var hot = s.focus === i + 1;
+        if (hot) { ctx.fillStyle = C.soft; roundRect(ctx, 36, y - 34, 560, 78, 14); ctx.fill(); }
+        text(ctx, part.name, 56, y - 8, 17, C.ink, "left", hot ? 800 : 600);
+        var bw = Math.abs(part.v) / 0.45 * 300, x0 = 330;
+        ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(x0, y + 18); ctx.lineTo(x0, y + 44); ctx.stroke();
+        ctx.fillStyle = part.v >= 0 ? C.teal : C.coral;
+        roundRect(ctx, part.v >= 0 ? x0 : x0 - bw, y + 22, Math.max(bw, 4), 18, 9); ctx.fill();
+        text(ctx, (part.v >= 0 ? "+" : "−") + Math.abs(part.v).toFixed(2),
+          part.v >= 0 ? x0 + bw + 14 : x0 - bw - 14, y + 32, 17,
+          part.v >= 0 ? C.teal : C.coral, part.v >= 0 ? "left" : "right", 800);
+        y += 92;
+      });
+      /* verdict card */
+      ctx.fillStyle = C.card; ctx.strokeStyle = C.line;
+      roundRect(ctx, 640, 110, 200, 300, 20); ctx.fill(); ctx.stroke();
+      text(ctx, "SCORE", 740, 150, 14, C.faint, "center", 800);
+      text(ctx, score.toFixed(2), 740, 205, 52, approved ? C.teal : C.coral, "center", 800);
+      ctx.fillStyle = approved ? C.teal : C.coral;
+      roundRect(ctx, 665, 250, 150, 48, 24); ctx.fill();
+      text(ctx, approved ? "APPROVED" : "REJECTED", 740, 275, 18, "#ffffff", "center", 800);
+      text(ctx, "threshold 0.50", 740, 335, 14, C.faint, "center");
+      text(ctx, "0.55 " + parts.map(function (x) {
+        return (x.v >= 0 ? "+ " : "− ") + Math.abs(x.v).toFixed(2);
+      }).join(" ") + " = " + score.toFixed(2), 740, 375, 15, C.ink, "center", 700);
+      text(ctx, s.focus === 0 ? "Press Next to inspect each reason, or drag a slider."
+        : "Reason " + s.focus + " of 3: " + parts[s.focus - 1].name + " pushes the score " +
+          (parts[s.focus - 1].v >= 0 ? "up" : "down") + " by " +
+          Math.abs(parts[s.focus - 1].v).toFixed(2) + ".",
+        46, H - 34, 16, C.deep, "left", 700);
+    },
+    status: function (s, p) {
+      var score = xai.score(p), parts = xai.parts(p).slice()
+        .sort(function (a, b) { return Math.abs(b.v) - Math.abs(a.v); });
+      return "Score <strong>" + score.toFixed(2) + "</strong> — " +
+        (score >= 0.5 ? "approved" : "rejected") + ". Biggest reason: <strong>" +
+        parts[0].name + "</strong> (" + (parts[0].v >= 0 ? "+" : "−") +
+        Math.abs(parts[0].v).toFixed(2) + "). That ranked list of pushes is the explanation.";
     }
-  ],
+  };
 
-  /* ---- fixed graph -------------------------------------------------- */
-  _nodes: [
-    { id: "A", x: 0.15, y: 0.30, v0: 0.92, comm: 0 },
-    { id: "B", x: 0.31, y: 0.17, v0: 0.84, comm: 0 },
-    { id: "C", x: 0.16, y: 0.64, v0: 0.78, comm: 0 },
-    { id: "D", x: 0.32, y: 0.74, v0: 0.86, comm: 0 },
-    { id: "★", x: 0.50, y: 0.45, v0: 0.50, comm: 2 },
-    { id: "E", x: 0.68, y: 0.19, v0: 0.18, comm: 1 },
-    { id: "F", x: 0.85, y: 0.31, v0: 0.10, comm: 1 },
-    { id: "G", x: 0.68, y: 0.73, v0: 0.24, comm: 1 },
-    { id: "H", x: 0.85, y: 0.63, v0: 0.14, comm: 1 }
-  ],
-  /* Two community paths (A-B-C-D and E-F-H-G) whose every node also
-     links to the central bridge/hub node ★. The hub is what lets
-     information cross between communities — and what makes the
-     oversmoothing by layer 3 clearly visible (value spread falls
-     from 0.82 at layer 0 to about 0.27 at layer 3, self-weight 1). */
-  _edges: [
-    [0, 1], [1, 2], [2, 3],                   /* left community  */
-    [0, 4], [1, 4], [2, 4], [3, 4],           /* bridge links    */
-    [4, 5], [4, 6], [4, 7], [4, 8],
-    [5, 6], [6, 8], [7, 8]                    /* right community */
-  ],
-
-  _neighbours: function (i) {
-    var out = [];
-    for (var e = 0; e < this._edges.length; e++) {
-      if (this._edges[e][0] === i) out.push(this._edges[e][1]);
-      if (this._edges[e][1] === i) out.push(this._edges[e][0]);
-    }
-    return out;
-  },
-
-  _params: function (p) {
-    p = p || {};
-    var layers = (p.layers !== undefined) ? p.layers
-               : (p.layer !== undefined) ? p.layer : 3;
-    var selfW = (p.selfWeight !== undefined) ? p.selfWeight
-              : (p.self_weight !== undefined) ? p.self_weight
-              : (p.self !== undefined) ? p.self : 1;
-    layers = Math.max(0, Math.min(3, Math.round(Number(layers) || 0)));
-    selfW = Math.max(0, Math.min(3, Number(selfW)));
-    if (!isFinite(selfW)) selfW = 1;
-    return { layers: layers, selfWeight: selfW };
-  },
-
-  /* Recompute values from scratch up to s.layer with the given
-     self-weight. Deterministic, so back / slider changes are exact. */
-  _recompute: function (s, selfW) {
-    var values = this._nodes.map(function (n) { return n.v0; });
-    s.history = [values.slice()];
-    for (var layer = 0; layer < s.layer; layer++) {
-      var prev = values;
-      var next = prev.slice();
-      for (var i = 0; i < this._nodes.length; i++) {
-        var nb = this._neighbours(i);
-        var sum = selfW * prev[i];
-        for (var j = 0; j < nb.length; j++) sum += prev[nb[j]];
-        next[i] = sum / (selfW + nb.length);
-      }
-      values = next;
-      s.history.push(values.slice());
-    }
-    s.values = values;
-    s._lastSelfWeight = selfW;
-  },
-
-  /* Keep state in sync with sliders:
-     - moving the Layers slider jumps straight to that layer;
-     - moving Self-weight re-runs the current depth live;
-     - Step (below) advances one layer at a time up to the slider cap. */
-  _sync: function (s, p) {
-    if (!s || !s.values) return s;
-    var par = this._params(p);
-    if (s._lastSliderLayers === undefined || s._lastSliderLayers === null) {
-      s._lastSliderLayers = par.layers; /* first sight: stay at layer 0 */
-    } else if (par.layers !== s._lastSliderLayers) {
-      s._lastSliderLayers = par.layers;
-      s.layer = par.layers;
-      this._recompute(s, par.selfWeight);
-      return s;
-    }
-    if (s._lastSelfWeight !== par.selfWeight) {
-      this._recompute(s, par.selfWeight);
-    }
-    return s;
-  },
-
-  _ensure: function (s, p) {
-    if (!s || !s.values || typeof s.layer !== "number") {
-      var fresh = this.init();
-      if (s && typeof s === "object") {
-        for (var k in fresh) s[k] = fresh[k];
-        return this._sync(s, p);
-      }
-      return this._sync(fresh, p);
-    }
-    return this._sync(s, p);
-  },
-
-  init: function (s, p) {
-    var st = {
-      layer: 0,
-      selected: -1,
-      values: this._nodes.map(function (n) { return n.v0; }),
-      history: [],
-      _lastSliderLayers: null,
-      _lastSelfWeight: null
-    };
-    st.history = [st.values.slice()];
-    if (s && typeof s === "object") {
-      for (var k in st) s[k] = st[k];
-      return s;
-    }
-    return st;
-  },
-
-  step: function (s, p) {
-    s = this._ensure(s, p);
-    var par = this._params(p);
-    if (s.layer < Math.min(3, par.layers)) {
-      s.layer += 1;
-      this._recompute(s, par.selfWeight);
-    }
-    return s;
-  },
-
-  back: function (s, p) {
-    s = this._ensure(s, p);
-    var par = this._params(p);
-    if (s.layer > 0) {
-      s.layer -= 1;
-      this._recompute(s, par.selfWeight);
-    }
-    return s;
-  },
-
-  /* Click / tap: select the nearest node (within its radius + slack),
-     highlight it and its neighbours. Clicking empty space, or the
-     same node again, clears the selection. Accepts the common host
-     signatures pointer(s, p, x, y), pointer(x, y, s, p) and
-     pointer(s, p, event). Coordinates are canvas pixels. */
-  pointer: function (a, b, c, d) {
-    var s = null, p = null, x = null, y = null, i;
-    var args = [a, b, c, d];
-    for (i = 0; i < args.length; i++) {
-      var v = args[i];
-      if (typeof v === "number") { if (x === null) x = v; else if (y === null) y = v; }
-      else if (v && typeof v === "object") {
-        if (v.values || typeof v.layer === "number") s = v;
-        else if (typeof v.offsetX === "number") { x = v.offsetX; y = v.offsetY; }
-        else if (typeof v.x === "number" && typeof v.y === "number" && x === null) { x = v.x; y = v.y; }
-        else if (!p) p = v;
-      }
-    }
-    if (!s) return;
-    s = this._ensure(s, p);
-    if (x === null || y === null) return s;
-    var W = s._W || 880, H = s._H || 520;
-    var pos = this._layout(W, H);
-    var best = -1, bestDist = 1e9;
-    for (i = 0; i < this._nodes.length; i++) {
-      var dx = x - pos[i].x, dy = y - pos[i].y;
-      var dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < bestDist) { bestDist = dist; best = i; }
-    }
-    if (best >= 0 && bestDist <= pos.r + 14) {
-      s.selected = (s.selected === best) ? -1 : best;
-    } else {
-      s.selected = -1;
-    }
-    return s;
-  },
-
-  _layout: function (W, H) {
-    var gx = 46, gy = 66, gw = W - 92, gh = H - 138;
-    var scale = Math.max(0.65, Math.min(1.15, Math.min(W / 880, H / 520)));
-    var pos = this._nodes.map(function (n) {
-      return { x: gx + n.x * gw, y: gy + n.y * gh };
-    });
-    pos.r = 30 * scale;
-    pos.gx = gx; pos.gy = gy; pos.gw = gw; pos.gh = gh; pos.scale = scale;
-    return pos;
-  },
-
-  _rgb: function (col, fallback) {
-    if (typeof col === "string") {
-      var m = col.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
-      if (m) {
-        var hex = m[1];
-        if (hex.length === 3) hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
-        return [parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16)];
-      }
-      m = col.match(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/);
-      if (m) return [+m[1], +m[2], +m[3]];
-    }
-    return fallback;
-  },
-
-  /* Value 0 -> coral, 0.5 -> gold, 1 -> teal. */
-  _valueColour: function (v, C) {
-    var coral = this._rgb(C.coral, [242, 109, 91]);
-    var gold = this._rgb(C.gold, [242, 183, 5]);
-    var teal = this._rgb(C.teal, [15, 118, 110]);
-    var a, b, t;
-    if (v < 0.5) { a = coral; b = gold; t = v / 0.5; }
-    else { a = gold; b = teal; t = (v - 0.5) / 0.5; }
-    var r = Math.round(a[0] + (b[0] - a[0]) * t);
-    var g = Math.round(a[1] + (b[1] - a[1]) * t);
-    var bl = Math.round(a[2] + (b[2] - a[2]) * t);
-    return "rgb(" + r + "," + g + "," + bl + ")";
-  },
-
-  _rr: function (ctx, x, y, w, h, r) {
-    if (typeof roundRect === "function") { roundRect(ctx, x, y, w, h, r); return; }
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-  },
-
-  _txt: function (ctx, str, x, y, size, colour, align, weight) {
-    ctx.fillStyle = colour;
-    ctx.font = (weight || "600") + " " + size + "px system-ui, -apple-system, 'Segoe UI', sans-serif";
-    ctx.textAlign = align || "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(str, x, y);
-  },
-
-  draw: function (ctx, W, H, s, p, C) {
-    W = W || 880; H = H || 520;
-    C = C || {};
-    var ink = C.ink || "#123332", faint = C.faint || "#6b7f7a",
-        line = C.line || "#d8e6df", teal = C.teal || "#0f766e",
-        deep = C.deep || "#0f3d3a", gold = C.gold || "#f2b705",
-        coral = C.coral || "#f26d5b", card = C.card || "#fffdf6",
-        soft = C.soft || "#fdf1d3";
-    s = this._ensure(s, p);
-    s._W = W; s._H = H;
-    var par = this._params(p);
-    var pos = this._layout(W, H);
-    var r = pos.r, i, j, e;
-
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = card;
-    this._rr(ctx, 4, 4, W - 8, H - 8, 22); ctx.fill();
-    ctx.strokeStyle = line; ctx.lineWidth = 1.5; ctx.stroke();
-
-    /* header: layer pills + self-weight readout */
-    this._txt(ctx, "LAYER", 46, 34, 12, faint, "left", "800");
-    for (i = 0; i <= 3; i++) {
-      var px = 104 + i * 46;
-      ctx.beginPath(); ctx.arc(px, 34, 16, 0, Math.PI * 2);
-      ctx.fillStyle = (i === s.layer) ? deep : (i < s.layer ? teal : soft);
-      ctx.fill();
-      ctx.strokeStyle = (i <= s.layer) ? deep : line; ctx.lineWidth = 1.5; ctx.stroke();
-      this._txt(ctx, String(i), px, 35, 14, (i <= s.layer) ? "#ffffff" : faint, "center", "800");
-      if (i < 3) {
-        ctx.strokeStyle = line; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(px + 17, 34); ctx.lineTo(px + 29, 34); ctx.stroke();
-      }
-    }
-    this._txt(ctx, "self-weight " + par.selfWeight.toFixed(2).replace(/\.?0+$/, "") + "x" +
-              "   ·   new = (self + neighbours) / (self-weight + degree)",
-              W - 46, 34, 13, faint, "right", "600");
-
-    /* community backdrops */
-    var comms = [
-      { x0: 0.045, x1: 0.425, label: "COMMUNITY A · high values", col: teal },
-      { x0: 0.575, x1: 0.955, label: "COMMUNITY B · low values", col: coral }
-    ];
-    for (i = 0; i < comms.length; i++) {
-      var cx0 = pos.gx + comms[i].x0 * pos.gw, cx1 = pos.gx + comms[i].x1 * pos.gw;
-      ctx.globalAlpha = 0.10; ctx.fillStyle = comms[i].col;
-      this._rr(ctx, cx0, pos.gy - 8, cx1 - cx0, pos.gh + 16, 26); ctx.fill();
-      ctx.globalAlpha = 0.55; ctx.strokeStyle = comms[i].col; ctx.lineWidth = 1.5;
-      ctx.setLineDash([6, 6]); ctx.stroke(); ctx.setLineDash([]);
-      ctx.globalAlpha = 1;
-      this._txt(ctx, comms[i].label, (cx0 + cx1) / 2, pos.gy + 12, 12, comms[i].col, "center", "800");
-    }
-    this._txt(ctx, "bridge", pos[4].x, pos.gy + 12, 12, faint, "center", "700");
-
-    var sel = (typeof s.selected === "number") ? s.selected : -1;
-    var selNb = sel >= 0 ? this._neighbours(sel) : [];
-
-    /* edges */
-    for (e = 0; e < this._edges.length; e++) {
-      var a = this._edges[e][0], b = this._edges[e][1];
-      var hot = sel >= 0 && (a === sel || b === sel);
-      ctx.globalAlpha = sel < 0 ? 0.55 : (hot ? 1 : 0.14);
-      ctx.strokeStyle = hot ? gold : faint;
-      ctx.lineWidth = hot ? 5 : 2.5;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(pos[a].x, pos[a].y); ctx.lineTo(pos[b].x, pos[b].y);
-      ctx.stroke();
-      /* message dot travelling each edge once layers have run */
-      if (s.layer > 0 && (sel < 0 || hot)) {
-        var mx = (pos[a].x + pos[b].x) / 2, my = (pos[a].y + pos[b].y) / 2;
-        ctx.globalAlpha = hot ? 1 : 0.8;
-        ctx.beginPath(); ctx.arc(mx, my, hot ? 6 : 4.5, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffffff"; ctx.fill();
-        ctx.strokeStyle = hot ? gold : teal; ctx.lineWidth = 2; ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    /* nodes */
-    for (i = 0; i < this._nodes.length; i++) {
-      var v = s.values[i];
-      var isSel = i === sel, isNb = selNb.indexOf(i) !== -1;
-      ctx.globalAlpha = (sel < 0 || isSel || isNb) ? 1 : 0.35;
-      if (isSel || isNb) {
-        ctx.beginPath(); ctx.arc(pos[i].x, pos[i].y, r + (isSel ? 10 : 7), 0, Math.PI * 2);
-        ctx.strokeStyle = isSel ? gold : teal;
-        ctx.lineWidth = isSel ? 5 : 3.5;
-        if (isNb && !isSel) ctx.setLineDash([5, 5]);
-        ctx.stroke(); ctx.setLineDash([]);
-      }
-      ctx.beginPath(); ctx.arc(pos[i].x, pos[i].y, r, 0, Math.PI * 2);
-      ctx.fillStyle = this._valueColour(v, C); ctx.fill();
-      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 4; ctx.stroke();
-      ctx.strokeStyle = line; ctx.lineWidth = 1; ctx.stroke();
-      this._txt(ctx, this._nodes[i].id, pos[i].x, pos[i].y - r * 0.30, Math.max(13, r * 0.52), "#ffffff", "center", "800");
-      this._txt(ctx, v.toFixed(2), pos[i].x, pos[i].y + r * 0.38, Math.max(12, r * 0.46), "#ffffff", "center", "700");
-      ctx.globalAlpha = 1;
-      /* delta vs previous layer */
-      if (s.layer > 0 && s.history[s.layer - 1]) {
-        var d = v - s.history[s.layer - 1][i];
-        if (Math.abs(d) >= 0.005) {
-          this._txt(ctx, (d > 0 ? "▲ +" : "▼ ") + d.toFixed(2),
-                    pos[i].x, pos[i].y + r + 13, 11.5, d > 0 ? teal : coral, "center", "700");
-        }
-      }
-    }
-
-    /* footer: legend gradient + hint */
-    var ly = H - 34, lx = 46, lw = 240;
-    var grad = ctx.createLinearGradient(lx, 0, lx + lw, 0);
-    grad.addColorStop(0, this._valueColour(0, C));
-    grad.addColorStop(0.5, this._valueColour(0.5, C));
-    grad.addColorStop(1, this._valueColour(1, C));
-    ctx.fillStyle = grad;
-    this._rr(ctx, lx, ly - 7, lw, 14, 7); ctx.fill();
-    this._txt(ctx, "0", lx - 4, ly + 20, 11, faint, "center", "700");
-    this._txt(ctx, "node value", lx + lw / 2, ly + 20, 11, faint, "center", "700");
-    this._txt(ctx, "1", lx + lw + 4, ly + 20, 11, faint, "center", "700");
-    this._txt(ctx, sel >= 0
-        ? "Node " + this._nodes[sel].id + " selected — gold ring = it, dashed teal = its neighbours. Click it again to clear."
-        : "Click a node to see who it listens to · Step runs one layer · Back undoes it",
-      W - 46, ly + 4, 13, faint, "right", "600");
-  },
-
-  status: function (s, p) {
-    s = this._ensure(s, p);
-    var par = this._params(p);
-    var vals = s.values;
-    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
-    var mean = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
-    var spread = "Values now span " + mn.toFixed(2) + "–" + mx.toFixed(2) +
-                 " (mean " + mean.toFixed(2) + ").";
-    var msg;
-    if (par.layers === 0 && s.layer === 0) {
-      msg = "Layers is set to 0, so nothing propagates — the graph keeps " +
-            "its raw features. Raise Layers, then press Step. " + spread;
-    } else if (s.layer === 0) {
-      msg = "Layer 0: raw features only. Community A sits near 0.85 " +
-            "(teal), community B near 0.17 (coral), and the bridge node " +
-            "★ at 0.50. Press Step to run the first round of message " +
-            "passing. " + spread;
-    } else if (s.layer === 1) {
-      msg = "Layer 1: each node averaged itself (self-weight " +
-            par.selfWeight.toFixed(2).replace(/\.?0+$/, "") + "x) with its " +
-            "direct neighbours. The communities are still obvious, but " +
-            "edge nodes near the bridge have started to shift. One layer " +
-            "= a 1-hop receptive field. " + spread;
-    } else if (s.layer === 2) {
-      msg = "Layer 2: information has travelled two hops, so nodes now " +
-            "feel the other community through the bridge. Colours are " +
-            "visibly blending toward gold in the middle. " + spread;
-    } else {
-      msg = "Layer 3 — oversmoothing: three rounds of averaging have " +
-            "pulled every node toward the middle (the value spread has " +
-            "collapsed from 0.82 at layer 0), so the embeddings barely " +
-            "tell the communities apart any more. This is why " +
-            "real GCNs are usually only 2–3 layers deep. Raise the " +
-            "self-weight (nodes trust themselves more) or press Back to " +
-            "see the contrast return. " + spread;
-    }
-    if (s.layer > 0 && s.layer >= par.layers && par.layers < 3) {
-      msg += " You have reached the Layers slider cap (" + par.layers +
-             ") — raise it to keep going.";
-    }
-    var sel = (typeof s.selected === "number") ? s.selected : -1;
-    if (sel >= 0) {
-      var nb = this._neighbours(sel);
-      var names = nb.map(function (j) { return this._nodes[j].id; }, this).join(", ");
-      var sum = par.selfWeight * vals[sel];
-      for (var j = 0; j < nb.length; j++) sum += vals[nb[j]];
-      var next = sum / (par.selfWeight + nb.length);
-      msg += " Node " + this._nodes[sel].id + " = " + vals[sel].toFixed(2) +
-             "; it listens to " + names + ", so its next update would be " +
-             next.toFixed(2) + ".";
-    }
-    return msg;
-  }
-};
-
-  var SIMS = { backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, "pale-blue-dot":pale, "embedded-iot":embeddedIot };
+  var SIMS = { backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, "pale-blue-dot":pale, "embedded-iot":embeddedIot, xai:xai };
 
   /* ================= shell: controls, a11y, lifecycle ================= */
   /* Map a blog post to its simulation, so every article gets an animated sim:
@@ -1250,9 +867,9 @@ var gcn = {
   function suggestSim(title, category) {
     var t = ((title || "") + " " + (category || "")).toLowerCase();
     if (/backprop|gradient|neural|perceptron|deep learning/.test(t)) return "backprop";
-    if (/graph convolutional|\bgcn\b|message passing/.test(t)) return "gcn";
     if (/vision|vit|image|attention|convolution|cnn/.test(t)) return "vit";
     if (/diffusion|generative|gan|denois|stable/.test(t)) return "diffusion";
+    if (/explainab|xai|shap|lime|grad-cam|interpretab/.test(t)) return "xai";
     if (/sql|database|query|index|join/.test(t)) return "sql";
     if (/embedded|iot|sensor|microcontroller|esp32|arduino|mqtt|gateway/.test(t)) return "embedded-iot";
       return "logistic"; /* regression / classification / ML basics */
