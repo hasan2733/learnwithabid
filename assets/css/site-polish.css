@@ -210,3 +210,17 @@ section[id],main[id],#about,#all-posts{scroll-margin-top:110px}
 .site-footer .footer-bottom{max-width:1240px;margin:36px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#b9cec8!important;font-size:14px}
 @media(max-width:800px){.site-footer .footer-inner{grid-template-columns:1fr 1fr}.footer-about{grid-column:1/-1}}
 @media(max-width:520px){.site-footer{padding:42px 18px 26px!important}.site-footer .footer-inner{grid-template-columns:1fr;gap:28px}.site-footer .footer-bottom{flex-direction:column}}
+
+/* ===== Visual QA fixes: sticky overlap, hero clipping, cards ===== */
+.lwa-topic-bar{top:73px!important;z-index:90!important}
+.hero{padding-top:112px!important}
+.blog-card{overflow:hidden!important}
+.blog-card-media{aspect-ratio:16/9;overflow:hidden;background:#e8f2ef}
+.blog-card-media img{width:100%!important;height:100%!important;object-fit:cover!important;display:block}
+.blog-card-body{position:static!important;aspect-ratio:auto!important}
+.blog-card .post-tag{position:static!important;align-self:flex-start}
+.blog-card .tag-row{flex-wrap:wrap!important;overflow:visible!important}
+.blog-card .tag{white-space:normal!important}
+.grid:has(>.post-card:only-child),.blog-grid:has(>.post-card:only-child){grid-template-columns:minmax(0,640px)!important;justify-content:center}
+select{max-width:320px;padding:10px 14px;border:1px solid var(--line,#ddd5c3);border-radius:999px;background:var(--paper,#fffdf7);font:inherit;font-weight:600}
+@media(max-width:640px){.lwa-topic-bar{top:118px!important}.hero{padding-top:150px!important}select{max-width:100%;width:100%}}
