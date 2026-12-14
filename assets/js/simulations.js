@@ -1,5 +1,5 @@
 /* LearnWithAbid interactive simulations — standalone Canvas 2D, zero dependencies.
-   Usage: <div data-sim="css|backprop|vit|diffusion|sql|logistic|pale-blue-dot|xai|embedded-iot"
+   Usage: <div data-sim="css|backprop|vit|diffusion|sql|logistic|pale-blue-dot|xai|embedded-iot|dbscan-kmeans"
                data-title="…" data-autoplay></div>
    Every sim: play/pause, step, reset, labelled sliders, live status text,
    keyboard (Space play · → step · ← back · R reset), pointer/touch drag,
@@ -960,315 +960,116 @@
     }
   };
 
-/* ================= Q-learning gridworld (5x5, goal + pit) =================
-   Drop-in sim object for LearnWithAbid simulations.js — see README.md.
-   Relies only on helpers already in scope there: rng, clamp, text, roundRect.
-   Canvas is the shell's fixed 880x520. No assets, no CSS, no dependencies.
-   One step() = one environment step = one Q update (or, after a terminal
-   cell, one reset back to start so the goal/pit stays visible for a tick). */
-var qlearning = {
-  title: "Q-learning on a gridworld", kicker: "Reinforcement learning",
-  tickMs: 200,
-  desc: "An agent that knows nothing learns to reach the goal (+10) and avoid the pit (−10). " +
-    "Every arrow is a Q-value it has earned from experience — press Play and watch the policy appear. " +
-    "Click any cell to drop the agent there and test what it has learned.",
-  fallback: "A 5 by 5 grid. The agent starts in the bottom-left corner (S), the goal is the " +
-    "top-right corner and pays +10, and a pit in the centre cell pays −10; either one ends the " +
-    "episode and the agent restarts at S, keeping everything it has learned. Every ordinary step " +
-    "costs −0.1 (so dawdling is punished) and bumping into a wall costs −1; an episode also ends " +
-    "after 60 steps. The agent keeps a Q-table: one value for each of the 25 cells times 4 actions " +
-    "(up, right, down, left), all starting at 0. In each cell the four small numbers are those " +
-    "Q-values and the arrows point the same way, longer and brighter for larger values; the gold " +
-    "arrow is the currently best action. To act, the agent usually picks the best action but with " +
-    "probability epsilon picks a random one instead — that is exploration, and without it the agent " +
-    "may never find the goal. After each move it updates exactly one number: Q(s,a) becomes " +
-    "Q(s,a) + alpha × (reward + gamma × best Q of the next cell − Q(s,a)). Alpha is how much each " +
-    "new experience overwrites the old estimate; gamma is how much future reward counts compared " +
-    "with reward right now. Because the update uses the best next Q, the goal's +10 slowly leaks " +
-    "backwards cell by cell, and the gold arrows gradually form a path from S to the goal that " +
-    "bends around the pit. Things to try: epsilon = 0 (pure exploitation — it can loop forever " +
-    "without learning), gamma = 0 (only immediate reward matters, so the goal's value never " +
-    "propagates beyond its neighbours), and alpha = 1 (every estimate is replaced by the latest " +
-    "sample, so learning is fast but noisy). The status line under the canvas announces the " +
-    "episode, each move, its reward and the Q-value that changed, so the learning can be followed " +
-    "without seeing the arrows.",
-  sliders: [
-    { id:"epsilon", label:"Exploration ε (epsilon)", min:0, max:1, step:0.01, value:0.2,
-      fmt:function(v){ return Math.round(v*100) + "% random"; } },
-    { id:"alpha", label:"Learning rate α (alpha)", min:0.01, max:1, step:0.01, value:0.5,
-      fmt:function(v){ return v.toFixed(2); } },
-    { id:"gamma", label:"Discount γ (gamma)", min:0, max:0.99, step:0.01, value:0.95,
-      fmt:function(v){ return v.toFixed(2); } }],
-  N: 5, START: 20, GOAL: 4, PIT: 12, MAXSTEPS: 60,
-  DIRS: [[0,-1],[1,0],[0,1],[-1,0]],           /* up, right, down, left */
-  NAMES: ["up","right","down","left"],
-  ARROWS: ["↑","→","↓","←"],
-  init: function (s) {
-    s.Q = [];
-    for (var i = 0; i < 25; i++) s.Q.push([0, 0, 0, 0]);
-    s.agent = qlearning.START; s.done = false; s.trail = [s.agent];
-    s.episode = 1; s.completed = 0; s.goals = 0; s.pits = 0;
-    s.epSteps = 0; s.epReturn = 0; s.totalSteps = 0; s.returns = [];
-    s.history = []; s.last = null;
-  },
-  /* Deterministic per-step randomness from the shell seed: replaying after
-     Prev (which restores totalSteps) makes the same choices again. */
-  rand: function (s, salt) { return rng(s.seed + s.totalSteps * 7919 + salt * 104729)(); },
-  bestQ: function (s, cell) { return Math.max.apply(null, s.Q[cell]); },
-  snap: function (s) {
-    return JSON.stringify({ Q:s.Q, agent:s.agent, done:s.done, trail:s.trail,
-      episode:s.episode, completed:s.completed, goals:s.goals, pits:s.pits,
-      epSteps:s.epSteps, epReturn:s.epReturn, totalSteps:s.totalSteps,
-      returns:s.returns, last:s.last });
-  },
-  pushHistory: function (s) {
-    s.history.push(qlearning.snap(s));
-    if (s.history.length > 800) s.history.shift();
-  },
-  step: function (s, p) {
-    qlearning.pushHistory(s);
-    if (s.done) { /* dwell tick over: restart, but keep the Q-table */
-      s.episode++; s.agent = qlearning.START; s.done = false;
-      s.trail = [s.agent]; s.epSteps = 0; s.epReturn = 0;
-      s.last = { kind:"reset", episode:s.episode };
-      return;
-    }
-    var from = s.agent, row = Math.floor(from / 5), col = from % 5;
-    var explore = qlearning.rand(s, 0) < p.epsilon, action;
-    if (explore) {
-      action = Math.min(3, Math.floor(qlearning.rand(s, 1) * 4));
-    } else { /* exploit, breaking ties at random so a fresh table still wanders */
-      var best = qlearning.bestQ(s, from), tied = [];
-      s.Q[from].forEach(function (q, a) { if (q >= best - 1e-12) tied.push(a); });
-      action = tied[Math.min(tied.length - 1, Math.floor(qlearning.rand(s, 2) * tied.length))];
-    }
-    var d = qlearning.DIRS[action];
-    var nr = clamp(row + d[1], 0, 4), nc = clamp(col + d[0], 0, 4);
-    var bump = nr === row && nc === col, to = nr * 5 + nc;
-    var terminal = to === qlearning.GOAL ? "goal" : to === qlearning.PIT ? "pit" : null;
-    var reward = terminal === "goal" ? 10 : terminal === "pit" ? -10 : bump ? -1 : -0.1;
-    var nextMax = terminal ? 0 : qlearning.bestQ(s, to); /* no future after a terminal cell */
-    var oldQ = s.Q[from][action];
-    var target = reward + p.gamma * nextMax;
-    var newQ = oldQ + p.alpha * (target - oldQ);
-    s.Q[from][action] = newQ;
-    s.agent = to; s.trail.push(to);
-    s.epSteps++; s.totalSteps++; s.epReturn += reward;
-    s.last = { kind:"move", from:from, to:to, action:action, explore:explore, bump:bump,
-      reward:reward, oldQ:oldQ, newQ:newQ, target:target, nextMax:nextMax,
-      terminal:terminal, timeout:false, alpha:p.alpha, gamma:p.gamma };
-    if (terminal || s.epSteps >= qlearning.MAXSTEPS) {
-      s.done = true; s.completed++;
-      if (terminal === "goal") s.goals++; else if (terminal === "pit") s.pits++;
-      else s.last.timeout = true;
-      s.returns.push(s.epReturn); if (s.returns.length > 120) s.returns.shift();
-    }
-  },
-  back: function (s) {
-    var prev = s.history.pop(); if (!prev) return;
-    var o = JSON.parse(prev);
-    ["Q","agent","done","trail","episode","completed","goals","pits","epSteps",
-     "epReturn","totalSteps","returns","last"].forEach(function (k) { s[k] = o[k]; });
-  },
-  pointer: function (s, p, x, y) { /* click a cell to drop the agent there */
-    var col = Math.floor((x * 880 - 56) / 76), row = Math.floor((y * 520 - 64) / 76);
-    if (col < 0 || col > 4 || row < 0 || row > 4) return;
-    var cell = row * 5 + col;
-    if (cell === s.agent || cell === qlearning.GOAL || cell === qlearning.PIT) return;
-    qlearning.pushHistory(s);
-    s.agent = cell; s.done = false; s.trail = [cell];
-    s.last = { kind:"teleport", to:cell };
-  },
-  /* Follow the greedy policy (epsilon = 0) from S: the honest progress meter. */
-  greedy: function (s) {
-    var cell = qlearning.START, seen = {}, steps = 0;
-    while (steps <= 25) {
-      if (cell === qlearning.GOAL) return { kind:"goal", steps:steps };
-      if (cell === qlearning.PIT) return { kind:"pit", steps:steps };
-      if (seen[cell]) return { kind:"loop", steps:steps };
-      seen[cell] = 1;
-      var row = s.Q[cell], best = Math.max.apply(null, row);
-      if (best - Math.min.apply(null, row) < 1e-9) return { kind:"undecided", steps:steps };
-      var a = row.indexOf(best), d = qlearning.DIRS[a];
-      var nr = clamp(Math.floor(cell / 5) + d[1], 0, 4), nc = clamp(cell % 5 + d[0], 0, 4);
-      cell = nr * 5 + nc; steps++;
-    }
-    return { kind:"loop", steps:steps };
-  },
-  fmtQ: function (q) { return (Math.abs(q) < 0.05 ? 0 : q).toFixed(1); },
-  draw: function (ctx, W, H, s, p, C) {
-    var OX = 56, OY = 64, CELL = 76;
-    text(ctx, "5 × 5 grid — numbers are Q(s,a), gold arrow = best action",
-         OX, 36, 14, C.faint, "left", 650);
-    text(ctx, "ε " + Math.round(p.epsilon*100) + "% · α " + p.alpha.toFixed(2) +
-              " · γ " + p.gamma.toFixed(2), 836, 36, 14, C.deep, "right", 700);
 
-    for (var cell = 0; cell < 25; cell++) {
-      var r = Math.floor(cell / 5), c = cell % 5;
-      var x = OX + c * CELL, y = OY + r * CELL, cx = x + CELL/2, cy = y + CELL/2;
-      var maxQ = qlearning.bestQ(s, cell);
-      ctx.fillStyle = C.card; roundRect(ctx, x+2, y+2, CELL-4, CELL-4, 10); ctx.fill();
-      if (cell !== qlearning.GOAL && cell !== qlearning.PIT && maxQ !== 0) {
-        ctx.fillStyle = maxQ > 0 ? C.teal : C.coral;
-        ctx.globalAlpha = clamp(Math.abs(maxQ) / 10, 0, 1) * 0.26;
-        roundRect(ctx, x+2, y+2, CELL-4, CELL-4, 10); ctx.fill(); ctx.globalAlpha = 1;
-      }
-      ctx.strokeStyle = cell === s.agent ? C.gold : C.line;
-      ctx.lineWidth = cell === s.agent ? 3 : 1.2;
-      roundRect(ctx, x+2, y+2, CELL-4, CELL-4, 10); ctx.stroke();
-
-      if (cell === qlearning.GOAL || cell === qlearning.PIT) {
-        var goal = cell === qlearning.GOAL;
-        ctx.strokeStyle = goal ? C.gold : C.coral; ctx.lineWidth = 3;
-        roundRect(ctx, x+5, y+5, CELL-10, CELL-10, 8); ctx.stroke();
-        text(ctx, goal ? "★" : "✕", cx, cy - 17, 24, goal ? C.gold : C.coral, "center", 800);
-        text(ctx, goal ? "GOAL" : "PIT", cx, cy + 8, 14, C.ink, "center", 800);
-        text(ctx, goal ? "+10" : "−10", cx, cy + 27, 13, goal ? C.teal : C.coral, "center", 700);
-        continue;
-      }
-      /* four Q arrows + values, one per action */
-      var spread = maxQ - Math.min.apply(null, s.Q[cell]);
-      for (var a = 0; a < 4; a++) {
-        var q = s.Q[cell][a], d = qlearning.DIRS[a];
-        var isBest = spread > 1e-9 && q >= maxQ - 1e-12;
-        var mag = clamp(Math.abs(q) / 10, 0, 1);
-        var x1 = cx + d[0] * 6, y1 = cy + d[1] * 6;
-        var x2 = cx + d[0] * (14 + mag * 10), y2 = cy + d[1] * (14 + mag * 10);
-        ctx.strokeStyle = isBest ? C.gold : q > 0 ? C.teal : q < 0 ? C.coral : C.faint;
-        ctx.globalAlpha = isBest ? 1 : q === 0 ? 0.35 : 0.45 + 0.55 * mag;
-        ctx.lineWidth = isBest ? 3.2 : 1.8;
-        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
-        /* arrowhead: two short barbs either side of the direction */
-        ctx.moveTo(x2, y2);
-        ctx.lineTo(x2 - d[0]*6 - d[1]*4, y2 - d[1]*6 + d[0]*4);
-        ctx.moveTo(x2, y2);
-        ctx.lineTo(x2 - d[0]*6 + d[1]*4, y2 - d[1]*6 - d[0]*4);
-        ctx.stroke(); ctx.globalAlpha = 1;
-        text(ctx, qlearning.fmtQ(q), cx + d[0] * 30, cy + d[1] * 30, 9.5,
-             isBest ? C.deep : C.faint, "center", isBest ? 800 : 600);
-      }
-      if (cell === qlearning.START)
-        text(ctx, "S", x + 12, y + CELL - 12, 12, C.faint, "center", 800);
-    }
-    /* trail of this episode, then the agent on top */
-    s.trail.forEach(function (cell, i) {
-      if (i === s.trail.length - 1) return;
-      ctx.beginPath();
-      ctx.arc(OX + (cell % 5) * CELL + CELL/2, OY + Math.floor(cell / 5) * CELL + CELL/2,
-              4, 0, 6.283);
-      ctx.fillStyle = C.deep; ctx.globalAlpha = 0.3; ctx.fill(); ctx.globalAlpha = 1;
-    });
-    var ax = OX + (s.agent % 5) * CELL + CELL/2, ay = OY + Math.floor(s.agent / 5) * CELL + CELL/2;
-    ctx.beginPath(); ctx.arc(ax, ay, 15, 0, 6.283);
-    ctx.fillStyle = C.deep; ctx.fill();
-    ctx.strokeStyle = C.gold; ctx.lineWidth = 2.5; ctx.stroke();
-    ctx.fillStyle = C.card;
-    ctx.beginPath(); ctx.arc(ax - 5, ay - 3, 2.6, 0, 6.283); ctx.fill();
-    ctx.beginPath(); ctx.arc(ax + 5, ay - 3, 2.6, 0, 6.283); ctx.fill();
-    ctx.strokeStyle = C.card; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(ax, ay + 2, 6, 0.25, 2.89); ctx.stroke();
-
-    /* ---- right panel: episode stats, greedy policy, return chart ---- */
-    var PX = 464, PW = 372;
-    ctx.fillStyle = C.soft; roundRect(ctx, PX, OY, PW, 380, 14); ctx.fill();
-    text(ctx, "Episode " + s.episode, PX + 24, OY + 34, 23, C.deep, "left", 800);
-    text(ctx, s.completed + " finished · ★ " + s.goals + " · ✕ " + s.pits,
-         PX + PW - 24, OY + 34, 14, C.faint, "right", 650);
-    var avg = s.returns.length
-      ? s.returns.slice(-20).reduce(function (u, v) { return u + v; }, 0) /
-        Math.min(20, s.returns.length) : null;
-    text(ctx, "step " + s.epSteps + " / " + qlearning.MAXSTEPS + " · total steps " + s.totalSteps,
-         PX + 24, OY + 66, 14, C.ink, "left", 600);
-    text(ctx, "return so far " + s.epReturn.toFixed(1) +
-              (avg === null ? "" : " · avg last " + Math.min(20, s.returns.length) +
-               " episodes " + avg.toFixed(1)),
-         PX + 24, OY + 90, 14, C.ink, "left", 600);
-    ctx.strokeStyle = C.line; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(PX + 24, OY + 112); ctx.lineTo(PX + PW - 24, OY + 112); ctx.stroke();
-
-    var g = qlearning.greedy(s);
-    text(ctx, "Greedy policy from S (ε = 0):", PX + 24, OY + 136, 14, C.faint, "left", 700);
-    var gMsg = g.kind === "goal" ? "reaches the goal in " + g.steps + " steps ✓"
-      : g.kind === "pit" ? "falls in the pit after " + g.steps + " steps"
-      : g.kind === "loop" ? "loops without reaching the goal"
-      : "no preference yet — Q is still flat somewhere";
-    text(ctx, gMsg, PX + 24, OY + 160, 16,
-         g.kind === "goal" ? C.teal : C.coral, "left", 750);
-
-    var chartX = PX + 24, chartY = OY + 196, chartW = PW - 48, chartH = 104;
-    text(ctx, "return per finished episode", chartX, chartY - 14, 13, C.faint, "left", 650);
-    ctx.strokeStyle = C.line; ctx.strokeRect(chartX, chartY, chartW, chartH);
-    var zeroY = chartY + chartH / 2;
-    ctx.setLineDash([4, 4]); ctx.beginPath();
-    ctx.moveTo(chartX, zeroY); ctx.lineTo(chartX + chartW, zeroY); ctx.stroke(); ctx.setLineDash([]);
-    text(ctx, "+10", chartX + chartW - 4, chartY + 10, 11, C.faint, "right", 600);
-    text(ctx, "−10", chartX + chartW - 4, chartY + chartH - 10, 11, C.faint, "right", 600);
-    if (s.returns.length > 1) {
-      var recent = s.returns.slice(-60);
-      ctx.strokeStyle = C.gold; ctx.lineWidth = 2.5; ctx.beginPath();
-      recent.forEach(function (v, i) {
-        var px = chartX + chartW * i / 59;
-        var py = zeroY - clamp(v, -12, 12) / 12 * (chartH / 2 - 6);
-        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+  /* ================= DBSCAN vs K-Means (two moons, real algorithms) ================= */
+  var dbscan = {
+    title: "DBSCAN vs K-Means on two moons", kicker: "Clustering",
+    desc: "Same points, two ideas: K-Means cuts with straight lines between centers, DBSCAN follows density. Drag eps and watch clusters merge, split, or dissolve into noise.",
+    fallback: "K-Means chooses k centers and assigns every point to its nearest center, so its " +
+      "borders are straight lines and it cannot follow a curved moon shape; outliers are forced " +
+      "into a cluster. DBSCAN instead grows a cluster from any core point that has at least " +
+      "min_samples neighbours within radius eps, then expands through density-connected points. " +
+      "It discovers the number of clusters, follows any shape, and labels sparse points as noise " +
+      "(grey). Small eps fragments the moons and creates noise; a middle eps recovers two moons; " +
+      "large eps merges everything into one cluster. Use the eps, min_samples and k sliders, " +
+      "or press Play to sweep eps automatically.",
+    sliders: [
+      { id:"eps", label:"DBSCAN eps (radius)", min:0.06, max:0.45, step:0.01, value:0.16, fmt:function(v){return v.toFixed(2);} },
+      { id:"minPts", label:"DBSCAN min_samples", min:2, max:12, step:1, value:5, fmt:function(v){return String(Math.round(v));} },
+      { id:"k", label:"K-Means k", min:2, max:5, step:1, value:2, fmt:function(v){return String(Math.round(v));} }],
+    init: function (s) {
+      var r = rng(s.seed); s.data = [];
+      for (var i = 0; i < 150; i++) { var a = Math.PI * r();
+        s.data.push({ x: Math.cos(a) + gauss(r)*.07, y: Math.sin(a)*.72 + gauss(r)*.07 }); }
+      for (var j = 0; j < 150; j++) { var b = Math.PI * r();
+        s.data.push({ x: 1 - Math.cos(b) + gauss(r)*.07, y: .45 - Math.sin(b)*.72 + gauss(r)*.07 }); }
+      for (var n = 0; n < 14; n++) s.data.push({ x: -1.15 + r()*3.3, y: -.75 + r()*1.9 });
+      s.dir = 1;
+    },
+    runDbscan: function (s, eps, minPts) {
+      var pts = s.data, labels = pts.map(function(){return -2;}), cluster = 0;
+      function neighbours(i){ var out=[]; pts.forEach(function(q,j){
+        var dx=q.x-pts[i].x, dy=q.y-pts[i].y; if (dx*dx+dy*dy <= eps*eps) out.push(j); }); return out; }
+      pts.forEach(function (_, i) {
+        if (labels[i] !== -2) return;
+        var nb = neighbours(i);
+        if (nb.length < minPts) { labels[i] = -1; return; }
+        labels[i] = cluster; var queue = nb.slice();
+        while (queue.length) { var j = queue.pop();
+          if (labels[j] === -1) labels[j] = cluster;
+          if (labels[j] !== -2) continue;
+          labels[j] = cluster;
+          var nb2 = neighbours(j);
+          if (nb2.length >= minPts) nb2.forEach(function(m){ if (labels[m] < 0) queue.push(m); });
+        }
+        cluster++;
       });
-      ctx.stroke();
-    } else {
-      text(ctx, "finish an episode to start the curve", chartX + chartW/2,
-           zeroY, 13, C.faint, "center", 600);
+      return { labels: labels, clusters: cluster,
+               noise: labels.filter(function(l){return l===-1;}).length };
+    },
+    runKmeans: function (s, k) {
+      var r = rng(987654), cents = [], i;
+      for (i = 0; i < k; i++) { var p = s.data[Math.floor(r()*s.data.length)]; cents.push([p.x, p.y]); }
+      var labels = s.data.map(function(){return 0;});
+      for (var it = 0; it < 60; it++) {
+        s.data.forEach(function (d, di) { var best = 0, bd = 1e18;
+          cents.forEach(function (c, ci) { var dx=d.x-c[0], dy=d.y-c[1], dist=dx*dx+dy*dy;
+            if (dist < bd) { bd = dist; best = ci; } });
+          labels[di] = best; });
+        cents = cents.map(function (c, ci) { var sx=0, sy=0, n=0;
+          s.data.forEach(function (d, di) { if (labels[di]===ci){ sx+=d.x; sy+=d.y; n++; } });
+          return n ? [sx/n, sy/n] : c; });
+      }
+      return { labels: labels, cents: cents };
+    },
+    step: function (s, p, setParam) {
+      var e = p.eps + s.dir * 0.01;
+      if (e >= 0.45) { e = 0.45; s.dir = -1; }
+      if (e <= 0.06) { e = 0.06; s.dir = 1; }
+      setParam("eps", Math.round(e*100)/100);
+    },
+    back: function (s, p, setParam) { setParam("eps", Math.max(0.06, Math.round((p.eps-0.02)*100)/100)); },
+    draw: function (ctx, W, H, s, p, C) {
+      var db = dbscan.runDbscan(s, p.eps, Math.round(p.minPts));
+      var km = dbscan.runKmeans(s, Math.round(p.k));
+      var cols = [C.teal, C.coral, C.gold, "#7c3aed", "#0369a1", "#be185d"];
+      function panel(ox, title, labels, cents) {
+        var size = 360, oy = 78, R = 1.75, cx = 0.5, cy = 0.22;
+        var px = function(x){ return ox + (x-cx+R)/(2*R)*size; };
+        var py = function(y){ return oy + (cy+R-y)/(2*R)*size; };
+        text(ctx, title, ox, 48, 17, C.ink, "left", 800);
+        ctx.strokeStyle = C.line; ctx.strokeRect(ox, oy, size, size);
+        s.data.forEach(function (d, i) { var l = labels[i];
+          ctx.beginPath(); ctx.arc(px(d.x), py(d.y), l < 0 ? 3.4 : 4.6, 0, 6.283);
+          ctx.fillStyle = l < 0 ? "#9aa39d" : cols[l % cols.length];
+          ctx.globalAlpha = l < 0 ? .75 : .92; ctx.fill(); ctx.globalAlpha = 1; });
+        if (cents) cents.forEach(function (c, ci) {
+          ctx.strokeStyle = C.deep; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(px(c[0]), py(c[1]), 11, 0, 6.283); ctx.stroke();
+          text(ctx, "×", px(c[0]), py(c[1])+1, 20, C.deep, "center", 800); });
+        return { px: px, py: py };
+      }
+      panel(45, "DBSCAN · eps=" + p.eps.toFixed(2) + ", min_samples=" + Math.round(p.minPts), db.labels, null);
+      panel(475, "K-Means · k=" + Math.round(p.k) + " (× = center)", km.labels, km.cents);
+      text(ctx, db.clusters + " clusters found · " + db.noise + " noise points (grey)", 45, 472, 15, C.teal, "left", 700);
+      text(ctx, "every point forced into a cluster", 475, 472, 15, C.coral, "left", 700);
+      text(ctx, "Drag on the canvas or press Play to sweep eps: too small fragments, too large merges.", 45, 502, 13.5, C.faint);
+      s._db = db;
+    },
+    status: function (s, p) {
+      var db = s._db || dbscan.runDbscan(s, p.eps, Math.round(p.minPts));
+      if (db.clusters === 0) return "<strong>eps too small:</strong> no point has " + Math.round(p.minPts) +
+        " neighbours within " + p.eps.toFixed(2) + ", so everything is noise. Raise eps.";
+      if (db.clusters === 1) return "<strong>eps too large:</strong> both moons merged into one cluster (" +
+        db.noise + " noise). Lower eps until the moons separate.";
+      if (db.clusters === 2) return "<strong>eps = " + p.eps.toFixed(2) + ":</strong> DBSCAN recovered the two moons " +
+        "and labelled " + db.noise + " sparse points as noise. K-Means still cuts both moons in half.";
+      return "<strong>eps = " + p.eps.toFixed(2) + ":</strong> " + db.clusters + " fragments and " + db.noise +
+        " noise points — eps is too small, the moons are shattering. Raise eps slowly.";
     }
-    text(ctx, "gold = best action · teal Q > 0 · coral Q < 0 · click a cell to move the agent",
-         PX + 24, OY + 352, 12.5, C.faint, "left", 600);
+  };
 
-    /* ---- bottom strip: the update, with this step's real numbers ---- */
-    ctx.fillStyle = C.soft; roundRect(ctx, 56, 458, 780, 50, 12); ctx.fill();
-    var L = s.last, line1, line2;
-    if (!L) {
-      line1 = "Q(s,a) ← Q(s,a) + α [ r + γ · max Q(s′) − Q(s,a) ]";
-      line2 = "Press Play — each step moves the agent once and rewrites exactly one Q-value.";
-    } else if (L.kind === "reset") {
-      line1 = "Episode " + L.episode + " — agent back at S.";
-      line2 = "The Q-table is kept. That memory, carried across episodes, is the learning.";
-    } else if (L.kind === "teleport") {
-      line1 = "Agent dropped at row " + (Math.floor(L.to / 5) + 1) + ", column " + (L.to % 5 + 1) + ".";
-      line2 = "Press Play to see which way its current Q-values send it from here.";
-    } else {
-      line1 = "Q(s,a) ← Q(s,a) + α [ r + γ · max Q(s′) − Q(s,a) ]" +
-              (L.terminal ? "   (terminal cell: max Q(s′) = 0)" : "");
-      line2 = L.oldQ.toFixed(2) + " → " + L.newQ.toFixed(2) + "   =   " + L.oldQ.toFixed(2) +
-        " + " + L.alpha.toFixed(2) + " [ " + L.reward.toFixed(2) + " + " + L.gamma.toFixed(2) +
-        " × " + L.nextMax.toFixed(2) + " − " + L.oldQ.toFixed(2) + " ]" +
-        "    (" + qlearning.ARROWS[L.action] + " " + (L.explore ? "explore" : "exploit") +
-        ", r = " + L.reward.toFixed(2) + ")";
-    }
-    text(ctx, line1, 76, 475, 15, C.deep, "left", 750);
-    text(ctx, line2, 76, 496, 14.5, C.ink, "left", 600);
-  },
-  status: function (s, p) {
-    var L = s.last;
-    var where = "row " + (Math.floor(s.agent / 5) + 1) + ", column " + (s.agent % 5 + 1);
-    if (!L) return "<strong>Episode 1.</strong> The agent is at the start (bottom-left) and every " +
-      "Q-value is 0 — it knows nothing. Press <strong>Play</strong> and watch the gold arrows " +
-      "form a path to the goal that avoids the pit.";
-    if (L.kind === "reset") return "<strong>Episode " + L.episode + ".</strong> Back at the start, " +
-      "but the Q-table survived — " + s.completed + " episodes finished, " + s.goals +
-      " goals, " + s.pits + " pits so far.";
-    if (L.kind === "teleport") return "Agent moved to <strong>" + where + "</strong>. " +
-      "Its Q-values here decide the next move — exploit the gold arrow, or explore with " +
-      "probability ε = " + Math.round(p.epsilon * 100) + "%.";
-    var head = L.terminal === "goal" ? "<strong>Goal! +10.</strong> "
-      : L.terminal === "pit" ? "<strong>Pit. −10.</strong> "
-      : L.timeout ? "<strong>60 steps, episode over.</strong> "
-      : L.bump ? "<strong>Wall bump (−1).</strong> "
-      : "<strong>Episode " + s.episode + ", step " + s.epSteps + ".</strong> ";
-    return head + "Moved " + qlearning.NAMES[L.action] + " (" +
-      (L.explore ? "exploring — a random action" : "exploiting — the best known action") +
-      ") to " + where + ", reward " + L.reward.toFixed(2) + ". Q for that move: " +
-      L.oldQ.toFixed(2) + " → " + L.newQ.toFixed(2) + "." +
-      (s.done ? " Next step restarts the episode; the Q-table is kept." : "");
-  }
-};
-
-  var SIMS = { qlearning:qlearning, css:cssSim, backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, "pale-blue-dot":pale, "embedded-iot":embeddedIot, xai:xai };
+  var SIMS = { css:cssSim, backprop:backprop, vit:vit, diffusion:diffusion, sql:sql, logistic:logistic, "pale-blue-dot":pale, "embedded-iot":embeddedIot, xai:xai , "dbscan-kmeans":dbscan };
 
   /* ================= shell: controls, a11y, lifecycle ================= */
   /* Map a blog post to its simulation, so every article gets an animated sim:
@@ -1276,11 +1077,11 @@ var qlearning = {
   function suggestSim(title, category) {
     var t = ((title || "") + " " + (category || "")).toLowerCase();
     if (/css|animation|keyframe|easing/.test(t)) return "css";
-    if (/q-learning|qlearning|reinforcement|dqn|agent/.test(t)) return "qlearning";
     if (/backprop|gradient|neural|perceptron|deep learning/.test(t)) return "backprop";
     if (/vision|vit|image|attention|convolution|cnn/.test(t)) return "vit";
     if (/diffusion|generative|gan|denois|stable/.test(t)) return "diffusion";
     if (/explainab|xai|shap|lime|grad-cam|interpretab/.test(t)) return "xai";
+    if (/dbscan|k-?means|cluster/.test(t)) return "dbscan-kmeans";
     if (/sql|database|query|index|join/.test(t)) return "sql";
     if (/embedded|iot|sensor|microcontroller|esp32|arduino|mqtt|gateway/.test(t)) return "embedded-iot";
       return "logistic"; /* regression / classification / ML basics */

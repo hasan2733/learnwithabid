@@ -1,7 +1,7 @@
 ---
 title: "DBSCAN vs K-Means: Clustering Shapes, Not Just Centers"
 date: 2026-12-10
-updated: 2026-12-11
+updated: 2026-12-15
 author: "Abid Hasan"
 badge: "Machine Learning"
 excerpt: "K-means assumes round clusters and needs k in advance. DBSCAN follows density, finds any shape, and labels outliers as noise — a side-by-side experiment."
@@ -41,12 +41,22 @@ km_labels = KMeans(n_clusters=2, n_init=10, random_state=42).fit_predict(X)
 
 K-means, forced to draw a straight boundary between two centers, cuts both moons in half. DBSCAN follows the curve of each moon and labels the scattered points between them as **noise** (label `-1`) instead of forcing them into a cluster.
 
+{{sim:dbscan-kmeans}}
+
+Try it yourself: drag **eps** from small to large. Too small and the moons shatter into fragments and noise; in the middle DBSCAN recovers both moons; too large and everything merges into one cluster — while K-Means keeps cutting both moons in half at every k.
+
+
 ## The two parameters that matter
 
 - **`eps`** — the neighbourhood radius. Too small and one cluster shatters into many; too large and separate clusters merge.
 - **`min_samples`** — how many neighbours a point needs to be a *core point* that starts a dense region. Higher values demand denser clusters and produce more noise points.
 
 You do **not** choose the number of clusters — DBSCAN discovers it from the density. The trade-off is that `eps` is scale-sensitive: standardize features first, and inspect a k-distance plot to pick a sensible radius rather than guessing.
+
+![Original diagram showing a DBSCAN eps neighbourhood: a core point with enough neighbours inside the radius, border points, and a grey noise point far away](/assets/figures/dbscan-eps-neighbourhood.svg)
+
+*Figure: Inside the eps circle, a core point has at least min_samples neighbours and can grow a cluster; border points join but cannot expand it; a point with too few neighbours is noise. Original diagram for LearnWithAbid.*
+
 
 ## When to use which
 

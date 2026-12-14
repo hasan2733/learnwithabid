@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="DBSCAN eps neighbourhood: core, border and noise points">
+<rect width="1200" height="630" fill="#fffdf7"/>
+<text x="60" y="70" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#182420">DBSCAN: who can grow a cluster?</text>
+<text x="60" y="112" font-family="system-ui,sans-serif" font-size="22" fill="#5b6b64">eps = neighbourhood radius · min_samples = neighbours needed to be a core point</text>
+<circle cx="380" cy="350" r="190" fill="rgba(15,118,110,.10)" stroke="#0f766e" stroke-width="3" stroke-dasharray="10 8"/>
+<line x1="380" y1="350" x2="570" y2="350" stroke="#0f766e" stroke-width="3"/>
+<text x="455" y="332" font-family="system-ui,sans-serif" font-size="26" font-weight="700" fill="#0f766e">eps</text>
+<g fill="#0f766e">
+<circle cx="380" cy="350" r="17"/><circle cx="300" cy="290" r="13"/><circle cx="455" cy="285" r="13"/>
+<circle cx="295" cy="420" r="13"/><circle cx="465" cy="425" r="13"/><circle cx="380" cy="240" r="13"/>
+<circle cx="380" cy="465" r="13"/><circle cx="255" cy="355" r="13"/>
+</g>
+<circle cx="380" cy="350" r="26" fill="none" stroke="#0b3d3a" stroke-width="4"/>
+<g fill="#b8862b"><circle cx="600" cy="300" r="14"/><circle cx="625" cy="420" r="14"/></g>
+<circle cx="600" cy="300" r="95" fill="none" stroke="#b8862b" stroke-width="2.5" stroke-dasharray="6 7" opacity=".65"/>
+<g fill="#9aa39d"><circle cx="920" cy="220" r="13"/><circle cx="1010" cy="430" r="13"/></g>
+<circle cx="920" cy="220" r="95" fill="none" stroke="#9aa39d" stroke-width="2.5" stroke-dasharray="6 7" opacity=".8"/>
+<g font-family="system-ui,sans-serif" font-size="24" fill="#182420">
+<text x="60" y="585"><tspan font-weight="800" fill="#0b3d3a">Core point</tspan> — enough neighbours, grows the cluster</text>
+<text x="640" y="585"><tspan font-weight="800" fill="#8a6414">Border</tspan> joins · <tspan font-weight="800" fill="#6b7280">Noise</tspan> labelled −1</text>
+</g>
+<text x="1140" y="600" text-anchor="end" font-family="system-ui,sans-serif" font-size="17" fill="#7c8a84">Original diagram for LearnWithAbid</text>
+</svg>

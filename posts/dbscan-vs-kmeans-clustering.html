@@ -98,7 +98,10 @@ km_labels = KMeans(n_clusters=2, n_init=10, random_state=42).fit_predict(X)</cod
 <p>Reach for K-means when clusters are compact and you need every point assigned — customer segmentation, image colour quantization. Reach for DBSCAN when shapes are irregular or outliers are real and should be flagged, not hidden. And whichever you choose, remember the lesson from <a href="/posts/cross-validation-and-gridsearch.html">cross-validation</a>: validate your choices instead of trusting one lucky run — for clustering, try several <code>eps</code> values and watch how clusters merge, split, or dissolve into noise.</p>
 <h2 id="worked-example-tuning-eps">Worked example: tuning eps</h2>
 <p>Run DBSCAN with <code>eps</code> values <code>0.08, 0.15, 0.25, 0.4</code> on the moons data and record clusters found plus noise count for each. Small eps fragments the moons and labels many points noise; a middle value recovers two moons; large eps merges everything into one cluster. That table is a far better justification for your chosen eps than a single screenshot.</p>
-<p><img src="/assets/figures/dbscan-kmeans.svg" alt="Diagram comparing DBSCAN following dense curved clusters with KMeans grouping points around round centroids" width="960" height="540" loading="lazy" decoding="async"></p>
+<p><div data-sim="dbscan-kmeans"></div>
+<p>Try it yourself: drag <strong>eps</strong> from small to large. Too small and the moons shatter into fragments and noise; in the middle DBSCAN recovers both moons; too large and everything merges into one cluster — while K-Means keeps cutting both moons in half at every k.</p>
+<figure><img src="/assets/figures/dbscan-eps-neighbourhood.svg" alt="Original diagram showing a DBSCAN eps neighbourhood: a core point with enough neighbours inside the radius, border points, and a grey noise point far away" width="1200" height="630" loading="lazy"><figcaption>Figure: Inside the eps circle, a core point has at least min_samples neighbours and can grow a cluster; border points join but cannot expand it; a point with too few neighbours is noise. Original diagram for LearnWithAbid.</figcaption></figure>
+<img src="/assets/figures/dbscan-kmeans.svg" alt="Diagram comparing DBSCAN following dense curved clusters with KMeans grouping points around round centroids" width="960" height="540" loading="lazy" decoding="async"></p>
 <p><em>Figure: DBSCAN follows dense regions of any shape and can label sparse points as noise, while KMeans assumes round clusters around centroids — which is why the two-moons test separates them.</em></p>
 <p>Clustering is unsupervised; for a supervised contrast see <a href="/posts/logistic-regression.html">Logistic Regression</a>, and to merge the datasets you cluster, see <a href="/posts/sql-joins.html">SQL JOINs Explained</a>.</p>
 </article><nav class="article-toc" data-toc aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li><a href="#the-two-moons-test" data-depth="2" data-toc-link="the-two-moons-test">The two-moons test</a></li><li><a href="#the-two-parameters-that-matter" data-depth="2" data-toc-link="the-two-parameters-that-matter">The two parameters that matter</a></li><li><a href="#when-to-use-which" data-depth="2" data-toc-link="when-to-use-which">When to use which</a></li><li><a href="#worked-example-tuning-eps" data-depth="2" data-toc-link="worked-example-tuning-eps">Worked example: tuning eps</a></li></ol></nav></div>
@@ -169,5 +172,6 @@ km_labels = KMeans(n_clusters=2, n_init=10, random_state=42).fit_predict(X)</cod
 <script src="/assets/js/premium.js" defer></script>
 
 
+<script src="/assets/js/simulations.js" defer></script>
 </body>
 </html>
