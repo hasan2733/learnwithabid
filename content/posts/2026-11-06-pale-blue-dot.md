@@ -6,9 +6,9 @@ author: "Abid Hasan"
 badge: "Astronomy & Philosophy"
 category: "Science"
 excerpt: "Earth as a single pale pixel in a sunbeam: what Voyager 1's 1990 photograph still teaches us about humility, curiosity, and how little we know."
-seo_title: "Pale Blue Dot: Reflections on our Place in the Cosmos — LearnWithAbid"
+seo_title: "Pale Blue Dot: Our Place in the Cosmos — LearnWithAbid"
 seo_description: "Earth as a single pale pixel in a sunbeam: what Voyager 1's 1990 Pale Blue Dot photograph teaches us about humility, curiosity, and how little we know."
-tags: "Pale Blue Dot, Voyager 1, Carl Sagan, Astronomy, NASA, Philosophy, Consciousness, Technology, Cosmos"
+tags: "Pale Blue Dot, Voyager 1, Carl Sagan, Astronomy, NASA, Philosophy"
 cover: "/assets/images/pale-blue-dot-cover.webp"
 cover_alt: "The real Pale Blue Dot photograph: Earth as a tiny pale speck inside a scattered ray of sunlight, taken by Voyager 1"
 cover_credit: "Image: NASA/JPL-Caltech (Pale Blue Dot Revisited, PIA23645), cropped and resized"
@@ -58,9 +58,6 @@ We are like passengers on a bus who do not know where the journey started or whe
 Every answer we find seems to open deeper questions. That is not failure; that is how knowledge grows. The Pale Blue Dot is a reminder to hold two ideas at once: we are tiny, and we are curious. A species that can build a spacecraft, send it 6 billion kilometres away, turn it around, and recognise itself in a single pixel is not insignificant. It is just getting started.
 
 So look again at that dot. That is here. That is home. That is us — and there is still so much left to understand.
+## Keep exploring
 
-## Keep reading
-
-- [Vision Transformer (ViT) Explained](/posts/vision-transformer-explained.html) — how modern AI learned to see images in patches.
-- [Latent Diffusion Explained](/posts/latent-diffusion-explained.html) — how AI generates images from noise.
-- [All LearnWithAbid articles](/blogs.html)
+Curious about the technology side of big questions? Explore the [LearnWithAbid blog index](/blogs.html) for machine learning, databases, and web development explained step by step.

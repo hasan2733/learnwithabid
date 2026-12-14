@@ -1,13 +1,13 @@
 ---
 title: "Getting Started with GitHub Pages"
 date: 2024-11-15
-updated: 2026-12-15
+updated: 2024-11-15
 author: "Abid Hasan"
 badge: "Tutorial"
 excerpt: "Learn how to create a free portfolio website using GitHub Pages and host your projects online with a custom domain."
 seo_title: "Getting Started with GitHub Pages — LearnWithAbid"
-seo_description: "Learn how to create a free portfolio website using GitHub Pages and host your projects online with a custom domain."
-tags: "GitHub, Web Development, Tutorial"
+seo_description: "Create a free portfolio website with GitHub Pages: publish your projects step by step, connect a custom domain, and host your site online for free."
+tags: "GitHub Pages, GitHub, Portfolio Website, Web Development, Custom Domain"
 cover: "/assets/covers/github-pages.svg"
 cover_alt: "GitHub Pages cover illustration showing a website publishing path"
 language: "en"
@@ -89,8 +89,6 @@ GitHub Pages is an excellent choice for personal portfolios, project showcases, 
 **Further Reading:**
 - [GitHub Pages Documentation](https://docs.github.com/en/pages)
 - [Setting up a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site)
+## Keep exploring
 
-## Keep reading
-
-- [CSS Animations: Making Web Pages Alive](/posts/css-animations.html) — add motion to the site you just published.
-- [All LearnWithAbid articles](/blogs.html) — machine learning, databases and web development, explained with code and simulations.
+Make the published page feel alive with [CSS Animations](/posts/css-animations.html), then browse more tutorials on the [blog index](/blogs.html).

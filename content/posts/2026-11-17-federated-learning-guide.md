@@ -1,12 +1,12 @@
 ---
 title: "Federated Learning — An Advanced Guide for Hospitals"
 date: 2026-11-17
-updated: 2026-12-15
+updated: 2026-11-17
 author: "Abid Hasan"
 badge: "Federated Learning"
 excerpt: "From FedAvg and FedOpt to gradient-leakage defense, differential privacy, Secure Aggregation, blockchain FL, homomorphic encryption, post-quantum cryptography, and model compression."
-seo_title: "Federated Learning — An Advanced Guide for Hospitals — LearnWithAbid"
-seo_description: "An advanced federated learning guide for hospitals: FedAvg to FedOpt, gradient-leakage defense, differential privacy, Secure Aggregation, blockchain FL, homomorphic encryption, post-quantum crypto and model compression."
+seo_title: "Advanced Federated Learning for Hospitals — LearnWithAbid"
+seo_description: "Federated learning for hospitals explained: FedAvg, FedOpt, differential privacy, secure aggregation, gradient-leakage defense and model compression."
 tags: "Federated Learning, Privacy, Hospitals, Differential Privacy, Blockchain, Cryptography"
 cover: "/assets/covers/federated-learning-guide.svg"
 cover_alt: "Federated Learning cover illustration showing hospitals connected to a shared model"
@@ -46,9 +46,6 @@ Sharing updates is not automatically private. **Gradient-leakage attacks** can r
 ## Reading the full guide
 
 The Bangla edition goes chapter by chapter through the mathematics, threat models, defenses and practical deployment trade-offs, with diagrams and worked examples. Switch with the **বাংলা** button above.
+## Keep exploring
 
-## Keep reading
-
-- [Backpropagation Explained](/posts/backpropagation.html) — the learning rule every federated client runs locally.
-- [Gradient Descent: Batch vs SGD vs Mini-Batch](/posts/gradient-descent-batch-sgd-mini-batch.html) — the optimizer underneath federated averaging.
-- [Logistic Regression Explained](/posts/logistic-regression.html) — a simple, interpretable model hospitals actually use.
+New to the training basics behind federated rounds? Start with [Backpropagation](/posts/backpropagation.html), [Gradient Descent](/posts/gradient-descent-batch-sgd-mini-batch.html), and [Cross-Validation and GridSearchCV](/posts/cross-validation-and-gridsearch.html).
