@@ -3002,7 +3002,7 @@ var qlearning = {
     function syncOutputs() {
       sim.sliders.forEach(function (sl) {
         var out = el.querySelector('[data-out="' + sl.id + '"]');
-        if (out) out.textContent = sl.fmt(params[sl.id]);
+        if (out) out.textContent = sl.fmt ? sl.fmt(params[sl.id]) : (sl.format ? sl.format(params[sl.id]) : params[sl.id]);
       });
     }
     function draw() {

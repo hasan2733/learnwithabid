@@ -82,7 +82,7 @@ function patchStaticPage(base, file, seoBlock, title, cardsHtml, adName, posts =
     s = s.replace(/<div class="lwa-blog-tools">[\s\S]*?<\/select><\/div>\s*/g, '');
     s = s.replace(/<nav[^>]*data-topic-bar[\s\S]*?<p class="(?:lwa-)?blog-empty"[^>]*>[\s\S]*?<\/p>\n?/, '');
     s = s.replace(/<link rel="stylesheet" href="\/assets\/css\/premium\.css[^"]*">\n?/g, '');
-    s = s.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/css/premium.css?v=7">\n</head>');
+    s = s.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/css/premium.css?v=8">\n</head>');
     s = s.replace(/(<div class="blog-grid">)/, `${blogTools(posts)}\n      $1`);
   }
   s = s.replace(/<script src="\/assets\/js\/(?:premium|simulations)\.js" defer><\/script>\n?/g, '');

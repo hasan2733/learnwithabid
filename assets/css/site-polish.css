@@ -366,3 +366,16 @@ article a{text-decoration:underline;text-underline-offset:2px}
   .features{padding:24px 18px!important}
   .about{padding:24px 18px!important}
 }
+
+/* Mobile nav wrap: every link visible, none clipped off-screen */
+@media(max-width:900px){
+  .nav{flex-wrap:wrap!important;justify-content:center!important;gap:4px 10px}
+  .brand{justify-content:center;min-height:44px}
+  .nav-links{flex-wrap:wrap!important;justify-content:center!important;width:100%;overflow:visible!important;gap:2px 4px}
+  .nav-links a{min-height:44px;display:inline-flex;align-items:center;padding:8px 10px}
+  .header{position:static!important}
+}
+.tag,a.tag,.blog-card .tag,.post-card .tag{min-height:44px;min-width:44px;justify-content:center}
+.meta a{min-height:44px;display:inline-flex;align-items:center}
+.breadcrumbs a,.crumbs a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.read-more,.related-read{min-height:44px;display:inline-flex;align-items:center}

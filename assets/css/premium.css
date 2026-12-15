@@ -343,3 +343,8 @@ article :not(pre)>code{overflow-wrap:anywhere}
   article figure a{display:block}
   article figure img{width:100%;height:auto;display:block}
 }
+
+/* Topic nav must stay inside the viewport */
+.topic-nav{max-width:100%;box-sizing:border-box}
+@media(max-width:640px){.topic-nav{margin-left:0;margin-right:0;top:0!important}}
+@media(max-width:1020px){.article-layout{align-items:stretch}.article-layout>article,.article-layout>.article-toc{width:100%;min-width:0;max-width:100%}}
