@@ -34,6 +34,9 @@ function sitemap(posts) {
     { loc: `${site.url}/databases.html`, lastmod: posts.filter(p => String(p.category || p.badge || '').toLowerCase() === 'databases')[0]?.updated || posts[0]?.updated, alt: [['en', `${site.url}/databases.html`], ['bn', `${site.url}/bn/databases.html`], ['x-default', `${site.url}/databases.html`]], images: posts.filter(p => String(p.category || p.badge || '').toLowerCase() === 'databases').map(p => postImages(p)[0]).filter(Boolean) },
     { loc: `${site.url}/bn/databases.html`, lastmod: posts.filter(p => String(p.category || p.badge || '').toLowerCase() === 'databases')[0]?.updated || posts[0]?.updated, alt: [['en', `${site.url}/databases.html`], ['bn', `${site.url}/bn/databases.html`], ['x-default', `${site.url}/databases.html`]], images: posts.filter(p => String(p.category || p.badge || '').toLowerCase() === 'databases').map(p => postImages(p, 'bn')[0]).filter(Boolean) },
     { loc: `${site.url}/glossary.html`, lastmod: posts[0]?.updated },
+    { loc: `${site.url}/embedded-iot.html`, lastmod: posts[0]?.updated, alt: [['en', `${site.url}/embedded-iot.html`], ['bn', `${site.url}/bn/embedded-iot.html`], ['x-default', `${site.url}/embedded-iot.html`]] },
+    { loc: `${site.url}/bn/embedded-iot.html`, lastmod: posts[0]?.updated, alt: [['en', `${site.url}/embedded-iot.html`], ['bn', `${site.url}/bn/embedded-iot.html`], ['x-default', `${site.url}/embedded-iot.html`]] },
+    { loc: `${site.url}/feed.html`, lastmod: posts[0]?.updated },
     { loc: `${site.url}/computer-vision.html`, lastmod: posts[0]?.updated, images: posts.filter(p => ['Computer Vision', 'Generative AI'].includes(p.category)).map(p => postImages(p)[0]).filter(Boolean) },
     ...posts.map(p => ({ loc: p.canonical, lastmod: p.updated || p.date, alt: alt(p), images: postImages(p) })),
     ...posts.filter(p => p.bnUrl).map(p => ({ loc: abs(p.bnUrl), lastmod: p.updated || p.date, alt: alt(p), images: postImages(p, 'bn') }))];

@@ -47,14 +47,14 @@
 <meta name="twitter:description" content="Graph Convolutional Network প্রতিটি node-এর নিজের feature-এর সঙ্গে প্রতিবেশীদের feature মিশিয়ে শেখে, ফলে সম্পর্কের গঠনই হয়ে ওঠে তথ্যের অংশ।">
 <meta name="twitter:image" content="https://learnwithabid.tech/assets/images/og/graph-convolutional-networks.png">
 <meta name="twitter:image:alt" content="একটি গ্রাফের ছবি, যেখানে কেন্দ্রীয় নোড তার সংযুক্ত প্রতিবেশীদের কাছ থেকে ফিচার বার্তা নিয়ে নিজের রিপ্রেজেন্টেশন হালনাগাদ করছে">
-<link rel="stylesheet" href="/assets/css/site-polish.css?v=9">
+<link rel="stylesheet" href="/assets/css/site-polish.css?v=10">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://learnwithabid.tech/#website","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://learnwithabid.tech/blogs.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://learnwithabid.tech/#author","name":"Abid Hasan","url":"https://learnwithabid.tech/about.html","mainEntityOfPage":"https://learnwithabid.tech/about.html","image":"https://avatars.githubusercontent.com/u/155909255?v=4&s=160","jobTitle":"Computer Science & Engineering undergraduate","description":"I explain machine learning, neural networks, federated learning and web development with code, diagrams and interactive simulations — the way I wish someone had explained them to me.","alumniOf":{"@type":"CollegeOrUniversity","name":"Southeast University"},"knowsAbout":["Machine Learning","Neural Networks","Federated Learning","Explainable AI","Computer Vision","Generative AI","SQL","Web Development"],"sameAs":["https://abidhasan27.me","https://github.com/hasan2733","https://www.linkedin.com/in/abidhasan720"]},{"@type":"Blog","@id":"https://learnwithabid.tech/blogs.html#blog","name":"LearnWithAbid","url":"https://learnwithabid.tech/blogs.html","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"isPartOf":{"@id":"https://learnwithabid.tech/#website"},"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"}},{"@type":"BlogPosting","@id":"https://learnwithabid.tech/bn/posts/graph-convolutional-networks.html#article","headline":"Graph Convolutional Network ব্যাখ্যা: প্রতিবেশীর কাছ থেকে শেখা","description":"Graph Convolutional Network প্রতিটি node-এর নিজের feature-এর সঙ্গে প্রতিবেশীদের feature মিশিয়ে শেখে, ফলে সম্পর্কের গঠনই হয়ে ওঠে তথ্যের অংশ।","url":"https://learnwithabid.tech/bn/posts/graph-convolutional-networks.html","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"bn","keywords":"Graph Convolutional Networks, GCN, Graph Neural Networks, Machine Learning, PyTorch Geometric","articleSection":"Machine Learning","author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"isPartOf":{"@id":"https://learnwithabid.tech/blogs.html#blog"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://learnwithabid.tech/bn/posts/graph-convolutional-networks.html"},"wordCount":1440,"timeRequired":"PT8M","thumbnailUrl":"https://learnwithabid.tech/assets/images/og/graph-convolutional-networks.png","image":{"@type":"ImageObject","@id":"https://learnwithabid.tech/bn/posts/graph-convolutional-networks.html#primaryimage","url":"https://learnwithabid.tech/assets/images/og/graph-convolutional-networks.png","contentUrl":"https://learnwithabid.tech/assets/images/og/graph-convolutional-networks.png","width":1200,"height":630,"caption":"একটি গ্রাফের ছবি, যেখানে কেন্দ্রীয় নোড তার সংযুক্ত প্রতিবেশীদের কাছ থেকে ফিচার বার্তা নিয়ে নিজের রিপ্রেজেন্টেশন হালনাগাদ করছে"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"Graph Convolutional Network ব্যাখ্যা: প্রতিবেশীর কাছ থেকে শেখা","item":"https://learnwithabid.tech/bn/posts/graph-convolutional-networks.html"}]}]}</script>
 <!-- SEO:END -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/images/gcn-cover.svg" fetchpriority="high">
-<link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=6">
+<link rel="stylesheet" href="/assets/css/article.css?v=2">
+<link rel="stylesheet" href="/assets/css/premium.css?v=7">
 </head>
 <body data-page-lang="bn">
 <a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>
@@ -76,7 +76,7 @@
 <h2 id="node-edge-আর-feature">Node, edge আর feature</h2>
 <p>একটি graph-এর তিনটি মৌলিক অংশ থাকে। <strong>Node</strong> হলো মূল একক — মানুষ, গবেষণাপত্র, পরমাণু বা শহর। <strong>Edge</strong> হলো দুটি node-এর মধ্যকার সম্পর্ক — বন্ধুত্ব, citation বা রাসায়নিক বন্ধন; edge-এর দিক থাকতেও পারে, নাও থাকতে পারে, এমনকি ওজনও থাকতে পারে। আর প্রতিটি node-এর থাকে <strong>feature vector</strong>: সংখ্যার একটি তালিকা যা node-টিকে বর্ণনা করে, যেমন গবেষণাপত্রের ক্ষেত্রে শব্দের উপস্থিতি, বা ব্যবহারকারীর ক্ষেত্রে বয়স ও আগ্রহ। সব node-এর feature মিলে তৈরি হয় feature matrix <code>X</code>, আর কোন node কার সঙ্গে যুক্ত তা লেখা থাকে <strong>adjacency matrix</strong> <code>A</code>-তে: <code>i</code> ও <code>j</code> যুক্ত থাকলে <code>A[i][j] = 1</code>, নইলে <code>0</code>। GCN-এর পুরো হিসাব এই দুটি matrix নিয়েই।</p>
 <!-- ad-slot:articleInContent disabled (add AdSense IDs in src/config/site.config.js) -->
-<p><img src="/assets/images/gcn-diagram.svg" alt="Graph Convolutional Network-এর ডায়াগ্রাম: node, edge, প্রতিবেশীদের থেকে message passing এবং layer অনুযায়ী representation" width="1200" height="560" loading="lazy" decoding="async"></p>
+<figure><a href="/assets/images/gcn-diagram.svg" aria-label="Enlarge figure"><img src="/assets/images/gcn-diagram.svg" alt="Graph Convolutional Network-এর ডায়াগ্রাম: node, edge, প্রতিবেশীদের থেকে message passing এবং layer অনুযায়ী representation" width="1200" height="675" loading="lazy" decoding="async"></a></figure>
 <p><em>Figure: একটি GCN layer-এ প্রতিটি node প্রতিবেশীদের কাছ থেকে তথ্য সংগ্রহ করে নিজের representation হালনাগাদ করে। Source: Original diagram for LearnWithAbid.</em></p>
 <h2 id="message-passing-প-রত-ব-শ-র-সঙ-গ-কথ-বল">Message passing: প্রতিবেশীর সঙ্গে কথা বলা</h2>
 <p>GCN-এর মূল ধারণার নাম <strong>message passing</strong>। প্রতিটি layer-এ প্রতিটি node তার প্রতিবেশীদের কাছে নিজের বর্তমান feature &quot;বার্তা&quot; হিসেবে পাঠায়, তারপর প্রাপ্ত বার্তাগুলো একত্র করে নিজের নতুন feature তৈরি করে। প্রথম layer-এর পর একটি node জানে তার সরাসরি প্রতিবেশীদের কথা। দ্বিতীয় layer-এ প্রতিবেশীরা তাদের প্রতিবেশীদের তথ্য নিয়ে আসে, ফলে node-টি দুই ধাপ দূরের এলাকার খবরও পায়। এভাবে layer বাড়ার সঙ্গে সঙ্গে প্রতিটি node-এর <strong>receptive field</strong> — অর্থাৎ যত দূরের তথ্য তার কাছে পৌঁছায় — বড় হতে থাকে।</p>
@@ -164,6 +164,19 @@ model = GCN(in_dim=16, hidden_dim=32, num_classes=4)</code></pre>
     <ul class="author-box-links"><li><a href="/bn/about.html">লেখক সম্পর্কে</a></li><li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li><li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/abidhasan720" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/blogs.html">সব আর্টিকেল</a></li></ul>
   </div>
 </section>
+<section class="subscribe-box" aria-labelledby="subscribe-title">
+  <p class="subscribe-kicker">নতুন আর্টিকেল মিস করবেন না</p>
+  <h2 id="subscribe-title">RSS দিয়ে সাবস্ক্রাইব করুন</h2>
+  <p class="subscribe-promise">কোনো অ্যাকাউন্ট লাগবে না, ইমেইলও দিতে হবে না। শুধু নতুন আর্টিকেল প্রকাশ হলেই আপনার ফিড রিডারে দেখা যাবে — স্প্যাম নয়, ট্র্যাকিং নয়, যেকোনো সময় বন্ধ করা যাবে।</p>
+  <div class="subscribe-row">
+    <label class="subscribe-feed-label" for="subscribe-feed-url">ফিড URL</label>
+    <input id="subscribe-feed-url" class="subscribe-feed-url" type="text" readonly value="https://learnwithabid.tech/feed.xml" aria-label="RSS ফিড URL">
+    <button type="button" class="subscribe-copy" data-copy-feed="https://learnwithabid.tech/feed.xml">কপি করুন</button>
+  </div>
+  <p class="subscribe-status" role="status" aria-live="polite" data-copy-status></p>
+  <ul class="subscribe-readers"><li><a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Flearnwithabid.tech%2Ffeed.xml" target="_blank" rel="noopener noreferrer">Feedly-এ যোগ করুন</a></li><li><a href="https://www.inoreader.com/feed/https%3A%2F%2Flearnwithabid.tech%2Ffeed.xml" target="_blank" rel="noopener noreferrer">Inoreader-এ যোগ করুন</a></li><li><a href="https://newsblur.com/?url=https%3A%2F%2Flearnwithabid.tech%2Ffeed.xml" target="_blank" rel="noopener noreferrer">NewsBlur-এ যোগ করুন</a></li></ul>
+  
+</section>
 <!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
 <section class="related" aria-labelledby="related-title"><h2 id="related-title">সম্পর্কিত আর্টিকেল</h2>
   <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="গ্র্যাডিয়েন্ট ডিসেন্ট: Batch vs SGD vs Mini-Batch" data-category="Machine Learning" data-tags="Gradient Descent,Machine Learning,NumPy,Optimization,SGD" data-series="Machine Learning Foundations" data-date="2026-12-07" data-reading="4">
@@ -217,7 +230,7 @@ model = GCN(in_dim=16, hidden_dim=32, num_classes=4)</code></pre>
 
 <script src="/assets/js/i18n.js" defer></script>
 <script src="/assets/js/premium.js" defer></script>
-<script src="/assets/js/simulations.js?v=2" defer></script>
+<script src="/assets/js/simulations.js?v=3" defer></script>
 
 
 </body>

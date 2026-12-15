@@ -161,6 +161,12 @@ Create complex animations by orchestrating multiple elements:
 .stagger-3 { animation: slideUp 0.6s ease-out 0.2s forwards; }
 ```
 
+## Try the easing curves yourself
+
+Press Play and drag the sliders: the same movement feels completely different when only the easing curve changes.
+
+{{sim:css}}
+
 ## Conclusion
 
 CSS animations are a powerful tool for enhancing user experience and adding personality to your websites. With modern CSS, you can create sophisticated animations entirely in stylesheets without JavaScript. Remember to prioritize performance, respect user preferences for reduced motion, and use animations purposefully to guide attention and provide feedback.

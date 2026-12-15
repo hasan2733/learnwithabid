@@ -169,7 +169,7 @@ h1{font-family:var(--serif);font-size:clamp(34px,5vw,54px);line-height:1.25;marg
 .cta .primary{background:var(--accent);color:#fff}
 .cta .ghost{border:2px solid var(--line);color:var(--ink)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media(max-width:640px){.pillar-hero{padding-top:30px}.lede{font-size:17px}.path li{padding:18px}.pillar-section{padding-top:30px}}
+@media(max-width:640px){.pillar-hero{padding-top:30px}.lede{font-size:17px}.path li{padding:18px}.path li>div{min-width:0}.pillar-wrap,.nav{padding-left:16px;padding-right:16px}.pillar-section{padding-top:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.post-card{transition:none}.post-card:hover{transform:none}}
 `;
 

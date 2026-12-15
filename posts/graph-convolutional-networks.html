@@ -47,14 +47,14 @@
 <meta name="twitter:description" content="Graph Convolutional Networks explained simply: message passing, self-loops, normalisation, a worked neighbour-average example and PyTorch Geometric code.">
 <meta name="twitter:image" content="https://learnwithabid.tech/assets/images/og/graph-convolutional-networks.png">
 <meta name="twitter:image:alt" content="Diagram of a graph where a central node gathers feature messages from its connected neighbours to update its own representation">
-<link rel="stylesheet" href="/assets/css/site-polish.css?v=9">
+<link rel="stylesheet" href="/assets/css/site-polish.css?v=10">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://learnwithabid.tech/#website","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://learnwithabid.tech/blogs.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://learnwithabid.tech/#author","name":"Abid Hasan","url":"https://learnwithabid.tech/about.html","mainEntityOfPage":"https://learnwithabid.tech/about.html","image":"https://avatars.githubusercontent.com/u/155909255?v=4&s=160","jobTitle":"Computer Science & Engineering undergraduate","description":"I explain machine learning, neural networks, federated learning and web development with code, diagrams and interactive simulations — the way I wish someone had explained them to me.","alumniOf":{"@type":"CollegeOrUniversity","name":"Southeast University"},"knowsAbout":["Machine Learning","Neural Networks","Federated Learning","Explainable AI","Computer Vision","Generative AI","SQL","Web Development"],"sameAs":["https://abidhasan27.me","https://github.com/hasan2733","https://www.linkedin.com/in/abidhasan720"]},{"@type":"Blog","@id":"https://learnwithabid.tech/blogs.html#blog","name":"LearnWithAbid","url":"https://learnwithabid.tech/blogs.html","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"isPartOf":{"@id":"https://learnwithabid.tech/#website"},"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"}},{"@type":"BlogPosting","@id":"https://learnwithabid.tech/posts/graph-convolutional-networks.html#article","headline":"Graph Convolutional Networks Explained: Learning from Neighbours","description":"Graph Convolutional Networks explained simply: message passing, self-loops, normalisation, a worked neighbour-average example and PyTorch Geometric code.","url":"https://learnwithabid.tech/posts/graph-convolutional-networks.html","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"en","keywords":"Graph Convolutional Networks, GCN, Graph Neural Networks, Machine Learning, PyTorch Geometric","articleSection":"Machine Learning","author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"isPartOf":{"@id":"https://learnwithabid.tech/blogs.html#blog"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://learnwithabid.tech/posts/graph-convolutional-networks.html"},"wordCount":1580,"timeRequired":"PT8M","thumbnailUrl":"https://learnwithabid.tech/assets/images/og/graph-convolutional-networks.png","image":{"@type":"ImageObject","@id":"https://learnwithabid.tech/posts/graph-convolutional-networks.html#primaryimage","url":"https://learnwithabid.tech/assets/images/og/graph-convolutional-networks.png","contentUrl":"https://learnwithabid.tech/assets/images/og/graph-convolutional-networks.png","width":1200,"height":630,"caption":"Diagram of a graph where a central node gathers feature messages from its connected neighbours to update its own representation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"Graph Convolutional Networks Explained: Learning from Neighbours","item":"https://learnwithabid.tech/posts/graph-convolutional-networks.html"}]}]}</script>
 <!-- SEO:END -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/images/gcn-cover.svg" fetchpriority="high">
-<link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=6">
+<link rel="stylesheet" href="/assets/css/article.css?v=2">
+<link rel="stylesheet" href="/assets/css/premium.css?v=7">
 </head>
 <body data-page-lang="en">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -78,7 +78,7 @@
 <h2 id="nodes-edges-and-features">Nodes, edges and features</h2>
 <p>A graph has three ingredients. <strong>Nodes</strong> are the things we care about: users, papers, atoms. <strong>Edges</strong> are their connections: friendships, citations, bonds. Each node also has a <strong>feature vector</strong> — for a paper, perhaps words from its abstract; for an atom, its element type.</p>
 <p>Stack all node features into a matrix <code>H</code>, one row per node. Connections form the <strong>adjacency matrix</strong> <code>A</code>, where <code>A[i, j] = 1</code> if nodes <code>i</code> and <code>j</code> are connected. A GCN layer produces a new matrix <code>H&#39;</code> where each node&#39;s row is enriched by its neighbours. Think of disciplined gossip: listen to immediate neighbours, update, repeat.</p>
-<p><img src="/assets/images/gcn-diagram.svg" alt="Diagram of a graph convolutional network layer: a central node receives messages from its neighbours, averages them with its own features, and produces an updated representation" width="1200" height="560" loading="lazy" decoding="async"></p>
+<figure><a href="/assets/images/gcn-diagram.svg" aria-label="Enlarge figure"><img src="/assets/images/gcn-diagram.svg" alt="Diagram of a graph convolutional network layer: a central node receives messages from its neighbours, averages them with its own features, and produces an updated representation" width="1200" height="675" loading="lazy" decoding="async"></a></figure>
 <p><em>Figure: One GCN layer. Each node gathers messages from its neighbours, combines them with its own features, and produces a new representation.</em></p>
 <p><em>Source: Original diagram for LearnWithAbid.</em></p>
 <h2 id="message-passing-the-heart-of-a-gcn">Message passing: the heart of a GCN</h2>
@@ -171,10 +171,23 @@ print(f&quot;Test accuracy: {acc:.3f}&quot;)</code></pre>
     <ul class="author-box-links"><li><a href="/about.html">About the author</a></li><li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li><li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/abidhasan720" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/blogs.html">All articles</a></li></ul>
   </div>
 </section>
+<section class="subscribe-box" aria-labelledby="subscribe-title">
+  <p class="subscribe-kicker">Never miss a new article</p>
+  <h2 id="subscribe-title">Subscribe via RSS</h2>
+  <p class="subscribe-promise">No account, no email address, no tracking. New articles simply appear in your feed reader — no spam, and you can stop anytime.</p>
+  <div class="subscribe-row">
+    <label class="subscribe-feed-label" for="subscribe-feed-url">Feed URL</label>
+    <input id="subscribe-feed-url" class="subscribe-feed-url" type="text" readonly value="https://learnwithabid.tech/feed.xml" aria-label="RSS feed URL">
+    <button type="button" class="subscribe-copy" data-copy-feed="https://learnwithabid.tech/feed.xml">Copy</button>
+  </div>
+  <p class="subscribe-status" role="status" aria-live="polite" data-copy-status></p>
+  <ul class="subscribe-readers"><li><a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Flearnwithabid.tech%2Ffeed.xml" target="_blank" rel="noopener noreferrer">Add to Feedly</a></li><li><a href="https://www.inoreader.com/feed/https%3A%2F%2Flearnwithabid.tech%2Ffeed.xml" target="_blank" rel="noopener noreferrer">Add to Inoreader</a></li><li><a href="https://newsblur.com/?url=https%3A%2F%2Flearnwithabid.tech%2Ffeed.xml" target="_blank" rel="noopener noreferrer">Add to NewsBlur</a></li></ul>
+  
+</section>
 <!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
 <section class="related" aria-labelledby="related-title"><h2 id="related-title">Related articles</h2>
   <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries" data-category="Machine Learning" data-tags="Logistic Regression,Classification,Machine Learning,Sigmoid,Python" data-series="Machine Learning Foundations" data-date="2026-12-15" data-reading="9">
-  <a class="blog-card-media" href="/posts/logistic-regression.html" tabindex="-1" aria-label="Read article: Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries"><img class="card-cover" src="/assets/images/logistic-regression-cover.webp" srcset="/assets/images/logistic-regression-cover-640.webp 640w, /assets/images/logistic-regression-cover-800.webp 800w, /assets/images/logistic-regression-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <a class="blog-card-media" href="/posts/logistic-regression.html" tabindex="-1" aria-label="Read article: Logistic Regression Explained: Probabilities, Sigmoid and Decision Boundaries"><img class="card-cover" src="/assets/images/logistic-regression-cover.webp" srcset="/assets/images/logistic-regression-cover-640.webp 640w, /assets/images/logistic-regression-cover-800.webp 800w, /assets/images/logistic-regression-cover.webp 1200w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
   <div class="blog-card-body post-cover">
     <div class="blog-card-meta post-meta"><span class="post-tag">Machine Learning</span><time datetime="2026-12-15">15 Dec 2026</time></div>
     <div class="tag-row"><a class="tag" rel="tag" href="/blogs.html?tag=Logistic%20Regression" aria-label="More articles tagged Logistic Regression">Logistic Regression</a><a class="tag" rel="tag" href="/blogs.html?tag=Classification" aria-label="More articles tagged Classification">Classification</a><a class="tag" rel="tag" href="/blogs.html?tag=Machine%20Learning" aria-label="More articles tagged Machine Learning">Machine Learning</a></div>
@@ -225,7 +238,7 @@ print(f&quot;Test accuracy: {acc:.3f}&quot;)</code></pre>
 
 <script src="/assets/js/i18n.js" defer></script>
 <script src="/assets/js/premium.js" defer></script>
-<script src="/assets/js/simulations.js?v=2" defer></script>
+<script src="/assets/js/simulations.js?v=3" defer></script>
 
 
 </body>

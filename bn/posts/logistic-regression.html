@@ -47,14 +47,14 @@
 <meta name="twitter:description" content="সিগময়েড ফাংশন, লগ লস, হাতে-কলমে উদাহরণ আর Python কোডসহ লজিস্টিক রিগ্রেশন শুরু থেকে।">
 <meta name="twitter:image" content="https://learnwithabid.tech/assets/images/logistic-regression-cover.webp">
 <meta name="twitter:image:alt" content="S-আকৃতির সিগময়েড বক্ররেখার ছবি, যা দুই শ্রেণির পয়েন্টকে আলাদা করেছে">
-<link rel="stylesheet" href="/assets/css/site-polish.css?v=9">
+<link rel="stylesheet" href="/assets/css/site-polish.css?v=10">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://learnwithabid.tech/#website","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://learnwithabid.tech/blogs.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://learnwithabid.tech/#author","name":"Abid Hasan","url":"https://learnwithabid.tech/about.html","mainEntityOfPage":"https://learnwithabid.tech/about.html","image":"https://avatars.githubusercontent.com/u/155909255?v=4&s=160","jobTitle":"Computer Science & Engineering undergraduate","description":"I explain machine learning, neural networks, federated learning and web development with code, diagrams and interactive simulations — the way I wish someone had explained them to me.","alumniOf":{"@type":"CollegeOrUniversity","name":"Southeast University"},"knowsAbout":["Machine Learning","Neural Networks","Federated Learning","Explainable AI","Computer Vision","Generative AI","SQL","Web Development"],"sameAs":["https://abidhasan27.me","https://github.com/hasan2733","https://www.linkedin.com/in/abidhasan720"]},{"@type":"Blog","@id":"https://learnwithabid.tech/blogs.html#blog","name":"LearnWithAbid","url":"https://learnwithabid.tech/blogs.html","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"isPartOf":{"@id":"https://learnwithabid.tech/#website"},"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"}},{"@type":"BlogPosting","@id":"https://learnwithabid.tech/bn/posts/logistic-regression.html#article","headline":"লজিস্টিক রিগ্রেশন: সম্ভাবনা, সিগময়েড আর সিদ্ধান্তের সীমানা","description":"সিগময়েড ফাংশন, লগ লস, হাতে-কলমে উদাহরণ আর Python কোডসহ লজিস্টিক রিগ্রেশন শুরু থেকে।","url":"https://learnwithabid.tech/bn/posts/logistic-regression.html","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"bn","keywords":"Logistic Regression, Classification, Machine Learning, Sigmoid, Python","articleSection":"Machine Learning","author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"isPartOf":{"@id":"https://learnwithabid.tech/blogs.html#blog"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://learnwithabid.tech/bn/posts/logistic-regression.html"},"wordCount":2137,"timeRequired":"PT9M","thumbnailUrl":"https://learnwithabid.tech/assets/images/logistic-regression-cover.webp","image":{"@type":"ImageObject","@id":"https://learnwithabid.tech/bn/posts/logistic-regression.html#primaryimage","url":"https://learnwithabid.tech/assets/images/logistic-regression-cover.webp","contentUrl":"https://learnwithabid.tech/assets/images/logistic-regression-cover.webp","width":1200,"height":630,"caption":"S-আকৃতির সিগময়েড বক্ররেখার ছবি, যা দুই শ্রেণির পয়েন্টকে আলাদা করেছে"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"লজিস্টিক রিগ্রেশন: সম্ভাবনা, সিগময়েড আর সিদ্ধান্তের সীমানা","item":"https://learnwithabid.tech/bn/posts/logistic-regression.html"}]}]}</script>
 <!-- SEO:END -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/images/logistic-regression-cover.webp" fetchpriority="high">
-<link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=6">
+<link rel="stylesheet" href="/assets/css/article.css?v=2">
+<link rel="stylesheet" href="/assets/css/premium.css?v=7">
 </head>
 <body data-page-lang="bn">
 <a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>
@@ -80,7 +80,7 @@
 <pre><code class="language-text">p = sigmoid(z) = 1 / (1 + exp(-z))</code></pre>
 <p><code>z</code> বড় ও ধনাত্মক হলে <code>exp(-z)</code> শূন্যের কাছাকাছি থাকে এবং <code>p</code> ১-এর কাছে যায়। <code>z</code> বড় ও ঋণাত্মক হলে <code>p</code> ০-এর কাছে যায়। <code>z = 0</code> হলে ঠিক <code>p = 0.5</code> — মডেল পুরোপুরি দ্বিধায় আছে। বক্ররেখাটি মসৃণ ও ইংরেজি এস অক্ষরের আকৃতির, <code>z = 0</code>-এর আশেপাশে সবচেয়ে খাড়াভাবে ওঠে আর দুই প্রান্তে চ্যাপ্টা হয়ে যায়, যা একটি স্বাভাবিক ছবির সঙ্গে মেলে: সীমানার কাছে ফিচারের ছোট বদল অনেক কিছু বদলে দেয়; সীমানা থেকে দূরে মডেল ইতিমধ্যেই আত্মবিশ্বাসী, অতিরিক্ত প্রমাণে তেমন কিছু বদলায় না।</p>
 <p><strong>অডস</strong> বা সম্ভাবনার অনুপাত দিয়েও একটি সুন্দর ব্যাখ্যা আছে। ধনাত্মক ক্লাসের অডস হলো <code>p / (1 - p)</code>, আর লজিস্টিক রিগ্রেশনের ক্ষেত্রে অডসের লগ ঠিক স্কোরটির সমান: <code>log(p / (1 - p)) = z</code>। এজন্যই মডেলটির নাম <em>লজিস্টিক</em>, আর এজন্যই এর সহগগুলো ব্যাখ্যাযোগ্য। অন্য ফিচার স্থির রেখে <code>x1</code> এক একক বাড়ালে লগ-অডসে <code>w1</code> যোগ হয়, অর্থাৎ অডস <code>exp(w1)</code> গুণ হয়। <code>0.7</code> ওজন অডসকে মোটামুটি দ্বিগুণ করে, কারণ <code>exp(0.7)</code> প্রায় <code>2.01</code>। খুব কম মডেলই প্রেডিকশনকে এত সরাসরি ব্যাখ্যা করতে দেয়, আর এটাই একটি কারণ কেন চিকিৎসা বা অর্থনীতির মতো ক্ষেত্রে লজিস্টিক রিগ্রেশনকে বিশ্বাস করা হয়, যেখানে &quot;মডেল বলেছে&quot; কোনো গ্রহণযোগ্য ব্যাখ্যা নয়।</p>
-<p><img src="/assets/images/logistic-regression-diagram.webp" alt="লজিস্টিক বক্ররেখা: পড়ার ঘণ্টা বাড়ার সঙ্গে পরীক্ষায় পাসের সম্ভাবনা বাড়ছে, পাস ও ফেল পয়েন্ট 1 ও 0-তে" width="1100" height="761" loading="lazy" decoding="async"></p>
+<figure><a href="/assets/images/logistic-regression-diagram.webp" aria-label="Enlarge figure"><img src="/assets/images/logistic-regression-diagram.webp" alt="লজিস্টিক বক্ররেখা: পড়ার ঘণ্টা বাড়ার সঙ্গে পরীক্ষায় পাসের সম্ভাবনা বাড়ছে, পাস ও ফেল পয়েন্ট 1 ও 0-তে" width="1100" height="761" loading="lazy" decoding="async"></a></figure>
 <p><em>Figure: A real logistic curve: more hours of study, higher probability of passing — smoothly, never above 1.</em></p>
 <p><em>Source: Image: Canley, CC BY-SA 4.0, via Wikimedia Commons (resized).</em></p>
 <p><em>চিত্র: সিগময়েড ফাংশন যেকোনো স্কোরকে সম্ভাবনায় চেপে দেয়। স্কোর শূন্য মানে মডেল দ্বিধায় আছে।</em></p>
@@ -131,7 +131,7 @@ scores = cross_val_score(model, X, y, cv=3)
 model.fit(X, y)
 print(&quot;class probabilities:&quot;, model.predict_proba([[0.85, 0.75]]))</code></pre>
 <p>দুটি সম্প্রসারণ নামে চেনা ভালো। দুইয়ের বেশি ক্রমহীন ক্লাসের জন্য <strong>মাল্টিনোমিয়াল লজিস্টিক রিগ্রেশন</strong> সিগময়েডের বদলে সফটম্যাক্স ফাংশন ব্যবহার করে এবং প্রতিটি ক্লাসের সম্ভাবনা দেয়। নিম্ন, মাঝারি, উচ্চ — এমন ক্রমযুক্ত ক্লাসের জন্য <strong>অর্ডিনাল লজিস্টিক রিগ্রেশন</strong> ক্রমটিকে সম্মান করে। এই পোস্টের বাইনারি সংস্করণটিই দুটির ভিত্তি।</p>
-<p><img src="/assets/images/logistic-regression-flow.svg" alt="লজিস্টিক রিগ্রেশনের প্রবাহ: ওজনসহ ইনপুট ও বায়াস যোগ হয়ে সিগময়েডের মধ্য দিয়ে প্রেডিকশন তৈরি করে" width="1200" height="560" loading="lazy" decoding="async"></p>
+<figure><a href="/assets/images/logistic-regression-flow.svg" aria-label="Enlarge figure"><img src="/assets/images/logistic-regression-flow.svg" alt="লজিস্টিক রিগ্রেশনের প্রবাহ: ওজনসহ ইনপুট ও বায়াস যোগ হয়ে সিগময়েডের মধ্য দিয়ে প্রেডিকশন তৈরি করে" width="1200" height="560" loading="lazy" decoding="async"></a></figure>
 <p><em>Figure: Inputs, weights, bias, sigmoid, prediction — the whole model in one line. Source: Original diagram for LearnWithAbid.</em></p>
 <p><em>চিত্র: লজিস্টিক রিগ্রেশন একটি সরল সিদ্ধান্তের সীমানা আঁকে; সীমানা থেকে দূরত্ব আত্মবিশ্বাস প্রকাশ করে।</em></p>
 <p><em>উৎস: LearnWithAbid-এর জন্য তৈরি করা মূল চিত্র — জায়গাটি পরে পূরণ করা হবে।</em></p>
@@ -174,6 +174,19 @@ print(&quot;class probabilities:&quot;, model.predict_proba([[0.85, 0.75]]))</co
     <p class="author-box-bio">আমি মেশিন লার্নিং, নিউরাল নেটওয়ার্ক, ফেডারেটেড লার্নিং আর ওয়েব ডেভেলপমেন্ট কোড, ডায়াগ্রাম ও ইন্টারঅ্যাক্টিভ সিমুলেশন দিয়ে বোঝাই — যেভাবে আমি নিজে বুঝতে চেয়েছিলাম।</p>
     <ul class="author-box-links"><li><a href="/bn/about.html">লেখক সম্পর্কে</a></li><li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li><li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/abidhasan720" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/blogs.html">সব আর্টিকেল</a></li></ul>
   </div>
+</section>
+<section class="subscribe-box" aria-labelledby="subscribe-title">
+  <p class="subscribe-kicker">নতুন আর্টিকেল মিস করবেন না</p>
+  <h2 id="subscribe-title">RSS দিয়ে সাবস্ক্রাইব করুন</h2>
+  <p class="subscribe-promise">কোনো অ্যাকাউন্ট লাগবে না, ইমেইলও দিতে হবে না। শুধু নতুন আর্টিকেল প্রকাশ হলেই আপনার ফিড রিডারে দেখা যাবে — স্প্যাম নয়, ট্র্যাকিং নয়, যেকোনো সময় বন্ধ করা যাবে।</p>
+  <div class="subscribe-row">
+    <label class="subscribe-feed-label" for="subscribe-feed-url">ফিড URL</label>
+    <input id="subscribe-feed-url" class="subscribe-feed-url" type="text" readonly value="https://learnwithabid.tech/feed.xml" aria-label="RSS ফিড URL">
+    <button type="button" class="subscribe-copy" data-copy-feed="https://learnwithabid.tech/feed.xml">কপি করুন</button>
+  </div>
+  <p class="subscribe-status" role="status" aria-live="polite" data-copy-status></p>
+  <ul class="subscribe-readers"><li><a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Flearnwithabid.tech%2Ffeed.xml" target="_blank" rel="noopener noreferrer">Feedly-এ যোগ করুন</a></li><li><a href="https://www.inoreader.com/feed/https%3A%2F%2Flearnwithabid.tech%2Ffeed.xml" target="_blank" rel="noopener noreferrer">Inoreader-এ যোগ করুন</a></li><li><a href="https://newsblur.com/?url=https%3A%2F%2Flearnwithabid.tech%2Ffeed.xml" target="_blank" rel="noopener noreferrer">NewsBlur-এ যোগ করুন</a></li></ul>
+  
 </section>
 <!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
 <section class="related" aria-labelledby="related-title"><h2 id="related-title">সম্পর্কিত আর্টিকেল</h2>
@@ -228,7 +241,7 @@ print(&quot;class probabilities:&quot;, model.predict_proba([[0.85, 0.75]]))</co
 
 <script src="/assets/js/i18n.js" defer></script>
 <script src="/assets/js/premium.js" defer></script>
-<script src="/assets/js/simulations.js?v=2" defer></script>
+<script src="/assets/js/simulations.js?v=3" defer></script>
 
 
 </body>

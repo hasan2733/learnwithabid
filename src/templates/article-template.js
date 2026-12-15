@@ -4,7 +4,7 @@ const { articleSeo } = require('../lib/seo');
 const { markdown } = require('../lib/markdown');
 const { breadcrumbs, tagList } = require('../molecules/breadcrumbs');
 const { adSlot, adsEnabled } = require('../molecules/ad-slot');
-const { header, footer, articleHero, relatedPosts, authorBox } = require('../organisms/site-chrome');
+const { header, footer, articleHero, relatedPosts, authorBox, subscribeBox } = require('../organisms/site-chrome');
 /** THE one article template — every post, English primary + Bangla variant. */
 function insertInContentAd(html) {
   const slot = adSlot('articleInContent');
@@ -54,8 +54,8 @@ function articlePage(p, posts, lang = 'en') {
 ${articleSeo(view, alternates)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-${view.cover ? `<link rel="preload" as="image" href="${esc(view.cover)}" fetchpriority="high">\n` : ''}<link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=6">
+${view.cover ? `<link rel="preload" as="image" href="${esc(view.cover)}" fetchpriority="high">\n` : ''}<link rel="stylesheet" href="/assets/css/article.css?v=2">
+<link rel="stylesheet" href="/assets/css/premium.css?v=7">
 </head>
 <body data-page-lang="${esc(view.language)}">
 <a class="skip-link" href="#main-content">${bn ? 'মূল কনটেন্টে যান' : 'Skip to content'}</a>
@@ -70,6 +70,7 @@ ${body}
 ${sNav.html}
 ${tagList(view)}
 ${authorBox(view)}
+${subscribeBox(bn ? 'bn' : 'en')}
 ${adSlot('articleBottom')}
 ${relatedPosts(view, posts)}
 </main>
@@ -77,7 +78,7 @@ ${footer()}
 ${bn ? '' : '<script src="/assets/js/translations.js" defer></script>\n'}
 <script src="/assets/js/i18n.js" defer></script>
 <script src="/assets/js/premium.js" defer></script>
-${/\{\{sim:/.test(view.body) ? '<script src="/assets/js/simulations.js?v=2" defer></script>\n' : ''}
+${/\{\{sim:/.test(view.body) ? '<script src="/assets/js/simulations.js?v=3" defer></script>\n' : ''}
 ${adsEnabled() ? '<script src="/assets/js/ads.js" defer></script>' : ''}
 </body>
 </html>

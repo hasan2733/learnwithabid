@@ -23,7 +23,7 @@
     ".lwa-ac-title mark{background:#ffe9a8;color:inherit;border-radius:3px;padding:0 1px}" +
     ".lwa-ac-cat{flex:0 0 auto;font-size:12px;font-weight:700;color:#0e6b62;background:#e3f2ee;border-radius:999px;padding:2px 9px}" +
     ".lwa-ac-item[aria-selected='true'] .lwa-ac-cat{background:#fffdf8}" +
-    ".lwa-ac-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#626e7e;font-size:18px;line-height:1;cursor:pointer}" +
+    ".lwa-ac-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#626e7e;font-size:18px;line-height:1;cursor:pointer}" +
     ".lwa-ac-clear:hover{background:#e3f2ee;color:#17302b}" +
     ".lwa-ac-wrap input{padding-right:44px!important}" +
     "@media(max-width:640px){.lwa-ac-list{max-height:60vh}.lwa-ac-cat{display:none}}";

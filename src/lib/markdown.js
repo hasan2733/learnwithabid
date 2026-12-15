@@ -10,6 +10,12 @@ const IMG_SIZE = {
   '/assets/images/ridge-lasso-paths.webp': [1200, 776],
   '/assets/images/ridge-lasso-alpha.webp': [1200, 785],
   '/assets/images/federated-learning-process.webp': [906, 435],
+  '/assets/images/u-net-diagram.webp': [711, 360],
+  '/assets/images/css-animations-easing.svg': [1200, 675],
+  '/assets/images/gcn-diagram.svg': [1200, 675],
+  '/assets/images/explainable-ai-gradcam.webp': [1200, 700],
+  '/assets/images/dbscan-eps-neighbourhood.svg': [1200, 630],
+  '/assets/images/q-learning-to-dqn-diagram.svg': [1200, 700],
 };
 const imgTag = (alt, src) => { const [w, h] = IMG_SIZE[src] || (src.includes('/assets/figures/') ? [960, 540] : [1200, 560]);
   const clean = String(alt || '').trim();
@@ -67,6 +73,8 @@ function markdown(src) {
     const li = line.match(/^\s*(?:[-*]|\d+\.)\s+(.*)/);
     if (li) { flushQuote(); const t = /^\s*\d+\./.test(line) ? 'ol' : 'ul'; if (list !== t) { flushList(); out.push(`<${t}>`); list = t; } out.push(`<li>${inline(li[1])}</li>`); continue; }
     flushList(); flushQuote();
+    const imgOnly = line.trim().match(/^!\[([^\]]*)\]\((\/[^)\s]+)\)$/);
+    if (imgOnly) { out.push(`<figure><a href="${imgOnly[2]}" aria-label="Enlarge figure">${imgTag(imgOnly[1], imgOnly[2])}</a></figure>`); continue; }
     if (line.trim()) out.push(`<p>${inline(line.trim())}</p>`);
   }
   flushAll();

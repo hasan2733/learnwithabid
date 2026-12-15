@@ -106,7 +106,7 @@ const style = `<style>
 .about-latest a{font-weight:700;text-decoration:none;color:var(--ink)}
 .about-latest a:hover{color:var(--accent)}
 .about-latest time{color:var(--muted);white-space:nowrap;font-size:.92rem}
-@media(max-width:680px){.about-hero{flex-direction:column;text-align:center;padding:26px 20px}.about-links{justify-content:center}.about-grid{grid-template-columns:1fr}}
+.about-main,.about-hero>div{min-width:0}.about-links li{max-width:100%}.about-links a{max-width:100%;text-align:center;overflow-wrap:anywhere}@media(max-width:680px){.about-hero{flex-direction:column;text-align:center;padding:24px 18px;gap:18px}.about-avatar{width:104px;height:104px}.about-links{justify-content:center}.about-grid{grid-template-columns:1fr}.about-card{padding:18px}.about-main section{margin-top:30px}.about-latest li{flex-direction:column;gap:2px}.about-latest a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}}
 </style>`;
 function aboutPage(lang = 'en', posts = []) {
   const bn = lang === 'bn';
@@ -131,8 +131,8 @@ function aboutPage(lang = 'en', posts = []) {
 ${aboutSeo(lang)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=6">
+<link rel="stylesheet" href="/assets/css/article.css?v=2">
+<link rel="stylesheet" href="/assets/css/premium.css?v=7">
 ${style}
 </head>
 <body data-page-lang="${bn ? 'bn' : 'en'}">

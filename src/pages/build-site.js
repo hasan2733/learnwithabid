@@ -14,6 +14,7 @@ const { adSlot, adsEnabled } = require('../molecules/ad-slot');
 const { articlePage } = require('../templates/article-template');
 const { aboutPage } = require('../templates/about-template');
 const { databasesPillarPage } = require('../templates/databases-pillar');
+const { computerVisionPage } = require('../templates/pillar-template');
 const { footer } = require('../organisms/site-chrome');
 const { loadTranslations, attachTranslations } = require('../lib/translations');
 const uiDict = require('../i18n/ui.json');
@@ -81,7 +82,7 @@ function patchStaticPage(base, file, seoBlock, title, cardsHtml, adName, posts =
     s = s.replace(/<div class="lwa-blog-tools">[\s\S]*?<\/select><\/div>\s*/g, '');
     s = s.replace(/<nav[^>]*data-topic-bar[\s\S]*?<p class="(?:lwa-)?blog-empty"[^>]*>[\s\S]*?<\/p>\n?/, '');
     s = s.replace(/<link rel="stylesheet" href="\/assets\/css\/premium\.css[^"]*">\n?/g, '');
-    s = s.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/css/premium.css?v=6">\n</head>');
+    s = s.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/css/premium.css?v=7">\n</head>');
     s = s.replace(/(<div class="blog-grid">)/, `${blogTools(posts)}\n      $1`);
   }
   s = s.replace(/<script src="\/assets\/js\/(?:premium|simulations)\.js" defer><\/script>\n?/g, '');
@@ -141,6 +142,7 @@ function build(base) {
     }
     if (p.bnUrl && !p.translation) patchLegacy(base, p);
   }
+  fs.writeFileSync(path.join(base, 'computer-vision.html'), computerVisionPage(posts));
   fs.writeFileSync(path.join(base, 'databases.html'), databasesPillarPage(posts, 'en'));
   fs.mkdirSync(path.join(base, 'bn'), { recursive: true });
   fs.writeFileSync(path.join(base, 'bn/databases.html'), databasesPillarPage(posts, 'bn'));

@@ -48,14 +48,14 @@
 <meta name="twitter:description" content="কার্নেলের হাতে-কলমে হিসাব, stride ও padding-এর সূত্র, pooling, feature hierarchy আর Vision Transformer-এর সঙ্গে তুলনাসহ CNN ধাপে ধাপে।">
 <meta name="twitter:image" content="https://learnwithabid.tech/assets/images/og/convolutional-neural-network.png">
 <meta name="twitter:image:alt" content="কনভোলিউশনাল নিউরাল নেটওয়ার্কের ছবি: ইনপুট ছবি, স্লাইডিং কার্নেল, ফিচার ম্যাপ, পুলিং ও ক্লাসের সম্ভাবনা">
-<link rel="stylesheet" href="/assets/css/site-polish.css?v=9">
+<link rel="stylesheet" href="/assets/css/site-polish.css?v=10">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://learnwithabid.tech/#website","name":"LearnWithAbid","url":"https://learnwithabid.tech/","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://learnwithabid.tech/blogs.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://learnwithabid.tech/#author","name":"Abid Hasan","url":"https://learnwithabid.tech/about.html","mainEntityOfPage":"https://learnwithabid.tech/about.html","image":"https://avatars.githubusercontent.com/u/155909255?v=4&s=160","jobTitle":"Computer Science & Engineering undergraduate","description":"I explain machine learning, neural networks, federated learning and web development with code, diagrams and interactive simulations — the way I wish someone had explained them to me.","alumniOf":{"@type":"CollegeOrUniversity","name":"Southeast University"},"knowsAbout":["Machine Learning","Neural Networks","Federated Learning","Explainable AI","Computer Vision","Generative AI","SQL","Web Development"],"sameAs":["https://abidhasan27.me","https://github.com/hasan2733","https://www.linkedin.com/in/abidhasan720"]},{"@type":"Blog","@id":"https://learnwithabid.tech/blogs.html#blog","name":"LearnWithAbid","url":"https://learnwithabid.tech/blogs.html","description":"Machine learning, neural networks, federated learning and web development explained with code, diagrams and interactive simulations — by Abid Hasan.","inLanguage":["en","bn"],"isPartOf":{"@id":"https://learnwithabid.tech/#website"},"author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"}},{"@type":"BlogPosting","@id":"https://learnwithabid.tech/bn/posts/convolutional-neural-network.html#article","headline":"কনভোলিউশনাল নিউরাল নেটওয়ার্ক (CNN): ছবি দেখতে শেখা নেটওয়ার্ক","description":"কার্নেলের হাতে-কলমে হিসাব, stride ও padding-এর সূত্র, pooling, feature hierarchy আর Vision Transformer-এর সঙ্গে তুলনাসহ CNN ধাপে ধাপে।","url":"https://learnwithabid.tech/bn/posts/convolutional-neural-network.html","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"bn","keywords":"Convolutional Neural Network, CNN, Computer Vision, Deep Learning, Image Classification, NumPy","articleSection":"Computer Vision","author":{"@id":"https://learnwithabid.tech/#author"},"publisher":{"@id":"https://learnwithabid.tech/#author"},"isPartOf":{"@id":"https://learnwithabid.tech/blogs.html#blog"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://learnwithabid.tech/bn/posts/convolutional-neural-network.html"},"wordCount":1498,"timeRequired":"PT8M","thumbnailUrl":"https://learnwithabid.tech/assets/images/og/convolutional-neural-network.png","image":{"@type":"ImageObject","@id":"https://learnwithabid.tech/bn/posts/convolutional-neural-network.html#primaryimage","url":"https://learnwithabid.tech/assets/images/og/convolutional-neural-network.png","contentUrl":"https://learnwithabid.tech/assets/images/og/convolutional-neural-network.png","width":1200,"height":630,"caption":"কনভোলিউশনাল নিউরাল নেটওয়ার্কের ছবি: ইনপুট ছবি, স্লাইডিং কার্নেল, ফিচার ম্যাপ, পুলিং ও ক্লাসের সম্ভাবনা"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://learnwithabid.tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://learnwithabid.tech/blogs.html"},{"@type":"ListItem","position":3,"name":"কনভোলিউশনাল নিউরাল নেটওয়ার্ক (CNN): ছবি দেখতে শেখা নেটওয়ার্ক","item":"https://learnwithabid.tech/bn/posts/convolutional-neural-network.html"}]}]}</script>
 <!-- SEO:END -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/images/convolutional-neural-network-cover.svg" fetchpriority="high">
-<link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=6">
+<link rel="stylesheet" href="/assets/css/article.css?v=2">
+<link rel="stylesheet" href="/assets/css/premium.css?v=7">
 </head>
 <body data-page-lang="bn">
 <a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>
@@ -85,7 +85,7 @@
 7  8  9          1  0 -1</code></pre>
 <p>উপাদানভিত্তিক গুণ করে যোগ করলে পাই: (1×1 + 2×0 + 3×−1) + (4×1 + 5×0 + 6×−1) + (7×1 + 8×0 + 9×−1) = (−2) + (−2) + (−2) = <strong>−6</strong>। এই কার্নেলটি আসলে একটি vertical edge detector: বাঁ দিক উজ্জ্বল আর ডান দিক অন্ধকার হলে বড় ধনাত্মক মান দেয়, উল্টো হলে ঋণাত্মক, আর সমান উজ্জ্বলতায় শূন্যের কাছাকাছি। এখানে ডান দিকে মান বেশি, তাই ফল ঋণাত্মক।</p>
 <p>গুরুত্বপূর্ণ বিষয় হলো, কার্নেলের মানগুলো আমরা হাতে বসাই না — প্রশিক্ষণের সময় নেটওয়ার্ক নিজেই শেখে কোন প্যাটার্ন খুঁজতে হবে। একটি লেয়ারে থাকে অনেকগুলো কার্নেল, প্রতিটি একটি করে <strong>feature map</strong> তৈরি করে: পুরো ছবিজুড়ে ওই প্যাটার্নটি কোথায় কোথায় কতটা জোরালোভাবে আছে, তার মানচিত্র। একটি 3×3 কার্নেলে মাত্র 9টি ওজন (আর একটি bias) থাকে, অথচ সেটি পুরো ছবিতে কাজ করে — এটাই weight sharing-এর শক্তি।</p>
-<p><img src="/assets/images/convolutional-neural-network-diagram.svg" alt="CNN-এর কাঠামো: ইনপুট ছবি থেকে convolution ও pooling লেয়ার পেরিয়ে feature map, তারপর fully connected লেয়ার ও softmax আউটপুট" width="1200" height="560" loading="lazy" decoding="async"></p>
+<figure><a href="/assets/images/convolutional-neural-network-diagram.svg" aria-label="Enlarge figure"><img src="/assets/images/convolutional-neural-network-diagram.svg" alt="CNN-এর কাঠামো: ইনপুট ছবি থেকে convolution ও pooling লেয়ার পেরিয়ে feature map, তারপর fully connected লেয়ার ও softmax আউটপুট" width="1200" height="560" loading="lazy" decoding="async"></a></figure>
 <p><em>চিত্র: একটি CNN ছবিকে ধাপে ধাপে ছোট কিন্তু অর্থবহ feature map-এ রূপ দেয়, তারপর fully connected লেয়ার ও softmax দিয়ে ক্লাসের সম্ভাবনা বের করে।</em></p>
 <p><em>উৎস: LearnWithAbid-এর জন্য তৈরি করা মূল চিত্র।</em></p>
 <p>নিজে কার্নেল বদলে দেখুন feature map কীভাবে বদলায়:</p>
@@ -144,6 +144,19 @@
     <ul class="author-box-links"><li><a href="/bn/about.html">লেখক সম্পর্কে</a></li><li><a href="https://abidhasan27.me" target="_blank" rel="noopener noreferrer">Portfolio</a></li><li><a href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/abidhasan720" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/blogs.html">সব আর্টিকেল</a></li></ul>
   </div>
 </section>
+<section class="subscribe-box" aria-labelledby="subscribe-title">
+  <p class="subscribe-kicker">নতুন আর্টিকেল মিস করবেন না</p>
+  <h2 id="subscribe-title">RSS দিয়ে সাবস্ক্রাইব করুন</h2>
+  <p class="subscribe-promise">কোনো অ্যাকাউন্ট লাগবে না, ইমেইলও দিতে হবে না। শুধু নতুন আর্টিকেল প্রকাশ হলেই আপনার ফিড রিডারে দেখা যাবে — স্প্যাম নয়, ট্র্যাকিং নয়, যেকোনো সময় বন্ধ করা যাবে।</p>
+  <div class="subscribe-row">
+    <label class="subscribe-feed-label" for="subscribe-feed-url">ফিড URL</label>
+    <input id="subscribe-feed-url" class="subscribe-feed-url" type="text" readonly value="https://learnwithabid.tech/feed.xml" aria-label="RSS ফিড URL">
+    <button type="button" class="subscribe-copy" data-copy-feed="https://learnwithabid.tech/feed.xml">কপি করুন</button>
+  </div>
+  <p class="subscribe-status" role="status" aria-live="polite" data-copy-status></p>
+  <ul class="subscribe-readers"><li><a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Flearnwithabid.tech%2Ffeed.xml" target="_blank" rel="noopener noreferrer">Feedly-এ যোগ করুন</a></li><li><a href="https://www.inoreader.com/feed/https%3A%2F%2Flearnwithabid.tech%2Ffeed.xml" target="_blank" rel="noopener noreferrer">Inoreader-এ যোগ করুন</a></li><li><a href="https://newsblur.com/?url=https%3A%2F%2Flearnwithabid.tech%2Ffeed.xml" target="_blank" rel="noopener noreferrer">NewsBlur-এ যোগ করুন</a></li></ul>
+  
+</section>
 <!-- ad-slot:articleBottom disabled (add AdSense IDs in src/config/site.config.js) -->
 <section class="related" aria-labelledby="related-title"><h2 id="related-title">সম্পর্কিত আর্টিকেল</h2>
   <div class="related-grid blog-grid"><article class="blog-card post-card" data-blog-card data-title="U-Net আর্কিটেকচার ব্যাখ্যা: নির্ভুল সেগমেন্টেশনের জন্য স্কিপ কানেকশন" data-category="Computer Vision" data-tags="U-Net,semantic segmentation,medical imaging,encoder-decoder,skip connections,PyTorch,computer vision,deep learning" data-series="Computer Vision" data-date="2026-12-15" data-reading="9">
@@ -156,7 +169,7 @@
     <div class="blog-card-footer post-footer"><a class="read-more" href="/bn/posts/u-net-architecture-explained.html" aria-label="আর্টিকেল পড়ুন: U-Net আর্কিটেকচার ব্যাখ্যা: নির্ভুল সেগমেন্টেশনের জন্য স্কিপ কানেকশন">আর্টিকেল পড়ুন<span class="arrow"></span></a></div>
   </div>
 </article><article class="blog-card post-card" data-blog-card data-title="Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence" data-category="Computer Vision" data-tags="Vision Transformer,ViT,Computer Vision,Self-Attention,Deep Learning,PyTorch" data-series="Deep Learning" data-date="2026-12-15" data-reading="9">
-  <a class="blog-card-media" href="/bn/posts/vision-transformer-explained.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence"><img class="card-cover" src="/assets/images/vision-transformer-explained-cover.webp" srcset="/assets/images/vision-transformer-explained-cover-640.webp 640w, /assets/images/vision-transformer-explained-cover-800.webp 800w, /assets/images/vision-transformer-explained-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <a class="blog-card-media" href="/bn/posts/vision-transformer-explained.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence"><img class="card-cover" src="/assets/images/vision-transformer-explained-cover.webp" srcset="/assets/images/vision-transformer-explained-cover-640.webp 640w, /assets/images/vision-transformer-explained-cover-800.webp 800w, /assets/images/vision-transformer-explained-cover.webp 1200w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
   <div class="blog-card-body post-cover">
     <div class="blog-card-meta post-meta"><span class="post-tag">Computer Vision</span><time datetime="2026-12-15">15 Dec 2026</time></div>
     <div class="tag-row"><a class="tag" rel="tag" href="/blogs.html?tag=Vision%20Transformer" aria-label="More articles tagged Vision Transformer">Vision Transformer</a><a class="tag" rel="tag" href="/blogs.html?tag=ViT" aria-label="More articles tagged ViT">ViT</a><a class="tag" rel="tag" href="/blogs.html?tag=Computer%20Vision" aria-label="More articles tagged Computer Vision">Computer Vision</a></div>
@@ -165,7 +178,7 @@
     <div class="blog-card-footer post-footer"><a class="read-more" href="/bn/posts/vision-transformer-explained.html" aria-label="আর্টিকেল পড়ুন: Vision Transformer ব্যাখ্যা: ছবি যখন patch-এর sequence">আর্টিকেল পড়ুন<span class="arrow"></span></a></div>
   </div>
 </article><article class="blog-card post-card" data-blog-card data-title="ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে" data-category="Neural Networks" data-tags="Backpropagation,Neural Networks,Deep Learning,Chain Rule,NumPy" data-series="Deep Learning" data-date="2026-12-15" data-reading="9">
-  <a class="blog-card-media" href="/bn/posts/backpropagation.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে"><img class="card-cover" src="/assets/images/backpropagation-cover.webp" srcset="/assets/images/backpropagation-cover-640.webp 640w, /assets/images/backpropagation-cover-800.webp 800w, /assets/images/backpropagation-cover.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <a class="blog-card-media" href="/bn/posts/backpropagation.html" tabindex="-1" aria-label="আর্টিকেল পড়ুন: ব্যাকপ্রোপাগেশন: নিউরাল নেটওয়ার্ক কীভাবে ভুল থেকে শেখে"><img class="card-cover" src="/assets/images/backpropagation-cover.webp" srcset="/assets/images/backpropagation-cover-640.webp 640w, /assets/images/backpropagation-cover-800.webp 800w, /assets/images/backpropagation-cover.webp 1200w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1020px) 50vw, 400px" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
   <div class="blog-card-body post-cover">
     <div class="blog-card-meta post-meta"><span class="post-tag">Neural Networks</span><time datetime="2026-12-15">15 Dec 2026</time></div>
     <div class="tag-row"><a class="tag" rel="tag" href="/blogs.html?tag=Backpropagation" aria-label="More articles tagged Backpropagation">Backpropagation</a><a class="tag" rel="tag" href="/blogs.html?tag=Neural%20Networks" aria-label="More articles tagged Neural Networks">Neural Networks</a><a class="tag" rel="tag" href="/blogs.html?tag=Deep%20Learning" aria-label="More articles tagged Deep Learning">Deep Learning</a></div>
@@ -197,7 +210,7 @@
 
 <script src="/assets/js/i18n.js" defer></script>
 <script src="/assets/js/premium.js" defer></script>
-<script src="/assets/js/simulations.js?v=2" defer></script>
+<script src="/assets/js/simulations.js?v=3" defer></script>
 
 
 </body>

@@ -44,8 +44,8 @@ function computerVisionPage(posts) {
 ${pillarSeo(vision)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/article.css">
-<link rel="stylesheet" href="/assets/css/premium.css?v=6">
+<link rel="stylesheet" href="/assets/css/article.css?v=2">
+<link rel="stylesheet" href="/assets/css/premium.css?v=7">
 <style>
 .pillar-main{max-width:1120px;margin:0 auto;padding:32px 20px 64px}
 .pillar-hero{max-width:820px}
@@ -60,8 +60,8 @@ ${pillarSeo(vision)}
 .pillar-step p{margin:.2em 0;line-height:1.65}
 .pillar-state{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:#eee7d6;border-radius:999px;padding:3px 10px;vertical-align:middle;white-space:nowrap}
 .pillar-state.is-live{background:#0e6b62;color:#fff}
-.pillar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin:20px 0}
-@media(max-width:640px){.pillar-step{padding:14px}.pillar-num{flex-basis:32px;width:32px;height:32px}}
+.pillar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px;margin:20px 0}
+@media(max-width:640px){.pillar-main{padding:24px 16px 48px}.pillar-step{padding:14px;gap:12px}.pillar-step>div{min-width:0}.pillar-num{flex-basis:32px;width:32px;height:32px}.pillar-lede{font-size:1.05rem}}
 </style>
 </head>
 <body>

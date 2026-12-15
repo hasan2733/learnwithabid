@@ -254,3 +254,115 @@ img,video,iframe{max-width:100%}
 .subscribe-strip-btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:999px;background:#0e6b62;color:#fff!important;font-weight:700;text-decoration:none}
 .subscribe-strip-copy{min-height:44px;padding:8px 18px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
 .subscribe-strip .subscribe-status{flex-basis:100%;min-height:1.2em;color:#0e6b62;font-weight:700}
+
+/* ===== Mobile nav / footer / share / author (2026-12-15) =====
+   Author box + subscribe box previously had NO stylesheet rules at all
+   (markup in src/organisms/site-chrome.js, zero matches in assets/css),
+   so they rendered unstyled. Share bar styles are JS-injected by
+   premium.js after this file loads, hence the body-prefixed selectors. */
+.author-box{display:flex;gap:18px;align-items:flex-start;max-width:100%;box-sizing:border-box;margin:28px 0;padding:22px;background:var(--paper,#fffdf7);border:1px solid var(--line,#ddd5c3);border-radius:16px;box-shadow:0 2px 6px rgba(28,36,48,.06)}
+.author-box-avatar{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover}
+.author-box-body{min-width:0;flex:1}
+.author-box-kicker{margin:0;font-size:.85rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent,#0e6b62)}
+.author-box h2{margin:2px 0 4px;font-size:1.35rem;line-height:1.25}
+.author-box h2 a{color:inherit;text-decoration:none}
+.author-box-role{margin:0 0 8px;font-weight:700;color:var(--ink-soft,#3d4756)}
+.author-box-bio{margin:0;color:var(--ink-soft,#3d4756);line-height:1.65}
+.author-box-links{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 0;padding:0}
+.author-box-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line,#ddd5c3);border-radius:999px;background:var(--bg,#f7f4ec);color:var(--ink,#1c2430);font-weight:700;text-decoration:none}
+.author-box-links a:hover{border-color:var(--accent,#0e6b62);color:var(--accent,#0e6b62)}
+.subscribe-box{max-width:100%;box-sizing:border-box;margin:28px 0;padding:24px;background:var(--paper,#fffdf7);border:1px solid var(--line,#ddd5c3);border-radius:16px;box-shadow:0 2px 6px rgba(28,36,48,.06)}
+.subscribe-kicker{margin:0;font-size:.85rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent,#0e6b62)}
+.subscribe-box h2{margin:4px 0 8px;font-size:1.4rem;line-height:1.25}
+.subscribe-promise{margin:0 0 16px;color:var(--ink-soft,#3d4756);line-height:1.65}
+.subscribe-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.subscribe-feed-label{font-weight:700}
+.subscribe-feed-url{flex:1 1 220px;min-width:0;min-height:48px;box-sizing:border-box;padding:10px 14px;border:1px solid var(--line,#ddd5c3);border-radius:999px;background:var(--bg,#f7f4ec);font:inherit;font-size:16px;color:var(--ink,#1c2430)}
+.subscribe-copy,.subscribe-row button{min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:var(--accent,#0e6b62);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.subscribe-status{min-height:1.2em;margin:8px 0 0;color:var(--accent,#0e6b62);font-weight:700}
+.subscribe-readers{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:12px 0 0;padding:0}
+.subscribe-readers a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line,#ddd5c3);border-radius:999px;color:var(--ink,#1c2430);font-weight:700;text-decoration:none}
+body .share-bar{max-width:100%;box-sizing:border-box}
+body .share-btn{box-sizing:border-box;justify-content:center}
+@media(max-width:640px){
+  /* One compact sticky row: brand left, links scroll sideways.
+     Was: brand centred on its own row + links wrapped to 2 more rows
+     (~150px sticky header) while topic-nav stuck at top:118px. */
+  html{scroll-padding-top:76px}
+  section[id],main[id],#about,#all-posts{scroll-margin-top:76px}
+  .header{padding:0!important}
+  .nav{flex-wrap:nowrap!important;justify-content:flex-start!important;gap:10px;padding:8px 12px!important;text-align:left}
+  .brand{flex:none;justify-content:flex-start;font-size:19px!important;gap:8px;white-space:nowrap}
+  .brand-logo{width:32px!important;height:32px!important}
+  .brand .en{display:none!important}
+  .nav-links{flex:1 1 auto;min-width:0;width:auto;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:2px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{flex:none;padding:8px 10px!important;font-size:14.5px;white-space:nowrap}
+  .lang-toggle{flex:none;padding:7px 13px;white-space:nowrap}
+  .topic-nav,.lwa-topic-bar{top:57px!important}
+  /* Footer: single column, full-width subscribe actions, no squeeze */
+  .site-footer{padding:36px 16px 24px!important}
+  .site-footer .footer-inner{grid-template-columns:1fr!important;gap:26px!important}
+  .site-footer .footer-brand{font-size:22px}
+  .site-footer p{max-width:none}
+  .site-footer ul{gap:2px!important}
+  .subscribe-strip{flex-direction:column;align-items:stretch;gap:12px;padding:0 0 26px}
+  .subscribe-strip-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .subscribe-strip-btn,.subscribe-strip-copy{justify-content:center;text-align:center;padding:10px 12px}
+  .site-footer .footer-bottom{flex-direction:column;gap:6px;margin-top:28px;overflow-wrap:anywhere}
+  /* Share: tidy 2-column grid instead of ragged wrap */
+  body .share-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px}
+  body .share-bar__label{grid-column:1/-1}
+  body .share-btn{width:100%;padding:10px 8px}
+  /* Author + subscribe: stack, pills wrap, input never overflows */
+  .author-box{flex-direction:column;gap:12px;padding:18px}
+  .author-box-avatar{width:56px;height:56px}
+  .subscribe-box{padding:18px}
+  .subscribe-feed-url{flex:1 1 100%}
+  .subscribe-copy{flex:1 1 100%}
+  .related{width:100%;margin-left:0;transform:none}
+}
+@media(max-width:380px){
+  .brand{font-size:17px!important}
+  .nav-links a{padding:8px 8px!important;font-size:14px}
+  .subscribe-strip-actions{grid-template-columns:1fr}
+}
+
+
+/* ===== Mobile final integration (2026-12-15) =====
+   Reconciles home/blogs/article/hub/BN/a11y staged audits. */
+html,body{overflow-x:clip}
+img,video,iframe,svg{max-width:100%}
+.blog-card-media,.related-grid .blog-card-media{aspect-ratio:1200/630!important}
+.blog-card .card-cover,.related-grid .card-cover,.post-card .card-cover{aspect-ratio:1200/630!important}
+.tag,a.tag,.blog-card .tag,.post-card .tag{display:inline-flex;align-items:center;min-height:36px;padding-top:6px;padding-bottom:6px}
+.blog-card .tag-row,.post-card .tag-row{flex-wrap:wrap!important;overflow:visible!important;min-height:36px}
+.tags a,.tags span{display:inline-flex;align-items:center;min-height:44px;padding-top:8px;padding-bottom:8px}
+.lang-toggle{min-height:44px}
+.topic-btn .topic-count{font-size:12.5px}
+.subscribe-box .subscribe-promise,.author-box-role{color:#4c5766}
+article a{text-decoration:underline;text-underline-offset:2px}
+@media(max-width:900px){
+  .nav-links{display:flex!important}
+  .hero-card{order:0!important}
+  .hero-inner{gap:28px}
+}
+@media(max-width:640px){
+  .hero{padding:24px 16px 28px!important}
+  .hero h1{font-size:clamp(34px,10.5vw,44px);line-height:1.15}
+  .hero h1 .en{font-size:.5em}
+  .hero p{font-size:16.5px;line-height:1.7;margin-bottom:22px}
+  .hero-card{padding:22px!important}
+  .card-title{font-size:23px}
+  .section{padding:26px 0}
+  .section>div{padding-left:16px!important;padding-right:16px!important}
+  .grid,.blog-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px}
+  .blog-card-body{padding:18px 18px 20px!important}
+  .blog-card .post-title,.blog-card .post-excerpt,.post-card .post-title,.post-card .post-excerpt{min-height:0!important}
+  .blog-card .tag,.post-card .tag{min-height:40px;padding:8px 12px}
+  .post-card:hover,.blog-card:hover,.related-card:hover{transform:none!important}
+  .site-footer ul{gap:4px}
+  .features,.about{margin-left:16px;margin-right:16px}
+  .features{padding:24px 18px!important}
+  .about{padding:24px 18px!important}
+}

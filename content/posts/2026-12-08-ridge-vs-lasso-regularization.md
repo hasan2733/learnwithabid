@@ -8,7 +8,10 @@ excerpt: "Plain linear regression memorizes noise. Ridge (L2) and Lasso (L1) pen
 seo_title: "Ridge vs Lasso Regression Explained — LearnWithAbid"
 seo_description: "Ridge (L2) vs Lasso (L1) regularization: how each penalty works, why scaling matters, how alpha controls strength, and runnable scikit-learn code."
 tags: "Ridge, Lasso, Regularization, Regression, scikit-learn, Overfitting"
-cover: "/assets/covers/ridge-vs-lasso-regularization.svg"
+cover: "/assets/images/ridge-lasso-cover.webp"
+cover_credit: "Chamaemelum via Wikimedia Commons"
+cover_source_url: "https://commons.wikimedia.org/wiki/File:2dlassoridge.png"
+cover_license: "CC BY-SA 3.0"
 cover_alt: "Ridge versus Lasso cover illustration comparing coefficient shrinkage paths"
 cover_alt_bn: "Ridge বনাম Lasso-র কভার ছবি: কোএফিশিয়েন্ট সংকোচনের পথের তুলনা"
 language: "en"
@@ -60,6 +63,12 @@ for name, model in models.items():
 ```
 
 Then inspect the coefficients: Lasso's list will contain exact zeros where it decided a feature was not worth keeping, while Ridge's are merely small.
+
+## See the penalties shrink coefficients
+
+Drag alpha and watch Ridge shrink every coefficient smoothly while Lasso pushes the weakest ones exactly to zero.
+
+{{sim:ridge-lasso}}
 
 ## Choosing alpha and choosing the penalty
 

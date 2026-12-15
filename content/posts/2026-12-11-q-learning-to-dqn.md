@@ -8,7 +8,10 @@ excerpt: "A Q-table on a 4x4 grid teaches the core reinforcement-learning loop; 
 seo_title: "Q-Learning to DQN: Reinforcement Learning — LearnWithAbid"
 seo_description: "Reinforcement learning from tabular Q-learning on a grid to Deep Q-Networks on CartPole: rewards, discount factor, epsilon-greedy exploration, and code."
 tags: "Reinforcement Learning, Q-Learning, DQN, Deep Learning, CartPole"
-cover: "/assets/covers/q-learning-to-dqn.svg"
+cover: "/assets/images/q-learning-to-dqn-cover.webp"
+cover_credit: "LearnDataSci via Wikimedia Commons"
+cover_source_url: "https://commons.wikimedia.org/wiki/File:Q-Learning_Matrix_Initialized_and_After_Training.png"
+cover_license: "CC BY-SA 4.0"
 cover_alt: "Q-learning to DQN cover illustration showing an agent path through a grid"
 cover_alt_bn: "Q-learning থেকে DQN-এর কভার ছবি: গ্রিডের মধ্য দিয়ে এজেন্টের পথ"
 language: "en"
@@ -48,6 +51,12 @@ for episode in range(1000):
 ```
 
 Three hyperparameters run the show. The **learning rate** (α) decides how fast new experience overwrites old estimates. The **discount factor** (γ) values future reward: at 0.95, reward ten steps away is worth about 0.6 of immediate reward, which is why cells near the goal end up with the highest Q-values. **Epsilon-greedy exploration** (ε) takes a random action 20% of the time, because an agent that never explores never discovers the goal.
+
+## Watch Q-learning learn the grid
+
+Press Play and watch the Q-values grow: the agent starts knowing nothing, then the arrows slowly point toward the goal and away from the pit.
+
+{{sim:qlearning}}
 
 ## Why tables break, and what DQN does
 
