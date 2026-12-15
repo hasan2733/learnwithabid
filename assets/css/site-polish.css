@@ -379,3 +379,19 @@ article a{text-decoration:underline;text-underline-offset:2px}
 .meta a{min-height:44px;display:inline-flex;align-items:center}
 .breadcrumbs a,.crumbs a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .read-more,.related-read{min-height:44px;display:inline-flex;align-items:center}
+
+/* ===== Mobile QA P1/P2 (2026-12-15) =====
+   P1: nav links + language toggle were in a sideways-scroll row, so
+   Portfolio/বাংলা sat off-screen. Wrap instead: brand row, then all
+   links visible, language pill pinned to the end of the wrap. */
+@media(max-width:640px){
+  .nav{flex-wrap:wrap!important;row-gap:2px;padding:8px 12px 10px!important}
+  .brand{flex:1 1 auto}
+  .nav-links{flex:1 1 100%;order:3;flex-wrap:wrap!important;overflow:visible;
+    mask-image:none;-webkit-mask-image:none;gap:2px 4px;align-items:center}
+  .nav-links a{padding:8px 9px!important}
+  .nav-links .lang-toggle{margin-left:auto;flex:none;min-height:44px;
+    border-color:var(--accent,#0e6b62)!important;color:var(--accent,#0e6b62)!important;
+    background:var(--accent-soft,#e3efe9)!important}
+}
+@media(max-width:380px){.nav-links a{padding:8px 7px!important}}

@@ -348,3 +348,16 @@ article :not(pre)>code{overflow-wrap:anywhere}
 .topic-nav{max-width:100%;box-sizing:border-box}
 @media(max-width:640px){.topic-nav{margin-left:0;margin-right:0;top:0!important}}
 @media(max-width:1020px){.article-layout{align-items:stretch}.article-layout>article,.article-layout>.article-toc{width:100%;min-width:0;max-width:100%}}
+
+/* Mobile QA P2: topic chips swipe affordance — edge fade + raised chips
+   so the row reads as scrollable, not cut off. */
+@media(max-width:640px){
+  .topic-nav{mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 44px),transparent 100%);
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 44px),transparent 100%);
+    padding-right:52px;scroll-padding-left:20px;scroll-snap-type:x proximity}
+  .topic-btn{scroll-snap-align:start;box-shadow:0 2px 8px rgba(28,36,48,.10);
+    border-width:1.5px}
+  .topic-btn[aria-pressed="true"]{box-shadow:0 4px 14px rgba(14,107,98,.35)}
+  .topic-btn .topic-count{background:rgba(14,107,98,.12);border-radius:999px;padding:1px 7px}
+  .topic-btn[aria-pressed="true"] .topic-count{background:rgba(255,255,255,.25)}
+}

@@ -6,6 +6,10 @@
   "use strict";
   var input = document.querySelector("[data-blog-search]");
   if (!input) return;
+  var coarse = window.matchMedia && window.matchMedia("(pointer:coarse)").matches;
+  /* P2: never autofocus search on touch devices (keyboard pops on load). */
+  input.removeAttribute("autofocus");
+  if (coarse && document.activeElement === input) input.blur();
   var cards = Array.prototype.slice.call(document.querySelectorAll("[data-blog-card]"));
   if (!cards.length) return;
   var wrap = input.parentElement;
@@ -157,7 +161,7 @@
     input.value = row.query || "";
     saveRecent(input.value);
     input.dispatchEvent(new Event("input", { bubbles: true }));
-    close(); input.focus();
+    close(); if (!coarse) input.focus(); else input.blur();
   }
 
   input.addEventListener("input", suggest);
@@ -185,14 +189,14 @@
   clear.addEventListener("click", function () {
     input.value = "";
     input.dispatchEvent(new Event("input", { bubbles: true }));
-    input.focus(); suggest();
+    if (!coarse) { input.focus(); suggest(); }
   });
   document.addEventListener("click", function (e) {
     if (!wrap.contains(e.target)) close();
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
-      e.preventDefault(); input.focus(); input.select();
+      if (coarse) return; e.preventDefault(); input.focus(); input.select();
     }
   });
 })();
