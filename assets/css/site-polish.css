@@ -395,3 +395,14 @@ article a{text-decoration:underline;text-underline-offset:2px}
     background:var(--accent-soft,#e3efe9)!important}
 }
 @media(max-width:380px){.nav-links a{padding:8px 7px!important}}
+
+/* Mobile polish: Bangla header one row (English pill same row) */
+@media(max-width:640px){
+  .nav-links{flex-wrap:nowrap!important;justify-content:space-between;gap:1px}
+  .nav-links a{padding:8px 5px!important;font-size:13.5px;white-space:nowrap}
+  .nav-links .lang-toggle{margin-left:2px;padding:6px 9px;font-size:13.5px;white-space:nowrap}
+}
+@media(max-width:380px){
+  .nav-links a{padding:8px 3px!important;font-size:12.5px}
+  .nav-links .lang-toggle{padding:6px 7px;font-size:12.5px}
+}

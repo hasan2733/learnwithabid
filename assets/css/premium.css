@@ -361,3 +361,13 @@ article :not(pre)>code{overflow-wrap:anywhere}
   .topic-btn .topic-count{background:rgba(14,107,98,.12);border-radius:999px;padding:1px 7px}
   .topic-btn[aria-pressed="true"] .topic-count{background:rgba(255,255,255,.25)}
 }
+
+/* Mobile polish: visible chip-row swipe cue (strong fade + edge shadow + scrollbar) */
+@media(max-width:640px){
+  .topic-nav{mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 72px),transparent 100%)!important;
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 72px),transparent 100%)!important;
+    box-shadow:inset -34px 0 26px -14px rgba(14,107,98,.45);
+    scrollbar-width:thin;scrollbar-color:var(--accent,#0e6b62) transparent;padding-bottom:10px}
+  .topic-nav::-webkit-scrollbar{display:block;height:4px}
+  .topic-nav::-webkit-scrollbar-thumb{background:var(--accent,#0e6b62);border-radius:999px}
+}
